@@ -1,0 +1,126 @@
+package com.paranoiaworks.unicus.android.sse.config;
+
+import com.paranoiaworks.unicus.android.sse.R;
+import com.paranoiaworks.unicus.android.sse.StaticApp;
+import com.paranoiaworks.unicus.android.sse.dao.ApplicationStatusBean;
+import com.paranoiaworks.unicus.android.sse.dao.SettingDataHolder;
+import com.paranoiaworks.unicus.android.sse.misc.CryptFile;
+import com.paranoiaworks.unicus.android.sse.misc.CryptFileWrapper;
+import com.paranoiaworks.unicus.android.sse.utils.DBHelper;
+import com.paranoiaworks.unicus.android.sse.utils.Helpers;
+
+import java.io.File;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Set;
+
+/**
+ * Helper - Update historical settings data to the current version + other updates
+ * 
+ * @author Paranoia Works
+ * @version 1.0.8
+ */ 
+public class SettingsUpdater {
+
+	public static void update(SettingDataHolder sdh)
+	{
+		boolean changed = false;
+		ApplicationStatusBean asb = sdh.getDBHelper().getAppStatus();
+		
+		//+ Blowfish-256 -> Blowfish-448		
+		try {
+			int encryptAlgorithmCode = sdh.getItemAsInt("SC_PasswordVault", "SI_Algorithm");
+			if(encryptAlgorithmCode == 3)
+			{
+				sdh.addOrReplaceItem("SC_PasswordVault", "SI_Algorithm", Integer.toString(6));
+				changed = true;
+			}		
+			encryptAlgorithmCode = sdh.getItemAsInt("SC_MessageEnc", "SI_Algorithm");
+			if(encryptAlgorithmCode == 3)
+			{
+				sdh.addOrReplaceItem("SC_MessageEnc", "SI_Algorithm", Integer.toString(6));
+				changed = true;
+			}	
+			encryptAlgorithmCode = sdh.getItemAsInt("SC_FileEnc", "SI_Algorithm");
+			if(encryptAlgorithmCode == 3)
+			{
+				sdh.addOrReplaceItem("SC_FileEnc", "SI_Algorithm", Integer.toString(6));
+				changed = true;
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}			
+		//-
+		
+		//+ Activate UNICODE password support for chosen languages
+		try {
+			Locale locale = sdh.getDBHelper().getContext().getResources().getConfiguration().locale;
+			
+			if(asb.getNumberOfRuns() == 0)
+			{
+				String languageISO3 = locale.getISO3Language().toLowerCase();
+				Set<String> langCodesSet = new HashSet<String>();
+				langCodesSet.add("zho");
+				langCodesSet.add("jpn");
+				langCodesSet.add("kor");
+				langCodesSet.add("tha");
+				langCodesSet.add("rus");
+				langCodesSet.add("ukr");
+				langCodesSet.add("heb");
+				langCodesSet.add("ell");
+				langCodesSet.add("ara");
+				langCodesSet.add("hin");
+				
+				if(langCodesSet.contains(languageISO3))
+				{
+					sdh.addOrReplaceItem("SC_Common", "SI_AllowUnicodePasswords", Boolean.toString(true));
+					changed = true;
+				}
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}			
+		//-
+		
+		//+ Activate screenshot taking protection on Android 5+
+		try {
+			if(asb.getNumberOfRuns() == 0 && android.os.Build.VERSION.SDK_INT >= 21)
+			{
+				sdh.addOrReplaceItem("SC_Common", "SI_PreventScreenshots", Boolean.toString(true));
+				changed = true;
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}			
+		//-
+
+		//+ Activate file exists warning dialog in File Encryptor
+		try {
+			Boolean warningForced = (Boolean)sdh.getPersistentDataObject("FILE_REPLACE_WARNING_FORCED");
+			if(warningForced == null || !warningForced)
+			{
+				sdh.addOrReplaceItem("SC_FileEnc", "SI_EncFileExistWarning", Boolean.toString(true));
+				sdh.addOrReplacePersistentDataObject("FILE_REPLACE_WARNING_FORCED", new Boolean(true));
+				changed = true;
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		//-
+
+		//+ Set Enc/Dec folders to "Same as Source" on older Androids
+		try {
+			if(asb.getNumberOfRuns() == 0 && android.os.Build.VERSION.SDK_INT < 21)
+			{
+				sdh.addOrReplaceItem("SC_FileEnc", "SI_EncFileDestination", Integer.toString(0));
+				sdh.addOrReplaceItem("SC_FileEnc", "SI_DecFileDestination", Integer.toString(0));
+				changed = true;
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		//-
+		
+		if(changed) sdh.save();
+	}
+}

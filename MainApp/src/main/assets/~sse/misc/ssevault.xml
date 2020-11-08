@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	
+	<!-- Secret Space Encryptor - Password Vault -->
+	<xs:element name="Vault">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Folder" maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Name" type="String300maxNotEmpty"/>
+							<xs:element name="Comment" type="String2048max"/>
+							<xs:element name="Position" type="IntOrEmpty"/>
+							<xs:element name="IconCode" type="IntOrEmpty"/>
+							<xs:element name="Items" minOccurs="0" maxOccurs="1">
+								<xs:complexType mixed="true">
+									<xs:sequence>
+										<xs:element name="Item" minOccurs="0" maxOccurs="unbounded">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Name" type="String300maxNotEmpty"/>
+													<xs:element name="Password" type="String1024max"/>
+													<xs:element name="Comment" type="String8000max"/>
+													<xs:element name="Modified" type="DateTimeOrEmpty"/>
+													<xs:element name="IconCode" type="IntOrEmpty"/>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="ExtendedItem" minOccurs="0" maxOccurs="unbounded">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Name" type="String300maxNotEmpty"/>
+													<xs:element name="Account" type="String300max"/>
+													<xs:element name="Password" type="String1024max"/>
+													<xs:element name="URL" type="String300max"/>
+													<xs:element name="Comment" type="String8000max"/>
+													<xs:element name="Modified" type="DateTimeOrEmpty"/>
+													<xs:element name="IconCode" type="IntOrEmpty"/>
+													<xs:element name="CustomElements" minOccurs="0" maxOccurs="1">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="Element" minOccurs="0" maxOccurs="unbounded">
+																	<xs:complexType>
+																		<xs:sequence>
+																			<xs:element name="Name" type="String300max"/>
+																			<xs:element name="Value" type="String2048max"/>
+																		</xs:sequence>
+																	</xs:complexType>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	
+	<!-- Integer or Empty String -->
+	<xs:simpleType name="IntOrEmpty">
+		<xs:union>
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:length value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType>
+				<xs:restriction base="xs:integer"/>
+			</xs:simpleType>
+		</xs:union>
+	</xs:simpleType>
+	
+	<!-- DateTime or Empty String -->
+	<xs:simpleType name="DateTimeOrEmpty">
+		<xs:union>
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:length value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType>
+				<xs:restriction base="xs:dateTime"/>
+			</xs:simpleType>
+		</xs:union>
+	</xs:simpleType>
+	
+	<!-- String Length 300 Max and Not Empty -->
+	<xs:simpleType name="String300maxNotEmpty">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="300"/>
+			<xs:minLength value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<!-- String Length 300 Max-->
+	<xs:simpleType name="String300max">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="300"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<!-- String Length 1024 Max -->
+	<xs:simpleType name="String1024max">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="1024"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<!-- String Length 2048 Max -->
+	<xs:simpleType name="String2048max">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="2048"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<!-- String Length 8000 Max -->
+	<xs:simpleType name="String8000max">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="8000"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+</xs:schema>

@@ -1,0 +1,14 @@
+﻿➤ <b>File Encryptor:</b> Securely encrypt your private and confidential files or whole folders.
+🎥 ~ <a href="https://youtu.be/asLRhjkfImw">basic file encryption video tutorial</a>
+
+➤ <b>Text Encryptor:</b> Keep your messages, notes, cryptocurrency keys (seeds, mnemonics), and other text information safe from unwanted readers. Use the internal database or just copy/paste to/from your favorite applications. A password is set for the current encryption/decryption session, and you may have an unlimited number of passwords for any purpose (notes, emails, social networking, communication with persons A, B, C, …).
+🎥 ~ <a href="https://youtu.be/IK9Sxqr0uJU">text encryption video tutorial</a>
+
+➤ <b>Password Vault:</b> Store and manage all passwords, PINs, and notes in one secure place protected by one master password. Import/Export function is available (compressed, fully encrypted .pwv file format or unencrypted, editable .xml file format).
+
+• Algorithms: Everything is encrypted using strong encryption algorithms: AES (Rijndael) 256bit, RC6 256bit, Serpent 256bit, Blowfish 448bit, Twofish 256bit, GOST 256bit + Threefish 1024bit and SHACAL-2 512bit (for S.S.E. Pro Version) ciphers are available.
+• Steganography: Text Encryptor contains a steganographic feature (concealing a text within an image - JPG). A steganographic algorithm (F5 algorithm) is used in combination with chosen symmetric cipher algorithm to make a final steganogram (JPEG image).
+• Other Utils: Password Generator, Clipboard Cleaner, Algorithm Benchmark, …
+• Cross-platform desktop versions (Windows, Linux, Mac OS X, …) of Text Encryptor and File Encryptor are available on: <a href="https://paranoiaworks.mobi">https://paranoiaworks.mobi</a>
+• Paranoia Text Encryption for iOS (iPhone/iPad/iPod) is available.
+• An online (web-based) version of Text Encryptor (AES, client-side JavaScript) is available on: <a href="https://pteo.paranoiaworks.mobi">https://pteo.paranoiaworks.mobi</a>
