@@ -160,10 +160,19 @@ public class Helpers {
 		{
 			File sd = new File("/sdcard");
 			extDir = Environment.getExternalStorageDirectory();
-			if(sd.exists() && Arrays.deepEquals(sd.list(), extDir.list())) 
-				dirList.add(sd);
-			else 
-				dirList.add(extDir);
+
+			if(Build.VERSION.SDK_INT >= 26) {
+				if (extDir.exists())
+					dirList.add(extDir);
+				if (sd.exists() && !Arrays.deepEquals(sd.list(), extDir.list()))
+					dirList.add(sd);
+			}
+			else {
+				if(sd.exists() && Arrays.deepEquals(sd.list(), extDir.list()))
+					dirList.add(sd);
+				else
+					dirList.add(extDir);
+			}
 		}
 		
 		for (int i = 0; possibleDirs != null && i < possibleDirs.length; ++i)
@@ -1850,8 +1859,11 @@ public class Helpers {
 	public static String storEmulShorten(String path)
 	{
 		String emulString = "/storage/emulated/";
-		if(path.startsWith(emulString))
-			return path.replaceFirst(Pattern.quote(emulString), Matcher.quoteReplacement("/stor../"));
+		String internalStorage = emulString + "0/";
+		if(path.startsWith(internalStorage))
+			return path.replaceFirst(Pattern.quote(internalStorage), Matcher.quoteReplacement("[IntStor]/"));
+		else if(path.startsWith(emulString))
+			return path.replaceFirst(Pattern.quote(emulString), Matcher.quoteReplacement("[StorEm]/"));
 		else return path;
 	}
 	

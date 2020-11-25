@@ -82,7 +82,7 @@ import ext.com.nononsenseapps.filepicker.FilePickerActivity;
  * File Encryptor activity class
  * 
  * @author Paranoia Works
- * @version 1.1.9
+ * @version 1.1.10
  */ 
 public class FileEncActivity extends CryptActivity implements Lockable {
 	
@@ -392,7 +392,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
 		    		if(okft)
 		    		{
 						for (int i = 1; i < paths.size(); ++i) {
-							title.add(File.separator + paths.get(i).getName() + (i == 1 ? " (" + getResources().getString(R.string.common_internal_storage) + ")" : ""));
+							title.add(i == 1 ? Helpers.capitalizeAllFirstLetters(getResources().getString(R.string.common_internal_storage)) : File.separator + paths.get(i).getName());
 							comment.add(paths.get(i).getAbsolutePath());
 							icon.add(R.drawable.sdcard);
 							tag.add(paths.get(i).getAbsolutePath());
