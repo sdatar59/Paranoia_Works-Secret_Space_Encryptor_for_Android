@@ -1,4 +1,4 @@
-﻿➤ <b>File Encryptor:</b> Securely encrypt your private and confidential files or whole folders.
+➤ <b>File Encryptor:</b> Securely encrypt your private and confidential files or whole folders.
 🎥 ~ <a href="https://youtu.be/asLRhjkfImw">basic file encryption video tutorial</a>
 
 ➤ <b>Text Encryptor:</b> Keep your messages, notes, cryptocurrency keys (seeds, mnemonics), and other text information safe from unwanted readers. Use the internal database or just copy/paste to/from your favorite applications. A password is set for the current encryption/decryption session, and you may have an unlimited number of passwords for any purpose (notes, emails, social networking, communication with persons A, B, C, …).
