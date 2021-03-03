@@ -87,6 +87,12 @@ function formatPage()
 	} catch(err){};
 }
 
+function swapContent(ida, idb)
+{
+	document.getElementById(ida).style.display = 'none';
+	document.getElementById(idb).style.display = '';
+}
+
 function showHand(element)
 {
 	element.style.cursor='hand'; 
