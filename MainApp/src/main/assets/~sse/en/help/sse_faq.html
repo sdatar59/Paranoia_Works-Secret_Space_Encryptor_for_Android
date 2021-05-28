@@ -22,15 +22,20 @@
 		<a href="javascript:swapContent('pvmtMoreExpander', 'pvmtMoreContent')" id="pvmtMoreExpander">Show more ...</a>
 		<span id="pvmtMoreContent" style="display: none;">
 		1. Export the vault to a pwv file (use the "more" button in the <a href="passwordvault_help.html">password vault application</a>) - It will appear in the application import/export directory <br/>
-		(default: <span id="A10M01"><b><code class="breakBlue">[Internal Storage]/SSE/</code></b> or </span><b><code class="breakBlue">[Internal Storage]/Android/media/com.paranoiaworks.unicus.android.sse/</code></b>)<br/>
-		2. Copy the file to the import/export directory on your new device<br/>	
-		3. Import the file (start <b><i>Password Vault</i></b> → cancel <b><i>password dialog</i></b> → tap <b><i>Help me get in!</i></b> → choose <b><i>Import Vault</i></b> → choose the file you want to import)<br/>	
-		<i>Note: You can check/change the current import/export directory in the application settings - <b>(Settings → Common Settings: Import/Export Path)</i></b>
+		(default: <span id="A10M01"><b><code class="breakBlue">[Internal Storage]/SSE/</code></b> or </span><b><code class="breakBlue">[Internal Storage]/Android/media/com.paranoiaworks.unicus.android.sse/</code></b> - <span id="A10M03">can be </span>depended on system/application versions);<br/>
+		2. Copy the file to the import/export directory on your new device;<br/>	
+		3. Import the file: start <b><i>Password Vault</i></b> → cancel <b><i>password dialog</i></b> → tap <b><i>Help me get in!</i></b> → choose <b><i>Import Vault</i></b> → select the file you want to import from the list (names in the list correspond to file names in the import/export directory—if you cannot find your pwv file, it is not located in the correct directory);	
 		</span>
 		<br/><br/>
 		<b>Text + File Encryptor:</b><br/>
 		These applications work with files, so you can backup/transfer it as any other file. The text encryptor's default directory is <span id="A10M02"><b><code class="breakBlue">[Internal Storage]/SSE/Texts/</code></b> or </span><b><code class="breakBlue">[Internal Storage]/Android/media/com.paranoiaworks.unicus.android.sse/Texts/</code></b> and <b><code class="breakBlue">../Steganograms/</code></b>, The file encryptor saves a new archive into the same directory where the original (unencrypted) file is located (this is done by default). The destination can be changed in <b><i>Settings → File Encryptor: Encrypted Files Destination</i></b>).
-		<br/><br/><i><font color="red">Note: </i><b><code class="breakBlue">../Android/<table style="display: inline-table; vertical-align: text-bottom;"><tr><td style="font-size: 83%;">(data)</td></tr><tr><td>media</td></tr></table>/com.paranoiaworks.unicus.android.sse</code></b><i> directories will automatically be deleted (a system feature), when the application is uninstalled <b>(make a backup before, if required)</b>.</font></i>
+		<br/><br/>
+		<font color="red"><b>IMPORTANT NOTES:</b>
+		<div class="delimiterThin">&nbsp;</div>
+		<b>1) </b><i>You can check/change the current import/export directory in the application settings <b>(Settings → Common Settings: Import/Export Path)</b></i></br>
+		<div class="delimiterThin">&nbsp;</div>
+		<b>2) <code class="breakBlue">../Android/<table style="display: inline-table; vertical-align: text-bottom;"><tr><td style="font-size: 83%;">(data)</td></tr><tr><td>media</td></tr></table>/com.paranoiaworks.unicus.android.sse</code></b><i> directories will automatically be deleted (a system feature), when the application is uninstalled <b>(make a backup before, if required)</b></font></i>
+		
 		<br/><br/><hr/><br/>
 		
 		<b class="strokeYellow" id="anchor_forgottenpassword">I forgot my password. Can you help me?</b>
@@ -51,7 +56,7 @@
 		<b class="strokeYellow" id="anchor_invalid_password">I can't decrypt my data, the application says "Invalid password or corrupted data", but I'm 100% sure my password is correct.</b>
 		<br/><br/>		
 		<b>A) Probability—more than 99.9%:</b> Your password really is invalid. Avoid mistypes when you try to set/enter your password and remember the correct password for the particular piece of data. Typing errors are quite easy to make on a software keyboard and if you already are in an "incorrect password" situation, please check for missing / swapped / doubled letters, replaced by neighbor / added extra neighbor letters - try all the combinations of keys in the vicinity of your intended key (one by one — it's laborious, but possible in case of single character error — many users have recovered their data using this procedure). Many "100% sure users" have also recalled the correct password eventually (if they tried of course — those who think they never make mistakes prefer to sacrifice their data to this believe).<br/><br/>
-		<b>B) Probability—low:</b> A hardware failure. The application verifies (decrypts) all data (Password Vault and Text Encryptor) and the wider header of .enc files after encryption to avoid calculation or memory errors. Most (unfortunately unpreventable) hardware errors are caused by storage failures. <b><font color="red">SD cards are usually much less reliable (especially some combinations of devices/SD cards) than internal memory</font></b> (it can also fail but when you buy a decent device the probability is quite low). Android is an open platform and there are many unreliable devices on the market. If you value your data, stay away from them. Also, be sure to <b>always safely unmount SD cards</b> (and other external storages) before removing.
+		<b>B) Probability—low:</b> A hardware failure. The application verifies (decrypts) all data (Password Vault and Text Encryptor) and the wider header of .enc files after encryption to avoid calculation or memory errors. Most (unfortunately unpreventable) hardware errors are caused by storage failures. <font color="red"><b>SD cards are usually much less reliable (especially some combinations of devices/SD cards) than internal memory</b></font> (it can also fail but when you buy a decent device the probability is quite low). Android is an open platform and there are many unreliable devices on the market. If you value your data, stay away from them. Also, be sure to <b>always safely unmount SD cards</b> (and other external storages) before removing.
 		<br/><br/><hr/><br/>
 		
 		<b class="strokeYellow" id="anchor_piracy">The application can be easily "cracked" (means "gain PRO version features") by various automatic "patchers". Where are the strong ciphers?</b>
@@ -136,7 +141,12 @@
 				document.getElementById("A10M01").style.display = 'none';
 				document.getElementById("A10M02").style.display = 'none';
 			}
-		}catch(err){} 
+			else {
+				document.getElementById("A10M03").style.display = 'none';
+			}
+		}catch(err){
+			document.getElementById("A10M03").style.display = 'none';
+		} 
 	</script>
 </body>
 </html>
