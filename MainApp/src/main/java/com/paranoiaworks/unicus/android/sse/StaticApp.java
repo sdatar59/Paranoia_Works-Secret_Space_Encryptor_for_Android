@@ -1,15 +1,12 @@
 package com.paranoiaworks.unicus.android.sse;
 
 import android.app.Application;
-import android.content.Context;
-
-import java.security.MessageDigest;
 
 /**
- * "Static Context" provider 
+ * Basic Configuration
  * 
  * @author Paranoia Works
- * @version 1.1.1
+ * @version 1.1.2
  */
 public class StaticApp extends Application {
 

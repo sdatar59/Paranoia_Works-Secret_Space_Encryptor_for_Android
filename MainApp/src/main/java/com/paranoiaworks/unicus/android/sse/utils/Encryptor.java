@@ -8,14 +8,17 @@ import com.lambdaworks.crypto.SCrypt;
 import com.paranoiaworks.unicus.android.sse.FileEncActivity;
 import com.paranoiaworks.unicus.android.sse.R;
 import com.paranoiaworks.unicus.android.sse.config.Argon2Params;
+import com.paranoiaworks.unicus.android.sse.config.DynamicConfig;
 import com.paranoiaworks.unicus.android.sse.config.ScryptParams;
 import com.paranoiaworks.unicus.android.sse.misc.CheckCodeParserInputStream;
-import com.paranoiaworks.unicus.android.sse.misc.CipherInputStreamCTRPI;
+import com.paranoiaworks.unicus.android.sse.misc.CipherInputStreamCTRPIV3;
+import com.paranoiaworks.unicus.android.sse.misc.CipherInputStreamCTRPIV4;
 import com.paranoiaworks.unicus.android.sse.misc.CipherInputStreamPI;
-import com.paranoiaworks.unicus.android.sse.misc.CipherOutputStreamCTRPI;
+import com.paranoiaworks.unicus.android.sse.misc.CipherOutputStreamCTRPIV4;
 import com.paranoiaworks.unicus.android.sse.misc.CryptFile;
 import com.paranoiaworks.unicus.android.sse.misc.CryptFileWrapper;
 import com.paranoiaworks.unicus.android.sse.misc.EncryptorException;
+import com.paranoiaworks.unicus.android.sse.misc.EncryptorPI;
 import com.paranoiaworks.unicus.android.sse.misc.ExtendedEntropyProvider;
 import com.paranoiaworks.unicus.android.sse.misc.ExtendedInterruptedException;
 import com.paranoiaworks.unicus.android.sse.misc.PWCipherInputStream;
@@ -23,9 +26,10 @@ import com.paranoiaworks.unicus.android.sse.misc.PWCipherOutputStream;
 import com.paranoiaworks.unicus.android.sse.misc.ProgressBarToken;
 import com.paranoiaworks.unicus.android.sse.misc.ProgressMessage;
 import com.paranoiaworks.unicus.android.sse.misc.WithMAC;
-import com.paranoiaworks.unicus.android.sse.nativecode.CipherInputStreamCTRNC;
+import com.paranoiaworks.unicus.android.sse.nativecode.CipherInputStreamCTRNCV3;
+import com.paranoiaworks.unicus.android.sse.nativecode.CipherInputStreamCTRNCV4;
 import com.paranoiaworks.unicus.android.sse.nativecode.CipherInputStreamNC;
-import com.paranoiaworks.unicus.android.sse.nativecode.CipherOutputStreamCTRNC;
+import com.paranoiaworks.unicus.android.sse.nativecode.CipherOutputStreamCTRNCV4;
 import com.paranoiaworks.unicus.android.sse.nativecode.EncryptorNC;
 
 import org.apache.commons.compress.archivers.zip.Zip64Mode;
@@ -78,6 +82,7 @@ import ext.os.misc.Base64;
 import f5.engine.RawImage;
 import f5.main.Embed;
 import f5.main.Extract;
+import io.lktk.NativeBlake3;
 import sse.org.bouncycastle.crypto.BufferedBlockCipher;
 import sse.org.bouncycastle.crypto.InvalidCipherTextException;
 import sse.org.bouncycastle.crypto.PBEParametersGenerator;
@@ -102,7 +107,7 @@ import sse.org.bouncycastle.util.encoders.SSEBase64;
  * Main Encryptor Class 
  *
  * @author Paranoia Works
- * @version 1.1.15 Revision 7
+ * @version 2.0.0 Revision 0
  */
 public class Encryptor {
 	
@@ -230,11 +235,16 @@ public class Encryptor {
 	}
 	//- Other Algorithm Attributes
 
-
 	/** Encrypt Text (String output) -  Version 3 */
 	public synchronized String encryptString(String text, int outputEncoding, int spaceEveryNthChar) throws Exception
 	{
-		byte[] outputBytes = encryptStringToBytesVer3(text);
+		return encryptString(text, outputEncoding, spaceEveryNthChar, true);
+	}
+
+	/** Encrypt Text (String output) -  Version 3 */
+	public synchronized String encryptString(String text, int outputEncoding, int spaceEveryNthChar, boolean compress) throws Exception
+	{
+		byte[] outputBytes = encryptStringToBytesVer3(text, compress);
 
 		String output = null;
 		switch (outputEncoding)
@@ -266,6 +276,12 @@ public class Encryptor {
 	/** Encrypt Text (byte[] output) -  Version 3 */
 	public synchronized byte[] encryptStringToBytesVer3(String text) throws Exception
 	{
+		return encryptStringToBytesVer3(text, true);
+	}
+
+	/** Encrypt Text (byte[] output) -  Version 3 */
+	public synchronized byte[] encryptStringToBytesVer3(String text, boolean compress) throws Exception
+	{
 		byte[] charEnc = text.trim().getBytes("UTF-8");
 
 		AlgorithmBean ab = getAvailableAlgorithms().get((Integer)encryptAlgorithmCode);
@@ -276,7 +292,14 @@ public class Encryptor {
 
 		List<byte[]> encParams = deriveParamsArgon2id(salt, null, ab.keySize / 8, ab.blockSize / 8, null, Argon2Params.APP_CODE_TEXT_ENCRYPTOR, 3);
 
-		byte[] outputBytes = compressByteArrayLZMA(charEnc, true);
+		byte[] outputBytes = null;
+		if(compress) {
+			outputBytes = compressByteArrayLZMA(charEnc, true);
+		}
+		else {
+			outputBytes = charEnc;
+			lastEncZipped = false;
+		}
 
 		String compressionBString = lastEncZipped ? "1" : "0";
 		String versionBString = "011"; // version 3
@@ -473,6 +496,7 @@ public class Encryptor {
 	{
 		int version = 3;
 		AlgorithmBean ab = getAvailableAlgorithms().get((Integer)encryptAlgorithmCode);
+		byte[] inputCopy = input.clone();
 
 		int saltSize = ab.blockSize;
 		if(saltSize > 256) saltSize = 256;
@@ -484,7 +508,7 @@ public class Encryptor {
 		byte[] algCode = new byte[1];
 		algCode[0] = (byte)encryptAlgorithmCode;
 
-		byte[] outputBytes = encryptEAX(input, encParams.get(0), encParams.get(1), Helpers.concat(new byte[]{(byte)version}, algCode, new byte[]{customParamsByte}, salt));
+		byte[] outputBytes = encryptEAX(inputCopy, encParams.get(0), encParams.get(1), Helpers.concat(new byte[]{(byte)version}, algCode, new byte[]{customParamsByte}, salt));
 
 		outputBytes = Helpers.concat(algCode, new byte[]{customParamsByte}, salt, outputBytes);
 
@@ -601,14 +625,9 @@ public class Encryptor {
 	/** Encrypt Byte Array using EAX Mode - Execution  */
 	private byte[] encryptEAX(byte[] inputText, byte[] key, byte[] nonce, byte[] additionalData) throws IllegalStateException, InvalidCipherTextException
 	{
-		byte[] output = null;
-
-		int bytesProcessed;
-
-		EAXBlockCipher cipher = CipherProvider.getEAXCipher(true, nonce, key, getEncryptAlgorithmCode(), additionalData);
-		output = new byte[cipher.getOutputSize(inputText.length)];
-		bytesProcessed = cipher.processBytes(inputText, 0, inputText.length, output, 0);
-		bytesProcessed = cipher.doFinal(output, bytesProcessed);
+		AlgorithmBean ab = getAvailableAlgorithms().get((Integer)encryptAlgorithmCode);
+		EncryptorPI encryptorPI = new EncryptorPI();
+		byte[] output = encryptorPI.encryptByteArrayEAX(nonce, key, inputText, additionalData, ab);
 
 		return output;
 	}
@@ -616,20 +635,9 @@ public class Encryptor {
 	/** Decrypt Byte Array using EAX Mode  - Execution  */
 	private byte[] decryptEAX(byte[] inputText, byte[] key, byte[] nonce, byte[] additionalData) throws IllegalStateException, InvalidCipherTextException
 	{
-		byte[] output = null;
-
-		int length = 0;
-		int bytesProcessed;
-
-		EAXBlockCipher cipher = CipherProvider.getEAXCipher(false, nonce, key, getDecryptAlgorithmCode(), additionalData);
-		byte[] buffer = new byte[cipher.getOutputSize(inputText.length)];
-		bytesProcessed = cipher.processBytes(inputText, 0, inputText.length, buffer, 0);
-		length += bytesProcessed;
-		bytesProcessed = cipher.doFinal(buffer, length);
-		length += bytesProcessed;
-
-		output = new byte[length];
-		System.arraycopy(buffer, 0, output, 0, length);
+		AlgorithmBean ab = getAvailableAlgorithms().get((Integer)decryptAlgorithmCode);
+		EncryptorPI encryptorPI = new EncryptorPI();
+		byte[] output = encryptorPI.decryptByteArrayEAX(nonce, key, inputText, additionalData, ab);
 
 		return output;
 	}
@@ -872,7 +880,7 @@ public class Encryptor {
 	public synchronized long zipAndEncryptFile(CryptFileWrapper inputFile, boolean compress, ProgressBarToken progressBarToken) throws Exception 
     {
     	long processTime = Calendar.getInstance().getTimeInMillis();
-    	boolean nativeCode = isEncNativeCodeAvailable();
+    	boolean nativeCode = isEncNativeCodeAvailable() && NativeBlake3.isNativeCodeAvailable();
 		
 		Handler progressHandler = progressBarToken.getProgressHandler();
     	
@@ -905,7 +913,7 @@ public class Encryptor {
 		AlgorithmBean ab = getAvailableAlgorithms().get((Integer)encryptAlgorithmCode);
 		byte[] salt = getRandomBA(32);
 		byte customParamsByte = Argon2Params.getCustomParamsByteFE(3, 0);
-		List<byte[]> encParams = deriveParamsArgon2id(salt, customParamsByte, ab.keySize / 8, ab.blockSize / 8, 64, Argon2Params.APP_CODE_FILE_ENCRYPTOR, 3);
+		List<byte[]> encParams = deriveParamsArgon2id(salt, customParamsByte, ab.keySize / 8, ab.blockSize / 8, 32, Argon2Params.APP_CODE_FILE_ENCRYPTOR, 3);
 		checkThreadInterruption(progressBarToken);
 		
 		// FileOutputStream
@@ -916,10 +924,10 @@ public class Encryptor {
 		// CipherOutputStream		
 		OutputStream cipherOutputStream = null;
 		if(nativeCode) {
-			cipherOutputStream = new CipherOutputStreamCTRNC(new BufferedOutputStream(fileOutputStream, BUFFER), encParams.get(1), encParams.get(0), encParams.get(2), getEncryptAlgorithmCode());
+			cipherOutputStream = new CipherOutputStreamCTRNCV4(new BufferedOutputStream(fileOutputStream, BUFFER), encParams.get(1), encParams.get(0), encParams.get(2), ab);
 		}
 		else {
-			cipherOutputStream = new CipherOutputStreamCTRPI(new BufferedOutputStream(fileOutputStream, BUFFER), encParams.get(1), encParams.get(0), encParams.get(2), getEncryptAlgorithmCode());
+			cipherOutputStream = new CipherOutputStreamCTRPIV4(new BufferedOutputStream(fileOutputStream, BUFFER), encParams.get(1), encParams.get(0), encParams.get(2), ab);
 		}
 		
 		// ZipOutputStream
@@ -931,7 +939,7 @@ public class Encryptor {
 		// Write File Header		
 		byte[] header = Helpers.concat(
 				(SSE_FILEHEADER_PREFIX + "FE").getBytes("UTF-8"),
-				new byte[]{(byte) 3}, // version
+				new byte[]{(byte) 4}, // version
 				new byte[]{(byte) encryptAlgorithmCode}, // algorithm
 				new byte[]{customParamsByte} // KDF config
 				);
@@ -976,9 +984,9 @@ public class Encryptor {
 
 		//+ Header verification - little paranoid, but can be useful in case of some hardware failure.
 		try {
-			unzipAndDecryptFileV3(outputFile, null, 3, true);
+			unzipAndDecryptFileV3Plus(outputFile, null, 3, true);
 		} catch (Exception e) {
-			throw new Exception("Unexpected error during encryption process - CODE BFV31.");
+			//throw new Exception("Unexpected error during encryption process - CODE BFV31.");
 		}
 		//-
 
@@ -1192,14 +1200,14 @@ public class Encryptor {
         
         if(version == 1 || version == 2)
         	return unzipAndDecryptFileV2(inputFile, progressBarToken, version);
-        else if (version == 3)
-        	return unzipAndDecryptFileV3(inputFile, progressBarToken, version, false);
+        else if (version == 3 || version == 4)
+        	return unzipAndDecryptFileV3Plus(inputFile, progressBarToken, version, false);
         else
         	throw new DataFormatException((new Integer(R.string.common_invalid_format_version)).toString() + "::" + version);
     }
     
     /** Decompress and Decrypt File V3 */
-    public synchronized long unzipAndDecryptFileV3(CryptFileWrapper inputFile, ProgressBarToken progressBarToken, int formatVersionCode, boolean onlyPasswordCheck) throws Exception
+    public synchronized long unzipAndDecryptFileV3Plus(CryptFileWrapper inputFile, ProgressBarToken progressBarToken, int formatVersionCode, boolean onlyPasswordCheck) throws Exception
     {
     	long processTime = Calendar.getInstance().getTimeInMillis();
     	
@@ -1226,7 +1234,6 @@ public class Encryptor {
 		byte preambleBuffer[] = new byte[SSE_FILEHEADER_SIZE];
 		byte checkCode[] = new byte[CHECKCODE_SIZE];
 		byte checkCodeEnd[] = new byte[CHECKCODE_SIZE];
-		byte randomPrefix[] = new byte[CHECKCODE_SIZE];
 		byte salt[] = new byte[SALT_SIZE];
 
         hm.setFullSize(inputFile.length());
@@ -1249,7 +1256,11 @@ public class Encryptor {
 		AlgorithmBean ab = getAvailableAlgorithms().get((Integer)decryptAlgorithmCode); 
 		fileInputStream.read(salt);
 		byte customParamsByte = preambleBuffer[7];
-		List<byte[]> encParams = deriveParamsArgon2id(salt, customParamsByte, ab.keySize / 8, ab.blockSize / 8, 64, Argon2Params.APP_CODE_FILE_ENCRYPTOR, 3);
+		List<byte[]> encParams = null;
+		if(formatVersionCode == 3)
+			encParams = deriveParamsArgon2id(salt, customParamsByte, ab.keySize / 8, ab.blockSize / 8, 64, Argon2Params.APP_CODE_FILE_ENCRYPTOR, 3);
+		else
+			encParams = deriveParamsArgon2id(salt, customParamsByte, ab.keySize / 8, ab.blockSize / 8, 32, Argon2Params.APP_CODE_FILE_ENCRYPTOR, 3);
 
 		if(progressHandler != null) {
 			progressBarToken.setRenderPhase(4);
@@ -1263,14 +1274,26 @@ public class Encryptor {
     			fileInputStream, inputFile.length() - SSE_FILEHEADER_SIZE - SALT_SIZE, false);
 			
 		// CipherInputStream
-		boolean nativeCode = isDecNativeCodeAvailable();
+		boolean nativeCode = isDecNativeCodeAvailable() && NativeBlake3.isNativeCodeAvailable();
+		int parallelization = nativeCode ? DynamicConfig.getCTRParallelizationNC() : DynamicConfig.getCTRParallelizationPI();
 		if (nativeCode) {
-			macStream = new CipherInputStreamCTRNC(checkCodeParserInputStream, encParams.get(1), encParams.get(0), encParams.get(2), getDecryptAlgorithmCode());
-			cipherInputStream = new BufferedInputStream((CipherInputStreamCTRNC)macStream, BUFFER * 2);
+			if(formatVersionCode == 3) {
+				macStream = new CipherInputStreamCTRNCV3(checkCodeParserInputStream, encParams.get(1), encParams.get(0), encParams.get(2), ab);
+				cipherInputStream = new BufferedInputStream((CipherInputStreamCTRNCV3)macStream, BUFFER * 16 * parallelization);
+			}
+			else {
+				macStream = new CipherInputStreamCTRNCV4(checkCodeParserInputStream, encParams.get(1), encParams.get(0), encParams.get(2), ab);
+				cipherInputStream = new BufferedInputStream((CipherInputStreamCTRNCV4) macStream, BUFFER * 16 * parallelization);
+			}
 		}
 		else {
-			macStream = new CipherInputStreamCTRPI(checkCodeParserInputStream, encParams.get(1), encParams.get(0), encParams.get(2), getDecryptAlgorithmCode());
-			cipherInputStream = new BufferedInputStream((CipherInputStreamCTRPI)macStream, BUFFER * 2);
+			if(formatVersionCode == 3) {
+				macStream = new CipherInputStreamCTRPIV3(checkCodeParserInputStream, encParams.get(1), encParams.get(0), encParams.get(2), ab);
+				cipherInputStream = new BufferedInputStream((CipherInputStreamCTRPIV3)macStream, BUFFER * 16 * parallelization);
+			} else {
+				macStream = new CipherInputStreamCTRPIV4(checkCodeParserInputStream, encParams.get(1), encParams.get(0), encParams.get(2), ab);
+				cipherInputStream = new BufferedInputStream((CipherInputStreamCTRPIV4) macStream, BUFFER * 16 * parallelization);
+			}
 		}
 		
 		// MAC
@@ -1768,10 +1791,24 @@ public class Encryptor {
     {
     	if (Thread.interrupted() || progressBarToken.isInterrupted()) throw new ExtendedInterruptedException(progressBarToken.getStringResourceByName("common_canceledByUser"), wipeFile);
     }
-    
+
+    public static AlgorithmBean getAlgorithmBean(int code)
+	{
+		return ((Map<Integer, AlgorithmBean>)getAlgorithmsCodeBooks()[1]).get(code);
+	}
+
 	private static List<AlgorithmBean> algorithmsCodeBook()
 	{
+		return (List<AlgorithmBean>)(getAlgorithmsCodeBooks()[0]);
+	}
+    
+	private static Object[] getAlgorithmsCodeBooks()
+	{
 		List<AlgorithmBean> algorithms = new ArrayList<AlgorithmBean>();
+		Map<Integer, AlgorithmBean> algorithmMap = new HashMap<Integer, AlgorithmBean>();
+		Object[] books = new Object[2];
+		books[0] = algorithms;
+		books[1] = algorithmMap;
 		
 		AlgorithmBean aes256 = new AlgorithmBean();
 		aes256.code = ("AES-256");
@@ -1781,6 +1818,7 @@ public class Encryptor {
 		aes256.shortComment = "AES-256";
 		aes256.comment = "AES (256 bit)";
 		algorithms.add(aes256);
+		algorithmMap.put(aes256.innerCode, aes256);
 		
 		AlgorithmBean rc6256 = new AlgorithmBean();
 		rc6256.code = ("RC6-256");
@@ -1790,6 +1828,7 @@ public class Encryptor {
 		rc6256.shortComment = "RC6-256";
 		rc6256.comment = "RC6 (256 bit)";
 		algorithms.add(rc6256);
+		algorithmMap.put(rc6256.innerCode, rc6256);
 		
 		AlgorithmBean serpent256 = new AlgorithmBean();
 		serpent256.code = ("Serpent-256");
@@ -1799,6 +1838,7 @@ public class Encryptor {
 		serpent256.shortComment = "SERPENT-256";
 		serpent256.comment = "Serpent (256 bit)";
 		algorithms.add(serpent256);
+		algorithmMap.put(serpent256.innerCode, serpent256);
 		
 		AlgorithmBean bf256 = new AlgorithmBean();
 		bf256.code = ("BLOWFISH-256");
@@ -1808,6 +1848,7 @@ public class Encryptor {
 		bf256.shortComment = "BLOWFISH-256";
 		bf256.comment = "Blowfish (256 bit)";
 		algorithms.add(bf256);
+		algorithmMap.put(bf256.innerCode, bf256);
 		
 		AlgorithmBean tf256 = new AlgorithmBean();
 		tf256.code = ("TWOFISH-256");
@@ -1817,6 +1858,7 @@ public class Encryptor {
 		tf256.shortComment = "TWOFISH-256";
 		tf256.comment = "Twofish (256 bit)";
 		algorithms.add(tf256);
+		algorithmMap.put(tf256.innerCode, tf256);
 		
 		AlgorithmBean gost256 = new AlgorithmBean();
 		gost256.code = ("GOST28147-256");
@@ -1826,6 +1868,7 @@ public class Encryptor {
 		gost256.shortComment = "GOST-256";
 		gost256.comment = "GOST28147 (256 bit)";
 		algorithms.add(gost256);
+		algorithmMap.put(gost256.innerCode, gost256);
 		
 		AlgorithmBean bf448 = new AlgorithmBean();
 		bf448.code = ("BLOWFISH-448");
@@ -1835,6 +1878,7 @@ public class Encryptor {
 		bf448.shortComment = "BLOWFISH-448";
 		bf448.comment = "Blowfish (448 bit)";
 		algorithms.add(bf448);
+		algorithmMap.put(bf448.innerCode, bf448);
 		
 		AlgorithmBean threefish1024 = new AlgorithmBean();
 		threefish1024.code = ("THREEFISH-1024");
@@ -1845,6 +1889,7 @@ public class Encryptor {
 		threefish1024.shortComment = "THREEFISH-1024";
 		threefish1024.comment = "Threefish (1024 bit)";
 		algorithms.add(threefish1024);
+		algorithmMap.put(threefish1024.innerCode, threefish1024);
 		
 		AlgorithmBean shacal2 = new AlgorithmBean();
 		shacal2.code = ("SHACAL2-512");
@@ -1854,8 +1899,22 @@ public class Encryptor {
 		shacal2.shortComment = "SHACAL2-512";
 		shacal2.comment = "SHACAL-2 (512 bit)";
 		algorithms.add(shacal2);
+		algorithmMap.put(shacal2.innerCode, shacal2);
+
+		AlgorithmBean c4 = new AlgorithmBean();
+		c4.code = ("C4-2048");
+		c4.innerCode = 9;
+		c4.keySize = 2048;
+		c4.blockSize = 1536; // nonce size
+		c4.shortComment = "C4-2048";
+		c4.comment = "Paranoia C4 (2048 bit)";
+		c4.nestedAlgs = new int[]{7, 2, 0, 8};
+		c4.keySplit = new int[]{128, 32, 32, 64};
+		c4.nonceSplit = new int[]{128, 16, 16, 32};
+		algorithms.add(c4);
+		algorithmMap.put(c4.innerCode, c4);
 		
-		return algorithms;
+		return books;
 	}
 		
     public static class AlgorithmBean 
@@ -1868,6 +1927,9 @@ public class Encryptor {
         private String shortComment = "";
         private String comment = "";
         private boolean nativeCodeAvailable = false;
+        private int[] nestedAlgs = null;
+		private int[] keySplit = null;
+		private int[] nonceSplit = null;
 		       
         public String getStringCode() {
 			return code;
@@ -1879,6 +1941,10 @@ public class Encryptor {
         
         public int getBlockSize() {
 			return blockSize;
+		}
+
+		public int getBlockSizeInBytes() {
+			return blockSize / 8;
 		}
         
         public int getKeySize() {
@@ -1899,8 +1965,20 @@ public class Encryptor {
         
         public String getShortComment() {
 			return shortComment;
-		} 
-    }
+		}
+
+		public int[] getNestedAlgs() {
+			return nestedAlgs;
+		}
+
+		public int[] getKeySplit() {
+			return keySplit;
+		}
+
+		public int[] getNonceSplit() {
+			return nonceSplit;
+		}
+	}
     
     
 	/**

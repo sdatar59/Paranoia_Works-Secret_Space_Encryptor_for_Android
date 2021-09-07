@@ -15,7 +15,7 @@
 	</h1>
 	<img src="../../img/pte_format_v3.svg" style="width:650px; max-width: 100%;" alt="Text Encryption Format"/>
 	<br/><br/>
-	<b>*A - Compression: </b>LZMA algorithm; It's used only if the compressed data size is smaller than the uncompressed one;<br/>
+	<b>*A - Compression: </b>LZMA algorithm; It's used only if not disabled and if the compressed data size is smaller than the uncompressed one;<br/>
 	<b>*B - Encryption: </b>Chosen algorithm in EAX mode; Tag size - chosen blockcipher block size or 256bit max;<br/>
 	<b>*C - Salt: </b>Chosen blockcipher block size or 256bit max;<br/>
 	<b>*D - BASE64: </b>BASE64 encoding without padding; "+" symbol is replaced by ")", "/" by "]"; "!" symbol is attached as the last character; Alternative encodings: Base32 (RFC 4648), Numbers Only (0-9);<br/>
@@ -29,8 +29,11 @@
 		• 5 = GOST28147 (256 bit)<br/>
 		• 6 = Blowfish (448 bit)<br/>
 		• 7 = Threefish (1024 bit) : <small>(for PRO version)</small><br/>
-		• 8 = SHACAL-2 (512bit) : <small>(for PRO version)</small>
-	</div>
+		• 8 = SHACAL-2 (512bit) : <small>(for PRO version)</small><br/>
+		• 9 = Paranoia C4 (2048 bit) : <small>(for PRO version - cascade of Threefish–Serpent–AES–SHACAL2)</small>
+	</div><hr/>
+	<b>Notes:</b><br/>
+	• For cascaded algorithms - the last layer is processed in EAX mode, the others in CTR.<br/>
 	<br/>
 	<h2 id="anchor_kdf">Key Derivation Function</h2>
 	• STEP 1: <code style="font-size: 140%;">HKDF(password)</code><br/>
@@ -39,9 +42,11 @@
 	(New run (new salt) for every single encryption operation; 2048 bits;)<br/>
 	• STEP 3: <code style="font-size: 140%;">2 x HKDF(STEP 2)</code><br/>
 	(SHA3-512 based HKDF; For encryption key and nonce;)<br/>
-	<br/>
-	note: Characters that are not from ASCII range 32-126 are converted to unicode code point numbers (for example: password "contraseña" equals "contrase241a").<br/>
-	<br/>
+	<hr/>
+	<b>Notes:</b><br/>
+	• For cascaded algorithms, a longer key and nonce is generated in step 3, which are then split to get unique key and nonce for each algorithm.<br/>
+	• Characters that are not from ASCII range 32-126 are converted to unicode code point numbers (for example: password "contraseña" equals "contrase241a").<br/>
+	<hr/>
 	<b>Argon2id Parameters:</b><br/>
 	t = 3<br/>
 	m = 30720 kB<br/>

@@ -28,10 +28,14 @@
 		• 5 = GOST28147 (256 bit)<br/>
 		• 6 = Blowfish (448 bit)<br/>
 		• 7 = Threefish (1024 bit) : <small>(for PRO version)</small><br/>
-		• 8 = SHACAL-2 (512bit) : <small>(for PRO version)</small>
+		• 8 = SHACAL-2 (512bit) : <small>(for PRO version)</small><br/>
+		• 9 = Paranoia C4 (2048 bit) : <small>(for PRO version - cascade of Threefish–Serpent–AES–SHACAL2)</small>
 	</div>
 	<b>*E - Custom KDF parameters: </b>related to Argon2id; lower 4 bits for <i><b>t</b></i> parameter multiplier; higher 4 bits for <i><b>m</b></i>; <i><b>t = t<span style="vertical-align: sup; font-size: 60%;">base</span> * 2^multiplier</b></i>;<br/>
 	<b>*F - Hash: </b>SHA-3 (256 bits) hash of the "DB Format" section; Used only for import purposes;<br/>
+	<hr/>
+	<b>Notes:</b><br/>
+	• For cascaded algorithms - the last layer is processed in EAX mode, the others in CTR.<br/>
 	<br/>
 	<h2>Key Derivation Function</h2>
 	• STEP 1: <code style="font-size: 140%;">HKDF(password)</code><br/>
@@ -40,9 +44,11 @@
 	(New run (new salt) for every single encryption operation; 2048 bits;)<br/>
 	• STEP 3: <code style="font-size: 140%;">2 x HKDF(STEP 2)</code><br/>
 	(SHA3-512 based HKDF; For encryption key and nonce;)<br/>
-	<br/>
-	note: Characters that are not from ASCII range 32-126 are converted to unicode code point numbers (for example: password "contraseña" equals "contrase241a").<br/>
-	<br/>
+	<hr/>
+	<b>Notes:</b><br/>
+	• For cascaded algorithms, a longer key and nonce is generated in step 3, which are then split to get unique key and nonce for each algorithm.<br/>
+	• Characters that are not from ASCII range 32-126 are converted to unicode code point numbers (for example: password "contraseña" equals "contrase241a").<br/>
+	<hr/>
 	<b>Argon2id Base Parameters:</b><br/>
 	t = 10<br/>
 	m = 10240 kB<br/>

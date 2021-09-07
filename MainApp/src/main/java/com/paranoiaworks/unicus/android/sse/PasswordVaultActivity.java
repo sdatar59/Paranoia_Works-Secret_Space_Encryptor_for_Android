@@ -89,7 +89,7 @@ import ext.com.andraskindler.quickscroll.QuickScroll;
  * Password Vault activity class
  * 
  * @author Paranoia Works
- * @version 1.2.6
+ * @version 1.2.7
  */ 
 public class PasswordVaultActivity extends CryptActivity implements Lockable {
 	
@@ -263,7 +263,8 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
         			this.resetMessage();
         			return;
             	}
-        		
+
+				wipeEncryptor();
         		this.passwordAttributes = (PasswordAttributes)((List)am.getAttachement()).get(0);
             	this.encryptor = (Encryptor)((List)am.getAttachement()).get(1);
             	

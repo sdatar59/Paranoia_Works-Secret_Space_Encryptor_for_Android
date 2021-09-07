@@ -24,7 +24,7 @@ import java.util.concurrent.locks.ReentrantLock;
  * Keeps Application Settings
  * 
  * @author Paranoia Works
- * @version 1.3.1
+ * @version 1.3.2
  * @related DB table BLOB_REP(ID = SETTINGS), data.xml
  */
 public class SettingDataHolder implements Serializable {
@@ -33,6 +33,7 @@ public class SettingDataHolder implements Serializable {
 	public static final String SDH_DBPREFIX = "SETTINGS";
 	private static Lock lock = new ReentrantLock();
 	private static SettingDataHolder INSTANCE = null;
+	private static Map<String, Object> sessionCacheObjectMap = null;
 		
 	private long dateCreated;
 	private Map<String, String> data = new HashMap<String, String>();
@@ -72,6 +73,22 @@ public class SettingDataHolder implements Serializable {
 		} finally {
 			lock.unlock();
 		}
+	}
+
+	/** Get Session Data Object if Available */
+	public static Object getSessionCacheObject(String key)
+	{
+		if(sessionCacheObjectMap == null ) createSessionCacheObjectMap();
+		return sessionCacheObjectMap.get(key);
+	}
+
+	/** Add or Replace Session Data Object */
+	public static void addOrReplaceSessionCacheObject(String key, Object dataObject)
+	{
+		if(sessionCacheObjectMap == null ) createSessionCacheObjectMap();
+		Object test = sessionCacheObjectMap.get(key);
+		if(test != null) sessionCacheObjectMap.remove(key);
+		sessionCacheObjectMap.put(key, dataObject);
 	}
 
 	/** Replace current Instance with new - only for really special tasks */
@@ -172,6 +189,14 @@ public class SettingDataHolder implements Serializable {
 		if(persistentDataObjectMap == null ) createPersistentDataObjectMap();
 		return persistentDataObjectMap.get(key);
 	}
+
+	/** Get Persistent Data Object as Boolean */
+	public boolean getPersistentDataObjectAsBoolean(String key)
+	{
+		Boolean bool = (Boolean)getPersistentDataObject(key);
+		if(bool == null) return false;
+		return bool;
+	}
 	
 	/** Add or Replace Persistent Data Object */
 	public void addOrReplacePersistentDataObject(String key, Object dataObject)
@@ -196,6 +221,11 @@ public class SettingDataHolder implements Serializable {
 	private void createPersistentDataObjectMap()
 	{
 		persistentDataObjectMap = Collections.synchronizedMap(new HashMap<String, Object>());
+	}
+
+	private static void createSessionCacheObjectMap()
+	{
+		sessionCacheObjectMap = Collections.synchronizedMap(new HashMap<String, Object>());
 	}
 		
 	/** Get default values for the newly created SettingDataHolder object or Update Current (from data.xml) */

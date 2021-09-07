@@ -1,20 +1,26 @@
 package com.paranoiaworks.unicus.android.sse.utils;
 
-import java.security.GeneralSecurityException;
-import java.util.Random;
-
 import android.os.Handler;
 import android.os.Message;
 
-import com.paranoiaworks.unicus.android.sse.nativecode.EncryptorNC;
+import com.paranoiaworks.unicus.android.sse.misc.CipherOutputStreamCTRPIV4;
+import com.paranoiaworks.unicus.android.sse.misc.CipherOutputStreamCTRPInoMAC;
+import com.paranoiaworks.unicus.android.sse.nativecode.CipherOutputStreamCTRNCV4;
+import com.paranoiaworks.unicus.android.sse.nativecode.CipherOutputStreamCTRNCnoMAC;
 import com.paranoiaworks.unicus.android.sse.utils.Encryptor.AlgorithmBean;
+
+import org.apache.commons.io.output.NullOutputStream;
+
+import java.io.BufferedOutputStream;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.util.Random;
 
 /**
  * Simple Benchmark for comparing algorithms speed
- * note: Small Chunks (firstTestEnc) - more Garbage Collector interventions
  * 
  * @author Paranoia Works
- * @version 1.1.2
+ * @version 1.2.0
  */
 public class AlgorithmBenchmark {
 	
@@ -26,21 +32,22 @@ public class AlgorithmBenchmark {
 	
 	public static final int NATIVE_CODE_OFFSET = 100;
 	
-	private final int FIRST_TEST_ITERATIONS = 20;
+	private final int FIRST_TEST_ITERATIONS = 2;
 	private final int SECOND_TEST_ITERATIONS = 2;
 	
-	private final int FIRST_TEST_FILE_SIZE = 15360;
+	private final int FIRST_TEST_FILE_SIZE = 1048576;
 	private final int SECOND_TEST_FILE_SIZE = 1048576;
-	
-	private AlgorithmBean ab;
+
 	private Encryptor encryptor;
-	private EncryptorNC encryptorNC;
+	AlgorithmBean ab;
+	private OutputStream cipherOutputStreamPI;
+	private OutputStream cipherOutputStreamNC;
+	private OutputStream cipherOutputStreamPInoMAC;
+	private OutputStream cipherOutputStreamNCnoMAC;
 	private Handler handler;
 	private int multiplicatorFirst = 1;
 	private int multiplicatorSecond = 1;
 	private boolean nativeCode = false;
-	private byte[] iv;
-	private byte[] key;
 	
 	private byte[] resultEnc = null;
 	
@@ -60,16 +67,27 @@ public class AlgorithmBenchmark {
 	public AlgorithmBenchmark(int algorithmCode, Handler handler)
 	{
 		try {
+			final int BUFFER = 65536;
+			OutputStream nullOutputStream = new NullOutputStream();
+
 			if(algorithmCode >= NATIVE_CODE_OFFSET) { // native code
 				this.encryptor = new Encryptor("AlgorithmBenchmarkPassword".toCharArray(), algorithmCode - NATIVE_CODE_OFFSET);
-				this.ab = encryptor.getAvailableAlgorithms().get(algorithmCode - NATIVE_CODE_OFFSET);
-				this.encryptorNC = new EncryptorNC();
+				ab = encryptor.getAvailableAlgorithms().get(algorithmCode - NATIVE_CODE_OFFSET);
 				this.nativeCode = true;
-				this.iv = getPseudoRandomBytes(ab.getBlockSize() / 8);
-				this.key = getPseudoRandomBytes(ab.getKeySize() / 8);
+				byte[] nonce = getPseudoRandomBytes(ab.getBlockSize() / 8);
+				byte[] key = getPseudoRandomBytes(ab.getKeySize() / 8);
+				byte[] authKey = getPseudoRandomBytes(32);
+				this.cipherOutputStreamNC = new CipherOutputStreamCTRNCV4(new BufferedOutputStream(nullOutputStream, BUFFER), nonce, key, authKey, ab);
+				this.cipherOutputStreamNCnoMAC = new CipherOutputStreamCTRNCnoMAC(new BufferedOutputStream(nullOutputStream, BUFFER), nonce, key, ab);
 			}
 			else {
 				this.encryptor = new Encryptor("AlgorithmBenchmarkPassword".toCharArray(), algorithmCode);
+				ab = encryptor.getAvailableAlgorithms().get(algorithmCode);
+				byte[] nonce = getPseudoRandomBytes(ab.getBlockSize() / 8);
+				byte[] key = getPseudoRandomBytes(ab.getKeySize() / 8);
+				byte[] authKey = getPseudoRandomBytes(32);
+				this.cipherOutputStreamPI = new CipherOutputStreamCTRPIV4(new BufferedOutputStream(nullOutputStream, BUFFER), nonce, key, authKey, ab);
+				this.cipherOutputStreamPInoMAC = new CipherOutputStreamCTRPInoMAC(new BufferedOutputStream(nullOutputStream, BUFFER), nonce, key, ab);
 			}
 			
 			this.handler = handler;
@@ -82,12 +100,12 @@ public class AlgorithmBenchmark {
 	{
 		try {
 			go();
-		} catch (InterruptedException e) {
+		} catch (Exception e) {
 			e.printStackTrace();
 		}
 	}
 	
-	private synchronized void go() throws InterruptedException
+	private synchronized void go() throws InterruptedException, IOException
 	{
 		HowLong.start_reset();
 		if(handler != null)
@@ -114,10 +132,13 @@ public class AlgorithmBenchmark {
 			resultEnc = initBytesFirstTest;
 			for(int i = 0; i < FIRST_TEST_ITERATIONS * multiplicatorFirst; ++i)
 			{
-				resultEnc = encryptor.encrypt(resultEnc, false);
+				if(nativeCode)
+					cipherOutputStreamNCnoMAC.write(resultEnc);
+				else
+					cipherOutputStreamPInoMAC.write(resultEnc);
 			}
-			if(HowLong.getDuration() > 2000) {
-				if(HowLong.getDuration() < 4000) multiplicatorFirst *= 2;
+			if(HowLong.getDuration() > 2500) {
+				if(HowLong.getDuration() < 5000) multiplicatorFirst *= 2;
 				break;
 			}
 			multiplicatorFirst *= 3;
@@ -128,7 +149,10 @@ public class AlgorithmBenchmark {
     		resultEnc = initBytesSecondTest;
     		for(int i = 0; i < SECOND_TEST_ITERATIONS * multiplicatorSecond; ++i)
     		{
-    			resultEnc = encryptor.encrypt(resultEnc, false);
+				if(nativeCode)
+					cipherOutputStreamNC.write(resultEnc);
+				else
+					cipherOutputStreamPI.write(resultEnc);
     		}
     		if(HowLong.getDuration() > 2500) {
 				if(HowLong.getDuration() < 5000) multiplicatorSecond *= 2;
@@ -137,37 +161,40 @@ public class AlgorithmBenchmark {
 			multiplicatorSecond *= 3;
         }
         appentText("<b>OK</b><br/>"); flushBuffer();
-		
-        // Start Small chunks
-        appentText("ou_benchmark_smallChunks", true); appentText(": "); flushBuffer();
+
+        // Without MAC
+        appentText("ou_benchmark_withoutMac", true); appentText(": "); flushBuffer();
         Thread.sleep(500);
 		HowLong.start_reset();
 		resultEnc = initBytesFirstTest;
 		for(int i = 0; i < FIRST_TEST_ITERATIONS * multiplicatorFirst; ++i)
 		{
 			if(nativeCode)
-				resultEnc = encryptorNC.encryptByteArrayWithPadding(iv, key, resultEnc, ab.getInnerCode());
+				cipherOutputStreamNCnoMAC.write(resultEnc);
 			else
-				resultEnc = encryptor.encrypt(resultEnc, false);
+				cipherOutputStreamPInoMAC.write(resultEnc);
 		}
 		firstTestEnc = HowLong.getDuration();
+		if(cipherOutputStreamNCnoMAC != null) ((CipherOutputStreamCTRNCnoMAC)cipherOutputStreamNCnoMAC).doFinal();
+		if(cipherOutputStreamPInoMAC != null) ((CipherOutputStreamCTRPInoMAC)cipherOutputStreamPInoMAC).doFinal();
 		timeToSpeed();
 		appentText("<b>" + numSpeedToString(firstTestEncRes) + "</b><br/>"); flushBuffer();
 
-		// Start large chunks
-		appentText("ou_benchmark_largeChunks", true); appentText(": "); flushBuffer();
+		// With MAC
+		appentText("ou_benchmark_withMac", true); appentText(": "); flushBuffer();
 		Thread.sleep(500);
 		HowLong.start_reset();
 		resultEnc = initBytesSecondTest;
 		for(int i = 0; i < SECOND_TEST_ITERATIONS * multiplicatorSecond; ++i)
 		{
 			if(nativeCode)
-				resultEnc = encryptorNC.encryptByteArrayWithPadding(iv, key, resultEnc, ab.getInnerCode());
+				cipherOutputStreamNC.write(resultEnc);
 			else
-				resultEnc = encryptor.encrypt(resultEnc, false);
+				cipherOutputStreamPI.write(resultEnc);
 		}
 		secondTestEnc = HowLong.getDuration();
-
+		if(cipherOutputStreamNC != null) ((CipherOutputStreamCTRNCV4)cipherOutputStreamNC).doFinal();
+		if(cipherOutputStreamPI != null) ((CipherOutputStreamCTRPIV4)cipherOutputStreamPI).doFinal();
 		timeToSpeed();
 		appentText("<b>" + numSpeedToString(secondTestEncRes) + "</b><br/>"); flushBuffer();
 		appentText("...<br/><b>");

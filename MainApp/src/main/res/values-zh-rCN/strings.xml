@@ -406,10 +406,10 @@
 	<string name="common_pro_upgrade">升级到 Pro 版</string>
 	<string name="common_pro_downloads">下载 Pro 版</string>
 	<string name="common_pro_thankyou"><![CDATA[<b>感谢您升级到 Pro 版本（专业版）！</b><br/><br/>注意：若要在 Desktop 版本（桌面版）中启用 Pro 版的功能：<b>工具箱 → 下载 Pro 版</b>]]></string>
-	<string name="common_pro_details"><![CDATA[Secret Space Encryptor（SSE）的 Pro 版本面向此应用的高级用户。您也可以把它当作是一个 SSE 的&quot;捐赠版&quot;，不过包括一些高级奖励功能。<br/><br/>现在：<br/>• 您将获得<b>Threefish（1024 位）+ SHACAL-2 (512位)</b>算法（可用于所有子应用 - 密码库、文本加密和文件加密）。免费版 SSE 能解密&quot;Threefish/SHACAL-2 加密的数据&quot;，但只有&quot;Pro 版&quot;可以加密。<br/>• 文件加密应用支持<b>选中多个文件（批处理）</b>。]]></string>
+	<string name="common_pro_details"><![CDATA[Secret Space Encryptor（SSE）的 Pro 版本面向此应用的高级用户。您也可以把它当作是一个 SSE 的&quot;捐赠版&quot;，不过包括一些高级奖励功能。<br/><br/>现在：<br/>• 您将获得<b>Threefish 1024 位、SHACAL-2 512 位和 Paranoia C4 2048 位</b>（这是 Threefish–Serpent–AES–SHACAL2 的级联）。免费版 SSE 能解密&quot;Threefish/SHACAL-2/Paranoia C4 加密的数据&quot;，但只有&quot;Pro 版&quot;可以加密。<br/>• 文件加密应用支持<b>选中多个文件（批处理）</b>。]]></string>
 	<string name="common_pro_downloadDesktop_details"><![CDATA[1）从 <b>https://paranoiaworks.mobi/download</b> 下载“文本加密”（Text Encryptor）或“文件加密”（File Encryptor）<br/>的桌面版（Windows、Linux、Mac OS X、...）<br/><br/>2）运行该应用程序并打开“Help（帮助）”<br/>3）单击&quot;PRO按钮&quot;（左下角）<br/>4）输入以下密钥<br/>5）单击“OK（确定）”，然后重新启动该应用程序<br/>]]></string>
 	<string name="common_pro_notSupported">抱歉，您的系统不支持此功能。</string>
-	<string name="activation_text"><![CDATA[Secret Space Encryptor（SSE）的 Pro 版本面向此应用的高级用户。您也可以把它当作是一个 SSE 的&quot;捐赠版&quot;，不过包括一些高级奖励功能。<br/><br/>现在：<br/>• 您将获得<b>Threefish（1024 位）+ SHACAL-2 (512位)</b>算法（可用于所有子应用 - 密码库、文本加密和文件加密）。免费版 SSE 能解密&quot;Threefish/SHACAL-2 加密的数据&quot;，但只有&quot;Pro 版&quot;可以加密。<br/>• 文件加密应用支持<b>选中多个文件（批处理）</b>。]]></string>
+	<string name="activation_text"><![CDATA[Secret Space Encryptor（SSE）的 Pro 版本面向此应用的高级用户。您也可以把它当作是一个 SSE 的&quot;捐赠版&quot;，不过包括一些高级奖励功能。<br/><br/>现在：<br/>• 您将获得<b>Threefish 1024 位、SHACAL-2 512 位和 Paranoia C4 2048 位</b>（这是 Threefish–Serpent–AES–SHACAL2 的级联）。免费版 SSE 能解密&quot;Threefish/SHACAL-2/Paranoia C4 加密的数据&quot;，但只有&quot;Pro 版&quot;可以加密。<br/>• 文件加密应用支持<b>选中多个文件（批处理）</b>。]]></string>
 	<string name="activation_thankYou"><![CDATA[<b>感谢您升级到 Pro 版本（专业版）！</b>]]></string>
 	<string name="activation_getKey">获取激活码</string>
 	<string name="activation_enterKey">请输入激活码</string>
@@ -476,6 +476,7 @@
 	<string name="SIV_Disabled">禁用</string>
 	<string name="SI_FinalEncoding">最终编码</string>
 	<string name="SI_FinalEncodingComment">输出文本编码</string>
+	<string name="SI_Compression">压缩</string>
 	<string name="SI_AddWhiteSpace">添加空格</string>
 	<string name="SI_AddWhiteSpaceComment">在第N个字符后 - 以对文本编码</string>
 	<string name="SI_AppStartProtection">应用程序启动保护</string>

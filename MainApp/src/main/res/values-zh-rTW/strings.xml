@@ -406,10 +406,10 @@
 	<string name="common_pro_upgrade">升級到 Pro 版</string>
 	<string name="common_pro_downloads">下載 Pro 版</string>
 	<string name="common_pro_thankyou"><![CDATA[<b>感謝您升級到 Pro 版本（專業版）！</b><br/><br/>注意：若要在 Desktop 版本（桌面版）中啟用 Pro 版的功能：<b>工具箱 → 下載 Pro 版</b>]]></string>
-	<string name="common_pro_details"><![CDATA[Secret Space Encryptor（SSE）的 Pro 版本面向此應用程式的進階使用者。您也可以把它當作是一個 SSE 的&quot;捐贈版&quot;，不過包括一些進階獎勵功能。<br/><br/>現在：<br/>• 您將獲得<b>Threefish（1024 位元）+ SHACAL-2 （512 位元）</b>演算法（可用於所有子應用程式 - 密碼庫、文字加密和檔案加密）。免費版 SSE 能解密&quot;Threefish/SHACAL-2 加密的資料&quot;，但只有&quot;Pro 版&quot;可以加密。<br/>• 檔案加密應用程式支援<b>選中多個檔案（批次處理）</b>。]]></string>
+	<string name="common_pro_details"><![CDATA[Secret Space Encryptor（SSE）的 Pro 版本面向此應用程式的進階使用者。您也可以把它當作是一個 SSE 的&quot;捐贈版&quot;，不過包括一些進階獎勵功能。<br/><br/>現在：<br/>• 您將獲得<b>Threefish 1024 位、SHACAL-2 512 位和 Paranoia C4 2048 位</b>（這是 Threefish–Serpent–AES–SHACAL2 的級聯）。免費版 SSE 能解密&quot;Threefish/SHACAL-2/Paranoia C4 加密的資料&quot;，但只有&quot;Pro 版&quot;可以加密。<br/>• 檔案加密應用程式支援<b>選中多個檔案（批次處理）</b>。]]></string>
 	<string name="common_pro_downloadDesktop_details"><![CDATA[1）從 <b>https://paranoiaworks.mobi/download</b> 下載「文字加密」（Text Encryptor）或「檔案加密」（File Encryptor）<br/>的桌面版（Windows、Linux、Mac OS X、...）<br/><br/>2）執行該應用程式並開啟「Help（說明）」<br/>3）按一下&quot;PRO按鈕&quot;（左下角）<br/>4）輸入以下金鑰<br/>5）按一下「OK（確定）」，然後重新啟動該應用程式<br/>]]></string>
 	<string name="common_pro_notSupported">抱歉，您的系統不支援此功能。</string>
-	<string name="activation_text"><![CDATA[Secret Space Encryptor（SSE）的 Pro 版本面向此應用程式的進階使用者。您也可以把它當作是一個 SSE 的&quot;捐贈版&quot;，不過包括一些進階獎勵功能。<br/><br/>現在：<br/>• 您將獲得<b>Threefish（1024 位元）+ SHACAL-2 （512 位元）</b>演算法（可用於所有子應用程式 - 密碼庫、文字加密和檔案加密）。免費版 SSE 能解密&quot;Threefish/SHACAL-2 加密的資料&quot;，但只有&quot;Pro 版&quot;可以加密。<br/>• 檔案加密應用程式支援<b>選中多個檔案（批次處理）</b>。]]></string>
+	<string name="activation_text"><![CDATA[Secret Space Encryptor（SSE）的 Pro 版本面向此應用程式的進階使用者。您也可以把它當作是一個 SSE 的&quot;捐贈版&quot;，不過包括一些進階獎勵功能。<br/><br/>現在：<br/>• 您將獲得<b>Threefish 1024 位、SHACAL-2 512 位和 Paranoia C4 2048 位</b>（這是 Threefish–Serpent–AES–SHACAL2 的級聯）。免費版 SSE 能解密&quot;Threefish/SHACAL-2/Paranoia C4 加密的資料&quot;，但只有&quot;Pro 版&quot;可以加密。<br/>• 檔案加密應用程式支援<b>選中多個檔案（批次處理）</b>。]]></string>
 	<string name="activation_thankYou"><![CDATA[<b>感謝您升級到 Pro 版本（專業版）！</b>]]></string>
 	<string name="activation_getKey">取得啟用金鑰</string>
 	<string name="activation_enterKey">輸入啟用金鑰</string>
@@ -476,6 +476,7 @@
 	<string name="SIV_Disabled">禁用</string>
 	<string name="SI_FinalEncoding">最終編碼</string>
 	<string name="SI_FinalEncodingComment">輸出文字編碼</string>
+	<string name="SI_Compression">壓縮</string>
 	<string name="SI_AddWhiteSpace">新增空格</string>
 	<string name="SI_AddWhiteSpaceComment">編碼文字每 N 個字元後</string>
 	<string name="SIV_Base64SSE">Base64 (PTE default)</string>

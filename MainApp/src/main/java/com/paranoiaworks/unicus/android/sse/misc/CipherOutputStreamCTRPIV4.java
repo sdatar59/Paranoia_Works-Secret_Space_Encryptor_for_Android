@@ -1,16 +1,17 @@
 package com.paranoiaworks.unicus.android.sse.misc;
 
+import com.paranoiaworks.unicus.android.sse.config.DynamicConfig;
+import com.paranoiaworks.unicus.android.sse.utils.Encryptor;
+import com.paranoiaworks.unicus.android.sse.utils.Helpers;
+
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.ByteBuffer;
 import java.security.InvalidParameterException;
 import java.util.concurrent.CyclicBarrier;
 
-import com.paranoiaworks.unicus.android.sse.utils.CipherProvider;
-import com.paranoiaworks.unicus.android.sse.utils.Helpers;
-
-import ove.crypto.digest.Blake2b;
-import sse.org.bouncycastle.crypto.modes.SICBlockCipher;
+import sse.org.bouncycastle.crypto.digests.Blake3Digest;
+import sse.org.bouncycastle.crypto.params.Blake3Parameters;
 
 /**
  * Cipher OuputStream for CTR mode - Platform Independent
@@ -18,26 +19,54 @@ import sse.org.bouncycastle.crypto.modes.SICBlockCipher;
  * @author Paranoia Works
  * @version 1.0.0
  */
-public class CipherOutputStreamCTRPI extends PWCipherOutputStream implements WithMAC {	
+public class CipherOutputStreamCTRPIV4 extends PWCipherOutputStream implements WithMAC {
 
-	final int BUFFER_SIZE = 524288;
-	private int blocksInBuffer = -1;
+	private EncryptorPI encryptorPI;
+
+	final int BUFFER_SIZE_BASE = 1048576;
+	private int blocksInBuffer[];
 	private ByteBuffer writeBuffer = null;
 	private int bufferedBytesCounter = 0;
-	private CounterCTR ctrCounter = null;
+	private CounterCTR ctrCounters[] = null;
+	private Encryptor.AlgorithmBean algorithmBean = null;
+	private int parallelization;
+	private int bufferSize;
 	
-	private Blake2b blake2bMac = null;
+	private Blake3Digest blake3Mac = null;
 	
 	private CyclicBarrier barrier = new CyclicBarrier(2);
 	private byte[] macTempData = null;
 	
-	public CipherOutputStreamCTRPI(final OutputStream out, byte[] nonce, byte[] key, byte[] macKey, int algorithmCode) {
-        super(out, nonce, key, macKey, algorithmCode);
-        writeBuffer = ByteBuffer.allocate(BUFFER_SIZE);
-        ctrCounter = new CounterCTR(nonce);
-        blocksInBuffer = BUFFER_SIZE / nonce.length;
-        blake2bMac = Blake2b.Mac.newInstance(macKey, 32);
+	public CipherOutputStreamCTRPIV4(final OutputStream out, byte[] nonce, byte[] key, byte[] macKey, Encryptor.AlgorithmBean algorithmBean) {
+        super(out, nonce, key, macKey, algorithmBean.getInnerCode());
+		this.parallelization = DynamicConfig.getCTRParallelizationPI();
+		this.encryptorPI = new EncryptorPI(parallelization);
+		this.algorithmBean = algorithmBean;
+		this.bufferSize = BUFFER_SIZE_BASE * parallelization;
+        writeBuffer = ByteBuffer.allocate(bufferSize);
+		blake3Mac = new Blake3Digest();
+		blake3Mac.init(Blake3Parameters.key(macKey));
         addToMAC(nonce);
+
+		if(algorithmBean.getNestedAlgs() == null) {
+			ctrCounters = new CounterCTR[1];
+			ctrCounters[0] = new CounterCTR(nonce);
+			blocksInBuffer = new int[1];
+			blocksInBuffer[0] = bufferSize / nonce.length;
+		}
+		else {
+			ctrCounters = new CounterCTR[algorithmBean.getNestedAlgs().length];
+			blocksInBuffer = new int[algorithmBean.getNestedAlgs().length];
+			int nonceOffset = 0;
+			for(int i = 0; i < ctrCounters.length; ++i) {
+				int[] nonceSplit = algorithmBean.getNonceSplit();
+				int nonceLength = nonceSplit[i];
+				byte[] nonceTemp = Helpers.getSubarray(nonce, nonceOffset, nonceLength);
+				ctrCounters[i] = new CounterCTR(nonceTemp);
+				blocksInBuffer[i] = bufferSize / nonceTemp.length;
+				nonceOffset += nonceLength;
+			}
+		}
     }
 	
 	@Override
@@ -76,9 +105,10 @@ public class CipherOutputStreamCTRPI extends PWCipherOutputStream implements Wit
 				}).start();
 			}
     		
-    		byte[] output = encrypt(writeBufferData);  		
+    		byte[] output = encryptorPI.encryptByteArrayCTR(ctrCounters, key, algorithmBean.getKeySplit(), writeBufferData,
+					algorithmBean.getNestedAlgs() == null ? new int[] {algorithmBean.getInnerCode()} : algorithmBean.getNestedAlgs());
     		
-    		out.write(output, 0, BUFFER_SIZE);
+    		out.write(output, 0, bufferSize);
     		
     		if(macTempData != null) {
     			try {
@@ -93,8 +123,8 @@ public class CipherOutputStreamCTRPI extends PWCipherOutputStream implements Wit
     		macTempData = getByteArrayCopy(output);    		 		
     		
     		writeBuffer.clear();
-    		
-    		ctrCounter.add(blocksInBuffer);
+
+			for(int i = 0; i < ctrCounters.length; ++i) ctrCounters[i].add(blocksInBuffer[i]);
     		
     		if(len - getBufferFreeSpace() != 0) {
 	    		writeBuffer.put(Helpers.getSubarray(b, off + getBufferFreeSpace(), len - getBufferFreeSpace()));
@@ -118,21 +148,24 @@ public class CipherOutputStreamCTRPI extends PWCipherOutputStream implements Wit
     	
     	byte[] data = Helpers.getSubarray(writeBuffer.array(), 0, bufferedBytesCounter);
     	
-    	byte[] output = encrypt(data);
+    	byte[] output = encryptorPI.encryptByteArrayCTR(ctrCounters, key, algorithmBean.getKeySplit(), data,
+				algorithmBean.getNestedAlgs() == null ? new int[] {algorithmBean.getInnerCode()} : algorithmBean.getNestedAlgs());
     	out.write(output, 0, data.length);
     	addToMAC(output);
     	
 		flush();
+		encryptorPI.shutDownThreadExecutor();
     }
     
 	public void addToMAC(final byte[] data)
 	{
-		blake2bMac.update(data, 0, data.length);
+		blake3Mac.update(data, 0, data.length);
 	}
 	
 	public byte[] getMAC()
 	{
-		byte[] mac = blake2bMac.digest();
+		byte[] mac = new byte[32];
+		blake3Mac.doFinal(mac, 0);
 		
 		return mac;
 	}
@@ -144,18 +177,7 @@ public class CipherOutputStreamCTRPI extends PWCipherOutputStream implements Wit
     }
     
     protected int getBufferFreeSpace(){
-    	return BUFFER_SIZE - bufferedBytesCounter;
-    }
-    
-    private byte[] encrypt(byte[] data)
-    {
-    	byte[] output = null;   	
-
-		SICBlockCipher cipher = CipherProvider.getCTRCipher(true, ctrCounter.getCounter(), key, algorithmCode);
-		output = new byte[data.length];
-		cipher.processBytes(data, 0, data.length, output, 0);
-    	
-    	return output;
+    	return bufferSize - bufferedBytesCounter;
     }
     
 	private static byte[] getByteArrayCopy(byte[] data)

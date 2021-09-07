@@ -35,9 +35,13 @@ These licences tree is listed below.
 │   │
 │   ├── src\main\java\de\wuthoehle\argon2jni\ | Mozilla Public License Version 2.0 | https://github.com/marcoh00/argon2jni
 │   │
+│   ├── jni-Blake3\ | Apache License 2.0 | https://github.com/sken77/BLAKE3jni
+│   │
+│   ├── src\main\java\io\lktk\ | Apache License 2.0 | https://github.com/sken77/BLAKE3jni
+│   │
 │   ├── jni-scrypt\ | Apache License Version 2.0 | https://github.com/wg/scrypt
 │   │
-│   ├── rc\main\java\com\lambdaworks\ | Apache License Version 2.0 | https://github.com/wg/scrypt
+│   ├── src\main\java\com\lambdaworks\ | Apache License Version 2.0 | https://github.com/wg/scrypt
 │   │
 │   ├── src\main\java\at\gadermaier\argon2\ | MIT License | https://github.com/andreas1327250/argon2-java
 │   │

@@ -4,10 +4,14 @@ import android.Manifest;
 import android.app.Dialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
 import android.os.Handler;
 import android.os.Message;
+import android.provider.Settings;
+import android.widget.Toast;
 
 import com.paranoiaworks.unicus.android.sse.components.ImageToast;
 import com.paranoiaworks.unicus.android.sse.components.SettingsAppStartProtectionDialog;
@@ -20,18 +24,20 @@ import com.paranoiaworks.unicus.android.sse.utils.Helpers;
 
 import java.io.File;
 import java.security.MessageDigest;
-import java.util.List;
 import java.util.Arrays;
+import java.util.List;
 
+import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 
 
 /**
  * Application Launcher
  * 
  * @author Paranoia Works
- * @version 1.1.8
+ * @version 1.2.0
  */
 public class LauncherActivity extends CryptActivity  {
 	
@@ -102,12 +108,28 @@ public class LauncherActivity extends CryptActivity  {
 
 	private boolean isStoragePermissionGranted()
 	{
-		if(Build.VERSION.SDK_INT >= 23) {
+		if(Build.VERSION.SDK_INT >= 23 && Build.VERSION.SDK_INT <= 29) {
 			if (checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE)
 					== PackageManager.PERMISSION_GRANTED) {
 				return true;
 			} else {
-				ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, 1);
+				ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, 333);
+				return false;
+			}
+		}
+		else if(Build.VERSION.SDK_INT >= 30) {
+			if (Environment.isExternalStorageManager()) return true;
+			else {
+				try {
+					Intent intent = new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION);
+					intent.addCategory("android.intent.category.DEFAULT");
+					intent.setData(Uri.parse(String.format("package:%s", getApplicationContext().getPackageName())));
+					startActivityForResult(intent, 333);
+				} catch (Exception e) {
+					Intent intent = new Intent();
+					intent.setAction(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION);
+					startActivityForResult(intent, 333);
+				}
 				return false;
 			}
 		}
@@ -246,21 +268,55 @@ public class LauncherActivity extends CryptActivity  {
 		Intent newIntent = new Intent(this, MainActivity.class);
 		newIntent.setFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
         startActivity(newIntent);
+        finish();
 	}
 	
 	@Override
 	void processMessage() {}
 
-	@RequiresApi(api = Build.VERSION_CODES.M)
+	@Override
+	protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data)
+	{
+		super.onActivityResult(requestCode, resultCode, data);
+		if (requestCode == 333) {
+			if (Build.VERSION.SDK_INT >= 30) {
+				if (Environment.isExternalStorageManager()) {
+					startLaunchWorkflow();
+				}
+				else {
+					Handler mdHandler = new Handler()
+					{
+						public void handleMessage(Message msg)
+						{
+							if (msg.what == 1)
+							{
+								readyForDestroy = true;
+								finish();
+							}
+						}
+					};
+
+					Dialog md = ComponentProvider.getShowMessageDialog(
+							this,
+							mdHandler, getResources().getString(R.string.common_message_text),
+							getResources().getString(R.string.common_permission_files_explanation),
+							ComponentProvider.DRAWABLE_ICON_CANCEL, null);
+
+					md.show();
+				}
+			}
+		}
+	}
+
 	@Override
 	public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults)
 	{
 		super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-		if(grantResults != null && grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED)
+		if((Build.VERSION.SDK_INT < 30 &&grantResults != null && grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) || (Build.VERSION.SDK_INT >= 30 && Environment.isExternalStorageManager()))
 		{
 			startLaunchWorkflow();
 		}
-		else
+		else if(Build.VERSION.SDK_INT >= 23)
 		{
 			boolean showRationale = permissions.length > 0 && shouldShowRequestPermissionRationale(permissions[0]);
 

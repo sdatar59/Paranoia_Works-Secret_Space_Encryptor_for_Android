@@ -24,7 +24,7 @@ import java.util.ArrayList;
  * Various tools for working with "Special Commands"
  *
  * @author Paranoia Works
- * @version 1.0.1
+ * @version 1.0.2
  */
 
 public class SpecialCommands {
@@ -112,6 +112,13 @@ public class SpecialCommands {
 
                                 showStandardOkDialogAndCancel(c, dialog);
                             }
+                            else if(commandParsed[1].equals("debuginfo"))
+                            {
+                                sdh.addOrReplacePersistentDataObject("SpecialCommand:DebugInfo", true);
+                                sdh.save();
+
+                                showStandardOkDialogAndCancel(c, dialog);
+                            }
                             else throw new IllegalArgumentException();
                         }
                         else if(commandParsed[0].equals("disable"))
@@ -119,6 +126,13 @@ public class SpecialCommands {
                             if(commandParsed[1].equals("nc"))
                             {
                                 sdh.addOrReplaceItem("SC_Common", "SI_NativeCodeDisable", "true");
+                                sdh.save();
+
+                                showStandardOkDialogAndCancel(c, dialog);
+                            }
+                            else if(commandParsed[1].equals("debuginfo"))
+                            {
+                                sdh.addOrReplacePersistentDataObject("SpecialCommand:DebugInfo", false);
                                 sdh.save();
 
                                 showStandardOkDialogAndCancel(c, dialog);

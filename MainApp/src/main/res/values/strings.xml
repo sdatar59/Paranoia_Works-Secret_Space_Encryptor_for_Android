@@ -128,7 +128,7 @@
 	<string name="common_invalidFile">Invalid file</string>
 	<string name="common_text_length">Length</string>
 	<string name="common_internal_storage">internal storage</string>
-	<string name="common_permission_files_explanation">This application needs the file access permission (to encrypt/decrypt files, saving texts and steganograms, for import/export features of the password vault).</string>
+	<string name="common_permission_files_explanation">This application needs the file access permission (to encrypt / decrypt files, saving / loading texts and steganograms, ...).</string>
 	<string name="common_permission_files_goToSettings"><![CDATA[Please go to your device\'s <b>Settings</b> and grant the permission to this application.]]></string>
 	<string name="common_permission_files_cantAccessFile">Cannot access file system, please restart the application.</string>
 	<string name="common_text_createFolder">Create Folder</string>
@@ -363,8 +363,8 @@
 	<string name="ou_benchmark_nc">N.C.</string>
 	<string name="ou_benchmark_encryption">Encryption</string>
 	<string name="ou_benchmark_decryption">Decryption</string>
-	<string name="ou_benchmark_smallChunks">Small chunks</string>
-	<string name="ou_benchmark_largeChunks">Large chunks</string>
+	<string name="ou_benchmark_withoutMac">No MAC</string>
+	<string name="ou_benchmark_withMac">With MAC</string>
 	<string name="ou_benchmark_log">Log</string>
 	
 	<!-- Password Generator Dialog -->
@@ -416,10 +416,10 @@
 	<string name="common_pro_upgrade">Upgrade to Pro Version</string>
 	<string name="common_pro_downloads">Pro Desktop (PC) Versions Downloads</string>
 	<string name="common_pro_thankyou"><![CDATA[<b>Thank you for upgrading to Pro Version!</b><br/>PRO features have been enabled.<br/><br/><small>Note: to enable PRO features in Desktop (PC) versions use: <b>Other Utils → Pro Version Downloads</b></small>]]></string>
-	<string name="common_pro_details"><![CDATA[The Pro version of SSE is intended for advanced users of the application. You can also consider it as a &quot;donate version&quot; of SSE, however, with some advanced bonus features. <br/><br/> For now:<br/>• You get <b>Threefish (1024bit) and SHACAL-2 (512bit)</b> algorithms (available in all sub-applications - Password Vault, Text Encryptor and File Encryptor). All free versions of SSE will be able to decrypt data encrypted by Threefish and SHACAL-2 algorithm, but encryption is only the domain of the Pro version. The application will also provide you with a key to activate these advanced algorithms in PC versions of file and text encryption applications.<br/>• <b>Multiple File Selection (batch processing)</b> for File Encryptor.]]></string>
+	<string name="common_pro_details"><![CDATA[The Pro version of SSE is intended for advanced users of the application. You can also consider it as a &quot;donate version&quot; of SSE, however, with some advanced bonus features. <br/><br/> For now:<br/>◆ You get new algorithms: <b>Threefish 1024bit, SHACAL-2 512bit</b> and <b>Paranoia C4 2048bit</b> (which is a cascade of Threefish–Serpent–AES–SHACAL2). All free versions of SSE will be able to decrypt data encrypted by Threefish, SHACAL-2 and Paranoia C4 algorithm, but encryption is only the domain of the Pro version.<br/>◆ The application will also provide you with a key to activate these advanced algorithms in desktop (PC) versions of file and text encryption applications.<br/>◆ <b>Multiple File Selection (batch processing)</b> for File Encryptor.]]></string>
 	<string name="common_pro_downloadDesktop_details"><![CDATA[1) Download a desktop version (Windows, Linux, Mac OS X, ...) of Text Encryptor or File Encryptor from:<br/><b>https://paranoiaworks.mobi/download</b><br/><br/>2) Run the application and open Help<br/>3) Click &quot;PRO button&quot; (bottom-left corner)<br/>4) Enter the key below<br/>5) Click OK and Restart the application<br/>]]></string>
 	<string name="common_pro_notSupported">Sorry, this feature is not supported on your system.</string>
-	<string name="activation_text"><![CDATA[The Pro version of SSE is intended for advanced users of the application. You can also consider it as a &quot;donate version&quot; of SSE, however, with some advanced bonus features. <br/><br/> For now:<br/>• You get <b>Threefish (1024bit) and SHACAL-2 (512bit)</b> algorithms (available in all sub-applications - Password Vault, Text Encryptor and File Encryptor). All free versions of SSE will be able to decrypt data encrypted by Threefish and SHACAL-2 algorithm, but encryption is only the domain of the Pro version.<br/>• <b>Multiple File Selection (batch processing)</b> for File Encryptor.<br/>• The activation key can also be used to activate PRO features in desktop (PC) versions of file and text encryption applications.]]></string>
+	<string name="activation_text"><![CDATA[The Pro version of SSE is intended for advanced users of the application. You can also consider it as a &quot;donate version&quot; of SSE, however, with some advanced bonus features. <br/><br/> For now:<br/>◆ You get new algorithms: <b>Threefish 1024bit, SHACAL-2 512bit</b> and <b>Paranoia C4 2048bit</b> (which is a cascade of Threefish–Serpent–AES–SHACAL2). All free versions of SSE will be able to decrypt data encrypted by Threefish, SHACAL-2 and Paranoia C4, but encryption is only the domain of the Pro version.<br/>◆ <b>Multiple File Selection (batch processing)</b> for File Encryptor.<br/>◆ The activation key can also be used to activate PRO features in desktop (PC) versions of file and text encryption applications.]]></string>
 	<string name="activation_getKey">Get Activation Key</string>
 	<string name="activation_enterKey">Enter Activation Key</string>
 	<string name="activation_invalidKey">The entered key is not valid.</string>
@@ -481,6 +481,7 @@
 	<string name="SI_ThumbnailSizeComment">image thumbnail size + disable thumbnails</string>
 	<string name="SI_FinalEncoding">Final Encoding</string>
 	<string name="SI_FinalEncodingComment">output texts encoding</string>
+	<string name="SI_Compression">Compression</string>
 	<string name="SI_AddWhiteSpace">Add Space</string>
 	<string name="SI_AddWhiteSpaceComment">add space after every Nth character (to encoded texts)</string>
 	<string name="SI_RunClipboardCleanerOnExit">Clear Clipboard on Exit</string>

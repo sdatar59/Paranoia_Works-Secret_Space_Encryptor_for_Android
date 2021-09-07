@@ -1,39 +1,62 @@
 package com.paranoiaworks.unicus.android.sse.nativecode;
 
+import com.paranoiaworks.unicus.android.sse.config.DynamicConfig;
 import com.paranoiaworks.unicus.android.sse.misc.CounterCTR;
 import com.paranoiaworks.unicus.android.sse.misc.PWCipherInputStream;
 import com.paranoiaworks.unicus.android.sse.misc.WithMAC;
+import com.paranoiaworks.unicus.android.sse.utils.Encryptor;
 import com.paranoiaworks.unicus.android.sse.utils.Helpers;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.concurrent.CyclicBarrier;
 
+import io.lktk.NativeBlake3;
+import io.lktk.NativeBlake3Util;
 import ove.crypto.digest.Blake2b;
 
 /**
  * Cipher InputStream for CTR mode - Native Code
  * 
  * @author Paranoia Works
- * @version 1.0.1
+ * @version 1.0.0
  */
-public class CipherInputStreamCTRNC extends PWCipherInputStream implements WithMAC {
+public class CipherInputStreamCTRNCV4 extends PWCipherInputStream implements WithMAC {
 
 	private EncryptorNC encryptorNC;
-	private CounterCTR ctrCounter = null;
-	private int blockSize = -1;
-	
-	private Blake2b blake2bMac = null;
+	private CounterCTR ctrCounters[] = null;
+	private Encryptor.AlgorithmBean algorithmBean = null;
+	private int largestBlockSize = -1;
+
+	private NativeBlake3 blake3Mac = null;
 	
 	private CyclicBarrier barrier = new CyclicBarrier(2);
 	
-	public CipherInputStreamCTRNC(final InputStream in, byte[] nonce, byte[] key, byte[] macKey, int algorithmCode) {
-        super(in, nonce, key, macKey, algorithmCode);
-        this.encryptorNC = new EncryptorNC();
-        ctrCounter = new CounterCTR(nonce);
-        blockSize = nonce.length;
-        blake2bMac = Blake2b.Mac.newInstance(macKey, 32);
+	public CipherInputStreamCTRNCV4(final InputStream in, byte[] nonce, byte[] key, byte[] macKey, Encryptor.AlgorithmBean algorithmBean) {
+        super(in, nonce, key, macKey, algorithmBean.getInnerCode());
+        this.encryptorNC = new EncryptorNC(DynamicConfig.getCTRParallelizationNC());
+		this.algorithmBean = algorithmBean;
+		blake3Mac = new NativeBlake3();
+		blake3Mac.initKeyed(macKey);
         addToMAC(nonce);
+
+		if(algorithmBean.getNestedAlgs() == null) {
+			ctrCounters = new CounterCTR[1];
+			ctrCounters[0] = new CounterCTR(nonce);
+			largestBlockSize = nonce.length;
+		}
+		else {
+			ctrCounters = new CounterCTR[algorithmBean.getNestedAlgs().length];
+			int nonceOffset = 0;
+			for(int i = 0; i < ctrCounters.length; ++i) {
+				int[] nonceSplit = algorithmBean.getNonceSplit();
+				int nonceLength = nonceSplit[i];
+				if(nonceLength > largestBlockSize) largestBlockSize = nonceLength;
+				byte[] nonceTemp = Helpers.getSubarray(nonce, nonceOffset, nonceLength);
+				ctrCounters[i] = new CounterCTR(nonceTemp);
+				nonceOffset += nonceLength;
+			}
+		}
     }
 	
     @Override
@@ -44,7 +67,7 @@ public class CipherInputStreamCTRNC extends PWCipherInputStream implements WithM
     @Override
     public int read(byte[] b, int off, int len) throws IOException
     {
-    	if(b.length % blockSize != 0) throw new IOException("Bad data size CISNC");
+    	if(b.length % largestBlockSize != 0) throw new IOException("Bad data size CISNC");
     	
     	boolean ok = false;
     	final int r = in.read(b, off, len);
@@ -70,7 +93,8 @@ public class CipherInputStreamCTRNC extends PWCipherInputStream implements WithM
 			}
 		}).start();
     	
-		ok = encryptorNC.decryptByteArrayCTR(ctrCounter.getCounter(), key, b, algorithmCode);
+		ok = encryptorNC.decryptByteArrayCTR(ctrCounters, key, algorithmBean.getKeySplit(), b,
+				algorithmBean.getNestedAlgs() == null ? new int[] {algorithmBean.getInnerCode()} : algorithmBean.getNestedAlgs());
 
 		try {
 			barrier.await();
@@ -81,21 +105,32 @@ public class CipherInputStreamCTRNC extends PWCipherInputStream implements WithM
 		barrier.reset();
     	
     	if(!ok) throw new IOException("Unexpected Error CISNC");
-    	
-    	ctrCounter.add(length / blockSize);
+
+		if(algorithmBean.getNestedAlgs() != null)
+		{
+			int[] nonceSplit = algorithmBean.getNonceSplit();
+			for (int i = 0; i < ctrCounters.length; ++i) ctrCounters[i].add(length / nonceSplit[i]);
+		}
+		else ctrCounters[0].add(length / algorithmBean.getBlockSizeInBytes());
 
         return r;
     }
     
 	public void addToMAC(final byte[] data)
 	{
-		blake2bMac.update(data, 0, data.length);
+		blake3Mac.update(data);
 	}
 	
 	public byte[] getMAC()
 	{
 		readRestOfFile();
-		byte[] mac = blake2bMac.digest();
+		byte[] mac = null;
+		try {
+			mac = blake3Mac.getOutput();
+		} catch (NativeBlake3Util.InvalidNativeOutput invalidNativeOutput) {
+			invalidNativeOutput.printStackTrace();
+		}
+		encryptorNC.shutDownThreadExecutor();
 		
 		return mac;
 	}

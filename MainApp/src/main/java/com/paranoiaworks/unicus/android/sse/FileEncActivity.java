@@ -14,6 +14,7 @@ import android.os.Handler;
 import android.os.Message;
 import android.os.PowerManager;
 import android.os.StatFs;
+import android.os.storage.StorageManager;
 import android.text.Html;
 import android.text.TextUtils.TruncateAt;
 import android.util.TypedValue;
@@ -63,7 +64,6 @@ import java.io.File;
 import java.security.NoSuchAlgorithmException;
 import java.security.spec.InvalidKeySpecException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -82,7 +82,7 @@ import ext.com.nononsenseapps.filepicker.FilePickerActivity;
  * File Encryptor activity class
  * 
  * @author Paranoia Works
- * @version 1.1.10
+ * @version 1.1.11
  */ 
 public class FileEncActivity extends CryptActivity implements Lockable {
 	
@@ -557,7 +557,16 @@ public class FileEncActivity extends CryptActivity implements Lockable {
 				{
 					if(detectDoubleClick()) return;
 
-					((CryptActivity)context).setMessage(new ActivityMessage(FEA_MESSAGE_DIALOG_SAF_FIRSTRUN, null, null));
+					HtmlAlertDialog safFirstRunDialog = new HtmlAlertDialog(v, getResources().getString(R.string.alerts_dir) + "Alert_SAF_FirstStart_11.html", "SAF Mode");
+					if(safFirstRunDialog.getWillBeShown())
+					{
+						safFirstRunDialog.setMessageCode(FEA_MESSAGE_DIALOG_SAF_FIRSTRUN);
+						safFirstRunDialog.show();
+					}
+					else
+					{
+						((CryptActivity)context).setMessage(new ActivityMessage(FEA_MESSAGE_DIALOG_SAF_FIRSTRUN, null, null));
+					}
 				}
 			});
 			rl.addView((View)selectDirButton);
@@ -1650,8 +1659,28 @@ public class FileEncActivity extends CryptActivity implements Lockable {
 			break;  
 				
         	case FileEncActivity.FEA_MESSAGE_DIALOG_SAF_FIRSTRUN:
-    		{		    	   			
-    			Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+    		{
+				Intent intent;
+
+				if(android.os.Build.VERSION.SDK_INT >= 29) {
+					StorageManager sm = (StorageManager) context.getSystemService(Context.STORAGE_SERVICE);
+					intent = sm.getPrimaryStorageVolume().createOpenDocumentTreeIntent();
+				}
+				else {
+					intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+				}
+
+				if(Helpers.isAndroid_11P())
+				{
+					String startDir = Uri.encode("Android/data");
+					Uri uri = intent.getParcelableExtra("android.provider.extra.INITIAL_URI");
+					String scheme = uri.toString();
+					scheme = scheme.replace("/root/", "/document/");
+					scheme += "%3A" + startDir;
+					uri = Uri.parse(scheme);
+					intent.putExtra("android.provider.extra.INITIAL_URI", uri);
+				}
+
 		    	startActivityForResult(intent, REQUEST_CODE_SAF);
     		}
 			this.resetMessage();

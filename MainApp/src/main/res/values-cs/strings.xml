@@ -400,10 +400,10 @@
 	<string name="common_pro_upgrade">Rozšířit na Pro Verzi</string>
 	<string name="common_pro_downloads">Stáhnout Pro Verze</string>
 	<string name="common_pro_thankyou"><![CDATA[<b>Děkujeme za upgrade na Pro verzi!</b><br/><br/>Poznámka: Pro aktivaci desktop verzí použijte: <b>Další Nástroje → Stáhnout Pro Verze</b>]]></string>
-	<string name="common_pro_details"><![CDATA[Pro Verze je určena pro pokročilé uživatele této aplikace a lze ji považovat i za &quot;Donate&quot; verzi - nicméně s některými pokročilými funkcemi.<br/><br/>Aktuálně:<br/>• Obsahuje algoritmy <b>Threefish (1024bit) a SHACAL-2 (512bit)</b>, které lze použít u vše podaplikací (Správce Hesel, Šifrování Textu, Šifrování souborů). Standardní verze aplikace bude schopna dešifrovat data zašifrovaná pomocí Threefish a SHACAL-2, nicméně šifrování umožní právě pouze verze Pro.<br/>• Funkce <b>Vícenásobné označení souborů (dávkové zpracování)</b> u šifrování souborů.]]></string>
+	<string name="common_pro_details"><![CDATA[Pro Verze je určena pro pokročilé uživatele této aplikace a lze ji považovat i za &quot;Donate&quot; verzi - nicméně s některými pokročilými funkcemi.<br/><br/>Aktuálně:<br/>• Obsahuje algoritmy <b>Threefish 1024bit, SHACAL-2 512bit a Paranoia C4 2048bit</b> (což je kaskáda Threefish–Serpent–AES–SHACAL2). Standardní verze aplikace bude schopna dešifrovat data zašifrovaná pomocí Threefish, SHACAL-2 a Paranoia C4, nicméně šifrování umožní právě pouze verze Pro.<br/>• Funkce <b>Vícenásobné označení souborů (dávkové zpracování)</b> u šifrování souborů.]]></string>
 	<string name="common_pro_downloadDesktop_details"><![CDATA[1) Stáhněte desktop verzi (Windows, Linux, Mac OS X, ...) Šifrování Textu nebo Šifrování souborů:<br/><b>https://paranoiaworks.mobi/download</b><br/><br/>2) Spusťte aplikaci a otevřete Help<br/>3) Klikněte na tlačítko &quot;PRO&quot; (levý dolní roh)<br/>4) Zadejte kód uvedený níže<br/>5) Klikněte na OK a Restartujte aplikaci<br/>]]></string>
 	<string name="common_pro_notSupported">Omlouváme se, ale tato funkce není ve vašem systému podporována.</string>
-	<string name="activation_text"><![CDATA[Pro Verze je určena pro pokročilé uživatele této aplikace a lze ji považovat i za &quot;Donate&quot; verzi - nicméně s některými pokročilými funkcemi.<br/><br/>Aktuálně:<br/>• Obsahuje algoritmy <b>Threefish (1024bit) a SHACAL-2 (512bit)</b>, které lze použít u vše podaplikací (Správce Hesel, Šifrování Textu, Šifrování souborů). Standardní verze aplikace bude schopna dešifrovat data zašifrovaná pomocí Threefish a SHACAL-2, nicméně šifrování umožní právě pouze verze Pro.<br/>• Funkce <b>Vícenásobné označení souborů (dávkové zpracování)</b> u šifrování souborů.]]></string>
+	<string name="activation_text"><![CDATA[Pro Verze je určena pro pokročilé uživatele této aplikace a lze ji považovat i za &quot;Donate&quot; verzi - nicméně s některými pokročilými funkcemi.<br/><br/>Aktuálně:<br/>• Obsahuje algoritmy <b>Threefish 1024bit, SHACAL-2 512bit a Paranoia C4 2048bit</b> (což je kaskáda Threefish–Serpent–AES–SHACAL2). Standardní verze aplikace bude schopna dešifrovat data zašifrovaná pomocí Threefish, SHACAL-2 a Paranoia C4, nicméně šifrování umožní právě pouze verze Pro.<br/>• Funkce <b>Vícenásobné označení souborů (dávkové zpracování)</b> u šifrování souborů.]]></string>
 	<string name="activation_thankYou"><![CDATA[<b>Děkujeme za upgrade na Pro verzi!</b>]]></string>
 	<string name="activation_getKey">Získat aktivační klíč</string>
 	<string name="activation_enterKey">Zadat aktivační klíč</string>
@@ -470,6 +470,7 @@
 	<string name="SI_DeleteAfterDecryptionComment">automaticky zmazat zdrojový soubor (zašifrovaný .enc soubor) po jeho dešifrování</string>
 	<string name="SI_FinalEncoding">Finální kódování</string>
 	<string name="SI_FinalEncodingComment">kódování výstupního textu</string>
+	<string name="SI_Compression">Komprimace</string>
 	<string name="SI_AddWhiteSpace">Vlož mezeru</string>
 	<string name="SI_AddWhiteSpaceComment">vlož mezeru do výstupního textu (po kažtém N-tém znaku)</string>
 	<string name="SIV_Base64SSE">Base64 (PTE default)</string>

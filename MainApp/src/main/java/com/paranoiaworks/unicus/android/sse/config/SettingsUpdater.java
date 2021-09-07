@@ -1,15 +1,8 @@
 package com.paranoiaworks.unicus.android.sse.config;
 
-import com.paranoiaworks.unicus.android.sse.R;
-import com.paranoiaworks.unicus.android.sse.StaticApp;
 import com.paranoiaworks.unicus.android.sse.dao.ApplicationStatusBean;
 import com.paranoiaworks.unicus.android.sse.dao.SettingDataHolder;
-import com.paranoiaworks.unicus.android.sse.misc.CryptFile;
-import com.paranoiaworks.unicus.android.sse.misc.CryptFileWrapper;
-import com.paranoiaworks.unicus.android.sse.utils.DBHelper;
-import com.paranoiaworks.unicus.android.sse.utils.Helpers;
 
-import java.io.File;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
@@ -18,7 +11,7 @@ import java.util.Set;
  * Helper - Update historical settings data to the current version + other updates
  * 
  * @author Paranoia Works
- * @version 1.0.8
+ * @version 1.0.9
  */ 
 public class SettingsUpdater {
 
@@ -50,6 +43,32 @@ public class SettingsUpdater {
 		} catch (Exception e) {
 			e.printStackTrace();
 		}			
+		//-
+
+		//+ Unsupported algorithms -> Default
+		try {
+			boolean notPro = sdh.getLicenceLevel() < 1;
+			int encryptAlgorithmCode = sdh.getItemAsInt("SC_PasswordVault", "SI_Algorithm");
+			if(notPro && (encryptAlgorithmCode == 7 || encryptAlgorithmCode == 8 || encryptAlgorithmCode == 9))
+			{
+				sdh.addOrReplaceItem("SC_PasswordVault", "SI_Algorithm", Integer.toString(0));
+				changed = true;
+			}
+			encryptAlgorithmCode = sdh.getItemAsInt("SC_MessageEnc", "SI_Algorithm");
+			if(notPro && (encryptAlgorithmCode == 7 || encryptAlgorithmCode == 8 || encryptAlgorithmCode == 9))
+			{
+				sdh.addOrReplaceItem("SC_MessageEnc", "SI_Algorithm", Integer.toString(6));
+				changed = true;
+			}
+			encryptAlgorithmCode = sdh.getItemAsInt("SC_FileEnc", "SI_Algorithm");
+			if(notPro && (encryptAlgorithmCode == 7 || encryptAlgorithmCode == 8 || encryptAlgorithmCode == 9))
+			{
+				sdh.addOrReplaceItem("SC_FileEnc", "SI_Algorithm", Integer.toString(0));
+				changed = true;
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 		//-
 		
 		//+ Activate UNICODE password support for chosen languages

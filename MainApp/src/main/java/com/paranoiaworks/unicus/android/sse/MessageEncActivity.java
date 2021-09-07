@@ -69,7 +69,7 @@ import sse.org.bouncycastle.crypto.InvalidCipherTextException;
  * Message Encryptor activity class
  *
  * @author Paranoia Works
- * @version 1.1.13
+ * @version 1.1.14
  */
 public class MessageEncActivity extends CryptActivity implements Lockable {
 
@@ -77,6 +77,7 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
 	private boolean hideInfoMessages;
 	private boolean askOnLeave;
 	private int finalEncoding;
+	private int compression;
 	private int addWhiteSpace;
 	private boolean lockOnPause = false;
 	private File steganogramsDir;
@@ -158,6 +159,7 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
     	encryptAlgorithmCode = settingDataHolder.getItemAsInt("SC_MessageEnc", "SI_Algorithm");
     	hideInfoMessages = settingDataHolder.getItemAsBoolean("SC_MessageEnc", "SI_HideInfoMessage");
     	finalEncoding = settingDataHolder.getItemAsInt("SC_MessageEnc", "SI_FinalEncoding");
+		compression = settingDataHolder.getItemAsInt("SC_MessageEnc", "SI_Compression");
     	addWhiteSpace = settingDataHolder.getItemAsInt("SC_MessageEnc", "SI_AddWhiteSpace");
     	lockOnPause = settingDataHolder.getItemAsBoolean("SC_MessageEnc", "SI_LockScreenTE");
     	askOnLeave = settingDataHolder.getItemAsBoolean("SC_Common", "SI_AskIfReturnToMainPage");
@@ -176,7 +178,7 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
     			if(pwvScreenLockOn) lockOnPause = true;
     			if(lockOnPause) predefinedScreenLockKey = screenLockKey;
     			sldVeto = true;
-    			encryptor = null;
+				wipeEncryptor();
     		}
     	}
 
@@ -302,7 +304,7 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
 			    	return;
 		    	}
 		    	try {
-		    		encryptedEditText.setText(encryptor.encryptString(text, finalEncoding, addWhiteSpace));
+		    		encryptedEditText.setText(encryptor.encryptString(text, finalEncoding, addWhiteSpace, compression == 1 ? true : false));
 		    		encryptedEditText.setSelection(encryptedEditText.length());
 		    		changeResolver.setLastProcessed(decryptedEditText.getText().toString(), encryptedEditText.getText().toString());
 		    		currentEncTextUsed = false;
@@ -635,7 +637,8 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
         switch (messageCode)
         {
         	case CryptActivity.COMMON_MESSAGE_SET_ENCRYPTOR:
-            	this.passwordAttributes = (PasswordAttributes)((List)am.getAttachement()).get(0);
+				wipeEncryptor();
+        		this.passwordAttributes = (PasswordAttributes)((List)am.getAttachement()).get(0);
             	this.encryptor = (Encryptor)((List)am.getAttachement()).get(1);
 				try {
 					startService(new Intent(this, ObjectKeeperDummyService.class));

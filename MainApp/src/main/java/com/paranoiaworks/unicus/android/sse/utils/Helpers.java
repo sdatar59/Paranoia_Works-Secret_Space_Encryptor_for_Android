@@ -46,6 +46,7 @@ import com.paranoiaworks.unicus.android.sse.misc.ProgressMessage;
 
 import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileFilter;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.FilenameFilter;
@@ -2188,6 +2189,37 @@ public class Helpers {
 		}
 
 		return true;
+	}
+
+	public static int getNumberOfCores()
+	{
+		if(Build.VERSION.SDK_INT >= 17) {
+			return Runtime.getRuntime().availableProcessors();
+		}
+		else {
+			return getNumCoresOldPhones();
+		}
+	}
+
+	private static int getNumCoresOldPhones()
+	{
+		class CpuFilter implements FileFilter {
+			@Override
+			public boolean accept(File pathname) {
+				if(Pattern.matches("cpu[0-9]+", pathname.getName())) {
+					return true;
+				}
+				return false;
+			}
+		}
+
+		try {
+			File dir = new File("/sys/devices/system/cpu/");
+			File[] files = dir.listFiles(new CpuFilter());
+			return files.length;
+		} catch(Exception e) {
+			return 1;
+		}
 	}
 
 	public static boolean is64bitSystem()

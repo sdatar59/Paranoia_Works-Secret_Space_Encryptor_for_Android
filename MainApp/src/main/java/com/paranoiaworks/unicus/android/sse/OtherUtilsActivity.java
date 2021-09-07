@@ -23,6 +23,7 @@ import com.paranoiaworks.unicus.android.sse.components.PasswordGeneratorDialog;
 import com.paranoiaworks.unicus.android.sse.components.SelectionDialog;
 import com.paranoiaworks.unicus.android.sse.components.SimpleHTMLDialog;
 import com.paranoiaworks.unicus.android.sse.components.VerboseWaitDialog;
+import com.paranoiaworks.unicus.android.sse.config.DynamicConfig;
 import com.paranoiaworks.unicus.android.sse.dao.ActivityMessage;
 import com.paranoiaworks.unicus.android.sse.utils.AlgorithmBenchmark;
 import com.paranoiaworks.unicus.android.sse.utils.ComponentProvider;
@@ -38,12 +39,13 @@ import java.util.Map;
 import java.util.TreeSet;
 
 import de.wuthoehle.argon2jni.Argon2;
+import io.lktk.NativeBlake3;
 
 /**
  * Other Utils activity class
  * 
  * @author Paranoia Works
- * @version 1.0.18
+ * @version 1.0.20
  */
 public class OtherUtilsActivity extends CryptActivity {
 	
@@ -152,14 +154,14 @@ public class OtherUtilsActivity extends CryptActivity {
 		    	{
 			    	int key = ks.next();
 			    	if(key == 3) continue;
-			    	if((key == 7 || key == 8) && settingDataHolder.getLicenceLevel() < 1) continue;
+			    	if((key == 7 || key == 8 || key == 9) && settingDataHolder.getLicenceLevel() < 1) continue;
 		    		AlgorithmBean ab = abMap.get(key);
-		    		itemList.add(ab.getShortComment());
+		    		itemList.add(ab.getComment());
 		    		commentList.add("(platform independent)");
 		    		keyList.add(Integer.toString(ab.getInnerCode()));
 		    		if(ab.isNativeCodeAvailable())
 		    		{
-			    		itemList.add(ab.getShortComment());
+			    		itemList.add(ab.getComment());
 			    		commentList.add("(native code)");
 			    		keyList.add(Integer.toString(ab.getInnerCode() + AlgorithmBenchmark.NATIVE_CODE_OFFSET));
 		    		}
@@ -315,6 +317,7 @@ public class OtherUtilsActivity extends CryptActivity {
     private String getApplicationReport()
     {
 		boolean nativeCodeDisabled = settingDataHolder.getItemAsBoolean("SC_Common", "SI_NativeCodeDisable");
+		boolean enableDebugInfo =  settingDataHolder.getPersistentDataObjectAsBoolean("SpecialCommand:DebugInfo");
 
     	StringBuilder reportText = new StringBuilder();
     	reportText.append(getResources().getString
@@ -339,6 +342,8 @@ public class OtherUtilsActivity extends CryptActivity {
 			reportText.append("Arch.: " + System.getProperty("os.arch") + (Helpers.is64bitSystem() ? " (64-bit)" : " (32-bit)") + "<br/>");
 			reportText.append("API: " + android.os.Build.VERSION.SDK_INT + "<br/>");
 			reportText.append("Max Heap Size: " + Helpers.getMaxHeapSizeInMB() + " MB<br/>");
+			reportText.append("CPU Cores: " + Helpers.getNumberOfCores() + " <br/>");
+			if(enableDebugInfo) reportText.append("CTR Parallelization NC/PI: " + DynamicConfig.getCTRParallelizationNC() + " / " + DynamicConfig.getCTRParallelizationPI() +" <br/>");
 			reportText.append("Display Density: " + Math.round(getResources().getDisplayMetrics().density * 100) / 100f + "<br/>");
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -362,14 +367,15 @@ public class OtherUtilsActivity extends CryptActivity {
 	    {
 	    	int key = ks.next();
 	    	if(key == 3) continue;
-	    	if((key == 7 || key == 8) && settingDataHolder.getLicenceLevel() < 1) continue;
+	    	if((key == 7 || key == 8 || key == 9) && settingDataHolder.getLicenceLevel() < 1) continue;
 	    	AlgorithmBean ab = abMap.get(key);
 	    	reportText.append("<br/>" + ab.getComment());
 	    	if(ab.isNativeCodeAvailable()) reportText.append(" N.C.");
 	    }
 	    reportText.append("<br/>------------<br/>");
 	    reportText.append("scrypt: " + (SCrypt.isNativeCodeAvailable() ? "N.C." : "P.I.") + "<br/>");
-	    reportText.append("Argon2: " + (Argon2.isNativeCodeAvailable() ? "N.C." : "P.I."));
+	    reportText.append("Argon2: " + (Argon2.isNativeCodeAvailable() ? "N.C." : "P.I.") + "<br/>");
+		reportText.append("Blake3: " + (NativeBlake3.isNativeCodeAvailable() ? "N.C." : "P.I."));
 	    	    	
 	    return reportText.toString();
     }
