@@ -126,6 +126,7 @@
   <string name="common_text_createFolder">Створити папку</string>
   <string name="common_text_newFolderName">Назва нової папки</string>
   <string name="common_text_folderAlreadyExists"><![CDATA[папка <b><1></b> уже існує]]></string>
+  <string name="common_proVersionOnly_Text">тільки версія PRO</string>
   <string name="main_passwordVaultButton">Сейф паролів</string>
   <string name="main_messageEncButton">Шифрувач тексту</string>
   <string name="main_fileEncButton">Шифрувач файлів</string>

@@ -107,7 +107,7 @@ import sse.org.bouncycastle.util.encoders.SSEBase64;
  * Main Encryptor Class 
  *
  * @author Paranoia Works
- * @version 2.0.0 Revision 0
+ * @version 2.0.0 Revision 1
  */
 public class Encryptor {
 	
@@ -981,12 +981,13 @@ public class Encryptor {
 		cipherOutputStream.flush();
 		fileOutputStream.flush();
 		zipOutputStream.close();
+		fileOutputStream.close();
 
 		//+ Header verification - little paranoid, but can be useful in case of some hardware failure.
 		try {
-			unzipAndDecryptFileV3Plus(outputFile, null, 3, true);
+			unzipAndDecryptFileV3Plus(outputFile, null, 4, true);
 		} catch (Exception e) {
-			//throw new Exception("Unexpected error during encryption process - CODE BFV31.");
+			throw new Exception("Unexpected error during encryption process - CODE BFV31.");
 		}
 		//-
 
@@ -1304,10 +1305,12 @@ public class Encryptor {
 	   	if(Helpers.regexGetCountOf(checkCode, "[^a-z0-9]") > 0) 
 	   	{
 	    	fileInputStream.close();
+			((PWCipherInputStream)macStream).shutDownThreadExecutor();
 	    	throw new DataFormatException((new Integer(R.string.common_error_invalid_password_file_text)).toString());
 	    }
 	   	else if(onlyPasswordCheck) {
 			fileInputStream.close();
+			((PWCipherInputStream)macStream).shutDownThreadExecutor();
 			processTime = Calendar.getInstance().getTimeInMillis() - processTime;
 			return processTime;
 		}

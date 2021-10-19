@@ -32,6 +32,7 @@ public class SelectionDialog extends SecureDialog {
 	public static final int ITEMTYPE_INACTIVE = 1;
 	public static final int ITEMTYPE_INACTIVE_RED_COMMENT = 2;
 	public static final int ITEMTYPE_HIGHLIGHTED = 3;
+	public static final int ITEMTYPE_HIGHLIGHTED_SELECTED = 4;
 	
 	private Context context;
 	

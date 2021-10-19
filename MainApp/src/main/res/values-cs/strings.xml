@@ -135,6 +135,7 @@
 	<string name="common_export_text">Export</string>
 	<string name="common_initialization_text">Inicializace</string>
 	<string name="common_confirm_text">Potvrdit</string>
+	<string name="common_proVersionOnly_Text">pouze PRO verze</string>
 	
 	<!-- Main Activity -->
 	<string name="main_passwordVaultButton">Správce Hesel</string>

@@ -12,7 +12,7 @@ import com.paranoiaworks.unicus.android.sse.utils.Helpers;
  * Cipher InputStream - Platform Independent
  * 
  * @author Paranoia Works
- * @version 1.0.0
+ * @version 1.0.1
  */
 public class CipherInputStreamPI extends PWCipherInputStream {
 	
@@ -47,4 +47,9 @@ public class CipherInputStreamPI extends PWCipherInputStream {
 
         return r;
     }
+
+	public void shutDownThreadExecutor()
+	{
+		// N/A
+	}
 }

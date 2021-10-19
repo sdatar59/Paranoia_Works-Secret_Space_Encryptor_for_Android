@@ -27,6 +27,7 @@
 			android:layout_height="wrap_content"
 			android:orientation="vertical"
 			android:layout_toRightOf="@+id/ILA_icon"
+			android:layout_toLeftOf="@+id/ILA_iconSelected"
 			android:layout_centerInParent="true"
 			>
 			<ext.os.misc.AutoResizeTextView
@@ -56,6 +57,16 @@
 					android:text="comment"
 			></TextView>		    
 		</LinearLayout>
+		<ImageView
+			android:id="@+id/ILA_iconSelected"
+			android:src="@drawable/null_image"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:paddingRight="4dp"
+			android:layout_alignParentRight="true"
+			android:layout_centerInParent="true"
+			android:layout_gravity="center_vertical|right"
+			></ImageView>
 	</RelativeLayout>
 	<FrameLayout 
 		android:id="@+id/ILA_devider"

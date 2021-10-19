@@ -19,7 +19,7 @@ import ove.crypto.digest.Blake2b;
  * Cipher InputStream for CTR mode - Native Code
  * 
  * @author Paranoia Works
- * @version 1.0.0
+ * @version 1.0.1
  */
 public class CipherInputStreamCTRNCV4 extends PWCipherInputStream implements WithMAC {
 
@@ -133,6 +133,11 @@ public class CipherInputStreamCTRNCV4 extends PWCipherInputStream implements Wit
 		encryptorNC.shutDownThreadExecutor();
 		
 		return mac;
+	}
+
+	public void shutDownThreadExecutor()
+	{
+		encryptorNC.shutDownThreadExecutor();
 	}
 	
 	private void readRestOfFile()

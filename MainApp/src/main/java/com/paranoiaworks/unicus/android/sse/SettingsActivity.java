@@ -44,7 +44,7 @@ import ext.com.nononsenseapps.filepicker.FilePickerActivity;
  * Settings activity class
  * 
  * @author Paranoia Works
- * @version 1.0.15
+ * @version 1.0.17
  * @related SettingDataHolder.java, data.xml
  */ 
 public class SettingsActivity extends CryptActivity  {	
@@ -142,7 +142,7 @@ public class SettingsActivity extends CryptActivity  {
         {   	        
 	        case S_HANDLE_SELECTOR:
 	        {
-	        	View clickedView = (View)am.getAttachement();
+	        	View clickedView = (View)am.getAttachement2();
 		    	LinearLayout leftView = (LinearLayout)((RelativeLayout)clickedView).getChildAt(0);
 		    	LinearLayout rightView = (LinearLayout)((RelativeLayout)clickedView).getChildAt(1);
 		    	View dataHolderView = ((LinearLayout)(rightView.getChildAt(0))).getChildAt(0);
@@ -360,7 +360,12 @@ public class SettingsActivity extends CryptActivity  {
 					String[] valuesCopy = new String[si.itemValueNames.length];
 					System.arraycopy(si.itemValueNames, 0, valuesCopy, 0, si.itemValueNames.length);
 					List<String> itemList = (Arrays.asList(valuesCopy));
-			    	List<String> keyList = new ArrayList<String>();
+					List<String> commentList = new ArrayList<String>();
+			    	List<Object> keyList = new ArrayList<Object>();
+					List<Integer> itemType = new ArrayList<Integer>();
+
+
+					int selectorPosition = getSelectorItemPosition(si);
 			    	
 			    	for(int i = 0; i < itemList.size(); ++i)
 			    	{
@@ -369,18 +374,30 @@ public class SettingsActivity extends CryptActivity  {
 			    		if(values[0].startsWith(SELECTOR_ITEM_PREFIX)) itemList.set(i, getStringResource(values[0]));
 			    		else itemList.set(i, values[0]);
 			    		keyList.add(values[1]);
+
+			    		if(i == selectorPosition) {
+							itemType.add(SelectionDialog.ITEMTYPE_HIGHLIGHTED_SELECTED);
+							commentList.add(null);
+						}
+			    		else {
+							if(itemList.get(i).startsWith("~")) {
+								itemType.add(SelectionDialog.ITEMTYPE_INACTIVE);
+								itemList.set(i, itemList.get(i).replaceFirst("~", ""));
+								commentList.add("(" + getResources().getString(R.string.common_proVersionOnly_Text) + ")");
+							}
+							else {
+								itemType.add(SelectionDialog.ITEMTYPE_NORMAL);
+								commentList.add(null);
+							}
+						}
 			    	}
 
-			    	AlertDialog selectionDialog = (AlertDialog)ComponentProvider.getItemSelectionDialog(
-			    			v, 
-			    			getStringResource(si.itemName),
-			    			itemList,
-			    			keyList,
-			    			S_HANDLE_SELECTOR,
-			    			v,
-			    			getSelectorItemPosition(si)
-			    			);
-			    	selectionDialog.show();
+					SelectionDialog selectDirDialog = new SelectionDialog(SettingsActivity.this, itemList, commentList, null, keyList, getStringResource(si.itemName), true);
+					selectDirDialog.setMessageCode(S_HANDLE_SELECTOR);
+					selectDirDialog.setItemTypes(itemType);
+					selectDirDialog.setAttachment(v);
+					selectDirDialog.deferredInit();
+					selectDirDialog.show();
 				}
 				else if(dataHolderView.getClass().equals(ImageView.class) && si.itemType.toLowerCase().startsWith("text"))  // for text (special types: path, pathornull)
 				{

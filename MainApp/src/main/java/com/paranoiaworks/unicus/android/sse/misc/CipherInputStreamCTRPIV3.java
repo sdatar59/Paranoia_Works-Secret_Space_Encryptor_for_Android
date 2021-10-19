@@ -14,7 +14,7 @@ import ove.crypto.digest.Blake2b;
  * Cipher InputStream for CTR mode - Platform Independent
  *
  * @author Paranoia Works
- * @version 1.1.0
+ * @version 1.1.1
  */
 public class CipherInputStreamCTRPIV3 extends PWCipherInputStream implements WithMAC {
 
@@ -119,6 +119,11 @@ public class CipherInputStreamCTRPIV3 extends PWCipherInputStream implements Wit
 		byte[] mac = blake2bMac.digest();
 
 		return mac;
+	}
+
+	public void shutDownThreadExecutor()
+	{
+		encryptorPI.shutDownThreadExecutor();
 	}
 
 	private void readRestOfFile()

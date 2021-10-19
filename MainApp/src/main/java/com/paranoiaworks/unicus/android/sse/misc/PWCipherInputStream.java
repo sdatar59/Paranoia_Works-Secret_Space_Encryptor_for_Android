@@ -9,7 +9,7 @@ import java.io.OutputStream;
  * Cipher InputStream - Base Class
  * 
  * @author Paranoia Works
- * @version 1.0.1
+ * @version 1.0.2
  */
 public abstract class PWCipherInputStream extends FilterInputStream {
 	
@@ -42,4 +42,6 @@ public abstract class PWCipherInputStream extends FilterInputStream {
     	if(noUse) throw new IOException("Bad data size PWCIS");
         return 0;
     }
+
+	abstract public void shutDownThreadExecutor();
 }

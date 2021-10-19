@@ -10,7 +10,7 @@ import com.paranoiaworks.unicus.android.sse.utils.Helpers;
  * Cipher InputStream - Native Code
  * 
  * @author Paranoia Works
- * @version 1.0.0
+ * @version 1.0.1
  */
 public class CipherInputStreamNC extends PWCipherInputStream {
 
@@ -44,5 +44,10 @@ public class CipherInputStreamNC extends PWCipherInputStream {
 		lastIv = lastIvTemp;
 
         return r;
+    }
+
+    public void shutDownThreadExecutor()
+    {
+        encryptorNC.shutDownThreadExecutor();
     }
 }

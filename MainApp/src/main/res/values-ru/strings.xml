@@ -227,6 +227,7 @@
     <string name="common_xmlParsing_incorrectSize">Неверный размер</string>
     <string name="common_xmlParsing_unexpectedElement">Неожиданный элемент</string>
     <string name="common_yes_text">Да</string>
+    <string name="common_proVersionOnly_Text">только версия PRO</string>
     <string name="encDecChoiceDialog_allToOneFile">&amp;nbsp;&amp;nbsp;зашифровать все в &lt;b>один&lt;/b> файл</string>
     <string name="encDecChoiceDialog_alreadyExistsWarning">"Внимание:\nФайл уже существует (будет заменен)"</string>
     <string name="encDecChoiceDialog_oneOftheSourceFiles">Имя файла совпадает с одним из исходных файлов.</string>

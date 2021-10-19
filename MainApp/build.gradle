@@ -9,8 +9,8 @@ android {
         applicationId "com.paranoiaworks.unicus.android.sse"
         minSdkVersion 14
         targetSdkVersion 30
-        versionCode 108
-        versionName "3.0"
+        versionCode 109
+        versionName "3.0.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {

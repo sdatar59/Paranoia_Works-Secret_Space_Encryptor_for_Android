@@ -53,6 +53,7 @@ public class IconListAdapter extends BaseAdapter {
 		public AutoResizeTextView titleTV;
 		public TextView commentTV;
 		public ImageView iconIV;
+		public ImageView iconSelectedIV;
 		public FrameLayout delimiter;
 		public FrameLayout devider;
 	}
@@ -82,6 +83,7 @@ public class IconListAdapter extends BaseAdapter {
 			holder.commentTV = (TextView) rowView.findViewById(R.id.ILA_comment);
 			if(commentTruncateAt != null) holder.commentTV.setEllipsize(commentTruncateAt);
 			holder.iconIV = (ImageView) rowView.findViewById(R.id.ILA_icon);
+			holder.iconSelectedIV = (ImageView) rowView.findViewById(R.id.ILA_iconSelected);
 			holder.delimiter = (FrameLayout) rowView.findViewById(R.id.ILA_delimiter);
 			holder.devider = (FrameLayout) rowView.findViewById(R.id.ILA_devider);
 			
@@ -104,7 +106,7 @@ public class IconListAdapter extends BaseAdapter {
 				holder.titleTV.setTextColor(Color.rgb(180, 180, 180));
 				holder.commentTV.setTextColor(Color.rgb(255, 0, 0));
 			}
-			else if(itemTypes.get(position) == SelectionDialog.ITEMTYPE_HIGHLIGHTED) {
+			else if(itemTypes.get(position) == SelectionDialog.ITEMTYPE_HIGHLIGHTED || itemTypes.get(position) == SelectionDialog.ITEMTYPE_HIGHLIGHTED_SELECTED) {
 				holder.titleTV.setTextColor(Color.rgb(0, 0, 0));
 				holder.commentTV.setTextColor(Color.rgb(0, 0, 0));
 				rowView.setBackgroundResource(R.drawable.border_b1px_black_b);
@@ -112,6 +114,13 @@ public class IconListAdapter extends BaseAdapter {
 			else {
 				holder.titleTV.setTextColor(Color.rgb(0, 0, 0));
 				holder.commentTV.setTextColor(Color.rgb(0, 0, 0));
+			}
+
+			if(itemTypes.get(position) == SelectionDialog.ITEMTYPE_HIGHLIGHTED_SELECTED) {
+				holder.iconSelectedIV.setImageResource(R.drawable.selected);
+			}
+			else {
+				holder.iconSelectedIV.setImageResource(R.drawable.null_image);
 			}
 		}
 			

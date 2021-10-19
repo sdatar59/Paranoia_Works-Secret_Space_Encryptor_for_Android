@@ -32,7 +32,7 @@ import ext.com.andraskindler.quickscroll.Scrollable;
  * Provides "File Row" appearance (for the File Encryptor)
  * 
  * @author Paranoia Works
- * @version 1.0.8
+ * @version 1.0.9
  */
 public class FileEncArrayAdapter extends BaseAdapter implements Scrollable {
 	private final FileEncActivity context;
@@ -236,9 +236,9 @@ public class FileEncArrayAdapter extends BaseAdapter implements Scrollable {
 			else
 			{				
 				String type = null;
-				String fileExt = Helpers.getFileExtWrapped(tempFile).toLowerCase();
+				String fileExt = "|" + Helpers.getFileExtWrapped(tempFile).toLowerCase() + "|";
 
-				if(fileExt != null && fileExt.length() >= 3)
+				if(fileExt != null && fileExt.length() >= 2)
 				{
 					if(context.getResources().getString(R.string.fileExtensionVideo).indexOf(fileExt) > -1) type = "video";
 					else if(context.getResources().getString(R.string.fileExtensionAudio).indexOf(fileExt) > -1) type = "audio";

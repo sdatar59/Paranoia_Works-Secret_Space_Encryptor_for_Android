@@ -17,7 +17,7 @@ import sse.org.bouncycastle.crypto.params.Blake3Parameters;
  * Cipher InputStream for CTR mode - Platform Independent
  * 
  * @author Paranoia Works
- * @version 1.0.0
+ * @version 1.0.1
  */
 public class CipherInputStreamCTRPIV4 extends PWCipherInputStream implements WithMAC {
 
@@ -125,6 +125,11 @@ public class CipherInputStreamCTRPIV4 extends PWCipherInputStream implements Wit
 		encryptorPI.shutDownThreadExecutor();
 		
 		return mac;
+	}
+
+	public void shutDownThreadExecutor()
+	{
+		encryptorPI.shutDownThreadExecutor();
 	}
 	
 	private void readRestOfFile()

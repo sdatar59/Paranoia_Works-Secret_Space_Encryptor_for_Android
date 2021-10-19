@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="APP_VERSION_NAME" translatable="false">3.0</string>
+    <string name="APP_VERSION_NAME" translatable="false">3.0.1</string>
     <string name="APP_YEAR" translatable="false">2021</string>
     
 	<!-- Settings -->
@@ -14,13 +14,13 @@
     <string-array name="settings_items" translatable="false"> <!-- (CatID|ItemID|Sequence|Type|ValueName|DefaultValue) -->
 		
 		<!-- PasswordVault -->
-		<item>SC_PasswordVault||SI_Algorithm||1||Selector||AES (256 bit)::0|RC6 (256 bit)::1|Serpent (256 bit)::2|Twofish (256 bit)::4|GOST28147 (256 bit)::5|Blowfish (448 bit)::6||0</item>
+		<item>SC_PasswordVault||SI_Algorithm||1||Selector||AES (256 bit)::0|RC6 (256 bit)::1|Serpent (256 bit)::2|Twofish (256 bit)::4|GOST28147 (256 bit)::5|Blowfish (448 bit)::6|~Threefish (1024 bit)::7|~SHACAL-2 (512 bit)::8|~Paranoia C4 (2048 bit)::9||0</item>
 		<item>SC_PasswordVault||SI_AutoBackup||2||Text:PathOrNull||---||///</item>
 		<item>SC_PasswordVault||SI_PasswordListFontSize||3||Selector||70::0|85::1|100::2|115::3|130::4||2</item>
 		<item>SC_PasswordVault||SI_LockScreen||4||CheckBox||---||false</item>
 		
 		<!-- MessageEnc -->
-		<item>SC_MessageEnc||SI_Algorithm||1||Selector||AES (256 bit)::0|RC6 (256 bit)::1|Serpent (256 bit)::2|Twofish (256 bit)::4|GOST28147 (256 bit)::5|Blowfish (448 bit)::6||6</item>
+		<item>SC_MessageEnc||SI_Algorithm||1||Selector||AES (256 bit)::0|RC6 (256 bit)::1|Serpent (256 bit)::2|Twofish (256 bit)::4|GOST28147 (256 bit)::5|Blowfish (448 bit)::6|~Threefish (1024 bit)::7|~SHACAL-2 (512 bit)::8|~Paranoia C4 (2048 bit)::9||6</item>
 		<item>SC_MessageEnc||SI_FinalEncoding||2||Selector||SIV_Base64SSE::0|SIV_Base32EAM::1|SIV_Base10Num::2||0</item>
 		<item>SC_MessageEnc||SI_Compression||3||Selector||SIV_Disabled::0|LZMA::1||1</item>
 		<item>SC_MessageEnc||SI_AddWhiteSpace||4||Selector||SIV_Disabled::0|1::1|2::2|3::3|4::4|5::5|6::6|7::7|8::8|9::9|10::10||0</item>
@@ -29,7 +29,7 @@
 		<item>SC_MessageEnc||SI_LockScreenTE||7||CheckBox||---||false</item>
 
 		<!-- FileEnc -->
-		<item>SC_FileEnc||SI_Algorithm||1||Selector||AES (256 bit)::0|RC6 (256 bit)::1|Serpent (256 bit)::2|Twofish (256 bit)::4|GOST28147 (256 bit)::5|Blowfish (448 bit)::6||0</item>
+		<item>SC_FileEnc||SI_Algorithm||1||Selector||AES (256 bit)::0|RC6 (256 bit)::1|Serpent (256 bit)::2|Twofish (256 bit)::4|GOST28147 (256 bit)::5|Blowfish (448 bit)::6|~Threefish (1024 bit)::7|~SHACAL-2 (512 bit)::8|~Paranoia C4 (2048 bit)::9||0</item>
 		<item>SC_FileEnc||SI_EncFileDestination||2||Selector||SIV_SameAsSource::0|SIV_CustomLocation::1|SIV_LocationAsk::2||2</item>
 		<item>SC_FileEnc||SI_DecFileDestination||3||Selector||SIV_SameAsSource::0|SIV_CustomLocation::1|SIV_LocationAsk::2||2</item>
 		<item>SC_FileEnc||SI_WipeSourceFiles||4||CheckBox||---||false</item>
@@ -124,16 +124,16 @@
 	<string name="textsSubdir" translatable="false">Texts</string>
 	<string name="filesSubdir" translatable="false">Files</string>
 	<string name="steganogramsSubDir" translatable="false">Steganograms</string>
-	<string name="fileExtensionVideo" translatable="false">avi;mov;mpg;mpeg;mpe;svi;3gp;mp4;mkv;wmv;asf;swf;vob;divx;m1v;m2v;m4v;flv;</string>
-	<string name="fileExtensionAudio" translatable="false">wav;mid;mp3;mp2;ogg;aac;flac;m4a;ape;wma;mpc;mp+;mpp;swa;</string>	
-	<string name="fileExtensionImage" translatable="false">jpg;jpeg;jif;jp2;jps;png;pns;psp;gif;tga;tif;tiff;xcf;pcx;bmp;svg;svgz;webp;</string>	
-	<string name="fileExtensionText" translatable="false">txt;xml;log;htm;html;</string>
-	<string name="fileExtensionMSWord" translatable="false">doc;dot;docx;docm;dotx;dotm;docb;</string>
-	<string name="fileExtensionMSExcel" translatable="false">xls;xlt;xlm;xlsx;xlsm;xltx;xltm;xlsb;</string>
-	<string name="fileExtensionMSPowerPoint" translatable="false">ppt;pot;pps;pptx;pptm;potx;potm;ppsx;ppsm;sldx;sldm;</string>
-	<string name="fileExtensionArchive" translatable="false">rar;zip;arj;tar;s7z;7z;zipx;ace;cab;gzip;bz2;arc;lzma;</string>
-	<string name="fileExtensionPDF" translatable="false">pdf;</string>
-	<string name="fileExtensionPWV" translatable="false">pwv;</string>
+	<string name="fileExtensionVideo" translatable="false">|avi|mov|mpg|mpeg|mpe|svi|3gp|mp4|mkv|wmv|asf|swf|vob|divx|m1v|m2v|m4v|flv|</string>
+	<string name="fileExtensionAudio" translatable="false">|wav|mid|mp3|mp2|ogg|aac|flac|m4a|ape|wma|mpc|mp+|mpp|swa|</string>
+	<string name="fileExtensionImage" translatable="false">|jpg|jpeg|jif|jp2|jps|png|pns|psp|gif|tga|tif|tiff|xcf|pcx|bmp|svg|svgz|webp|heic|heif|</string>
+	<string name="fileExtensionText" translatable="false">|txt|xml|log|htm|html|</string>
+	<string name="fileExtensionMSWord" translatable="false">|doc|dot|docx|docm|dotx|dotm|docb|</string>
+	<string name="fileExtensionMSExcel" translatable="false">|xls|xlt|xlm|xlsx|xlsm|xltx|xltm|xlsb|</string>
+	<string name="fileExtensionMSPowerPoint" translatable="false">|ppt|pot|pps|pptx|pptm|potx|potm|ppsx|ppsm|sldx|sldm|</string>
+	<string name="fileExtensionArchive" translatable="false">|rar|zip|arj|tar|s7z|7z|zipx|ace|cab|gzip|bz2|arc|lzma|xz|zst|lz|gz|lz4|lzo|sz|</string>
+	<string name="fileExtensionPDF" translatable="false">|pdf|</string>
+	<string name="fileExtensionPWV" translatable="false">|pwv|</string>
 
 	<!-- What's new file -->
 	<string name="whatsNewFile" translatable="false">New_Version_30.html</string>
