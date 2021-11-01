@@ -61,6 +61,7 @@ import com.paranoiaworks.unicus.android.sse.utils.Encryptor;
 import com.paranoiaworks.unicus.android.sse.utils.Helpers;
 
 import java.io.File;
+import java.io.IOException;
 import java.security.NoSuchAlgorithmException;
 import java.security.spec.InvalidKeySpecException;
 import java.util.ArrayList;
@@ -82,13 +83,13 @@ import ext.com.nononsenseapps.filepicker.FilePickerActivity;
  * File Encryptor activity class
  * 
  * @author Paranoia Works
- * @version 1.1.11
+ * @version 1.1.12
  */ 
 public class FileEncActivity extends CryptActivity implements Lockable {
 	
 	private int encryptAlgorithmCode;
 	private boolean askOnLeave;
-	private boolean lockOnPause;
+	private int lockOnPause = -1;
 	private boolean nativeCodeDisabled;
 	private boolean replaceEncWarning;
 	private boolean showRoot = false;
@@ -107,6 +108,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
 	private Context context;
 	private long timeCheck = 0;
 	private boolean readOnlyDirAlertDisplayed = false;
+	private List<String> uninstallWarningPathsList;
 	
 	
 	// Files Related
@@ -200,14 +202,17 @@ public class FileEncActivity extends CryptActivity implements Lockable {
     	encryptAlgorithmCode = settingDataHolder.getItemAsInt("SC_FileEnc", "SI_Algorithm");
     	multiSelection = settingDataHolder.getItemAsBoolean("SC_FileEnc", "SI_MultiSelection");
     	askOnLeave = settingDataHolder.getItemAsBoolean("SC_Common", "SI_AskIfReturnToMainPage");
-    	lockOnPause = settingDataHolder.getItemAsBoolean("SC_FileEnc", "SI_LockScreenFE");
+    	lockOnPause = settingDataHolder.getItemAsInt("SC_FileEnc", "SI_LockScreenTimeFE");
     	nativeCodeDisabled = settingDataHolder.getItemAsBoolean("SC_Common", "SI_NativeCodeDisable");
     	replaceEncWarning = settingDataHolder.getItemAsBoolean("SC_FileEnc", "SI_EncFileExistWarning");
     	encFileDestination = settingDataHolder.getItemAsInt("SC_FileEnc", "SI_EncFileDestination");
     	decFileDestination = settingDataHolder.getItemAsInt("SC_FileEnc", "SI_DecFileDestination");
     	thumbnailSizeCode = settingDataHolder.getItemAsInt("SC_FileEnc", "SI_ThumbnailSize");
     	context = this;
-          	
+
+		if((new HtmlAlertDialog(this, getResources().getString(R.string.alerts_dir) + "Alert_UninstallWarning.html", "")).getWillBeShown())
+    		uninstallWarningPathsList = Helpers.getAppDirsCanonicalPaths(this);
+
         //Intent - External password, External File Path
     	final android.content.Intent intent = getIntent();
     	List<CryptFileWrapper> externalFiles = null;
@@ -217,10 +222,9 @@ public class FileEncActivity extends CryptActivity implements Lockable {
     		if(predefinedPassword != null)
     		{
     			String screenLockKey = intent.getStringExtra(PasswordVaultActivity.PWV_EXTRA_LOCKSCREEN_KEY);
-    			
-    			boolean pwvScreenLockOn = intent.getBooleanExtra(PasswordVaultActivity.PWV_EXTRA_LOCKSCREEN_ON, false);
-    			if(pwvScreenLockOn) lockOnPause = true;   			  			
-    			if(lockOnPause) predefinedScreenLockKey = screenLockKey; 
+
+				lockOnPause = intent.getIntExtra(PasswordVaultActivity.PWV_EXTRA_LOCKSCREEN_ON, -1);
+    			if(lockOnPause > -1) predefinedScreenLockKey = screenLockKey;
     			sldVeto = true;
     			
     			encryptor = null;
@@ -706,6 +710,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
 
     					scrollPositionMap.put(currentDir.getUniqueIdentifier(), filesListView.getFirstVisiblePosition());
     					currentDir = clickedFile;
+    					checkCurrentDirectoryForWarnings();
 
 						final Handler ufh = new Handler()
 						{
@@ -1344,7 +1349,8 @@ public class FileEncActivity extends CryptActivity implements Lockable {
 					else if(availableVolumesList.size() > 1 && availableVolumesList.get(1) != null && availableVolumesList.get(1).listFiles() != null)
 						currentDir = availableVolumesList.get(1);
 					else currentDir = Helpers.isAndroid_11P() && primaryMediaDir != null ? new CryptFileWrapper(new CryptFile(primaryMediaDir)) : availableVolumesList.get(0);
-        			
+					checkCurrentDirectoryForWarnings();
+
         			updateCurrentFiles();
         			fileArrayAdapter.notifyDataSetChanged();
         			filesListView.setSelectionAfterHeaderView(); 			
@@ -1446,7 +1452,8 @@ public class FileEncActivity extends CryptActivity implements Lockable {
         		{
         	        if(getEncFilesDir() != null)
         	        {
-        	        	currentDir = getEncFilesDir();       			
+        	        	currentDir = getEncFilesDir();
+						checkCurrentDirectoryForWarnings();
         	        	updateCurrentFiles();
         	        	fileArrayAdapter.notifyDataSetChanged();
         	        	filesListView.setSelectionAfterHeaderView();
@@ -1456,7 +1463,8 @@ public class FileEncActivity extends CryptActivity implements Lockable {
         		{
         	        if(getDecFilesDir() != null)
         	        {
-        	        	currentDir = getDecFilesDir();       			
+        	        	currentDir = getDecFilesDir();
+						checkCurrentDirectoryForWarnings();
         	        	updateCurrentFiles();
         	        	fileArrayAdapter.notifyDataSetChanged();
         	        	filesListView.setSelectionAfterHeaderView();
@@ -1485,7 +1493,8 @@ public class FileEncActivity extends CryptActivity implements Lockable {
         		currentDir = new CryptFileWrapper(path, CryptFileWrapper.MODE_FILE, context);
         		showRoot = path.length() == 1 ? true : false;
 			    	
-	        	updateCurrentFiles();
+	        	checkCurrentDirectoryForWarnings();
+        		updateCurrentFiles();
 			    fileArrayAdapter.notifyDataSetChanged();
 			    filesListView.setSelectionAfterHeaderView();
         	}
@@ -2247,12 +2256,12 @@ public class FileEncActivity extends CryptActivity implements Lockable {
     /** Lock Screen */
     private void showScreenLockDialog()
     {
-    	if(predefinedScreenLockKey == null)
+    	if (predefinedScreenLockKey == null)
     		sld = new ScreenLockDialog(this, encryptor.getKeyHash());
     	else
     		sld = new ScreenLockDialog(this, predefinedScreenLockKey);
-        if(pbLock) sld.leaveButtonEnabled(false);
-        sld.show();
+    	if (pbLock) sld.leaveButtonEnabled(false);
+			sld.show();
     }
     
     @Override
@@ -2262,10 +2271,11 @@ public class FileEncActivity extends CryptActivity implements Lockable {
         
         if(sld != null && sld.getActiveFlag()) return;
         
-        if(!Helpers.isScreenOn(this) && lockOnPause && (sessionPasswordActive || predefinedScreenLockKey != null))
+        if(lockOnPause > -1 && (sessionPasswordActive || predefinedScreenLockKey != null))
         {
+			setScreenLockTime(lockOnPause);
         	doOnLock();
-        	showScreenLockDialog();
+			if(!Helpers.isScreenOn(this)) showScreenLockDialog();
         }
     }
 	
@@ -2278,10 +2288,15 @@ public class FileEncActivity extends CryptActivity implements Lockable {
         	sldVeto = false;
         	return;
         }
+
+		if(checkScreenAutoUnlock()) {
+			doOnUnlock();
+			return;
+		}
         
         if(sld != null && sld.getActiveFlag()) return;
 
-        if(lockOnPause && (sessionPasswordActive || predefinedScreenLockKey != null))
+        if(lockOnPause > -1 && (sessionPasswordActive || predefinedScreenLockKey != null))
         {
         	doOnLock();
         	showScreenLockDialog();
@@ -2295,6 +2310,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
 	
 	public void doOnUnlock() {
 		rootLayout.setVisibility(ViewGroup.VISIBLE);
+		try{if(sld != null) sld.cancel(); sld = null;}catch(Exception e){};
 	}   
     //- Lockable
 	
@@ -2911,6 +2927,27 @@ public class FileEncActivity extends CryptActivity implements Lockable {
 		bottomTextView.setEllipsize(TruncateAt.END);
     	bottomTextView.setText(getTip(1));
     }
+
+    // Any special action for this directory?
+    private void checkCurrentDirectoryForWarnings()
+	{
+		try {
+			if(uninstallWarningPathsList != null) {
+				String testPath = currentDir.getFile().getCanonicalPath();
+				for(int i = 0; i < uninstallWarningPathsList.size(); ++i)
+				{
+					if (testPath.startsWith(uninstallWarningPathsList.get(i))) {
+						HtmlAlertDialog uninstallWarning = new HtmlAlertDialog(this, getResources().getString(R.string.alerts_dir) + "Alert_UninstallWarning.html", getResources().getString(R.string.common_message_text));
+						uninstallWarning.show();
+						uninstallWarningPathsList = null;
+						break;
+					}
+				}
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
     
     // Show FileAction (More) dialog
     private void showFileActionDialog()

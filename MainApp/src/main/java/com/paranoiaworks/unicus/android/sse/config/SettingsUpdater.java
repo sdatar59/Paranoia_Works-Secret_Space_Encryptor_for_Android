@@ -11,7 +11,7 @@ import java.util.Set;
  * Helper - Update historical settings data to the current version + other updates
  * 
  * @author Paranoia Works
- * @version 1.0.9
+ * @version 1.0.10
  */ 
 public class SettingsUpdater {
 
@@ -133,6 +133,31 @@ public class SettingsUpdater {
 			{
 				sdh.addOrReplaceItem("SC_FileEnc", "SI_EncFileDestination", Integer.toString(0));
 				sdh.addOrReplaceItem("SC_FileEnc", "SI_DecFileDestination", Integer.toString(0));
+				changed = true;
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		//-
+
+		//+ Binary Screen Lock -> Screen lock time
+		try {
+			boolean screenLockPW = sdh.getItemAsBoolean("SC_PasswordVault", "SI_LockScreen");
+			if(screenLockPW) {
+				sdh.addOrReplaceItem("SC_PasswordVault", "SI_LockScreenTime", Integer.toString(0));
+				sdh.addOrReplaceItem("SC_PasswordVault", "SI_LockScreen", Boolean.toString(false));
+				changed = true;
+			}
+			boolean screenLockTE = sdh.getItemAsBoolean("SC_MessageEnc", "SI_LockScreenTE");
+			if(screenLockTE) {
+				sdh.addOrReplaceItem("SC_MessageEnc", "SI_LockScreenTimeTE", Integer.toString(0));
+				sdh.addOrReplaceItem("SC_MessageEnc", "SI_LockScreenTE", Boolean.toString(false));
+				changed = true;
+			}
+			boolean screenLockFE = sdh.getItemAsBoolean("SC_FileEnc", "SI_LockScreenFE");
+			if(screenLockFE) {
+				sdh.addOrReplaceItem("SC_FileEnc", "SI_LockScreenTimeFE", Integer.toString(0));
+				sdh.addOrReplaceItem("SC_FileEnc", "SI_LockScreenFE", Boolean.toString(false));
 				changed = true;
 			}
 		} catch (Exception e) {

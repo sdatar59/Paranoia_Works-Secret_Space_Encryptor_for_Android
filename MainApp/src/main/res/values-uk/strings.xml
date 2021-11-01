@@ -410,7 +410,8 @@
   <string name="SI_NativeCodeDisable">Вимкнути алгоритми на власному коді</string>
   <string name="SI_NativeCodeDisableComment">використовувати тільки незалежну від платформи версію (тільки власний код може викликати проблеми з цим пристроєм)</string>
   <string name="SI_DeleteAfterDecryption">Видаляти файл .enc після розшифрування</string>
-  <string name="SI_DeleteAfterDecryptionComment">Видаляти вихідний файл (зашифрований файл .enc) автоматично після розшифрування</string> 
+  <string name="SI_DeleteAfterDecryptionComment">Видаляти вихідний файл (зашифрований файл .enc) автоматично після розшифрування</string>
+  <string name="SIV_Immediately">негайно</string>
   <string name="color_text">Колір</string>
   <string name="color_yellow">Жовтий</string>
   <string name="color_red">Червоний</string>

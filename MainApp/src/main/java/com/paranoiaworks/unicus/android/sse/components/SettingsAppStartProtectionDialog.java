@@ -26,7 +26,6 @@ import com.paranoiaworks.unicus.android.sse.utils.Encryptor;
 import com.paranoiaworks.unicus.android.sse.utils.Helpers;
 
 import java.security.GeneralSecurityException;
-import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -35,7 +34,7 @@ import java.util.List;
  * Custom CheckBox Dialog (extended settings)
  *
  * @author Paranoia Works
- * @version 1.0.7
+ * @version 1.0.8
  */
 public class SettingsAppStartProtectionDialog extends SecureDialog implements SettingsCheckBoxCustom {
 
@@ -203,7 +202,7 @@ public class SettingsAppStartProtectionDialog extends SecureDialog implements Se
 						if(passwordPackage != null)
 						{
 							byte[] hashedPassword = getPasswordDerivative(P1, passwordPackage.get(1));
-							if(!MessageDigest.isEqual(hashedPassword, passwordPackage.get(0)))
+							if(!Helpers.isEqualTimeConstant(hashedPassword, passwordPackage.get(0)))
 							{
 								passwordEditText1.setText("");
 								new ImageToast(context.getResources().getString(R.string.passwordDialog_invalidCurrentPassword),
@@ -226,7 +225,7 @@ public class SettingsAppStartProtectionDialog extends SecureDialog implements Se
 		    		byte[] hashedPassword = getPasswordDerivative(P1, salt);
 					byte[] hashedPasswordVerification = getPasswordDerivative(P1, salt);
 
-					if(!MessageDigest.isEqual(hashedPassword, hashedPasswordVerification)) throw new IllegalStateException("Impossible Hardware Failure");
+					if(!Helpers.isEqualTimeConstant(hashedPassword, hashedPasswordVerification)) throw new IllegalStateException("Impossible Hardware Failure");
 		    		
 		    		List<byte[]> passwordPackage = new ArrayList<byte[]>();
 		    		passwordPackage.add(hashedPassword);

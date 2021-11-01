@@ -16,6 +16,7 @@ import com.paranoiaworks.unicus.android.sse.dao.SettingDataHolder;
 import com.paranoiaworks.unicus.android.sse.utils.ComponentProvider;
 import com.paranoiaworks.unicus.android.sse.utils.DBHelper;
 import com.paranoiaworks.unicus.android.sse.utils.Encryptor;
+import com.paranoiaworks.unicus.android.sse.utils.Helpers;
 
 import java.security.MessageDigest;
 
@@ -23,7 +24,7 @@ import java.security.MessageDigest;
  * Base parent class for other activities
  *
  * @author Paranoia Works
- * @version 1.0.18
+ * @version 1.0.20
  */
 public abstract class CryptActivity extends Activity {
 
@@ -41,6 +42,8 @@ public abstract class CryptActivity extends Activity {
 	private TextView titleRight;
 	
 	private long lastClickTime = 0;
+	private long screenLockTime = 0;
+	private int screenLockDelay = 0;
 	
 	public ApplicationStatusBean asb;
 	
@@ -267,6 +270,20 @@ public abstract class CryptActivity extends Activity {
         return false;
     }
 
+    void setScreenLockTime(int delay)
+	{
+		this.screenLockTime = android.os.Build.VERSION.SDK_INT >= 17 ? SystemClock.elapsedRealtimeNanos() : 0;
+		this.screenLockDelay = delay > 0 ? delay : 0;
+	}
+
+	boolean checkScreenAutoUnlock()
+	{
+		if(android.os.Build.VERSION.SDK_INT >= 17 && screenLockDelay > 0) {
+			return (SystemClock.elapsedRealtimeNanos() - this.screenLockTime) / 1000000000 < screenLockDelay * 60 ? true : false;
+		}
+		else return false;
+	}
+
 	/** When other methods are not safe (not a good practise, but they are not any "official" safe methods for passing objects and saving states in Android) */
     public static synchronized void setTemporaryObject(Object object, byte[] verificationTag)
 	{
@@ -279,7 +296,7 @@ public abstract class CryptActivity extends Activity {
 	public static Object getTemporaryObject(byte[] verificationTag)
 	{
 		try {
-			if(MessageDigest.isEqual(verificationTag, (byte[])temporaryObjectStorage[1]))
+			if(Helpers.isEqualTimeConstant(verificationTag, (byte[])temporaryObjectStorage[1]))
 				return temporaryObjectStorage[0];
 			else return null;
 		} catch (Exception e) {

@@ -69,7 +69,7 @@ import sse.org.bouncycastle.crypto.InvalidCipherTextException;
  * Message Encryptor activity class
  *
  * @author Paranoia Works
- * @version 1.1.14
+ * @version 1.1.15
  */
 public class MessageEncActivity extends CryptActivity implements Lockable {
 
@@ -79,7 +79,7 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
 	private int finalEncoding;
 	private int compression;
 	private int addWhiteSpace;
-	private boolean lockOnPause = false;
+	private int lockOnPause = -1;
 	private File steganogramsDir;
 	private File carrierImagesDir;
 	private View toClipBoardDecButton;
@@ -161,7 +161,7 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
     	finalEncoding = settingDataHolder.getItemAsInt("SC_MessageEnc", "SI_FinalEncoding");
 		compression = settingDataHolder.getItemAsInt("SC_MessageEnc", "SI_Compression");
     	addWhiteSpace = settingDataHolder.getItemAsInt("SC_MessageEnc", "SI_AddWhiteSpace");
-    	lockOnPause = settingDataHolder.getItemAsBoolean("SC_MessageEnc", "SI_LockScreenTE");
+    	lockOnPause = settingDataHolder.getItemAsInt("SC_MessageEnc", "SI_LockScreenTimeTE");
     	askOnLeave = settingDataHolder.getItemAsBoolean("SC_Common", "SI_AskIfReturnToMainPage");
 
         //Intent - External password
@@ -174,10 +174,9 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
     		{
     			String screenLockKey = intent.getStringExtra(PasswordVaultActivity.PWV_EXTRA_LOCKSCREEN_KEY);
 
-    			boolean pwvScreenLockOn = intent.getBooleanExtra(PasswordVaultActivity.PWV_EXTRA_LOCKSCREEN_ON, false);
-    			if(pwvScreenLockOn) lockOnPause = true;
-    			if(lockOnPause) predefinedScreenLockKey = screenLockKey;
-    			sldVeto = true;
+				lockOnPause = intent.getIntExtra(PasswordVaultActivity.PWV_EXTRA_LOCKSCREEN_ON, -1);
+				if(lockOnPause > -1) predefinedScreenLockKey = screenLockKey;
+				sldVeto = true;
 				wipeEncryptor();
     		}
     	}
@@ -1679,11 +1678,11 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
     /** Lock Screen */
     private void showScreenLockDialog()
     {
-    	if(predefinedScreenLockKey == null)
+    	if (predefinedScreenLockKey == null)
     		sld = new ScreenLockDialog(this, encryptor.getKeyHash());
     	else
     		sld = new ScreenLockDialog(this, predefinedScreenLockKey);
-        sld.show();
+    	sld.show();
     }
 
     @Override
@@ -1693,10 +1692,11 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
 
         if(sld != null && sld.getActiveFlag()) return;
 
-        if(!Helpers.isScreenOn(this) && lockOnPause && encryptor != null)
+        if(lockOnPause > -1 && encryptor != null)
         {
+			setScreenLockTime(lockOnPause);
         	doOnLock();
-        	showScreenLockDialog();
+			if(!Helpers.isScreenOn(this)) showScreenLockDialog();
         }
     }
 
@@ -1712,14 +1712,30 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
         	return;
         }
 
+		if(checkScreenAutoUnlock()) {
+			doOnUnlock();
+			return;
+		}
+
         if(sld != null && sld.getActiveFlag()) return;
 
-        if(lockOnPause && encryptor != null)
+        if(lockOnPause > -1 && encryptor != null)
         {
         	doOnLock();
         	showScreenLockDialog();
         }
     }
+
+	//+ Lockable
+	public void doOnLock() {
+		rootLayout.setVisibility(ViewGroup.GONE);
+	}
+
+	public void doOnUnlock() {
+		rootLayout.setVisibility(ViewGroup.VISIBLE);
+		try{if(sld != null) sld.cancel(); sld = null;}catch(Exception e){};
+	}
+	//- Lockable
 
 	@RequiresApi(api = Build.VERSION_CODES.KITKAT)
 	@Override
@@ -1850,16 +1866,6 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
 		saveStateReason = 3;
 		startActivityForResult(intent, request);
 	}
-
-    //+ Lockable    
-	public void doOnLock() {
-		rootLayout.setVisibility(ViewGroup.GONE);
-	}
-
-	public void doOnUnlock() {
-		rootLayout.setVisibility(ViewGroup.VISIBLE);
-	}
-    //- Lockable
 
     @SuppressWarnings("deprecation")
 	private boolean setToSystemClipboard(String text)

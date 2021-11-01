@@ -4,7 +4,7 @@ import android.app.Service;
 import android.content.Intent;
 import android.os.IBinder;
 
-import java.security.MessageDigest;
+import com.paranoiaworks.unicus.android.sse.utils.Helpers;
 
 /**
  * Dummy service for temporary object storage (availability is not 100%, but better than compromising security);
@@ -12,7 +12,7 @@ import java.security.MessageDigest;
  * It is currently used to backup the state of the application during external file picking in the text encryptor;
  *
  * @author Paranoia Works
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 public class ObjectKeeperDummyService extends Service
@@ -71,7 +71,7 @@ public class ObjectKeeperDummyService extends Service
         try {
             Object[] appTempObject = (Object[])temporaryObjectStorage[appId];
 
-            if(appTempObject != null && MessageDigest.isEqual(verificationTag, (byte[])appTempObject[1]))
+            if(appTempObject != null && Helpers.isEqualTimeConstant(verificationTag, (byte[])appTempObject[1]))
                 return appTempObject[0];
             else return null;
         } catch (Exception e) {

@@ -71,6 +71,7 @@
     <string name="SI_ThumbnailSizeComment">размер эскизов изображений + выключение эскизов</string>
     <string name="SI_WipeSourceFiles">Зачищать источник после шифрования</string>
     <string name="SI_WipeSourceFilesComment">удалить (с зачисткой) исходные файлы автоматически после шифрования</string>
+    <string name="SIV_Immediately">Немедленно</string>
     <string name="activation_enterKey">Ввести код активации</string>
     <string name="activation_getKey">Приобрести код активации</string>
     <string name="activation_invalidKey">Введён неверный код.</string>

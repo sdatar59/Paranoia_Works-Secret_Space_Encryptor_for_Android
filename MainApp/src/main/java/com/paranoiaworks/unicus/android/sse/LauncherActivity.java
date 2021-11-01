@@ -11,7 +11,6 @@ import android.os.Environment;
 import android.os.Handler;
 import android.os.Message;
 import android.provider.Settings;
-import android.widget.Toast;
 
 import com.paranoiaworks.unicus.android.sse.components.ImageToast;
 import com.paranoiaworks.unicus.android.sse.components.SettingsAppStartProtectionDialog;
@@ -23,21 +22,18 @@ import com.paranoiaworks.unicus.android.sse.utils.ComponentProvider;
 import com.paranoiaworks.unicus.android.sse.utils.Helpers;
 
 import java.io.File;
-import java.security.MessageDigest;
 import java.util.Arrays;
 import java.util.List;
 
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 import androidx.core.app.ActivityCompat;
-import androidx.core.content.ContextCompat;
 
 
 /**
  * Application Launcher
  * 
  * @author Paranoia Works
- * @version 1.2.0
+ * @version 1.2.1
  */
 public class LauncherActivity extends CryptActivity  {
 	
@@ -79,7 +75,7 @@ public class LauncherActivity extends CryptActivity  {
 						password = Helpers.trim(password);
 
 						byte[] hashedPassword = SettingsAppStartProtectionDialog.getPasswordDerivative(password, passwordPackage.get(1));
-						if(MessageDigest.isEqual(hashedPassword, passwordPackage.get(0)))
+						if(Helpers.isEqualTimeConstant(hashedPassword, passwordPackage.get(0)))
 						{
 							pd.cancel();
 							launchApplication();

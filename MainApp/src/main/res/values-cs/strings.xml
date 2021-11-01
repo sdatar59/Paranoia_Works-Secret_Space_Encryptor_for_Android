@@ -484,6 +484,7 @@
 	<string name="SI_AllowExternalAutofillComment">povolit vyplňování textových polí SSE vnějším aplikacím</string>
 	<string name="SI_SpecialCommands">Speciální příkazy</string>
 	<string name="SI_SpecialCommandsComment">povolit speciální příkazy (v Dalších nástrojích)</string>
+	<string name="SIV_Immediately">Ihned</string>
 	
 	
 	<!-- Colors -->

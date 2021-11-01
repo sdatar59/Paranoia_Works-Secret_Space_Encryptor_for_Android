@@ -434,12 +434,12 @@
 	<string name="SC_FileEnc">File Encryptor</string>
 	<string name="SC_Common">Common Settings</string>
 	<string name="SI_Algorithm">Encryption Algorithm</string>
-	<string name="SI_LockScreen">Lock Screen (Password Vault)</string>
-	<string name="SI_LockScreenComment">when application goes background</string>
-	<string name="SI_LockScreenTE">Lock Screen (Text Encryptor)</string>
-	<string name="SI_LockScreenCommentTE">when application goes background</string>
-	<string name="SI_LockScreenFE">Lock Screen (File Encryptor)</string>
-	<string name="SI_LockScreenCommentFE">when application goes background and Session Password is set</string>
+	<string name="SI_LockScreenTime">Lock Screen (Password Vault)</string>
+	<string name="SI_LockScreenTimeComment">when application goes background</string>
+	<string name="SI_LockScreenTimeTE">Lock Screen (Text Encryptor)</string>
+	<string name="SI_LockScreenTimeCommentTE">when application goes background</string>
+	<string name="SI_LockScreenTimeFE">Lock Screen (File Encryptor)</string>
+	<string name="SI_LockScreenTimeCommentFE">when application goes background and Session Password is set</string>
 	<string name="SI_ShowMenu">Show Bottom Menu Bar</string>
 	<string name="SI_ShowMenuComment">show options menu by default</string>
 	<string name="SI_AutoBackup">Auto Backup Folder</string>
@@ -500,9 +500,10 @@
 	<string name="SIV_Base64SSE">Base64 (PTE default)</string>
 	<string name="SIV_Base32EAM">Base32 (RFC 4648)</string>
 	<string name="SIV_Base10Num">Numbers Only (0-9)</string>
-	<string name="SIV_Disabled">Disabled</string>	
-	
-	    	
+	<string name="SIV_Disabled">Disabled</string>
+	<string name="SIV_Immediately">Immediately</string>
+
+
 	<!-- Colors -->
 	<string name="color_text">Color</string>
 	<string name="color_yellow">Yellow</string>

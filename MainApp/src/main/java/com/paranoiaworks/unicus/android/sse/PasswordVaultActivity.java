@@ -89,13 +89,13 @@ import ext.com.andraskindler.quickscroll.QuickScroll;
  * Password Vault activity class
  * 
  * @author Paranoia Works
- * @version 1.2.7
+ * @version 1.2.8
  */ 
 public class PasswordVaultActivity extends CryptActivity implements Lockable {
 	
 	private int encryptAlgorithmCode;
 	private boolean askOnLeave;
-	private boolean lockOnPause;
+	private int lockOnPause = -1;
 	private boolean showBottomMenu;
 	private boolean sldVeto = false;
 	private int screenLockedPosition = -1;
@@ -216,7 +216,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
     	this.setTitle(getResources().getString(R.string.common_app_passwordVault_name));
     	encryptAlgorithmCode = settingDataHolder.getItemAsInt("SC_PasswordVault", "SI_Algorithm");
     	askOnLeave = settingDataHolder.getItemAsBoolean("SC_Common", "SI_AskIfReturnToMainPage");
-    	lockOnPause = settingDataHolder.getItemAsBoolean("SC_PasswordVault", "SI_LockScreen");
+    	lockOnPause = settingDataHolder.getItemAsInt("SC_PasswordVault", "SI_LockScreenTime");
     	showBottomMenu = settingDataHolder.getItemAsBoolean("SC_PasswordVault", "SI_ShowMenu");
     	
     	layoutSwitcher = (ViewAnimator) findViewById(R.id.vaultLayoutSwitcher);
@@ -2174,19 +2174,19 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
     /** Lock Screen */
     private void showScreenLockDialog()
     {
-    	sld = new ScreenLockDialog(this, encryptor.getKeyHash());
+        sld = new ScreenLockDialog(this, encryptor.getKeyHash());
         sld.show();
     }
-    
-    
+
     @Override
     protected void onPause() 
     {
         super.onPause();
         
-        if(lockOnPause && layoutSwitcher.getDisplayedChild() > 0)
+        if(lockOnPause > -1 && layoutSwitcher.getDisplayedChild() > 0)
         {
-	        screenLockedPosition = layoutSwitcher.getDisplayedChild();
+	        setScreenLockTime(lockOnPause);
+        	screenLockedPosition = layoutSwitcher.getDisplayedChild();
 	        layoutStartButtons.setVisibility(LinearLayout.GONE);
 	        layoutSwitcher.setDisplayedChild(0);
 	        
@@ -2208,6 +2208,11 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
         	return;
         }
 
+        if(checkScreenAutoUnlock()) {
+			doOnUnlock();
+			return;
+		}
+
         if(sld != null && sld.getActiveFlag()) return;
         
         if(screenLockedPosition > 0)
@@ -2224,6 +2229,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
 	public void doOnUnlock() {
 		if(screenLockedPosition > 0) layoutSwitcher.setDisplayedChild(screenLockedPosition);
 		screenLockedPosition = -1;
+        try{if(sld != null) sld.cancel(); sld = null;}catch(Exception e){};
 	}   
     //- Lockable
     

@@ -135,6 +135,7 @@
 	<string name="common_export_text">匯出</string>
 	<string name="common_initialization_text">初始化</string>
 	<string name="common_confirm_text">確認</string>
+	<string name="common_proVersionOnly_Text">僅PRO版本</string>
 	
 	<!-- Main Activity -->
 	<string name="main_passwordVaultButton">密碼保險箱</string>
@@ -489,7 +490,7 @@
 	<string name="SI_AllowExternalAutofillComment">允許外部應用程式在SSE內填寫文字欄位</string>
 	<string name="SI_SpecialCommands">特殊指令</string>
 	<string name="SI_SpecialCommandsComment">在工具箱中啟用特殊指令</string>
-	<string name="common_proVersionOnly_Text">僅PRO版本</string>
+	<string name="SIV_Immediately">立即地</string>
 	    	
 	<!-- Colors -->
 	<string name="color_text">色彩</string>

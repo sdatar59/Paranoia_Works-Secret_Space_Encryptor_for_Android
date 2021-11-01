@@ -96,7 +96,6 @@ import sse.org.bouncycastle.crypto.engines.AESFastEngine;
 import sse.org.bouncycastle.crypto.generators.HKDFBytesGenerator;
 import sse.org.bouncycastle.crypto.generators.PKCS12ParametersGenerator;
 import sse.org.bouncycastle.crypto.modes.CBCBlockCipher;
-import sse.org.bouncycastle.crypto.modes.EAXBlockCipher;
 import sse.org.bouncycastle.crypto.params.HKDFParameters;
 import sse.org.bouncycastle.crypto.params.KeyParameter;
 import sse.org.bouncycastle.crypto.params.ParametersWithIV;
@@ -107,7 +106,7 @@ import sse.org.bouncycastle.util.encoders.SSEBase64;
  * Main Encryptor Class 
  *
  * @author Paranoia Works
- * @version 2.0.0 Revision 1
+ * @version 2.0.0 Revision 2
  */
 public class Encryptor {
 	
@@ -1560,7 +1559,7 @@ public class Encryptor {
 		if(l0PWHash == null || l0PWHashV3 == null || l0PWHashB == null) throw new Error("MKE Error: Master Key is NULL");
 
 		byte[] masterKeyVerification = getBlake2Hash(Helpers.concat(l0PWHashV3, l0PWHashB), 512);
-		if(masterKeyIntegrityCheck == null || !MessageDigest.isEqual(masterKeyIntegrityCheck, masterKeyVerification))
+		if(masterKeyIntegrityCheck == null || !Helpers.isEqualTimeConstant(masterKeyIntegrityCheck, masterKeyVerification))
 			throw new Error("MKE Error: Master Key verification failed.");
 
 		Argon2Params ap = Argon2Params.getParameters(applicationCode, formatVersion, customParamsByte);

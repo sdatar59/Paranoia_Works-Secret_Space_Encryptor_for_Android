@@ -28,7 +28,7 @@
 				android:scaleType="centerInside"
 				android:layout_height="wrap_content"
 				android:layout_width="wrap_content"
-				android:maxHeight="256dp"
+				android:maxHeight="320dp"
 				android:adjustViewBounds="true"
 				android:padding="0px"
 				android:layout_margin="0px"

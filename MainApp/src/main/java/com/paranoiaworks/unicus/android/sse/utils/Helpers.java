@@ -210,7 +210,29 @@ public class Helpers {
 
 		return dirList;	
 	}
-	
+
+	public static List<String> getAppDirsCanonicalPaths(Context context)
+	{
+		List<String> dirList = new ArrayList<String>();
+		try {
+			if(android.os.Build.VERSION.SDK_INT >= 21)
+			{
+				File[] externalMedia = context.getExternalMediaDirs();
+				for (int i = 0; i < externalMedia.length; ++i)
+				{
+					if (externalMedia[i] == null || externalMedia[i].getAbsolutePath() == null)
+						continue;
+					String trimmedPath = externalMedia[i].getCanonicalPath();
+					dirList.add(trimmedPath);
+					dirList.add(trimmedPath.replace("/media/", "/data/"));
+				}
+			}
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+		return dirList.size() > 0 ? dirList : null;
+	}
+
 	private static boolean isDirInList(File dir, List<File> dirList) 
 	{
 		try {
@@ -1557,6 +1579,23 @@ public class Helpers {
 		byte[] dataCopy = new byte[data.length];
 		System.arraycopy(data, 0, dataCopy, 0, data.length);
 		return dataCopy;
+	}
+
+	public static boolean isEqualTimeConstant(byte[] digesta, byte[] digestb)
+	{
+		if (digesta == digestb) return true;
+		if (digesta == null || digestb == null) {
+			return false;
+		}
+		if (digesta.length != digestb.length) {
+			return false;
+		}
+
+		int result = 0;
+		for (int i = 0; i < digesta.length; i++) {
+			result |= digesta[i] ^ digestb[i];
+		}
+		return result == 0;
 	}
 
 	public static char[] trim(char[] input)

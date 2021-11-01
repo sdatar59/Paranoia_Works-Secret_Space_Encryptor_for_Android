@@ -70,7 +70,7 @@
 	<div class="anchor" id="anchor_a">
 		<h2>A - Available Drives and Dirs</h2>
 		<ul>
-			<li>User-defined Home/Default directories, shortcuts to the application directories<span id="SAF02"> + a directory/drive selector (using <a href="javascript:scrollToElement('anchor_saf')">SAF</a> directory picker)</span>.</li>
+			<li>User-defined Home/Default directories, available volumes and shortcuts to application directories<span id="SAF02"> + a directory selector (using SAF</a> directory picker).</li>
 			<li>Custom Directories - <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/favbutton.png"/><br/>
 				<ul>
 					<li>
@@ -271,7 +271,8 @@
 		};
 		try {
 			if(getValue("API_VERSION") > 29) {
-				document.getElementById("SAF03").style.display = 'none';
+				document.getElementById("SAF01").style.display = 'none';
+				document.getElementById("anchor_saf").style.display = 'none';
 			}
 		}catch(err){} 
 	</script>

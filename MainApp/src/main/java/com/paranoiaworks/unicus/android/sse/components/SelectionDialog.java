@@ -24,7 +24,7 @@ import com.paranoiaworks.unicus.android.sse.dao.ActivityMessage;
  * Simple Item Selection Dialog
  * 
  * @author Paranoia Works
- * @version 1.0.6
+ * @version 1.0.7
  */
 public class SelectionDialog extends SecureDialog {
 
@@ -144,6 +144,7 @@ public class SelectionDialog extends SecureDialog {
 		{
 			public void onItemClick(AdapterView<?> parent, View view, int position, long id) 
 			{
+				if(!ila.isEnabled(position)) return;
 				CryptActivity ca = (CryptActivity)context;
         		String mainMessage = null;
         		if(tag.get(position) instanceof String) mainMessage = (String)tag.get(position);

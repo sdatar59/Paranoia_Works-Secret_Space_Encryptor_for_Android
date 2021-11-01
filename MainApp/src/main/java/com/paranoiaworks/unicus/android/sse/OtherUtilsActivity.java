@@ -207,7 +207,6 @@ public class OtherUtilsActivity extends CryptActivity {
 		if(settingDataHolder.getLicenceLevel() < 1 && StaticApp.SHOW_UPGRADE_FEATURES)
 			upgradeToProButton.setVisibility(View.VISIBLE);
 
-
 		proDownloadsButton = (View)findViewById(R.id.OU_ProDownloads);
 		proDownloadsButton.setOnClickListener(new OnClickListener()
 		{

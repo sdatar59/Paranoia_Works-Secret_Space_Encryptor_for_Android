@@ -490,6 +490,7 @@
 	<string name="SI_AllowExternalAutofillComment">允许外部应用程序在SSE内填写文本字段</string>
 	<string name="SI_SpecialCommands">特殊命令</string>
 	<string name="SI_SpecialCommandsComment">在工具箱中启用特殊命令</string>
+	<string name="SIV_Immediately">立即地</string>
 	
 	    	
 	<!-- Colors -->
