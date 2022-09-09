@@ -126,6 +126,7 @@
 	<string name="common_error_invalid_mac_file">MAC (訊息驗證碼) 不正確。加密檔案已改變。</string>
 	<string name="common_internal_storage">內部儲存體</string>
 	<string name="common_permission_files_explanation">此應用程式需要檔案存取權限（才可加密/解密檔案、儲存文字和密碼、獲得密碼庫的匯入/匯出功能）</string>
+	<string name="common_permission_files_explanationAppendix">應用程序將在受限模式下運行。 有些功能將不可用，有些功能將非常慢。</string>
 	<string name="common_permission_files_goToSettings">請移至裝置的「設定」並授予此應用程式該權限。</string>
 	<string name="common_permission_files_cantAccessFile">無法存取檔案系統，請嘗試重新啟動應用程式。</string>
 	<string name="common_text_createFolder">建立資料夾</string>
@@ -430,6 +431,8 @@
 	<string name="SI_LockScreenCommentTE">當應用程式進入幕後執行時</string>
 	<string name="SI_LockScreenFE">鎖定螢幕（檔案加密）</string>
 	<string name="SI_LockScreenCommentFE">當應用程式進入幕後執行，並設定了工作階段密碼時</string>
+	<string name="SI_DisableAutoLinks">禁用自動鏈接</string>
+	<string name="SI_DisableAutoLinksComment">禁用筆記中的自動鏈接</string>
 	<string name="SI_ShowMenu">顯示底部功能表列</string>
 	<string name="SI_ShowMenuComment">預設顯示選項功能表</string>
 	<string name="SI_HideInfoMessage">隱藏資訊訊息</string>

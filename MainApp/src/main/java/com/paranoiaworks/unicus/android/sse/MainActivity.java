@@ -27,7 +27,7 @@ import com.paranoiaworks.unicus.android.sse.utils.Helpers;
  * Application "Main Menu" activity class
  * 
  * @author Paranoia Works
- * @version 1.1.18
+ * @version 1.1.19
  */
 public class MainActivity extends CryptActivity {
 
@@ -64,7 +64,7 @@ public class MainActivity extends CryptActivity {
 		renderLayout();
 		boolean fileSystemOk = Helpers.makeBasicAppDirs(this);
 
-		if(!fileSystemOk && !Helpers.isAndroid_11P()) {
+		if(!fileSystemOk && !Helpers.isAndroid11PorHflavor()) {
 			showInfoDialogRed(getResources().getString(R.string.common_permission_files_cantAccessFile));
 		}
 
@@ -73,6 +73,7 @@ public class MainActivity extends CryptActivity {
 	    try {
 			HtmlAlertDialog whatsNewDialog = new HtmlAlertDialog(this, getResources().getString(R.string.alerts_dir) + 
 					getResources().getString(R.string.whatsNewFile), getResources().getString(R.string.common_whatsNew));
+			whatsNewDialog.addValue("VERSION_FLAVOR", StaticApp.VERSION_FLAVOR);
 			whatsNewDialog.show();
 		} catch (Exception e) {
 			e.printStackTrace();

@@ -126,6 +126,7 @@
 	<string name="common_error_invalid_mac_file">Nesprávný MAC (Message authentication code). Šifrovaný soubor byl pozměněn.</string>
 	<string name="common_internal_storage">interní úložiště</string>
 	<string name="common_permission_files_explanation">Tato aplikace potřebuje přístup k souborovému systému (šifrování/dešifrování souborů, ukládání textů a steganografie, záloha správce hesel, ...).</string>
+	<string name="common_permission_files_explanationAppendix">Aplikace poběží v omezeném módu. Některé funkce nebudou dostupné, některé další pak extrámně pomalé.</string>
 	<string name="common_permission_files_goToSettings"><![CDATA[Prosím jděte do nastavení vašeho telefonu a povolte přístup k souborovému systému pro tuto aplikaci.]]></string>
 	<string name="common_permission_files_cantAccessFile">Nelze přistupovat k souborům - zkuste prosím restartovat aplikaci.</string>
 	<string name="common_text_createFolder">Vytvořit adresář</string>
@@ -428,6 +429,8 @@
 	<string name="SI_ShowMenuComment">zobrazit menu dalších možností již při otevření správce</string>
 	<string name="SI_AutoBackup">Adresář automatické zálohy</string>
 	<string name="SI_AutoBackupComment">exportovat aktuální data správce hesel do souboru (při každé změně)</string>
+	<string name="SI_DisableAutoLinks">Zakázat automatické odkazy</string>
+	<string name="SI_DisableAutoLinksComment">zakázat automatické odkazy v poznámkách</string>
 	<string name="SI_HideInfoMessage">Skrýt informační zprávy</string>
 	<string name="SI_HideInfoMessageComment">skrýt méně důležité pop-up zprávy</string>
 	<string name="SI_ShowRoot">Zobrazovat Root adresář</string>

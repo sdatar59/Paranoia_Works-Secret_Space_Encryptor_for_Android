@@ -18,30 +18,30 @@ import static io.lktk.NativeBlake3Util.checkState;
 public class NativeBlake3 {
     public static final int KEY_LEN = 32;
     public static final int OUT_LEN = 32;
-    public static final int BLOCK_LEN = 64;
-    public static final int CHUNK_LEN = 1024;
-    public static final int MAX_DEPTH = 54;
-    public static final int MAX_SIMD_DEGREE = 16;
 
     private final ReentrantReadWriteLock rwl = new ReentrantReadWriteLock();
-    private final Lock r = rwl.readLock();
     private final Lock w = rwl.writeLock();
     private static ThreadLocal<ByteBuffer> nativeByteBuffer = new ThreadLocal<ByteBuffer>();
 
     private static boolean loaded;
+    private static boolean rust = false;
 
     private long hasher = -1;
 
     static {
         try {
-            System.loadLibrary("blake3jni");
+            try {
+                System.loadLibrary("blake3mt");
+                rust = true;
+            } catch (Throwable e) {
+                System.loadLibrary("blake3jni");
+            }
 
             byte[] testKey = getPseudoRandomBytes(32);
-            byte[] dataA = getPseudoRandomBytes(5000);
-            byte[] dataB = getPseudoRandomBytes(5000);
+            byte[] dataA = getPseudoRandomBytes(50000);
+            byte[] dataB = getPseudoRandomBytes(262144);
 
-            NativeBlake3 blake3DigestNC = new NativeBlake3(true);
-            blake3DigestNC.initKeyed(testKey);
+            NativeBlake3 blake3DigestNC = createHasher(testKey, true);
             blake3DigestNC.update(dataA);
             blake3DigestNC.update(dataB);
             byte[] outputNC = blake3DigestNC.getOutput();
@@ -57,27 +57,55 @@ public class NativeBlake3 {
 
         } catch (Throwable e) {
             loaded = false;
-            e.printStackTrace();
+            //e.printStackTrace();
         }
+        //System.out.println(loaded + " : " + rust);
+    }
+
+    public static NativeBlake3 createHasher(byte[] key)
+    {
+        return createHasher(key, false);
+    }
+
+    private static NativeBlake3 createHasher(byte[] key, boolean ignoreLoadCheck)
+    {
+        NativeBlake3 blake3DigestNC = null;
+        if(rust){
+            blake3DigestNC = new NativeBlake3(key, ignoreLoadCheck);
+        }
+        else {
+            blake3DigestNC = new NativeBlake3(ignoreLoadCheck);
+            blake3DigestNC.initKeyed(key);
+        }
+
+        return blake3DigestNC;
     }
 
     public static boolean isNativeCodeAvailable() {
         return loaded;
     }
 
-    public NativeBlake3() throws IllegalStateException {
-        checkState(loaded);
+    private NativeBlake3(boolean ignoreLoadCheck) throws IllegalStateException {
+        if(!ignoreLoadCheck)checkState(loaded);
         long initHasher;
-        initHasher = JNI.create_hasher();
+        initHasher = rust ? JNIRust.create_hasher() : JNI.create_hasher();
         checkState(initHasher != 0);
         hasher = initHasher;
     }
 
-    public NativeBlake3(boolean ignoreLoadCheck) throws IllegalStateException {
-        long initHasher;
-        initHasher = JNI.create_hasher();
-        checkState(initHasher != 0);
-        hasher = initHasher;
+    private NativeBlake3(byte[] key, boolean ignoreLoadCheck) throws IllegalStateException {
+        if(!ignoreLoadCheck) checkState(loaded);
+        checkState(rust);
+        checkArgument(key.length == KEY_LEN);
+        w.lock();
+        try {
+            long initHasher;
+            initHasher = JNIRust.create_hasher_keyed(key);
+            checkState(initHasher != 0);
+            hasher = initHasher;
+        } finally {
+            w.unlock();
+        }
     }
 
     public boolean isValid() {
@@ -90,16 +118,8 @@ public class NativeBlake3 {
         }
     }
 
-    public void initDefault() {
-        r.lock();
-        try {
-            JNI.blake3_hasher_init(getHasher());
-        } finally {
-            r.unlock();
-        }
-    }
-
-    public void initKeyed(byte[] key) {
+    private void initKeyed(byte[] key) {
+        checkState(!rust);
         checkArgument(key.length == KEY_LEN);
         ByteBuffer byteBuff = nativeByteBuffer.get();
         if (byteBuff == null || byteBuff.capacity() < key.length) {
@@ -118,28 +138,41 @@ public class NativeBlake3 {
         }
     }
 
-    public void initDeriveKey(String context) {
-        r.lock();
-        try {
-            JNI.blake3_hasher_init_derive_key(getHasher(), context);
-        } finally {
-            r.unlock();
+    public void update(byte[] data) {
+        if(rust)
+        {
+            w.lock();
+            try {
+                JNIRust.blake3_hasher_update(getHasher(), data, data.length);
+            } finally {
+                w.unlock();
+            }
+        }
+        else
+        {
+            ByteBuffer byteBuff = nativeByteBuffer.get();
+            if (byteBuff == null || byteBuff.capacity() < data.length) {
+                byteBuff = ByteBuffer.allocateDirect(data.length);
+                byteBuff.order(ByteOrder.nativeOrder());
+                nativeByteBuffer.set(byteBuff);
+            }
+            byteBuff.rewind();
+            byteBuff.put(data);
+
+            w.lock();
+            try {
+                JNI.blake3_hasher_update(getHasher(), byteBuff, data.length);
+            } finally {
+                w.unlock();
+            }
         }
     }
 
-    public void update(byte[] data) {
-        ByteBuffer byteBuff = nativeByteBuffer.get();
-
-        if (byteBuff == null || byteBuff.capacity() < data.length) {
-            byteBuff = ByteBuffer.allocateDirect(data.length);
-            byteBuff.order(ByteOrder.nativeOrder());
-            nativeByteBuffer.set(byteBuff);
-        }
-        byteBuff.rewind();
-        byteBuff.put(data);
+    public void update(ByteBuffer data, long length) {
         w.lock();
         try {
-            JNI.blake3_hasher_update(getHasher(), byteBuff, data.length);
+            if(rust) JNIRust.blake3_hasher_updatefb(getHasher(), data, length);
+            else JNI.blake3_hasher_update(getHasher(), data, (int)length);
         } finally {
             w.unlock();
         }
@@ -160,14 +193,16 @@ public class NativeBlake3 {
         byteBuff.rewind();
 
         w.lock();
+        byte[] retByteArray = new byte[outputLength];
         try {
-            JNI.blake3_hasher_finalize(getHasher(), byteBuff, outputLength);
+            if(rust) retByteArray = JNIRust.blake3_hasher_finalize(getHasher(), outputLength);
+            else {
+                JNI.blake3_hasher_finalize(getHasher(), byteBuff, outputLength);
+                byteBuff.get(retByteArray);
+            }
         } finally {
             w.unlock();
         }
-
-        byte[] retByteArray = new byte[outputLength];
-        byteBuff.get(retByteArray);
 
         checkOutput(retByteArray.length == outputLength, "Output size produced by lib doesnt match:" + retByteArray.length + " expected:" + outputLength);
 
@@ -198,3 +233,4 @@ public class NativeBlake3 {
         return output;
     }
 }
+

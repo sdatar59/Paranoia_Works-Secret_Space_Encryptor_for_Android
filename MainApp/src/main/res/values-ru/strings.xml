@@ -48,6 +48,8 @@
     <string name="SI_LockScreenCommentTE">когда приложение переходит в фон</string>
     <string name="SI_LockScreenFE">Заблокировать экран (Шифратор файлов)</string>
     <string name="SI_LockScreenTE">Заблокировать экран (Шифратор текста)</string>
+    <string name="SI_DisableAutoLinks">Отключить автоматические ссылки</string>
+    <string name="SI_DisableAutoLinksComment">отключить автоматические ссылки в заметках</string>
     <string name="SI_MultiSelection">Множественный выбор файлов</string>
     <string name="SI_MultiSelectionComment">более чем один файл/папка могут быть выбраны (пакетная обработка)</string>
     <string name="SI_NativeCodeDisable">Выключить алгоритмы на собственном коде</string>
@@ -186,6 +188,7 @@
     <string name="common_paste_text">Вставить</string>
     <string name="common_permission_files_cantAccessFile">Не удается получить доступ к файловой системе. Пожалуйста, перезапустите приложение.</string>
     <string name="common_permission_files_explanation">Приложению требуется разрешение для доступа к файлам (для шифрования и расшифровывания файлов, сохранения текста и стеганограмм, а также импорта и экспорта паролей в хранилище).</string>
+    <string name="common_permission_files_explanationAppendix">Приложение будет работать в ограниченном режиме. Некоторые функции будут недоступны, другие будут работать очень медленно.</string>
     <string name="common_permission_files_goToSettings">Перейдите в раздел настроек вашего устройства и дайте разрешение этому приложению.</string>
     <string name="common_precessing_text">Обработка</string>
     <string name="common_pro_details">Версия SSE Pro предназначена для опытных пользователей приложения. Вы также можете рассматривать как &amp;quot;поддерживаемую&amp;quot; версию SSE, но с некоторыми дополнительными бонусными функциями. &lt;br/>&lt;br/> Сейчас:&lt;br/>• Вы получаете алгоритмы <b>Threefish 1024bit, SHACAL-2 512bit и Paranoia C4 2048 bit</b> (который представляет собой каскад Threefish–Serpent–AES–SHACAL2).  Бесплатная версия SSE сможет расшифровать &amp;quot;зашифрованные Threefish/SHACAL-2/Paranoia C4 данные&amp;quot;, но зашифровать сможет только &amp;quot;версия Pro&amp;quot;.&lt;br/>• &lt;b>Множественный выбор файлов (пакетная обработка)&lt;/b> для Шифратора файлов.</string>

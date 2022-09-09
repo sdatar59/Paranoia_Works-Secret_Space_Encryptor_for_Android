@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="APP_VERSION_NAME" translatable="false">3.0.2</string>
-    <string name="APP_YEAR" translatable="false">2021</string>
+    <string name="APP_VERSION_NAME" translatable="false">3.0.3</string>
+    <string name="APP_YEAR" translatable="false">2022</string>
     
 	<!-- Settings -->
 	<string-array name="settings_categories" translatable="false"> <!-- (ID|Sequence) -->
@@ -17,7 +17,8 @@
 		<item>SC_PasswordVault||SI_Algorithm||1||Selector||AES (256 bit)::0|RC6 (256 bit)::1|Serpent (256 bit)::2|Twofish (256 bit)::4|GOST28147 (256 bit)::5|Blowfish (448 bit)::6|~Threefish (1024 bit)::7|~SHACAL-2 (512 bit)::8|~Paranoia C4 (2048 bit)::9||0</item>
 		<item>SC_PasswordVault||SI_AutoBackup||2||Text:PathOrNull||---||///</item>
 		<item>SC_PasswordVault||SI_PasswordListFontSize||3||Selector||70::0|85::1|100::2|115::3|130::4||2</item>
-		<item>SC_PasswordVault||SI_LockScreenTime||4||Selector||SIV_Disabled::-1|SIV_Immediately::0|1 min::1|2 min::2|3 min::3|5 min::5|10 min::10|15 min::15|20 min::20|30 min::30|60 min::60||-1</item>
+		<item>SC_PasswordVault||SI_DisableAutoLinks||4||CheckBox||---||false</item>
+		<item>SC_PasswordVault||SI_LockScreenTime||5||Selector||SIV_Disabled::-1|SIV_Immediately::0|1 min::1|2 min::2|3 min::3|5 min::5|10 min::10|15 min::15|20 min::20|30 min::30|60 min::60||-1</item>
 		
 		<!-- MessageEnc -->
 		<item>SC_MessageEnc||SI_Algorithm||1||Selector||AES (256 bit)::0|RC6 (256 bit)::1|Serpent (256 bit)::2|Twofish (256 bit)::4|GOST28147 (256 bit)::5|Blowfish (448 bit)::6|~Threefish (1024 bit)::7|~SHACAL-2 (512 bit)::8|~Paranoia C4 (2048 bit)::9||6</item>
@@ -55,7 +56,8 @@
 		<item>SC_PasswordVault||SI_Algorithm||1||Selector||AES (256 bit)::0|RC6 (256 bit)::1|Serpent (256 bit)::2|Twofish (256 bit)::4|GOST28147 (256 bit)::5|Blowfish (448 bit)::6|Threefish (1024 bit)::7|SHACAL-2 (512 bit)::8|Paranoia C4 (2048 bit)::9||0</item>
 		<item>SC_PasswordVault||SI_AutoBackup||2||Text:PathOrNull||---||///</item>
 		<item>SC_PasswordVault||SI_PasswordListFontSize||3||Selector||70::0|85::1|100::2|115::3|130::4||2</item>
-		<item>SC_PasswordVault||SI_LockScreenTime||4||Selector||SIV_Disabled::-1|SIV_Immediately::0|1 min::1|2 min::2|3 min::3|5 min::5|10 min::10|15 min::15|20 min::20|30 min::30|60 min::60||-1</item>
+		<item>SC_PasswordVault||SI_DisableAutoLinks||4||CheckBox||---||false</item>
+		<item>SC_PasswordVault||SI_LockScreenTime||5||Selector||SIV_Disabled::-1|SIV_Immediately::0|1 min::1|2 min::2|3 min::3|5 min::5|10 min::10|15 min::15|20 min::20|30 min::30|60 min::60||-1</item>
 		
 		<!-- MessageEnc -->
 		<item>SC_MessageEnc||SI_Algorithm||1||Selector||AES (256 bit)::0|RC6 (256 bit)::1|Serpent (256 bit)::2|Twofish (256 bit)::4|GOST28147 (256 bit)::5|Blowfish (448 bit)::6|Threefish (1024 bit)::7|SHACAL-2 (512 bit)::8|Paranoia C4 (2048 bit)::9||6</item>
@@ -92,6 +94,7 @@
 		<item>SC_PasswordVault||SI_LockScreenTime||SI_LockScreenTimeComment</item>
 		<item>SC_PasswordVault||SI_ShowMenu||SI_ShowMenuComment</item>
 		<item>SC_PasswordVault||SI_AutoBackup||SI_AutoBackupComment</item>
+		<item>SC_PasswordVault||SI_DisableAutoLinks||SI_DisableAutoLinksComment</item>
 		<item>SC_MessageEnc||SI_HideInfoMessage||SI_HideInfoMessageComment</item>
 		<item>SC_MessageEnc||SI_FinalEncoding||SI_FinalEncodingComment</item>
 		<item>SC_MessageEnc||SI_AddWhiteSpace||SI_AddWhiteSpaceComment</item>

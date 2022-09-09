@@ -20,7 +20,7 @@ import io.lktk.NativeBlake3Util;
  * Cipher OuputStream for CTR mode - Native Code
  * 
  * @author Paranoia Works
- * @version 1.0.0
+ * @version 1.0.1
  */
 public class CipherOutputStreamCTRNCV4 extends PWCipherOutputStream implements WithMAC {
 
@@ -38,7 +38,8 @@ public class CipherOutputStreamCTRNCV4 extends PWCipherOutputStream implements W
 	private NativeBlake3 blake3Mac;
 	
 	private CyclicBarrier barrier = new CyclicBarrier(2);
-	private byte[] macTempData = null;
+	private ByteBuffer macTempData = null;
+	private boolean macTempDataUsed = false;
 	
 	public CipherOutputStreamCTRNCV4(final OutputStream out, byte[] nonce, byte[] key, byte[] macKey, Encryptor.AlgorithmBean algorithmBean) {
         super(out, nonce, key, macKey, algorithmBean.getInnerCode());
@@ -47,8 +48,8 @@ public class CipherOutputStreamCTRNCV4 extends PWCipherOutputStream implements W
         this.algorithmBean = algorithmBean;
 		this.bufferSize = BUFFER_SIZE_BASE * parallelization;
         writeBuffer = ByteBuffer.allocate(bufferSize);
-		blake3Mac = new NativeBlake3();
-		blake3Mac.initKeyed(macKey);
+		macTempData = ByteBuffer.allocate(bufferSize);
+		blake3Mac = NativeBlake3.createHasher(macKey);
         addToMAC(nonce);
 
         if(algorithmBean.getNestedAlgs() == null) {
@@ -93,12 +94,12 @@ public class CipherOutputStreamCTRNCV4 extends PWCipherOutputStream implements W
     		
     		byte[] writeBufferData = writeBuffer.array();		
     		
-    		if(macTempData != null) {
+    		if(macTempDataUsed) {
 	    		new Thread (new Runnable() 
 				{
 					public void run() 
 					{
-						addToMAC(macTempData);
+						addToMAC(macTempData.array());
 		    			try {
 							barrier.await();
 						} catch (Exception e) {
@@ -114,7 +115,7 @@ public class CipherOutputStreamCTRNCV4 extends PWCipherOutputStream implements W
     		if(!ok) throw new IOException("Unexpected Error COSNC");
     		out.write(writeBufferData, 0, bufferSize);
     		
-    		if(macTempData != null) {
+    		if(macTempDataUsed) {
     			try {
 					barrier.await();
 				} catch (Exception e) {
@@ -123,8 +124,10 @@ public class CipherOutputStreamCTRNCV4 extends PWCipherOutputStream implements W
     		}
     		
     		barrier.reset();
-    		
-    		macTempData = getByteArrayCopy(writeBufferData);    		 		
+
+			macTempData.clear();
+			macTempData.put(writeBufferData);
+			macTempDataUsed = true;
     		
     		writeBuffer.clear();
     		
@@ -146,8 +149,8 @@ public class CipherOutputStreamCTRNCV4 extends PWCipherOutputStream implements W
     
     public void doFinal() throws IOException, InvalidParameterException
     {  	
-    	if(macTempData != null) {
-    		addToMAC(macTempData);
+    	if(macTempDataUsed) {
+    		addToMAC(macTempData.array());
     	}
     	
     	byte[] data = Helpers.getSubarray(writeBuffer.array(), 0, bufferedBytesCounter);

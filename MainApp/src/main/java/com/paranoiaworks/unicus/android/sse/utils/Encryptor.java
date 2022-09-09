@@ -106,7 +106,7 @@ import sse.org.bouncycastle.util.encoders.SSEBase64;
  * Main Encryptor Class 
  *
  * @author Paranoia Works
- * @version 2.0.0 Revision 2
+ * @version 2.0.1 Revision 0
  */
 public class Encryptor {
 	
@@ -263,6 +263,10 @@ public class Encryptor {
 
 		if(spaceEveryNthChar > 0)
 			output = Helpers.insertTextPeriodically(output, " ", spaceEveryNthChar);
+
+		final int paragraphLength = 500000;
+		if(output.length() > paragraphLength * 1.01)
+			output = Helpers.insertTextPeriodically(output, "\n", paragraphLength);
 
 		// Verification - little paranoid, but can be useful in case of some hardware failure.
 		String testDecryption = decryptString(output);

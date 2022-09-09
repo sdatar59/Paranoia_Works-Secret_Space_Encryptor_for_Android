@@ -29,6 +29,7 @@
 		<activity
 			android:name="LauncherActivity"
 			android:label="@string/app_name"
+			android:exported="true"
 			android:launchMode="singleTop"
 			android:alwaysRetainTaskState="true"
 			android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden"
@@ -102,6 +103,7 @@
 		<activity
 			android:name="ext.com.nononsenseapps.filepicker.FilePickerActivity"
 			android:label="@string/app_name"
+			android:exported="false"
 			android:theme="@style/FilePicker.Theme">
 			<intent-filter>
 				<action android:name="android.intent.action.GET_CONTENT" />

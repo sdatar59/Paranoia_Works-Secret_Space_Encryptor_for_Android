@@ -33,7 +33,7 @@ import androidx.core.app.ActivityCompat;
  * Application Launcher
  * 
  * @author Paranoia Works
- * @version 1.2.1
+ * @version 1.2.2
  */
 public class LauncherActivity extends CryptActivity  {
 	
@@ -136,7 +136,7 @@ public class LauncherActivity extends CryptActivity  {
 
 	private void makeAndVerifyImportExportDir()
 	{
-		if(settingDataHolder.getItem("SC_Common", "SI_ImportExportPath").equals("???") && !Helpers.isAndroid_11P())
+		if(settingDataHolder.getItem("SC_Common", "SI_ImportExportPath").equals("???") && !Helpers.isAndroid11PorHflavor())
 		{
 			List<File> pathList = Helpers.getExtDirectories(this, false);
 			if(pathList != null && pathList.size() > 1 && pathList.get(1) != null)
@@ -166,7 +166,7 @@ public class LauncherActivity extends CryptActivity  {
 				// swallow
 			}
 		}
-		else if(Helpers.isAndroid_11P())
+		else if(Helpers.isAndroid11PorHflavor())
 		{
 			try {
 				getExternalMediaDirs(); // create media dirs
@@ -286,8 +286,13 @@ public class LauncherActivity extends CryptActivity  {
 						{
 							if (msg.what == 1)
 							{
-								readyForDestroy = true;
-								finish();
+								if(StaticApp.VERSION_FLAVOR.equals("H")) {
+									startLaunchWorkflow();
+								}
+								else {
+									readyForDestroy = true;
+									finish();
+								}
 							}
 						}
 					};
@@ -295,9 +300,10 @@ public class LauncherActivity extends CryptActivity  {
 					Dialog md = ComponentProvider.getShowMessageDialog(
 							this,
 							mdHandler, getResources().getString(R.string.common_message_text),
-							getResources().getString(R.string.common_permission_files_explanation),
+							getResources().getString(R.string.common_permission_files_explanation)
+									+ (StaticApp.VERSION_FLAVOR.equals("H") ? "<br/><br/>" + getResources().getString(R.string.common_permission_files_explanationAppendix) : ""),
 							ComponentProvider.DRAWABLE_ICON_CANCEL, null);
-
+					md.setCancelable(false);
 					md.show();
 				}
 			}
@@ -324,8 +330,13 @@ public class LauncherActivity extends CryptActivity  {
 					{
 						if (msg.what == 1)
 						{
-							readyForDestroy = true;
-							finish();
+							if(StaticApp.VERSION_FLAVOR.equals("H")) {
+								startLaunchWorkflow();
+							}
+							else {
+								readyForDestroy = true;
+								finish();
+							}
 						}
 					}
 				};
@@ -346,8 +357,13 @@ public class LauncherActivity extends CryptActivity  {
 					{
 						if (msg.what == 1)
 						{
-							readyForDestroy = true;
-							finish();
+							if(StaticApp.VERSION_FLAVOR.equals("H")) {
+								startLaunchWorkflow();
+							}
+							else {
+								readyForDestroy = true;
+								finish();
+							}
 						}
 					}
 				};
@@ -355,9 +371,10 @@ public class LauncherActivity extends CryptActivity  {
 				Dialog md = ComponentProvider.getShowMessageDialog(
 						this,
 						mdHandler, getResources().getString(R.string.common_message_text),
-						getResources().getString(R.string.common_permission_files_explanation),
+						getResources().getString(R.string.common_permission_files_explanation)
+								+ (StaticApp.VERSION_FLAVOR.equals("H") ? "<br/><br/>" + getResources().getString(R.string.common_permission_files_explanationAppendix) : ""),
 						ComponentProvider.DRAWABLE_ICON_CANCEL, null);
-
+				md.setCancelable(false);
 				md.show();
 			}
 		}

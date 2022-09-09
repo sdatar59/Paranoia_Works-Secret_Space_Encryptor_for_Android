@@ -9,6 +9,8 @@ import com.paranoiaworks.unicus.android.sse.utils.Helpers;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 import java.util.concurrent.CyclicBarrier;
 
 import io.lktk.NativeBlake3;
@@ -19,7 +21,7 @@ import ove.crypto.digest.Blake2b;
  * Cipher InputStream for CTR mode - Native Code
  * 
  * @author Paranoia Works
- * @version 1.0.1
+ * @version 1.0.2
  */
 public class CipherInputStreamCTRNCV4 extends PWCipherInputStream implements WithMAC {
 
@@ -31,13 +33,13 @@ public class CipherInputStreamCTRNCV4 extends PWCipherInputStream implements Wit
 	private NativeBlake3 blake3Mac = null;
 	
 	private CyclicBarrier barrier = new CyclicBarrier(2);
+	ByteBuffer macByteBuff = null;
 	
 	public CipherInputStreamCTRNCV4(final InputStream in, byte[] nonce, byte[] key, byte[] macKey, Encryptor.AlgorithmBean algorithmBean) {
         super(in, nonce, key, macKey, algorithmBean.getInnerCode());
         this.encryptorNC = new EncryptorNC(DynamicConfig.getCTRParallelizationNC());
 		this.algorithmBean = algorithmBean;
-		blake3Mac = new NativeBlake3();
-		blake3Mac.initKeyed(macKey);
+		blake3Mac = NativeBlake3.createHasher(macKey);
         addToMAC(nonce);
 
 		if(algorithmBean.getNestedAlgs() == null) {
@@ -72,18 +74,23 @@ public class CipherInputStreamCTRNCV4 extends PWCipherInputStream implements Wit
     	boolean ok = false;
     	final int r = in.read(b, off, len);
     	final int length = b.length;
-    	
-    	final byte[] copyForMac = getByteArrayCopy(b);
+
+		if(macByteBuff == null || macByteBuff.capacity() < length) {
+			macByteBuff = ByteBuffer.allocateDirect(length);
+			macByteBuff.order(ByteOrder.nativeOrder());
+		}
+		macByteBuff.clear();
+		macByteBuff.put(b);
     	
 		new Thread (new Runnable() 
 		{
 			public void run() 
 			{
 				if(length == r) {
-		    		addToMAC(copyForMac);
+					addToMAC(macByteBuff, length);
 		    	}
 		    	else if(r > 0) {
-		    		addToMAC(Helpers.getSubarray(copyForMac, 0, r));
+					addToMAC(macByteBuff, r);
 		    	}
     			try {
 					barrier.await();
@@ -115,10 +122,15 @@ public class CipherInputStreamCTRNCV4 extends PWCipherInputStream implements Wit
 
         return r;
     }
-    
+
 	public void addToMAC(final byte[] data)
 	{
 		blake3Mac.update(data);
+	}
+
+	public void addToMAC(final ByteBuffer data, long length)
+	{
+		blake3Mac.update(data, length);
 	}
 	
 	public byte[] getMAC()
@@ -161,12 +173,5 @@ public class CipherInputStreamCTRNCV4 extends PWCipherInputStream implements Wit
 		byte[] result = new byte[length];
 		System.arraycopy(array, offset, result, 0, length);
 		return result;
-	}
-	
-	private static byte[] getByteArrayCopy(byte[] data)
-	{
-		byte[] dataCopy = new byte[data.length];
-		System.arraycopy(data, 0, dataCopy, 0, data.length);
-		return dataCopy;
 	}
 }

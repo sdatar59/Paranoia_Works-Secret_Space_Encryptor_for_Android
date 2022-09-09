@@ -34,6 +34,7 @@ import android.widget.LinearLayout;
 
 import com.paranoiaworks.unicus.android.sse.CryptActivity;
 import com.paranoiaworks.unicus.android.sse.R;
+import com.paranoiaworks.unicus.android.sse.StaticApp;
 import com.paranoiaworks.unicus.android.sse.components.SimpleWaitDialog;
 import com.paranoiaworks.unicus.android.sse.dao.SettingDataHolder;
 import com.paranoiaworks.unicus.android.sse.dao.Vault;
@@ -1724,11 +1725,11 @@ public class Helpers {
 				wakeLock.acquire();
 				dialogHandler.sendMessage(Message.obtain(dialogHandler, 1));
 
-				for (int i = 0; i < 25; ++i)
+				for (int i = 0; i < 60; ++i)
 				{
 					try {
 						clipBoard.setText(Integer.toString(i));
-						Thread.sleep(200);
+						Thread.sleep(120);
 					} catch (Exception e) {
 						e.printStackTrace();
 					}
@@ -2272,5 +2273,10 @@ public class Helpers {
 	public static boolean isAndroid_11P()
 	{
 		return android.os.Build.VERSION.SDK_INT > 29;
+	}
+	
+	public static boolean isAndroid11PorHflavor()
+	{
+		return android.os.Build.VERSION.SDK_INT > 29 || StaticApp.VERSION_FLAVOR.equals("H");
 	}
 }

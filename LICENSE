@@ -36,6 +36,8 @@ These licences tree is listed below.
 │   ├── src\main\java\de\wuthoehle\argon2jni\ | Mozilla Public License Version 2.0 | https://github.com/marcoh00/argon2jni
 │   │
 │   ├── jni-Blake3\ | Apache License 2.0 | https://github.com/sken77/BLAKE3jni
+│   │ 
+│   ├── jni-Blake3mt\ | CC0-1.0 or Apache-2.0 | https://github.com/BLAKE3-team/BLAKE3
 │   │
 │   ├── src\main\java\io\lktk\ | Apache License 2.0 | https://github.com/sken77/BLAKE3jni
 │   │

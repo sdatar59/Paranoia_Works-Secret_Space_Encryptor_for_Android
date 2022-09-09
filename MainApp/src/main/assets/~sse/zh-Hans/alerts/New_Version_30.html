@@ -4,6 +4,7 @@
 <head>
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
 	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
 </head>
 <body>
@@ -13,7 +14,8 @@
 	<ul>
 		<li><b>文件加密：</b>数据格式变化。如果您是S.S.E File Encryptor for PC (Windows, Mac OS X, ...)版用户，请将应用程序更新至最新版本 (15.0 或更高版本)。</li>
 		<li><b>Pro 版：</b> 添加了新算法Paranoia C4 2048位（Threefish–Serpent–AES–SHACAL2的级联）；</li>
-		<li>更新了应用程序的目标API（30级）和Google Play API;</li>		
+		<li>更新了应用程序的目标API（30级）和Google Play API;</li>
+		<li id="SpecH01"><span class="strokeYellow">此应用程序的隐私政策可在</span><a href="https://paranoiaworks.mobi/privacy_policy/">此处</a></li>	
 	</ul>
 </span>
 <br/>
@@ -139,6 +141,14 @@
 		<li>一些界面更改（主要是&ldquo;文件加密&rdquo;上的更改）</li>
 	</ul>
 </span>
-
+	<script language="JavaScript">
+		try {
+			if(getValue("VERSION_FLAVOR") != "H") {
+				document.getElementById("SpecH01").style.display = 'none';
+			}
+		}catch(err){
+			// N/A
+		} 
+	</script>
 </body>
  

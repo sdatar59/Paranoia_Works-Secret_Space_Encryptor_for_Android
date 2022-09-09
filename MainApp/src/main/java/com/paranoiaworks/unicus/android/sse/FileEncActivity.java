@@ -83,7 +83,7 @@ import ext.com.nononsenseapps.filepicker.FilePickerActivity;
  * File Encryptor activity class
  * 
  * @author Paranoia Works
- * @version 1.1.12
+ * @version 1.1.13
  */ 
 public class FileEncActivity extends CryptActivity implements Lockable {
 	
@@ -501,7 +501,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
         
         
         // Internal Storage Button
-        if(availableVolumesList.size() > 1 && !Helpers.isAndroid_11P())
+        if(availableVolumesList.size() > 1 && !Helpers.isAndroid11PorHflavor())
         {
         	Button isButton = (Button)getLayoutInflater().inflate(R.layout.lc_smallbutton_template, null);
 	        isButton.setText("Int.SD");
@@ -524,7 +524,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
         }
             
         // Storage Access Framework Button
-        if(android.os.Build.VERSION.SDK_INT >= 21 && !Helpers.isAndroid_11P()) // Android 5 and above
+        if(android.os.Build.VERSION.SDK_INT >= 21 && !Helpers.isAndroid11PorHflavor()) // Android 5 and above
         {
 	        safButton = (Button)getLayoutInflater().inflate(R.layout.lc_smallbutton_template, null);
 	        safButton.setText("SAF");
@@ -551,7 +551,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
         }
 
         //Select dir button
-		if(Helpers.isAndroid_11P())
+		if(Helpers.isAndroid11PorHflavor())
 		{
 			selectDirButton = (Button) getLayoutInflater().inflate(R.layout.lc_smallbutton_selectdir_template, null);
 			selectDirButton.setOnClickListener(new OnClickListener()
@@ -674,7 +674,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
         else if(getHomeDir("FAVOURITES_HOMEDIR") != null) currentDir = getHomeDir("FAVOURITES_HOMEDIR");
         else if(availableVolumesList.size() > 1 && availableVolumesList.get(1) != null && availableVolumesList.get(1).isDirectory() && availableVolumesList.get(1).getWritePermissionLevelForDir() > 1 && availableVolumesList.get(1).listFiles() != null)
         	currentDir = availableVolumesList.get(1); // second dir in the list use as start dir
-        else currentDir = Helpers.isAndroid_11P() && primaryMediaDir != null ? new CryptFileWrapper(new CryptFile(primaryMediaDir)) : availableVolumesList.get(0); //ROOT
+        else currentDir = Helpers.isAndroid11PorHflavor() && primaryMediaDir != null ? new CryptFileWrapper(new CryptFile(primaryMediaDir)) : availableVolumesList.get(0); //ROOT
         updateCurrentFiles();
         
         //+ Create File List View

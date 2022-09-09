@@ -89,12 +89,13 @@ import ext.com.andraskindler.quickscroll.QuickScroll;
  * Password Vault activity class
  * 
  * @author Paranoia Works
- * @version 1.2.8
+ * @version 1.2.9
  */ 
 public class PasswordVaultActivity extends CryptActivity implements Lockable {
 	
 	private int encryptAlgorithmCode;
 	private boolean askOnLeave;
+	private boolean disableAutoLinks;
 	private int lockOnPause = -1;
 	private boolean showBottomMenu;
 	private boolean sldVeto = false;
@@ -218,6 +219,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
     	askOnLeave = settingDataHolder.getItemAsBoolean("SC_Common", "SI_AskIfReturnToMainPage");
     	lockOnPause = settingDataHolder.getItemAsInt("SC_PasswordVault", "SI_LockScreenTime");
     	showBottomMenu = settingDataHolder.getItemAsBoolean("SC_PasswordVault", "SI_ShowMenu");
+		disableAutoLinks = settingDataHolder.getItemAsBoolean("SC_PasswordVault", "SI_DisableAutoLinks");
     	
     	layoutSwitcher = (ViewAnimator) findViewById(R.id.vaultLayoutSwitcher);
     	initLayoutStart();
@@ -1650,7 +1652,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
     	itemCommentTextView.scrollTo(0, 0);
 		topLeftContainer.scrollTo(0, 0);
     	itemColorSpinner.setSelection(ColorHelper.getColorPosition(currentItem.getColorCode()));
-    	if(android.os.Build.VERSION.SDK_INT >= 19) Linkify.addLinks(itemCommentTextView, Linkify.WEB_URLS | Linkify.EMAIL_ADDRESSES);
+    	if(android.os.Build.VERSION.SDK_INT >= 19 && !disableAutoLinks) Linkify.addLinks(itemCommentTextView, Linkify.WEB_URLS | Linkify.EMAIL_ADDRESSES);
     	if(itemPasswordEditText.getText().toString().trim().equals("")
 				&& !itemNameEditText.getText().toString().trim().equals("")
 				&& !currentItem.isExtendedItem() && !isItemConversionInProgress()) passwordContainer.setVisibility(View.GONE);

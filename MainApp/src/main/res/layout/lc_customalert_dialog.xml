@@ -45,6 +45,7 @@
 		<ScrollView
 			android:layout_height="wrap_content"
 			android:layout_width="fill_parent"
+			android:layout_weight="1.0"
 			android:fadeScrollbars="true"
 			>
 			<TextView
@@ -64,6 +65,7 @@
 			android:layout_width="fill_parent"
 			android:layout_height="wrap_content"
 			android:orientation="horizontal"
+			android:layout_weight="0.0"
 			android:paddingTop="5dp"
 			android:paddingBottom="5dp"
 			android:paddingLeft="2dp"

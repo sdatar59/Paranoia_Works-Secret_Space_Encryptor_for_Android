@@ -121,6 +121,7 @@
   <string name="common_error_invalid_mac_file">Невірний MAC (Message authentication code). Зашифрований файл було змінено.</string>
   <string name="common_internal_storage">внутрішня пам\'ять</string>
   <string name="common_permission_files_explanation">Додатку потрібен дозвіл для доступу до файлів (для шифрування й розшифрування файлів, збереження тексту та стеганограм, а також імпорту й експорту паролів у сховище).</string>
+  <string name="common_permission_files_explanationAppendix">Програма працюватиме в обмеженому режимі. Деякі функції будуть недоступні, інші будуть працювати дуже повільно.</string>
   <string name="common_permission_files_goToSettings">Перейдіть у налаштування вашого пристрою та дайте дозвіл цьому додатку.</string>
   <string name="common_permission_files_cantAccessFile">Неможливо отримати доступ до файлової системи. Будь ласка, перезапустіть пристрій.</string>
   <string name="common_text_createFolder">Створити папку</string>
@@ -383,6 +384,8 @@
   <string name="SI_LockScreenCommentTE">коли додаток переходить в фон</string>
   <string name="SI_LockScreenFE">Заблокувати екран (Шифрувач файлів)</string>
   <string name="SI_LockScreenCommentFE">коли додаток переходить в фон і пароль сесії встановлено</string>
+  <string name="SI_DisableAutoLinks">Вимкнути автоматичні посилання</string>
+  <string name="SI_DisableAutoLinksComment">вимкнути автоматичні посилання в нотатках</string>
   <string name="SI_ShowMenu">Показати нижню панель меню</string>
   <string name="SI_ShowMenuComment">показати меню опцій за замовченням</string>
   <string name="SI_HideInfoMessage">Сховати інформаційні повідомлення</string>

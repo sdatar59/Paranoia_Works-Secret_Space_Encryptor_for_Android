@@ -126,6 +126,7 @@
 	<string name="common_error_invalid_mac_file">MAC（消息验证代码）不正确。加密文件已被修改。</string>
 	<string name="common_internal_storage">内部存储空间</string>
 	<string name="common_permission_files_explanation">此应用程序需要文件访问权限（才可加密/解密文件、保存文本和密码、获得密码库的导入/导出功能）</string>
+	<string name="common_permission_files_explanationAppendix">应用程序将在受限模式下运行。 有些功能将不可用，有些功能将非常慢。</string>
 	<string name="common_permission_files_goToSettings">请前往设备的“设置”并授予此应用程序该权限。</string>
 	<string name="common_permission_files_cantAccessFile">无法访问文件系统，请尝试重新启动应用程序。</string>
 	<string name="common_text_createFolder">创建文件夹</string>
@@ -430,6 +431,8 @@
 	<string name="SI_LockScreenCommentTE">当应用进入后台运行时</string>
 	<string name="SI_LockScreenFE">锁定屏幕（文件加密）</string>
 	<string name="SI_LockScreenCommentFE">当应用进入后台运行，并设置了会话密码时</string>
+	<string name="SI_DisableAutoLinks">禁用自动链接</string>
+	<string name="SI_DisableAutoLinksComment">禁用笔记中的自动链接</string>
 	<string name="SI_ShowMenu">显示底部菜单栏</string>
 	<string name="SI_ShowMenuComment">默认显示选项菜单</string>
 	<string name="SI_HideInfoMessage">隐藏信息消息</string>

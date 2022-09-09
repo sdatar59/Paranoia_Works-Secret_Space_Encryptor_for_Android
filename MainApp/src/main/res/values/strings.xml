@@ -129,6 +129,7 @@
 	<string name="common_text_length">Length</string>
 	<string name="common_internal_storage">internal storage</string>
 	<string name="common_permission_files_explanation">This application needs the file access permission (to encrypt / decrypt files, saving / loading texts and steganograms, ...).</string>
+	<string name="common_permission_files_explanationAppendix">The application will run in restricted mode. Some functions will not be available, some others will be extremely slow.</string>
 	<string name="common_permission_files_goToSettings"><![CDATA[Please go to your device\'s <b>Settings</b> and grant the permission to this application.]]></string>
 	<string name="common_permission_files_cantAccessFile">Cannot access file system, please restart the application.</string>
 	<string name="common_text_createFolder">Create Folder</string>
@@ -444,6 +445,8 @@
 	<string name="SI_ShowMenuComment">show options menu by default</string>
 	<string name="SI_AutoBackup">Auto Backup Folder</string>
 	<string name="SI_AutoBackupComment">export password vault data on every content change</string>
+	<string name="SI_DisableAutoLinks">Disable Auto Links</string>
+	<string name="SI_DisableAutoLinksComment">disable automatic links in notes</string>
 	<string name="SI_HideInfoMessage">Hide Info Messages</string>
 	<string name="SI_HideInfoMessageComment">hide less important pop-up messages</string>
 	<string name="SI_ShowRoot">Show Root Directory</string>
