@@ -6,16 +6,16 @@
  */
 
 #include <jni.h>
-#include <cryptopp/aes.h>
-#include <cryptopp/rc6.h>
-#include <cryptopp/blowfish.h>
-#include <cryptopp/twofish.h>
-#include <cryptopp/gost.h>
-#include <cryptopp/serpent.h>
-#include <cryptopp/Threefish.h>
-#include <cryptopp/shacal2.h>
-#include <cryptopp/modes.h>
-#include <cryptopp/filters.h>
+#include <aes.h>
+#include <rc6.h>
+#include <blowfish.h>
+#include <twofish.h>
+#include <gost.h>
+#include <serpent.h>
+#include <Threefish.h>
+#include <shacal2.h>
+#include <modes.h>
+#include <filters.h>
 
 using namespace std;
 using namespace CryptoPP;

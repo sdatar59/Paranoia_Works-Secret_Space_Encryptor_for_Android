@@ -1,8 +1,6 @@
 import org.apache.tools.ant.taskdefs.condition.Os
 apply plugin: 'com.android.application'
 
-// NOTE: Use CrystaX NDK to build native code (originally built on version 10.3.2)
-
 android {
     compileSdkVersion 32
     defaultConfig {
@@ -10,7 +8,7 @@ android {
         minSdkVersion 14
         targetSdkVersion 31
         versionCode 112
-        versionName "3.0.3"
+        versionName "3.0.3.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
@@ -30,12 +28,12 @@ android {
 
     sourceSets.main {
         jni.srcDirs = [] //disable automatic ndk-build call
-        jniLibs.srcDir 'src/main/libs/' //integrate your libs from libs instead of jniLibs
+        jniLibs.srcDir 'src/main/libs/' //integrate libs from libs instead of jniLibs
     }
 
     task ndkBuild(type: Exec) {
-        workingDir file('src/main')
-        commandLine getNdkBuildCmd()
+            workingDir file('jni-pwncenc')
+            commandLine getNdkBuildCmd(), 'V=1', 'NDK_PROJECT_PATH=.', 'NDK_APPLICATION_MK=Application.mk', 'NDK_LIBS_OUT=../src/main/libs/', 'NDK_DEBUG=0'
     }
 
     tasks.withType(JavaCompile) {
@@ -43,10 +41,9 @@ android {
     }
 
     task cleanNative(type: Exec) {
-        workingDir file('src/main')
-        commandLine getNdkBuildCmd(), 'clean'
+        workingDir file('jni-pwncenc')
+        commandLine getNdkBuildCmd(), 'NDK_PROJECT_PATH=.', 'NDK_APPLICATION_MK=Application.mk', 'clean'
     }
-
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
@@ -70,7 +67,7 @@ def getNdkDir() {
     Properties properties = new Properties()
     properties.load(project.rootProject.file('local.properties').newDataInputStream())
     def ndkdir = properties.getProperty('ndk.dir', null)
-    if (ndkdir == null) throw new GradleException("NDK location not found. Define location with ndk.dir (with CrystaX NDK) in the local.properties file or with an ANDROID_NDK_ROOT environment variable.")
+    if (ndkdir == null) throw new GradleException("NDK location not found. Define location with ndk.dir in the local.properties file or with an ANDROID_NDK_ROOT environment variable.")
     return ndkdir
 }
 
