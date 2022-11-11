@@ -9,6 +9,8 @@ android {
         targetSdkVersion 31
         versionCode 112
         versionName "3.0.3.1"
+        buildToolsVersion "33.0.0"
+        ndkVersion "21.3.6528147"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
@@ -28,12 +30,11 @@ android {
 
     sourceSets.main {
         jni.srcDirs = [] //disable automatic ndk-build call
-        jniLibs.srcDir 'src/main/libs/' //integrate libs from libs instead of jniLibs
     }
 
     task ndkBuild(type: Exec) {
             workingDir file('jni-pwncenc')
-            commandLine getNdkBuildCmd(), 'V=1', 'NDK_PROJECT_PATH=.', 'NDK_APPLICATION_MK=Application.mk', 'NDK_LIBS_OUT=../src/main/libs/', 'NDK_DEBUG=0'
+            commandLine getNdkBuildCmd(), 'V=1', 'NDK_PROJECT_PATH=.', 'NDK_APPLICATION_MK=Application.mk', 'NDK_LIBS_OUT=../src/main/jniLibs/', 'NDK_DEBUG=0'
     }
 
     tasks.withType(JavaCompile) {
