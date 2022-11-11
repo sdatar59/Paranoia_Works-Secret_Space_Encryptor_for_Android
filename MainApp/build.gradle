@@ -29,27 +29,26 @@ android {
     }
 
     sourceSets.main {
-        jni.srcDirs = [] //disable automatic ndk-build call
+        //jni.srcDirs = [] //disable automatic ndk-build call
+        jniLibs.srcDir 'libs'
     }
 
     task ndkBuild(type: Exec) {
             workingDir file('jni-pwncenc')
-            commandLine getNdkBuildCmd(), 'V=1', 'NDK_PROJECT_PATH=.', 'NDK_APPLICATION_MK=Application.mk', 'NDK_LIBS_OUT=../src/main/jniLibs/', 'NDK_DEBUG=0'
-    }
-
-    tasks.withType(JavaCompile) {
-        compileTask -> compileTask.dependsOn ndkBuild
+            commandLine getNdkBuildCmd(), 'V=1', 'NDK_PROJECT_PATH=.', 'NDK_APPLICATION_MK=Application.mk', 'NDK_LIBS_OUT=../libs/', 'NDK_DEBUG=0'
     }
 
     task cleanNative(type: Exec) {
         workingDir file('jni-pwncenc')
         commandLine getNdkBuildCmd(), 'NDK_PROJECT_PATH=.', 'NDK_APPLICATION_MK=Application.mk', 'clean'
     }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
 
+    preBuild.dependsOn ndkBuild
     clean.dependsOn cleanNative
 }
 
