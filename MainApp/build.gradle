@@ -35,7 +35,7 @@ android {
 
     task ndkBuild(type: Exec) {
             workingDir file('jni-pwncenc')
-            commandLine getNdkBuildCmd(), 'V=1', 'NDK_PROJECT_PATH=.', 'NDK_APPLICATION_MK=Application.mk', 'NDK_LIBS_OUT=../libs/', 'NDK_DEBUG=0'
+            commandLine getNdkBuildCmd(), 'V=1', 'NDK_PROJECT_PATH=.', 'NDK_APPLICATION_MK=Application.mk', 'NDK_LIBS_OUT=../libs/', 'NDK_APP_LDFLAGS="-Wl,--build-id=none"', 'NDK_DEBUG=0'
     }
 
     task cleanNative(type: Exec) {
