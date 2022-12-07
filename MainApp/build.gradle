@@ -1,5 +1,6 @@
 import org.apache.tools.ant.taskdefs.condition.Os
 apply plugin: 'com.android.application'
+apply plugin: "com.github.willir.rust.cargo-ndk-android"
 
 android {
     compileSdkVersion 32
@@ -11,6 +12,7 @@ android {
         versionName "3.0.3.1"
         buildToolsVersion "33.0.0"
         ndkVersion "25.1.8937393"
+
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
@@ -50,6 +52,13 @@ android {
 
     preBuild.dependsOn ndkBuild
     clean.dependsOn cleanNative
+}
+
+cargoNdk {
+    module = "CryptoLibs/jni-Blake3mt/blake3jni"
+    targets = ["arm64", "arm", "x86", "x86_64"]
+    buildType = "release"
+    apiLevel = 19
 }
 
 dependencies {
