@@ -8,7 +8,7 @@ android {
         applicationId "com.paranoiaworks.unicus.android.sse"
         minSdkVersion 14
         targetSdkVersion 31
-        versionCode 113
+        versionCode 112
         versionName "3.0.3.2"
         buildToolsVersion "33.0.0"
         ndkVersion "25.1.8937393"
@@ -56,7 +56,7 @@ android {
 
 cargoNdk {
     module = "CryptoLibs/jni-Blake3mt/blake3jni"
-    targets = ["arm64", "arm", "x86", "x86_64"]
+    targets = ["arm64", "arm", "x86_64"]
     buildType = "release"
     apiLevel = 19
 }
