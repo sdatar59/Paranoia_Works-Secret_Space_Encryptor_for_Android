@@ -9,7 +9,7 @@ android {
         minSdkVersion 14
         targetSdkVersion 31
         versionCode 112
-        versionName "3.0.3.2"
+        versionName "3.0.3.3"
         buildToolsVersion "33.0.0"
         ndkVersion "25.1.8937393"
 
