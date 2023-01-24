@@ -20,16 +20,14 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.Button;
-import android.widget.CompoundButton;
 import android.widget.EditText;
-import android.widget.ImageView;
-import android.widget.TextView;
 
-import com.paranoiaworks.unicus.android.sse.FileEncActivity;
 import com.paranoiaworks.unicus.android.sse.R;
 import com.paranoiaworks.unicus.android.sse.components.SecureEditText;
-import com.paranoiaworks.unicus.android.sse.dao.Vault;
-import com.paranoiaworks.unicus.android.sse.utils.ColorHelper.ColorBean;
+import com.paranoiaworks.unicus.android.sse.components.TextViewMod;
+
+import com.paranoiaworks.unicus.android.sse.dao.VaultV2;
+import com.paranoiaworks.unicus.android.sse.misc.StringSentinel;
 import com.paranoiaworks.unicus.android.sse.utils.ComponentProvider;
 import com.paranoiaworks.unicus.android.sse.utils.Helpers;
 
@@ -37,7 +35,7 @@ import com.paranoiaworks.unicus.android.sse.utils.Helpers;
  * Adapter for custom elements in Password Vault -> ItemDetail
  * 
  * @author Paranoia Works
- * @version 1.0.3
+ * @version 1.1.0
  */
 public class CustomElementsAdapter extends BaseAdapter {
 
@@ -45,18 +43,18 @@ public class CustomElementsAdapter extends BaseAdapter {
 	public static final int MODE_EDIT = 1;
 
 	private Context context;
-	private List<String[]> elements;
+	private List<StringSentinel[]> elements;
 	private int mode = MODE_READ;
 	private float fontSizeMultiplier = 1.0F;
 
-    public CustomElementsAdapter(Context c, List<String[]> elements, float fontSizeMultiplier) {
+    public CustomElementsAdapter(Context c, List<StringSentinel[]> elements, float fontSizeMultiplier) {
     	context = c;
         this.elements = elements;
 		this.fontSizeMultiplier = fontSizeMultiplier;
     }
 	
 	static class ViewHolder {
-		public TextView nameTV;
+		public TextViewMod nameTV;
 		public SecureEditText nameET;
 		public SecureEditText valueET;
 		public Button upButton;
@@ -66,7 +64,7 @@ public class CustomElementsAdapter extends BaseAdapter {
 		public ViewGroup editButtonsContainer;
 	}
 
-	public List<String[]> getDataSet()
+	public List<StringSentinel[]> getDataSet()
 	{
 		return this.elements;
 	}
@@ -89,35 +87,26 @@ public class CustomElementsAdapter extends BaseAdapter {
 
 	@Override
 	public View getView(final int position, View convertView, ViewGroup parent) {
-		final ViewHolder holder;
-		View rowView = convertView;
-		if (rowView == null) {
-			LayoutInflater inflater = ((Activity)context).getLayoutInflater();
-			rowView = inflater.inflate(R.layout.lc_customelement_listrow, null, true);
-			holder = new ViewHolder();
-			holder.nameTV = (TextView) rowView.findViewById(R.id.CELR_nameTV);
-			holder.nameET = (SecureEditText) rowView.findViewById(R.id.CELR_nameET);
-			holder.valueET = (SecureEditText) rowView.findViewById(R.id.CELR_valueET);
-			holder.upButton = (Button) rowView.findViewById(R.id.CELR_upButton);
-			holder.downButton = (Button) rowView.findViewById(R.id.CELR_downButton);
-			holder.removeButton = (Button) rowView.findViewById(R.id.CELR_removeButton);
-			holder.toClipboardButton = (Button) rowView.findViewById(R.id.CELR_toClipboardButton);
-			holder.editButtonsContainer = (ViewGroup) rowView.findViewById(R.id.CELR_editButtonsWrapper);
+		final ViewHolder holder = new ViewHolder();
+		LayoutInflater inflater = ((Activity)context).getLayoutInflater();
+		convertView = inflater.inflate(R.layout.lc_customelement_listrow, null, true);
+		holder.nameTV = (TextViewMod) convertView.findViewById(R.id.CELR_nameTV);
+		holder.nameET = (SecureEditText) convertView.findViewById(R.id.CELR_nameET);
+		holder.valueET = (SecureEditText) convertView.findViewById(R.id.CELR_valueET);
+		holder.upButton = (Button) convertView.findViewById(R.id.CELR_upButton);
+		holder.downButton = (Button) convertView.findViewById(R.id.CELR_downButton);
+		holder.removeButton = (Button) convertView.findViewById(R.id.CELR_removeButton);
+		holder.toClipboardButton = (Button) convertView.findViewById(R.id.CELR_toClipboardButton);
+		holder.editButtonsContainer = (ViewGroup) convertView.findViewById(R.id.CELR_editButtonsWrapper);
 
-			holder.nameET.setTextSize(TypedValue.COMPLEX_UNIT_PX, (float)(holder.nameET.getTextSize() * fontSizeMultiplier));
-			holder.valueET.setTextSize(TypedValue.COMPLEX_UNIT_PX, (float)(holder.valueET.getTextSize() * fontSizeMultiplier));
+		holder.nameET.setTextSize(TypedValue.COMPLEX_UNIT_PX, (float)(holder.nameET.getTextSize() * fontSizeMultiplier));
+		holder.valueET.setTextSize(TypedValue.COMPLEX_UNIT_PX, (float)(holder.valueET.getTextSize() * fontSizeMultiplier));
 			
-			rowView.setTag(holder);
+		final StringSentinel[] tempElement = elements.get(position);
 			
-		} else {
-			holder = (ViewHolder) rowView.getTag();
-		}
-			
-		final String[] tempElement = elements.get(position);
-			
-		holder.nameTV.setText(tempElement[0]);
-		holder.nameET.setText(tempElement[0]);
-		holder.valueET.setText(tempElement[1]);
+		holder.nameTV.setCharArrayAndWipe(tempElement[0].getString());
+		holder.nameET.setCharArrayAndWipe(tempElement[0].getString());
+		holder.valueET.setCharArrayAndWipe(tempElement[1].getString());
 
 		if(mode == MODE_READ) {
 			makeReadOnlyEditText(holder.valueET);
@@ -185,26 +174,26 @@ public class CustomElementsAdapter extends BaseAdapter {
 					ComponentProvider.getBaseQuestionDialog(
 							context,
 							context.getResources().getString(R.string.common_continue_text),
-							context.getResources().getString(R.string.pwv_newItemRemoveElementQuestion).replaceAll("<1>", Matcher.quoteReplacement(tempElement[0])),
+							context.getResources().getString(R.string.pwv_newItemRemoveElementQuestion).replaceAll("<1>", Matcher.quoteReplacement(String.valueOf(tempElement[0].getString()))),
 							dialogHandler,
 							false).show();
 				}
 			});
 
-			holder.nameET.setOnFocusChangeListener(new View.OnFocusChangeListener() {
-				public void onFocusChange(View v, boolean hasFocus) {
-					if (!hasFocus){
-						tempElement[0] = holder.nameET.getText().toString().trim();
-					}
+			holder.nameET.addTextChangedListener(new TextWatcher() {
+				public void afterTextChanged(Editable s) {
+						tempElement[0] = new StringSentinel(Helpers.trim(holder.nameET.toCharArray()), VaultV2.SS_GROUP_ID);
 				}
+				public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+				public void onTextChanged(CharSequence s, int start, int before, int count) {}
 			});
 
-			holder.valueET.setOnFocusChangeListener(new View.OnFocusChangeListener() {
-				public void onFocusChange(View v, boolean hasFocus) {
-					if (!hasFocus){
-						tempElement[1] = holder.valueET.getText().toString().trim();
-					}
+			holder.valueET.addTextChangedListener(new TextWatcher() {
+				public void afterTextChanged(Editable s) {
+						tempElement[1] = new StringSentinel(Helpers.trim(holder.valueET.toCharArray()), VaultV2.SS_GROUP_ID);
 				}
+				public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+				public void onTextChanged(CharSequence s, int start, int before, int count) {}
 			});
 
 		}
@@ -218,7 +207,7 @@ public class CustomElementsAdapter extends BaseAdapter {
 			}
 		});
 
-		return rowView;
+		return convertView;
 	}
 
 	private void makeReadOnlyEditText(EditText et)

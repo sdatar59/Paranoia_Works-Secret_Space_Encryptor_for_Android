@@ -8,24 +8,25 @@ import android.widget.BaseAdapter;
 import android.widget.Gallery.LayoutParams;
 import android.widget.GridView;
 import android.widget.ImageView;
-import android.widget.TextView;
 
 import com.paranoiaworks.unicus.android.sse.R;
-import com.paranoiaworks.unicus.android.sse.dao.Vault;
-import com.paranoiaworks.unicus.android.sse.dao.VaultFolder;
+import com.paranoiaworks.unicus.android.sse.components.TextViewMod;
+
+import com.paranoiaworks.unicus.android.sse.dao.VaultFolderV2;
+import com.paranoiaworks.unicus.android.sse.dao.VaultV2;
 import com.paranoiaworks.unicus.android.sse.utils.ColorHelper;
 
 /**
  * Provides "Text under Folder icon" appearance for Vault object
  * 
  * @author Paranoia Works
- * @version 1.0.0
+ * @version 1.0.1
  */
 public class PWVFolderAdapter extends BaseAdapter {
     private Context mContext;
-    private Vault passwordVault;
+    private VaultV2 passwordVault;
     
-    public PWVFolderAdapter(Context c, Vault passwordVault) {
+    public PWVFolderAdapter(Context c, VaultV2 passwordVault) {
         mContext = c;
         this.passwordVault = passwordVault;
     }
@@ -44,24 +45,24 @@ public class PWVFolderAdapter extends BaseAdapter {
 
     public View getView(int position, View convertView, ViewGroup parent) {
         ImageView imageView;
-        TextView textView;
+        TextViewMod textView;
         View layout;
         int colorCode;
         if (convertView == null)
         {       	
         	layout = ((Activity)mContext).getLayoutInflater().inflate(R.layout.lc_icon, null);
         	imageView = (ImageView) layout.findViewById(R.id.iconImagePW);
-        	textView = (TextView) layout.findViewById(R.id.iconTextPW);
+        	textView = (TextViewMod) layout.findViewById(R.id.iconTextPW);
         	layout.setLayoutParams(new GridView.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
         } else {
             layout = (View)convertView;
             imageView = (ImageView) layout.findViewById(R.id.iconImagePW);
-            textView = (TextView) layout.findViewById(R.id.iconTextPW);
+            textView = (TextViewMod) layout.findViewById(R.id.iconTextPW);
         }
     	
-        VaultFolder actualFolder = passwordVault.getFolderByIndex(position);     
+        VaultFolderV2 actualFolder = passwordVault.getFolderByIndex(position);
         
-    	textView.setText(actualFolder.getFolderName());  	
+    	textView.setCharArrayAndWipe(actualFolder.getFolderName());
     	textView.setTag(actualFolder.getFolderSecurityHash());
            	
     	colorCode = actualFolder.getColorCode();

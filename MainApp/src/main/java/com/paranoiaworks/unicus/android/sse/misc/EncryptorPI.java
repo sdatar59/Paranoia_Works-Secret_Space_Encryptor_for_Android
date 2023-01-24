@@ -18,12 +18,13 @@ import sse.org.bouncycastle.crypto.modes.SICBlockCipher;
  * Platform Independent Encryptor helper
  * 
  * @author Paranoia Works
- * @version 1.0.0
+ * @version 1.1.0
  */
 public class EncryptorPI {
 
 	private ExecutorService executor = null;
 	private int parallelization = 1;
+	private int providerRevision = CipherProvider.REVISION_DISABLED;
 
 	public EncryptorPI()
 	{
@@ -35,6 +36,11 @@ public class EncryptorPI {
 		if(!isPowerOfTwo(parallelization)) throw new IllegalArgumentException("Parallelization has to be power of two.");
 		this.parallelization = parallelization;
 		if(parallelization > 1) executor = Executors.newFixedThreadPool(parallelization);
+	}
+
+	public void setProviderRevision(int providerRevision)
+	{
+		this.providerRevision = providerRevision;
 	}
 
 	public byte[] encryptByteArrayCTR(CounterCTR counters[], byte[] key, int[] keySplit, byte[] data, int[] algorithmCodes) //CTR
@@ -226,7 +232,7 @@ public class EncryptorPI {
 
 	private byte[] decryptCTRPI(byte[] nonce, byte[] key, byte[] data, int algorithmCode)
 	{
-		SICBlockCipher cipher = CipherProvider.getCTRCipher(false, nonce, key, algorithmCode);
+		SICBlockCipher cipher = CipherProvider.getCTRCipher(false, nonce, key, algorithmCode, providerRevision);
 		cipher.processBytes(data, 0, data.length, data, 0);
 
 		return data;
@@ -234,7 +240,7 @@ public class EncryptorPI {
 
     private byte[] encryptCTRPI(byte[] nonce, byte[] key, byte[] data, int algorithmCode)
     {
-    	SICBlockCipher cipher = CipherProvider.getCTRCipher(true, nonce, key, algorithmCode);
+    	SICBlockCipher cipher = CipherProvider.getCTRCipher(true, nonce, key, algorithmCode, providerRevision);
 		cipher.processBytes(data, 0, data.length, data, 0);
     	
     	return data;
@@ -247,7 +253,7 @@ public class EncryptorPI {
 		int length = 0;
 		int bytesProcessed;
 
-		EAXBlockCipher cipher = CipherProvider.getEAXCipher(false, nonce, key, algorithmCode, additionalData);
+		EAXBlockCipher cipher = CipherProvider.getEAXCipher(false, nonce, key, algorithmCode, additionalData, providerRevision);
 		byte[] buffer = new byte[cipher.getOutputSize(data.length)];
 		bytesProcessed = cipher.processBytes(data, 0, data.length, buffer, 0);
 		length += bytesProcessed;
@@ -266,7 +272,7 @@ public class EncryptorPI {
 
 		int bytesProcessed;
 
-		EAXBlockCipher cipher = CipherProvider.getEAXCipher(true, nonce, key, algorithmCode, additionalData);
+		EAXBlockCipher cipher = CipherProvider.getEAXCipher(true, nonce, key, algorithmCode, additionalData, providerRevision);
 		output = new byte[cipher.getOutputSize(data.length)];
 		bytesProcessed = cipher.processBytes(data, 0, data.length, output, 0);
 		cipher.doFinal(output, bytesProcessed);

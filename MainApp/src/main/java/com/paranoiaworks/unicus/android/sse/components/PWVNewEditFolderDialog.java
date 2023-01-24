@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import android.app.Activity;
-import android.app.Dialog;
 import android.content.DialogInterface;
 import android.graphics.Color;
 import android.view.KeyEvent;
@@ -23,16 +22,17 @@ import com.paranoiaworks.unicus.android.sse.R;
 import com.paranoiaworks.unicus.android.sse.adapters.BasicListAdapter;
 import com.paranoiaworks.unicus.android.sse.adapters.ColorListAdapter;
 import com.paranoiaworks.unicus.android.sse.dao.ActivityMessage;
-import com.paranoiaworks.unicus.android.sse.dao.Vault;
-import com.paranoiaworks.unicus.android.sse.dao.VaultFolder;
+import com.paranoiaworks.unicus.android.sse.dao.VaultFolderV2;
+import com.paranoiaworks.unicus.android.sse.dao.VaultV2;
 import com.paranoiaworks.unicus.android.sse.utils.ColorHelper;
+import com.paranoiaworks.unicus.android.sse.utils.Helpers;
 
 /**
  * Edit/New Folder Dialog for Password Vault
  * similar to "Item Detail Layer" in PasswordVaultActivity.java (more comments there) 
  * 
  * @author Paranoia Works
- * @version 1.0.7
+ * @version 1.1.0
  */
 public class PWVNewEditFolderDialog extends SecureDialog {
 	
@@ -47,8 +47,8 @@ public class PWVNewEditFolderDialog extends SecureDialog {
     private Button bFolderEditSave;
     
     private int dialogMode;
-    private Vault vault;
-    private VaultFolder folder;
+    private VaultV2 vault;
+    private VaultFolderV2 folder;
     private String originalHash;
     private int position = -1;
     private boolean buttonsLock = false;
@@ -59,12 +59,12 @@ public class PWVNewEditFolderDialog extends SecureDialog {
 	public final static int PWVFD_MODE_SHOW_FOLDER = 4;
 
 	
-	public PWVNewEditFolderDialog(View v, Vault vault, Integer position, int dialogMode) 
+	public PWVNewEditFolderDialog(View v, VaultV2 vault, Integer position, int dialogMode)
 	{
 		this(getActivityFromContext(v.getContext()), vault, position, dialogMode);
 	}	
 	
-	public PWVNewEditFolderDialog(Activity context, Vault vault, Integer position, int dialogMode) 
+	public PWVNewEditFolderDialog(Activity context, VaultV2 vault, Integer position, int dialogMode)
 	{
 		super(context, R.style.Dialog_CustomAlert);
 		this.context = context;
@@ -136,9 +136,9 @@ public class PWVNewEditFolderDialog extends SecureDialog {
 		    	if(dialogMode == PWVFD_MODE_NEW_FOLDER)
 		    	{
 		    		disableButtons();
-		    		folder = new VaultFolder();
-	        		folder.setFolderName(etFolderName.getText().toString().trim());
-	        		folder.setFolderComment(etFolderComment.getText().toString().trim());
+		    		folder = new VaultFolderV2();
+	        		folder.setFolderName(Helpers.trim(etFolderName.toCharArray()));
+	        		folder.setFolderComment(Helpers.trim(etFolderComment.toCharArray()));
 	        		folder.setColorCode(ColorHelper.getColorList().get(sFolderColor.getSelectedItemPosition()).colorCode);
 	        		setFolderAttributePosition();
 	        		CryptActivity ca = (CryptActivity)context;
@@ -152,8 +152,8 @@ public class PWVNewEditFolderDialog extends SecureDialog {
 		    	{
 		    		disableButtons();
 		    		if(!originalHash.equals(folder.getFolderSecurityHash())) throw new IllegalStateException("PWVNewEditFolderDialog: folder hash doesn't match");
-		    		folder.setFolderName(etFolderName.getText().toString().trim());
-	        		folder.setFolderComment(etFolderComment.getText().toString().trim());
+		    		folder.setFolderName(Helpers.trim(etFolderName.toCharArray()));
+	        		folder.setFolderComment(Helpers.trim(etFolderComment.toCharArray()));
 	        		folder.setColorCode(ColorHelper.getColorList().get(sFolderColor.getSelectedItemPosition()).colorCode);
 	        		setFolderAttributePosition();
 	        		CryptActivity ca = (CryptActivity)context;
@@ -210,15 +210,15 @@ public class PWVNewEditFolderDialog extends SecureDialog {
 	{
 		Integer orderPosition = sFolderOrder.getSelectedItemPosition();
 		if(orderPosition == 0) orderPosition = null;
-		folder.setAttribute(VaultFolder.VAULTFOLDER_ATTRIBUTE_POSITION, orderPosition);
+		folder.setAttribute(VaultFolderV2.VAULTFOLDER_ATTRIBUTE_POSITION, orderPosition);
 	}
 	
     private void prepareFolderDetailForShow()
     {
-		etFolderName.setText(folder.getFolderName());
-    	etFolderComment.setText(folder.getFolderComment());
+		etFolderName.setCharArrayAndWipe(folder.getFolderName());
+    	etFolderComment.setCharArrayAndWipe(folder.getFolderComment());
     	sFolderColor.setSelection(ColorHelper.getColorPosition(folder.getColorCode()));
-    	Integer orderPosition = (Integer)folder.getAttribute(VaultFolder.VAULTFOLDER_ATTRIBUTE_POSITION);
+    	Integer orderPosition = (Integer)folder.getAttribute(VaultFolderV2.VAULTFOLDER_ATTRIBUTE_POSITION);
     	if(orderPosition == null) orderPosition = 0;
     	sFolderOrder.setSelection(orderPosition);
     }

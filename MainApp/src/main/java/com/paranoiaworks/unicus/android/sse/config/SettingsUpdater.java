@@ -11,7 +11,7 @@ import java.util.Set;
  * Helper - Update historical settings data to the current version + other updates
  * 
  * @author Paranoia Works
- * @version 1.0.10
+ * @version 1.0.11
  */ 
 public class SettingsUpdater {
 
@@ -20,22 +20,22 @@ public class SettingsUpdater {
 		boolean changed = false;
 		ApplicationStatusBean asb = sdh.getDBHelper().getAppStatus();
 		
-		//+ Blowfish-256 -> Blowfish-448		
+		//+ Blowfish-256 and GOST28147 -> Blowfish-448
 		try {
 			int encryptAlgorithmCode = sdh.getItemAsInt("SC_PasswordVault", "SI_Algorithm");
-			if(encryptAlgorithmCode == 3)
+			if(encryptAlgorithmCode == 3 || encryptAlgorithmCode == 5)
 			{
 				sdh.addOrReplaceItem("SC_PasswordVault", "SI_Algorithm", Integer.toString(6));
 				changed = true;
 			}		
 			encryptAlgorithmCode = sdh.getItemAsInt("SC_MessageEnc", "SI_Algorithm");
-			if(encryptAlgorithmCode == 3)
+			if(encryptAlgorithmCode == 3 || encryptAlgorithmCode == 5)
 			{
 				sdh.addOrReplaceItem("SC_MessageEnc", "SI_Algorithm", Integer.toString(6));
 				changed = true;
 			}	
 			encryptAlgorithmCode = sdh.getItemAsInt("SC_FileEnc", "SI_Algorithm");
-			if(encryptAlgorithmCode == 3)
+			if(encryptAlgorithmCode == 3 || encryptAlgorithmCode == 5)
 			{
 				sdh.addOrReplaceItem("SC_FileEnc", "SI_Algorithm", Integer.toString(6));
 				changed = true;

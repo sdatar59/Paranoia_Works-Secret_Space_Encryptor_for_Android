@@ -22,7 +22,7 @@
 			android:layout_margin="0px"
 			></ImageView>
 	</RelativeLayout>
-	<TextView
+	<com.paranoiaworks.unicus.android.sse.components.TextViewMod
 		android:id="@+id/iconTextPW"
 		android:text="@string/common_question_delete"
 		android:textColor="@color/white_file"
@@ -37,5 +37,5 @@
 		android:paddingRight="4dp"
 		android:paddingTop="2dp"
 		android:paddingBottom="2dp"
-		></TextView>
+		></com.paranoiaworks.unicus.android.sse.components.TextViewMod>
 </LinearLayout>

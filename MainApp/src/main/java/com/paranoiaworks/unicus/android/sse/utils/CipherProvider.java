@@ -9,6 +9,7 @@ import sse.org.bouncycastle.crypto.engines.BlowfishEngine;
 import sse.org.bouncycastle.crypto.engines.GOST28147Engine;
 import sse.org.bouncycastle.crypto.engines.RC6Engine;
 import sse.org.bouncycastle.crypto.engines.SerpentEngine;
+import sse.org.bouncycastle.crypto.engines.SerpentEngineBC;
 import sse.org.bouncycastle.crypto.engines.Shacal2Engine;
 import sse.org.bouncycastle.crypto.engines.ThreefishEngine;
 import sse.org.bouncycastle.crypto.engines.TwofishEngine;
@@ -24,12 +25,12 @@ import sse.org.bouncycastle.crypto.params.ParametersWithIV;
 
 /**
  * Cipher Provider with Bouncy Castle lightweight API
- * 
+ *
  * @author Paranoia Works
- * @version 1.0.4
+ * @version 1.1.0
  */
 public class CipherProvider {
-	
+
 	public static final int ALG_AES = 0;
 	public static final int ALG_RC6 = 1;
 	public static final int ALG_SERPENT = 2;
@@ -39,85 +40,89 @@ public class CipherProvider {
 	public static final int ALG_BLOWFISH448 = 6;
 	public static final int ALG_THREEFISH = 7;
 	public static final int ALG_SHACAL2 = 8;
-	
+	public static final int REVISION_DISABLED = 0;
+	public static final int REVISION_1 = 1; // PWV V4, TE V4, FE V5
+
 	public static BufferedBlockCipher getBufferedBlockCipher(boolean forEncryption, byte[] iv, byte[] key, int algorithmCode) //CBC
 	{
 		return getBufferedBlockCipher(forEncryption, iv, key, algorithmCode, true);
 	}
-	
+
 	public static BufferedBlockCipher getBufferedBlockCipher(boolean forEncryption, byte[] iv, byte[] key, int algorithmCode, boolean withPadding) //CBC
 	{
 		BufferedBlockCipher cipher = null;
   	    KeyParameter keyParam = new KeyParameter(key);
   	    CipherParameters params = new ParametersWithIV(keyParam, iv);
-  	    BlockCipherPadding padding = new ISO10126d2Padding();	
+  	    BlockCipherPadding padding = new ISO10126d2Padding();
   	    cipher = withPadding ? new PaddedBufferedBlockCipher(getBaseCBCCipher(algorithmCode), padding) : new BufferedBlockCipher(getBaseCBCCipher(algorithmCode));
 		cipher.init(forEncryption, params);
-		
+
 		return cipher;
 	}
-	
-	public static EAXBlockCipher getEAXCipher(boolean forEncryption, byte[] nonce, byte[] key, int algorithmCode, byte[] additionalData)
+
+	public static EAXBlockCipher getEAXCipher(boolean forEncryption, byte[] nonce, byte[] key, int algorithmCode, byte[] additionalData, int revision)
 	{
-		EAXBlockCipher cipher = getBaseEAXCipher(algorithmCode);
+		EAXBlockCipher cipher = getBaseEAXCipher(algorithmCode, revision);
 		KeyParameter keyParam = new KeyParameter(key);
 		int macSize = cipher.getBlockSize() * 8;
 		if(macSize > 256) macSize = 256; // limit MAC size to 256
 		CipherParameters params = additionalData != null ?
-				new AEADParameters(keyParam, macSize, nonce, additionalData) 
+				new AEADParameters(keyParam, macSize, nonce, additionalData)
 					: new AEADParameters(keyParam, macSize, nonce);
 		cipher.init(forEncryption, params);
 
 		return cipher;
 	}
-	
-	public static BufferedBlockCipher getCTRCipherBuffered(boolean forEncryption, byte[] nonce, byte[] key, int algorithmCode)
+
+	public static BufferedBlockCipher getCTRCipherBuffered(boolean forEncryption, byte[] nonce, byte[] key, int algorithmCode, int revision)
 	{
-		return new BufferedBlockCipher(getCTRCipher(forEncryption, nonce, key, algorithmCode));
+		return new BufferedBlockCipher(getCTRCipher(forEncryption, nonce, key, algorithmCode, revision));
 	}
-	
-	public static SICBlockCipher getCTRCipher(boolean forEncryption, byte[] nonce, byte[] key, int algorithmCode)
+
+	public static SICBlockCipher getCTRCipher(boolean forEncryption, byte[] nonce, byte[] key, int algorithmCode, int revision)
 	{
-		SICBlockCipher cipher = getBaseCTRCipher(algorithmCode);
+		SICBlockCipher cipher = getBaseCTRCipher(algorithmCode, revision);
 		KeyParameter keyParam = new KeyParameter(key);
 		CipherParameters params = new ParametersWithIV(keyParam, nonce);
 		cipher.init(forEncryption, params);
 
 		return cipher;
 	}
-	
-	
-	private static EAXBlockCipher getBaseEAXCipher(int algorithmCode)
+
+
+	private static EAXBlockCipher getBaseEAXCipher(int algorithmCode, int revision)
 	{
+		//System.out.println("EAX: " + algorithmCode + " : " + revision);
 		EAXBlockCipher baseCipher = null;
 		switch (algorithmCode)
-        {        	
-        	case 0: 
+        {
+        	case 0:
         	{
         		baseCipher = new EAXBlockCipher(new AESFastEngine());
             	break;
         	}
-        	case 1: 
+        	case 1:
         	{
         		baseCipher = new EAXBlockCipher(new RC6Engine());
             	break;
         	}
-        	case 2: 
+        	case 2:
         	{
-        		baseCipher = new EAXBlockCipher(new SerpentEngine());
+        		if(revision == REVISION_DISABLED) baseCipher = new EAXBlockCipher(new SerpentEngineBC());
+				else baseCipher = new EAXBlockCipher(new SerpentEngine());
             	break;
         	}
-        	case 3: 
+        	case 3:
         	{
         		baseCipher = new EAXBlockCipher(new BlowfishEngine());
             	break;
         	}
-        	case 4: 
+        	case 4:
         	{
         		baseCipher = new EAXBlockCipher(new TwofishEngine());
             	break;
         	}
-        	case 5: 
+        	case 5:
         	{
         		baseCipher = new EAXBlockCipher(new GOST28147Engine());
             	break;
@@ -137,45 +142,47 @@ public class CipherProvider {
         		baseCipher = new EAXBlockCipher(new Shacal2Engine());
             	break;
         	}
-            
-        	default: 
+
+        	default:
             	break;
         }
-		
+
 		return baseCipher;
 	}
-	
-	private static SICBlockCipher getBaseCTRCipher(int algorithmCode)
+
+	private static SICBlockCipher getBaseCTRCipher(int algorithmCode, int revision)
 	{
+		//System.out.println("CTR: " + algorithmCode + " : " + revision);
 		SICBlockCipher baseCipher = null;
 		switch (algorithmCode)
-        {        	
-        	case 0: 
+        {
+        	case 0:
         	{
         		baseCipher = new SICBlockCipher(new AESFastEngine());
             	break;
         	}
-        	case 1: 
+        	case 1:
         	{
         		baseCipher = new SICBlockCipher(new RC6Engine());
             	break;
         	}
-        	case 2: 
+        	case 2:
         	{
-        		baseCipher = new SICBlockCipher(new SerpentEngine());
+				if(revision == REVISION_DISABLED) baseCipher = new SICBlockCipher(new SerpentEngineBC());
+				else baseCipher = new SICBlockCipher(new SerpentEngine());
             	break;
         	}
-        	case 3: 
+        	case 3:
         	{
         		baseCipher = new SICBlockCipher(new BlowfishEngine());
             	break;
         	}
-        	case 4: 
+        	case 4:
         	{
         		baseCipher = new SICBlockCipher(new TwofishEngine());
             	break;
         	}
-        	case 5: 
+        	case 5:
         	{
         		baseCipher = new SICBlockCipher(new GOST28147Engine());
             	break;
@@ -195,45 +202,45 @@ public class CipherProvider {
         		baseCipher = new SICBlockCipher(new Shacal2Engine());
             	break;
         	}
-            
-        	default: 
+
+        	default:
             	break;
         }
-		
+
 		return baseCipher;
 	}
-	
+
 	private static BlockCipher getBaseCBCCipher(int algorithmCode)
 	{
 		BlockCipher baseCipher = null;
 		switch (algorithmCode)
-        {        	
-        	case 0: 
+        {
+        	case 0:
         	{
         		baseCipher = new CBCBlockCipher(new AESFastEngine());
             	break;
         	}
-        	case 1: 
+        	case 1:
         	{
         		baseCipher = new CBCBlockCipher(new RC6Engine());
             	break;
         	}
-        	case 2: 
+        	case 2:
         	{
-        		baseCipher = new CBCBlockCipher(new SerpentEngine());
+        		baseCipher = new CBCBlockCipher(new SerpentEngineBC());
             	break;
         	}
-        	case 3: 
+        	case 3:
         	{
         		baseCipher = new CBCBlockCipher(new BlowfishEngine());
             	break;
         	}
-        	case 4: 
+        	case 4:
         	{
         		baseCipher = new CBCBlockCipher(new TwofishEngine());
             	break;
         	}
-        	case 5: 
+        	case 5:
         	{
         		baseCipher = new CBCBlockCipher(new GOST28147Engine());
             	break;
@@ -253,11 +260,11 @@ public class CipherProvider {
         		baseCipher = new CBCBlockCipher(new Shacal2Engine());
             	break;
         	}
-            
-        	default: 
+
+        	default:
             	break;
         }
-		
+
 		return baseCipher;
 	}
 }

@@ -29,9 +29,11 @@ import com.paranoiaworks.unicus.android.sse.PasswordVaultActivity;
 import com.paranoiaworks.unicus.android.sse.R;
 import com.paranoiaworks.unicus.android.sse.components.CustomAlertDialog;
 import com.paranoiaworks.unicus.android.sse.components.ImageToast;
+import com.paranoiaworks.unicus.android.sse.components.SecureEditText;
 import com.paranoiaworks.unicus.android.sse.dao.ActivityMessage;
 import com.paranoiaworks.unicus.android.sse.dao.SettingDataHolder;
 import com.paranoiaworks.unicus.android.sse.dao.Vault;
+import com.paranoiaworks.unicus.android.sse.dao.VaultV2;
 import com.paranoiaworks.unicus.android.sse.misc.CryptFile;
 import com.paranoiaworks.unicus.android.sse.misc.CryptFileWrapper;
 
@@ -713,13 +715,13 @@ public class ComponentProvider {
     	return dialog;
     }
     
-    public static Dialog getVaultSetNameDialog(View v, Vault vault)
+    public static Dialog getVaultSetNameDialog(View v, VaultV2 vault)
     {
     	return getVaultSetNameDialog((PasswordVaultActivity)v.getContext(), vault);
     }
     
     /** Set File Name for Vault Export - Password Vault (single-purpose) */
-    public static Dialog getVaultSetNameDialog(final PasswordVaultActivity a, final Vault vault)
+    public static Dialog getVaultSetNameDialog(final PasswordVaultActivity a, final VaultV2 vault)
     {    	
     	final Dialog dialog = new Dialog(a);
     	 
@@ -731,7 +733,7 @@ public class ComponentProvider {
     	final TextView titleView = (TextView)dialog.findViewById(R.id.STD_Title);
     	titleView.setText(a.getResources().getString(R.string.pwv_moreDialog_exportVault_SetNameTitle));
     	
-    	final EditText enteredText = (EditText)dialog.findViewById(R.id.enteredText);
+    	final SecureEditText enteredText = (SecureEditText)dialog.findViewById(R.id.enteredText);
     	enteredText.setFilters(new InputFilter[] { Helpers.getFileNameInputFilter() });
     	
     	// OK Button

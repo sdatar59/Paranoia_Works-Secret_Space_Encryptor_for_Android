@@ -18,10 +18,10 @@ import ext.com.mixiaoxiao.fastscroll.FastScrollDelegate;
  * Implementation of https://github.com/Mixiaoxiao/FastScroll-Everywhere FastScrollWebView
  *
  * @author Paranoia Works based on Mixiaoxiao
- * @version 1.0.0
+ * @version 1.0.1
  */
 @SuppressLint("AppCompatCustomView")
-public class FastScrollTextView extends TextView implements FastScrollable {
+public class FastScrollTextView extends TextViewMod implements FastScrollable {
 
 	private FastScrollDelegate mFastScrollDelegate;
 

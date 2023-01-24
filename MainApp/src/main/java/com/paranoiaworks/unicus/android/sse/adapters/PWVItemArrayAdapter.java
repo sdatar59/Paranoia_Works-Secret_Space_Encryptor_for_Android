@@ -11,16 +11,14 @@ import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
 import android.widget.BaseAdapter;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.RelativeLayout.LayoutParams;
-import android.widget.TextView;
 
 import com.paranoiaworks.unicus.android.sse.R;
-import com.paranoiaworks.unicus.android.sse.dao.VaultItem;
-import com.paranoiaworks.unicus.android.sse.misc.CryptFileWrapper;
+import com.paranoiaworks.unicus.android.sse.components.TextViewMod;
+import com.paranoiaworks.unicus.android.sse.dao.VaultItemV2;
 import com.paranoiaworks.unicus.android.sse.utils.ColorHelper;
 import com.paranoiaworks.unicus.android.sse.utils.Helpers;
 
@@ -30,15 +28,15 @@ import ext.com.andraskindler.quickscroll.Scrollable;
  * Provides "Password Item Row" appearance (for the Items section of Password Vault)
  * 
  * @author Paranoia Works
- * @version 1.0.4
+ * @version 1.1.0
  */
 public class PWVItemArrayAdapter extends BaseAdapter implements Scrollable {
 	private final Activity context;
-	private final List<VaultItem> items;
+	private final List<VaultItemV2> items;
 	private float customFontSizeMultiplier = 1.0F;
 	private boolean dataHasChanged = false;
 	
-	public PWVItemArrayAdapter(Activity context, List<VaultItem> items) 
+	public PWVItemArrayAdapter(Activity context, List<VaultItemV2> items)
 	{
 		this.context = context;
 		this.items = items;	
@@ -58,10 +56,10 @@ public class PWVItemArrayAdapter extends BaseAdapter implements Scrollable {
 	
 	static class ViewHolder {
 		public ImageView itemIcon;
-		public TextView itemName;
-		public TextView itemAccount;
-		public TextView itemPassword;
-		public TextView itemDate;
+		public TextViewMod itemName;
+		public TextViewMod itemAccount;
+		public TextViewMod itemPassword;
+		public TextViewMod itemDate;
 		public RelativeLayout passDateLine;
 		public RelativeLayout mainLayout;
 		public ViewGroup namePaswordDelimeter;
@@ -88,10 +86,10 @@ public class PWVItemArrayAdapter extends BaseAdapter implements Scrollable {
 			LayoutInflater inflater = context.getLayoutInflater();
 			rowView = inflater.inflate(R.layout.lc_passwordvault_item_listrow, null, true);
 			holder = new ViewHolder();
-			holder.itemName = (TextView) rowView.findViewById(R.id.PWVI_itemName);
-			holder.itemAccount = (TextView) rowView.findViewById(R.id.PWVI_itemAccount);
-			holder.itemPassword = (TextView) rowView.findViewById(R.id.PWVI_itemPassword);
-			holder.itemDate = (TextView) rowView.findViewById(R.id.PWVI_itemDate);
+			holder.itemName = (TextViewMod) rowView.findViewById(R.id.PWVI_itemName);
+			holder.itemAccount = (TextViewMod) rowView.findViewById(R.id.PWVI_itemAccount);
+			holder.itemPassword = (TextViewMod) rowView.findViewById(R.id.PWVI_itemPassword);
+			holder.itemDate = (TextViewMod) rowView.findViewById(R.id.PWVI_itemDate);
 			holder.itemIcon = (ImageView) rowView.findViewById(R.id.PWVI_itemIcon);
 			holder.passDateLine = (RelativeLayout) rowView.findViewById(R.id.PWVI_passDateLine);
 			holder.mainLayout = (RelativeLayout) rowView.findViewById(R.id.PWVI_RowLayout);
@@ -117,37 +115,37 @@ public class PWVItemArrayAdapter extends BaseAdapter implements Scrollable {
 			holder = (ViewHolder) rowView.getTag();
 		}
 			
-		VaultItem tempItem = items.get(position);
+		VaultItemV2 tempItem = items.get(position);
 		holder.itemName.setTag(tempItem.getItemSecurityHash());
 		if (holder.lastRenderSpecial) resetView(holder, rowView);
 		
 		if (!tempItem.isSpecial())
 		{
-			holder.itemName.setText(tempItem.getItemName());
-			if(tempItem.isExtendedItem() && tempItem.getItemAccount().trim().length() > 0) {
+			holder.itemName.setCharArrayAndWipe(tempItem.getItemName());
+			if(tempItem.isExtendedItem() && Helpers.trim(tempItem.getItemAccount()).length > 0) {
 				holder.itemAccount.setVisibility(View.VISIBLE);
 				holder.namePaswordDelimeter.setVisibility(View.GONE);
-				holder.itemAccount.setText(tempItem.getItemAccount());
+				holder.itemAccount.setCharArrayAndWipe(tempItem.getItemAccount());
 			}
 			else {
 				holder.itemAccount.setVisibility(View.GONE);
 				holder.namePaswordDelimeter.setVisibility(View.VISIBLE);
 			}
 			
-			String tempPassword = tempItem.getItemPassword().trim();
+			char[] tempPassword = Helpers.trim(tempItem.getItemPassword());
 			if(tempItem.isSelected())
 			{				
-				if(tempPassword.equals("")) 
+				if(tempPassword.length == 0)
 					tempPassword = tempItem.getItemComment();
 				holder.mainLayout.setBackgroundResource(R.drawable.d_itemicon_bg);
-				holder.itemPassword.setText(tempPassword);
+				holder.itemPassword.setCharArrayAndWipe(tempPassword);
 				holder.lastRenderSpecial = true;
 				holder.itemDate.setText("");
 			}		
 			else
 			{
-				if(tempPassword.equals(""))
-					holder.itemPassword.setText(tempItem.getItemComment());
+				if(tempPassword.length == 0)
+					holder.itemPassword.setCharArrayAndWipe(tempItem.getItemComment());
 				else
 					holder.itemPassword.setText("********");
 				holder.itemDate.setText(Helpers.getFormatedDate(tempItem.getDateModified(), rowView.getResources().getConfiguration().locale));
@@ -160,13 +158,13 @@ public class PWVItemArrayAdapter extends BaseAdapter implements Scrollable {
 			holder.namePaswordDelimeter.setVisibility(View.VISIBLE);
 			switch (code) 
 	        {
-		        case VaultItem.SPEC_GOBACKITEM:
+		        case VaultItemV2.SPEC_GOBACKITEM:
 		        	
 		        	Shader textShader = new LinearGradient(0, 0, 0, holder.itemName.getTextSize(), 
 		        			new int[]{tempItem.getColorCode(), holder.originalColor},
 		        			new float[]{0, 1}, TileMode.CLAMP);
 		        	
-		        	holder.itemName.setText(rowView.getResources().getString(R.string.pwv_folder_text) + ": " + tempItem.getItemName());
+		        	holder.itemName.setCharArrayAndWipe(Helpers.concatAndWipe(((rowView.getResources().getString(R.string.pwv_folder_text)) + ": ").toCharArray(), tempItem.getItemName()));
 		        	holder.itemName.getPaint().setShader(textShader);
 		        	holder.itemIcon.setImageResource(R.drawable.item_back);
 		        	holder.itemIcon.setBackgroundResource(R.drawable.null_image);
@@ -175,7 +173,7 @@ public class PWVItemArrayAdapter extends BaseAdapter implements Scrollable {
 		        	holder.passDateLine.setLayoutParams(new LayoutParams(0, 0));
 		        	rowView.setBackgroundResource(R.drawable.d_filerow_a);
 		        	break;
-		        case VaultItem.SPEC_NEWITEM:  
+		        case VaultItemV2.SPEC_NEWITEM:
 		        	holder.itemName.setText(rowView.getResources().getString(R.string.pwv_newItem_text));
 		        	holder.itemIcon.setImageResource(R.drawable.add_new);
 		        	holder.itemIcon.setBackgroundResource(R.drawable.null_image);
@@ -213,12 +211,12 @@ public class PWVItemArrayAdapter extends BaseAdapter implements Scrollable {
 	}
 	
 	public String getIndicatorForPosition(int childposition, int groupposition) {
-		VaultItem tempItem = items.get(childposition);
+		VaultItemV2 tempItem = items.get(childposition);
 		if(tempItem.isSpecial()) {
-			if(tempItem.getSpecialCode() == VaultItem.SPEC_NEWITEM) return "+:Y";
+			if(tempItem.getSpecialCode() == VaultItemV2.SPEC_NEWITEM) return "+:Y";
 			else return "..:Y";
 		}
-		return tempItem.getItemName().toUpperCase().charAt(0) + ":W";
+		return Character.toUpperCase(tempItem.getItemName()[0]) + ":W";
 	}
 
 	public int getScrollPosition(int childposition, int groupposition) {

@@ -13,12 +13,13 @@ import com.paranoiaworks.unicus.android.sse.CryptActivity;
 import com.paranoiaworks.unicus.android.sse.utils.Helpers;
 
 import java.nio.CharBuffer;
+import java.util.Arrays;
 
 /**
- * Suppress Autofill
+ * Suppress Autofill + Set/Get Text as char[]
  *
  * @author Paranoia Works
- * @version 1.1.0
+ * @version 1.1.1
  */
 
 @SuppressLint("AppCompatCustomView")
@@ -57,6 +58,12 @@ public class SecureEditText extends EditText {
     public void setCharArray(char[] text)
     {
         setText(CharBuffer.wrap(text));
+    }
+
+    public void setCharArrayAndWipe(char[] text)
+    {
+        setText(CharBuffer.wrap(text));
+        Arrays.fill(text, '\u0000');
     }
 
     private void setAutoFill(Context context)

@@ -7,7 +7,7 @@ import java.util.List;
  * Argon2 KDF parameters (t, m, h) for Application/Format Version
  * 
  * @author Paranoia Works
- * @version 1.0.1
+ * @version 1.0.2
  */ 
 public class Argon2Params {
 
@@ -102,7 +102,7 @@ public class Argon2Params {
 	{
 		Argon2Params ap = new Argon2Params();
 
-		if(formatVersion == 3)
+		if(formatVersion == 3 || formatVersion == 4)
 		{
 			List<Integer> multipliers = getMultipliersFromParamsByte(customParamsByte);
 
@@ -132,7 +132,7 @@ public class Argon2Params {
 
 	public static byte getCustomParamsBytePWV(int formatVersion, int revisionVersion) throws IllegalArgumentException
 	{
-		if(formatVersion == 3)
+		if(formatVersion == 3 || formatVersion == 4)
 		{
 			if(revisionVersion == 0)
 			{
@@ -145,6 +145,22 @@ public class Argon2Params {
 		else throw new IllegalArgumentException("Incorrect Format Version Param PWV: " + formatVersion);
 	}
 
+	public static int saltSizeInBits(int saltSizeCode)
+	{
+		return (int)Math.pow(2, saltSizeCode) * 64;
+	}
+
+	public static int saltSizeCode(int saltSizeInBits)
+	{
+		int counter = 0;
+		int currentResult = saltSizeInBits;
+		while(currentResult > 64)
+		{
+			++counter;
+			currentResult /= 2;
+		}
+		return counter;
+	}
 
 	private static List<Integer> getMultipliersFromParamsByte(byte customParamsByte)
 	{

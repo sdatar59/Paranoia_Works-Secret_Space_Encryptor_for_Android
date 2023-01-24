@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="app_name">秘密空间加密器</string>
+	<string name="app_name">文件加密 \u0026 文本加密</string>
 	<string name="app_name_full">秘密空间加密器 (Secret Space Encryptor)</string>
 	<string name="app_name_full_free">秘密空间加密器 (Secret Space Encryptor)</string>
 	<string name="app_name_full_pro">秘密空间加密器专业版 (Secret Space Encryptor Pro)</string>
@@ -425,12 +425,12 @@
 	<string name="SC_FileEnc">文件加密</string>
 	<string name="SC_Common">通用设置</string>
 	<string name="SI_Algorithm">加密算法</string>
-	<string name="SI_LockScreen">锁定屏幕（密码保险箱）</string>
-	<string name="SI_LockScreenComment">当应用进入后台运行时</string>
-	<string name="SI_LockScreenTE">锁定屏幕（文本加密）</string>
-	<string name="SI_LockScreenCommentTE">当应用进入后台运行时</string>
-	<string name="SI_LockScreenFE">锁定屏幕（文件加密）</string>
-	<string name="SI_LockScreenCommentFE">当应用进入后台运行，并设置了会话密码时</string>
+	<string name="SI_LockScreenTime">锁定屏幕（密码保险箱）</string>
+	<string name="SI_LockScreenTimeComment">当应用进入后台运行时</string>
+	<string name="SI_LockScreenTimeTE">锁定屏幕（文本加密）</string>
+	<string name="SI_LockScreenTimeCommentTE">当应用进入后台运行时</string>
+	<string name="SI_LockScreenTimeFE">锁定屏幕（文件加密）</string>
+	<string name="SI_LockScreenTimeCommentFE">当应用进入后台运行，并设置了会话密码时</string>
 	<string name="SI_DisableAutoLinks">禁用自动链接</string>
 	<string name="SI_DisableAutoLinksComment">禁用笔记中的自动链接</string>
 	<string name="SI_ShowMenu">显示底部菜单栏</string>

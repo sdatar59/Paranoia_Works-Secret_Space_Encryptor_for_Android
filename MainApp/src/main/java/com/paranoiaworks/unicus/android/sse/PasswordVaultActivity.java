@@ -56,15 +56,18 @@ import com.paranoiaworks.unicus.android.sse.components.SecureEditText;
 import com.paranoiaworks.unicus.android.sse.components.SelectionDialog;
 import com.paranoiaworks.unicus.android.sse.components.SimpleHTMLDialog;
 import com.paranoiaworks.unicus.android.sse.components.SimpleWaitDialog;
+import com.paranoiaworks.unicus.android.sse.components.TextViewMod;
 import com.paranoiaworks.unicus.android.sse.dao.ActivityMessage;
 import com.paranoiaworks.unicus.android.sse.dao.PasswordAttributes;
 import com.paranoiaworks.unicus.android.sse.dao.Vault;
-import com.paranoiaworks.unicus.android.sse.dao.VaultFolder;
-import com.paranoiaworks.unicus.android.sse.dao.VaultItem;
+import com.paranoiaworks.unicus.android.sse.dao.VaultV2;
+import com.paranoiaworks.unicus.android.sse.dao.VaultFolderV2;
+import com.paranoiaworks.unicus.android.sse.dao.VaultItemV2;
 import com.paranoiaworks.unicus.android.sse.misc.CryptFile;
 import com.paranoiaworks.unicus.android.sse.misc.CryptFileWrapper;
 import com.paranoiaworks.unicus.android.sse.misc.KeyboardAppearanceDetector;
 import com.paranoiaworks.unicus.android.sse.misc.KeyboardAppearanceDetector.KeyboardVisibilityChangedListener;
+import com.paranoiaworks.unicus.android.sse.misc.StringSentinel;
 import com.paranoiaworks.unicus.android.sse.utils.ColorHelper;
 import com.paranoiaworks.unicus.android.sse.utils.ComponentProvider;
 import com.paranoiaworks.unicus.android.sse.utils.Encryptor;
@@ -89,7 +92,7 @@ import ext.com.andraskindler.quickscroll.QuickScroll;
  * Password Vault activity class
  * 
  * @author Paranoia Works
- * @version 1.2.9
+ * @version 2.0.0
  */ 
 public class PasswordVaultActivity extends CryptActivity implements Lockable {
 	
@@ -100,7 +103,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
 	private boolean showBottomMenu;
 	private boolean sldVeto = false;
 	private int screenLockedPosition = -1;
-	private Vault vault = null;
+	private VaultV2 vault = null;
 	private PWVFolderAdapter iconAdapter = null;
 	private ViewAnimator layoutSwitcher;
 	private SpinnerAdapter itemColorSpinnerAdapter = new ColorListAdapter(this, ColorHelper.getColorList(), ColorListAdapter.ICONSET_ITEMS);
@@ -111,6 +114,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
 	private Toast commonToast;
 	private KeyboardAppearanceDetector ked;
 	private float fontSizeMultiplier = 1.0F;
+	private StringSentinel dummyHolder;
 	
 	// Start Layout
 	private LinearLayout layoutStartButtons;
@@ -118,7 +122,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
 	private Button helpMeButton;
 		
 	// Folders Layout
-	private List<VaultItem> currentItems = new ArrayList<VaultItem>();
+	private List<VaultItemV2> currentItems = new ArrayList<VaultItemV2>();
 	private LinearLayout foldersBottomMenu;
 	private Button foldersMoreButton;
 	private Button foldersNewFolderButton;
@@ -126,17 +130,17 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
 	private Button showMenuButton;
 	
 	// Items Layout
-	private VaultFolder currentFolder;	
+	private VaultFolderV2 currentFolder;
 	private PWVItemArrayAdapter itemsArrayAdapter;
 	private ListView itemsListView;	
 	private QuickScroll itemsQuickscroll;
 		
 	// Item Detail Layout
-	private VaultItem currentItem;	
+	private VaultItemV2 currentItem;
 	private SecureEditText itemNameEditText;
 	private SecureEditText itemPasswordEditText;
 	private SecureEditText itemCommentEditText;
-	private TextView itemCommentTextView;
+	private TextViewMod itemCommentTextView;
 	private SecureEditText itemAccountEditText;
 	private SecureEditText itemUrlEditText;
 	private Spinner itemColorSpinner;
@@ -175,7 +179,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
 	public static final String PWV_EXTRA_LOCKSCREEN_KEY = "LOCKSCREEN_KEY";
 	public static final String PWV_EXTRA_LOCKSCREEN_ON = "LOCKSCREEN_ON";
 	public static final String PWV_EXPORT_EXT = "pwv";
-	private static final int PWV_FORMAT_VERSION = 3;
+	private static final int PWV_FORMAT_VERSION = 4;
 	private static final int REQUEST_CODE_SEND_PASSWORD = 101;
 		
 	public static final int PWV_MESSAGE_FOLDER_NEW = -1101;
@@ -211,7 +215,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
-    	this.setTheme(R.style.ThemeAltB);
+		this.setTheme(R.style.ThemeAltB);
     	super.onCreate(savedInstanceState);
     	this.setContentView(R.layout.la_passwordvault);
     	this.setTitle(getResources().getString(R.string.common_app_passwordVault_name));
@@ -226,8 +230,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
     	
     	commonToast = new ImageToast("***", ImageToast.TOAST_IMAGE_CANCEL, this);
     }
-    
-    
+
     /** Handle Message */
     void processMessage()
     {
@@ -244,10 +247,10 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
         			Encryptor tempEncryptor = (Encryptor)((List)am.getAttachement()).get(1);
         			List<Object> vaultParam = (List<Object>)am.getAttachement2();
         			
-        			Vault tempVault = null;
+        			VaultV2 tempVault = null;
         					
         			try {
-						tempVault = deserializeVault((byte[])vaultParam.get(0), (Integer)vaultParam.get(1), tempEncryptor);
+						tempVault = convertToLatestVaultVersion(deserializeVault((byte[])vaultParam.get(0), (Integer)vaultParam.get(1), tempEncryptor));
 					} catch (Exception e) {
 						// swallow
 					}
@@ -272,8 +275,15 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
             	
             	if(mainMessage.equals("enter"))
             	{
-	            	try {
-	        			vault = loadVaultfromDB(); 
+					dummyHolder = StringSentinel.init(VaultV2.SS_GROUP_ID);
+					try {
+						int[] outputFlags = new int[1];
+						vault = loadVaultfromDB(outputFlags);
+						try {
+							if(outputFlags[0] == 1) saveVaultToDBAsync();
+						} catch (Exception e) {
+							e.printStackTrace();
+						}
 	            	} catch (DataFormatException e) { // corrupted data probably
 	            		ComponentProvider.getShowMessageDialog(this, null, e.getLocalizedMessage(), ComponentProvider.DRAWABLE_ICON_CANCEL).show();
 		    			encryptor = null;
@@ -293,18 +303,14 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
 	        		if (vault == null)
 	        		{
 	        			vault = getVaultOnFirstRun(null);
-	        			try {
-							saveVaultToDB();
+						vault.notifyFolderDataSetChanged();
+						try {
+							saveVaultToDBAsync();
 						} catch (Exception e) {
 							e.printStackTrace();
-							showErrorDialog(e);
 						}
-	        		}
-	        		
-	        		if(vault.isIntegrityCheckFailed())
-	        			ComponentProvider.getShowMessageDialog(this, null, "CRC Check Warning", ComponentProvider.DRAWABLE_ICON_INFO_RED).show();
-            	     	
-	        		vault.notifyFolderDataSetChanged();
+					}
+
 	        		initLayoutFolders();
 	            	initLayoutItems();
 	            	initLayoutItemDetail();
@@ -355,13 +361,13 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
 					}
 					this.resetMessage();
             	}
-            	
-            	if(waitDialog != null) waitDialog.cancel();
-            	waitDialog = new SimpleWaitDialog(this);
+
+            	//if(waitDialog != null) waitDialog.cancel();
+            	//waitDialog = new SimpleWaitDialog(this);
             	break;
             
         	case PWV_MESSAGE_FOLDER_NEW:
-        		vault.addFolder((VaultFolder)am.getAttachement());
+        		vault.addFolder((VaultFolderV2)am.getAttachement());
     			try {
     				saveVaultToDB();
     			} catch (Exception e) {
@@ -391,7 +397,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
         				this, 
         				getResources().getString(R.string.common_delete_text) + " " + getResources().getString(R.string.common_folder_text), 
         				getResources().getString(R.string.common_question_delete)
-						.replaceAll("<1>", Matcher.quoteReplacement(vault.getFolderByIndex((Integer)am.getAttachement()).getFolderName())),
+						.replaceAll("<1>", Matcher.quoteReplacement(String.valueOf(vault.getFolderByIndex((Integer)am.getAttachement()).getFolderName()))),
 						(Integer)am.getAttachement() + ":" + (String)am.getMainMessage(), PWV_MESSAGE_FOLDER_DELETE_CONFIRM).show();
         		this.resetMessage();
         		break;
@@ -451,8 +457,8 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
         		
         	case PWV_MESSAGE_ITEM_MOVETOFOLDER:				
 				String[] mm = am.getMainMessage().split(":"); // destination folder index : destination folder hash : item index : item security hash
-			    VaultItem itemToMove = currentFolder.getItemByIndex(Integer.parseInt(mm[2]));
-			    VaultFolder destinationFolder = vault.getFolderByIndex(Integer.parseInt(mm[0]));
+			    VaultItemV2 itemToMove = currentFolder.getItemByIndex(Integer.parseInt(mm[2]));
+			    VaultFolderV2 destinationFolder = vault.getFolderByIndex(Integer.parseInt(mm[0]));
 			    destinationFolder.addItem(itemToMove);
 				currentFolder.removeItemWithIndex(Integer.parseInt(mm[2]), mm[3]);		    	
 			    try {
@@ -471,7 +477,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
 			    
 				ComponentProvider.getShowMessageDialog(this, 
 						null, 
-						getResources().getString(R.string.pwv_itemMoveToFolderReport).replaceAll("<1>", Matcher.quoteReplacement(itemToMove.getItemName())).replaceAll("<2>", Matcher.quoteReplacement(destinationFolder.getFolderName())),
+						getResources().getString(R.string.pwv_itemMoveToFolderReport).replaceAll("<1>", Matcher.quoteReplacement(String.valueOf(itemToMove.getItemName()))).replaceAll("<2>", Matcher.quoteReplacement(String.valueOf(destinationFolder.getFolderName()))),
 						ComponentProvider.DRAWABLE_ICON_OK)
 						.show();	
       		
@@ -972,7 +978,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
             // click on item
         	public void onItemClick(AdapterView<?> parent, View view, int position, long id) 
             {
-            	VaultItem tvi = null;
+            	VaultItemV2 tvi = null;
             	
             	if (position == 0) // first item - return to folder layout
             	{
@@ -994,7 +1000,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
         itemsListView.setOnItemLongClickListener(new OnItemLongClickListener() {
             public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) 
             {
-            	VaultItem tvi = null;
+            	VaultItemV2 tvi = null;
             	String itemHash = (String)view.findViewById(R.id.PWVI_itemName).getTag(); // hash
             	
             	if (position == 0) // first item - return to folder layout
@@ -1007,7 +1013,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
             	try {
 					tvi = currentFolder.getItemByIndex(position);
 					currentItem = tvi;
-					
+
 					if(!itemHash.equals(currentItem.getItemSecurityHash())) return false;
 	
 				} catch (IndexOutOfBoundsException e) { // create new item (last position in the items list)
@@ -1049,7 +1055,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
 		itemAccountEditText = (SecureEditText)findViewById(R.id.PWVD_account);
 		itemUrlEditText = (SecureEditText)findViewById(R.id.PWVD_url);
     	itemCommentEditText = (SecureEditText)findViewById(R.id.PWVD_comment);
-    	itemCommentTextView = (TextView)findViewById(R.id.PWVD_comment_readonly);
+    	itemCommentTextView = (TextViewMod)findViewById(R.id.PWVD_comment_readonly);
     	itemColorSpinner = (Spinner)findViewById(R.id.PWVD_colorCombo);
     	itemDeleteButton = (TextView)findViewById(R.id.PWVD_buttonDelete);
     	itemEditSaveButton = (TextView)findViewById(R.id.PWVD_buttonEditSave);
@@ -1117,7 +1123,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
 		    	
         		Dialog deleteDialog = ComponentProvider.getBaseQuestionDialog(v, getResources().getString(R.string.common_delete_text) + " " + getResources().getString(R.string.common_item_text), 
         				getResources().getString(R.string.common_question_delete)
-						.replaceAll("<1>", Matcher.quoteReplacement(currentFolder.getItemByIndex((Integer)tagMessage.get(1)).getItemName())), (Integer)tagMessage.get(1) + ":" + (String)tagMessage.get(0), PWV_MESSAGE_ITEM_DELETE_CONFIRM);
+						.replaceAll("<1>", Matcher.quoteReplacement(String.valueOf(currentFolder.getItemByIndex((Integer)tagMessage.get(1)).getItemName()))), (Integer)tagMessage.get(1) + ":" + (String)tagMessage.get(0), PWV_MESSAGE_ITEM_DELETE_CONFIRM);
 		    
         		deleteDialog.setOnCancelListener(new DialogInterface.OnCancelListener() {
 		    		@Override
@@ -1147,9 +1153,9 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
 		    	
 		    	for(int i = 0; i < vault.getFolderCount(); ++i)
 		        {   
-		    		VaultFolder tempFolder = vault.getFolderByIndex(i);
+		    		VaultFolderV2 tempFolder = vault.getFolderByIndex(i);
 		    		if(tempFolder == currentFolder) continue;
-		    		itemList.add(tempFolder.getFolderName());
+		    		itemList.add(String.valueOf(tempFolder.getFolderName()));
 		    		keyList.add(Integer.toString(i) + ":" + 
 		    					tempFolder.getFolderSecurityHash() + ":" + 
 		    					(Integer)tagMessage.get(1) + ":" + 
@@ -1371,7 +1377,10 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
 			@Override
 			public synchronized void onClick(View v)
 			{
-				customElementsAdapter.getDataSet().add(new String[]{"", ""});
+				StringSentinel[] tempSS = new StringSentinel[2];
+				tempSS[0] = new StringSentinel(VaultV2.SS_GROUP_ID);
+				tempSS[1] = new StringSentinel(VaultV2.SS_GROUP_ID);
+				customElementsAdapter.getDataSet().add(tempSS);
 				customElementsAdapter.setMode(CustomElementsAdapter.MODE_EDIT);
 				customElementsAdapter.notifyDataSetChanged();
 			}
@@ -1388,7 +1397,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
 
 	    	@Override
 	    	public void afterTextChanged(Editable s){
-	    		noteCharCounter.setText(" (" + Integer.toString(itemCommentEditText.getText().length()) + "/" + Integer.toString(Vault.COMMENT_MAXCHARS) + ")");
+	    		noteCharCounter.setText(" (" + Integer.toString(itemCommentEditText.getText().length()) + "/" + Integer.toString(VaultV2.COMMENT_MAXCHARS) + ")");
 	    	} 
         });
 	    
@@ -1397,7 +1406,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
     
     
     /** Serialize, Compress and Encrypt given Vault Object */
-    private byte[] serializeVault(Vault passwordVault, int version) throws Exception
+    private byte[] serializeVault(VaultV2 passwordVault, int version) throws Exception
     {
 		byte[] serializedVault;	
     	String crcZipCompress = "";
@@ -1408,15 +1417,16 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
     	serializedVault = Encryptor.compressObjectLZMA(passwordVault);
 		Encryptor.decompressObjectLZMA(serializedVault); // compression verification
     	output = encryptor.encryptEAXWithAlgCodeAndKdf(serializedVault);
-    	
+		Arrays.fill(serializedVault, (byte) 0);
+
 		return output;
     }
     
     
     /** Decrypt, Decompress and Deserialize given serialized Vault Object */
-    private Vault deserializeVault(byte[] serializedVault, int version, Encryptor customEncryptor) throws Exception
+    private Object deserializeVault(byte[] serializedVault, int version, Encryptor customEncryptor) throws Exception
     {
-    	Vault unzipedVault = null;;
+    	Object unzipedVault = null;;
     	
     	if(version < 2)
     	{
@@ -1428,18 +1438,18 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
 			crcZipFromFile = crcf.get(0);		
 	
 	    	List<String> crcd = new ArrayList<String>();
-	    	unzipedVault = (Vault)Encryptor.unzipObject(decrypted, crcd);
+	    	unzipedVault = Encryptor.unzipObject(decrypted, crcd);
 	    	crcZipDecompress = crcd.get(0);
 	
 			if(!crcZipFromFile.equals(crcZipDecompress))
-				unzipedVault.setIntegrityCheckFailed(true);
+				((Vault)unzipedVault).setIntegrityCheckFailed(true);
     	}
     	else if(version == 2)
     	{    		
     		byte[] decrypted = (customEncryptor == null) ? encryptor.decryptEAXWithAlgCode(serializedVault) : customEncryptor.decryptEAXWithAlgCode(serializedVault);
     		
     		try {
-    			unzipedVault = (Vault)Encryptor.decompressObjectLZMA(decrypted);
+    			unzipedVault = Encryptor.decompressObjectLZMA(decrypted);
     		} catch (Exception e) {
     			throw new DataFormatException(e.getLocalizedMessage());
     		}
@@ -1449,10 +1459,21 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
 			byte[] decrypted = (customEncryptor == null) ? encryptor.decryptEAXWithAlgCodeAndKdfV3(serializedVault) : customEncryptor.decryptEAXWithAlgCodeAndKdfV3(serializedVault);
 
 			try {
-				unzipedVault = (Vault)Encryptor.decompressObjectLZMA(decrypted);
+				unzipedVault = Encryptor.decompressObjectLZMA(decrypted);
 			} catch (Exception e) {
 				throw new DataFormatException(e.getLocalizedMessage());
 			}
+		}
+		else if(version == 4)
+		{
+			byte[] decrypted = (customEncryptor == null) ? encryptor.decryptEAXWithAlgCodeAndKdfV4(serializedVault) : customEncryptor.decryptEAXWithAlgCodeAndKdfV4(serializedVault);
+
+			try {
+				unzipedVault = Encryptor.decompressObjectLZMA(decrypted);
+			} catch (Exception e) {
+				throw new DataFormatException(e.getLocalizedMessage());
+			}
+			Arrays.fill(decrypted, (byte) 0);
 		}
     	else {
 			throw new DataFormatException(getResources().getString(R.string.common_invalid_format_version).replaceAll("<1>", "" + version));
@@ -1463,22 +1484,64 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
     
     
     /** Load Vault Object from Application Database */
-    private synchronized Vault loadVaultfromDB() throws Exception
+    private synchronized VaultV2 loadVaultfromDB(int[] outputFlags) throws Exception
     {
-		byte[] dbVault;	
+		byte[] dbVault;
 		StringBuffer dbhs = new StringBuffer();
-		
+
 		ArrayList otherData = new ArrayList();
 		dbVault = dbHelper.getBlobData(PWV_DBPREFIX, dbhs, otherData);
     	if(dbVault == null) return null;
-		
-		int pwvVersion = ((Integer)otherData.get(0)).intValue();		
-		
-    	Vault tempVault = deserializeVault(dbVault, pwvVersion, null);
-    	tempVault.setStampHashFromDB(dbhs.toString());
+
+		int pwvVersion = ((Integer)otherData.get(0)).intValue();
+
+		Object desVault = deserializeVault(dbVault, pwvVersion, null);
+		try {
+			if(!(desVault instanceof VaultV2)) {
+				exportVaultToFile("PWV-MigrationToV4_" + Helpers.getFormatedDateCustom(System.currentTimeMillis(), "yyyy-MM-dd—HH-mm-ss"), null, false, true, true);
+				outputFlags[0] = 1;
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		VaultV2 tempVault = convertToLatestVaultVersion(desVault);
+		tempVault.setStampHashFromDB(dbhs.toString());
+		tempVault.notifyFolderDataSetChanged();
+
     	return tempVault;
     }
-    
+
+	/** Save Vault Object to Application Database */
+	private synchronized void saveVaultToDBAsync() throws Exception
+	{
+		waitDialog = new SimpleWaitDialog(this);
+		waitDialog.show();
+		new Thread (new Runnable()
+		{
+			public void run()
+			{
+				PowerManager.WakeLock wakeLock;
+				PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+				wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "SSE:PWV_SAVE_VAULT");
+
+				wakeLock.acquire();
+				universalHandler.sendMessage(Message.obtain(universalHandler, PWV_UNIVERSALHANDLER_SHOW_WAITDIALOG));
+
+				//+ Process
+				try {
+					saveVaultToDB();
+				} catch (Exception e) {
+					e.printStackTrace();
+					universalHandler.sendMessage(Message.obtain(universalHandler, PWV_UNIVERSALHANDLER_SHOW_ERRORDIALOG,
+							Helpers.getShortenedStackTrace(e, 1)));
+				}
+				//- Process
+
+				universalHandler.sendMessage(Message.obtain(universalHandler, PWV_UNIVERSALHANDLER_HIDE_WAITDIALOG));
+				wakeLock.release();
+			}
+		}).start();
+	}
     
     /** Save Vault Object to Application Database */
     private synchronized void saveVaultToDB() throws Exception
@@ -1566,7 +1629,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
 				out.flush();
 				out.close();
 			}
-			else if(pwvVersion == 3)
+			else if(pwvVersion == 3 || pwvVersion == 4)
 			{
 				FileOutputStream out = new FileOutputStream(exportFile);
 				out.write("PWV".getBytes("UTF-8"));
@@ -1576,6 +1639,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
 				out.flush();
 				out.close();
 			}
+			else throw new IllegalArgumentException("Unknown PWV Version: " + pwvVersion);
 		}
 		else Helpers.saveStringToFile(exportFile, vault.asXML()); //xml file
 		
@@ -1626,7 +1690,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
 			urlContainer.setVisibility(View.GONE);
 			customElementsView.setVisibility(View.GONE);
 
-			customElementsAdapter = new CustomElementsAdapter(this, new ArrayList<String[]>(), fontSizeMultiplier);
+			customElementsAdapter = new CustomElementsAdapter(this, new ArrayList<StringSentinel[]>(), fontSizeMultiplier);
 			customElementsView.setAdapter(customElementsAdapter);
 
 			bottomRightContainer.addView(commentWrapContainer);
@@ -1635,12 +1699,12 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
 		}
 
 		if(!conversionInProgress) {
-			itemNameEditText.setText(currentItem.getItemName());
-			itemPasswordEditText.setText(currentItem.getItemPassword());
-			itemAccountEditText.setText(currentItem.getItemAccount());
-			itemUrlEditText.setText(currentItem.getItemUrl());
-			itemCommentEditText.setText(currentItem.getItemComment());
-			itemCommentTextView.setText(currentItem.getItemComment());
+			itemNameEditText.setCharArrayAndWipe(currentItem.getItemName());
+			itemPasswordEditText.setCharArrayAndWipe(currentItem.getItemPassword());
+			itemAccountEditText.setCharArrayAndWipe(currentItem.getItemAccount());
+			itemUrlEditText.setCharArrayAndWipe(currentItem.getItemUrl());
+			itemCommentEditText.setCharArrayAndWipe(currentItem.getItemComment());
+			itemCommentTextView.setCharArrayAndWipe(currentItem.getItemComment());
 		}
 
     	itemCommentTextView.setFocusableInTouchMode(false);
@@ -1727,12 +1791,12 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
     private void resetItemsList()
     {
         currentItems.clear();
-        VaultItem tvi = VaultItem.getSpecial(VaultItem.SPEC_GOBACKITEM, currentFolder.getFolderName());
+        VaultItemV2 tvi = VaultItemV2.getSpecial(VaultItemV2.SPEC_GOBACKITEM, currentFolder.getFolderName());
         tvi.setColorCode(currentFolder.getColorCode());
         currentFolder.notifyItemDataSetChanged();
         currentItems.add(tvi);
         currentItems.addAll(currentFolder.getItemList());
-        currentItems.add(VaultItem.getSpecial(VaultItem.SPEC_NEWITEM));
+        currentItems.add(VaultItemV2.getSpecial(VaultItemV2.SPEC_NEWITEM));
         
         itemsArrayAdapter.notifyDataSetChanged();
     }
@@ -1934,21 +1998,21 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
     	String itemHash = (String)tagMessage.get(0);
     	int position = (Integer)tagMessage.get(1);
     	
-    	if(!((String)tagMessage.get(0)).equals(currentItem.getItemSecurityHash())) 
+    	if(!((String)tagMessage.get(0)).equals(currentItem.getItemSecurityHash()))
     		throw new IllegalStateException("hash doesn't match");
-    	
 
-    	currentItem.setItemName(itemNameEditText.getText().toString().trim());
-    	currentItem.setItemPassword(itemPasswordEditText.getText().toString().trim());
-    	currentItem.setItemComment(itemCommentEditText.getText().toString().trim());
+
+    	currentItem.setItemName(Helpers.trim(itemNameEditText.toCharArray()));
+    	currentItem.setItemPassword(Helpers.trim(itemPasswordEditText.toCharArray()));
+    	currentItem.setItemComment(Helpers.trim(itemCommentEditText.toCharArray()));
     	currentItem.setColorCode(ColorHelper.getColorList().get(itemColorSpinner.getSelectedItemPosition()).colorCode);
     	currentItem.setDateModified();
 
     	if(isItemConversionInProgress()) currentItem.enableExtendedItem();
 
 		if(currentItem.isExtendedItem()) {
-			currentItem.setItemAccount(itemAccountEditText.getText().toString().trim());
-			currentItem.setItemURL(itemUrlEditText.getText().toString().trim());
+			currentItem.setItemAccount(Helpers.trim(itemAccountEditText.toCharArray()));
+			currentItem.setItemURL(Helpers.trim(itemUrlEditText.toCharArray()));
 			currentItem.addOrReplaceCustomElements(customElementsAdapter.getDataSet());
 		}
 
@@ -1978,10 +2042,13 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
     {
 		File importFile = new File(Helpers.getImportExportPath(settingDataHolder) + File.separator + fileName);
 		
-		Vault tempvault = null;
+		VaultV2 tempvault = null;
 
 		try {
-			tempvault = Vault.getInstance(Helpers.loadStringFromFile(importFile), this);
+			if(!merge) {
+				if(!StringSentinel.isInitialized(VaultV2.SS_GROUP_ID)) dummyHolder = StringSentinel.init(VaultV2.SS_GROUP_ID);
+			}
+			tempvault = VaultV2.getInstance(Helpers.loadStringFromFile(importFile), this);
 		} catch (Exception e) {
 			ComponentProvider.getShowMessageDialog(this, this.getResources().getString(R.string.pwv_moreDialog_importVault), 
 					this.getResources().getString(R.string.pwv_moreDialog_importVault_NotValid)
@@ -2052,7 +2119,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
 			byte[] currentHash = null;
 			if(possibleVersion == 2)
 				currentHash = Encryptor.getSHA256Hash(Helpers.getSubarray(input, 4, input.length - 36));
-			else if(possibleVersion == 3)
+			else if(possibleVersion == 3 || possibleVersion == 4)
 				currentHash = Encryptor.getSHA3Hash(Helpers.getSubarray(input, 4, input.length - 36), 256);
 			byte[] storedHash = Helpers.getSubarray(input, input.length - 32, 32);
 			
@@ -2115,7 +2182,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
     }
     
     /**  Merge given vault with current vault */
-    private synchronized void mergeVaults(final Vault mergeVault)
+    private synchronized void mergeVaults(final VaultV2 mergeVault)
     {
 		waitDialog = new SimpleWaitDialog(this);
 		new Thread (new Runnable() 
@@ -2166,6 +2233,14 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
             inputManager.hideSoftInputFromWindow(view.getWindowToken(), InputMethodManager.HIDE_NOT_ALWAYS);
         }
     }
+
+	private VaultV2 convertToLatestVaultVersion(Object vaultObject)
+	{
+		VaultV2 vault;
+		if(vaultObject instanceof Vault) vault = Helpers.migrateVault((Vault)vaultObject);
+		else vault = (VaultV2)vaultObject;
+		return vault;
+	}
     
     @Override
     protected void onStart()
@@ -2257,18 +2332,18 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
         	{
             	boolean itemChanged = 
             	!(
-            		currentItem.getItemName().equals(itemNameEditText.getText().toString().trim()) &&
-            		currentItem.getItemPassword().equals(itemPasswordEditText.getText().toString().trim()) &&
-            		currentItem.getItemComment().equals(itemCommentEditText.getText().toString().trim()) &&
+            		Arrays.equals(currentItem.getItemName(), Helpers.trim(itemNameEditText.toCharArray())) &&
+					Arrays.equals(currentItem.getItemPassword(), Helpers.trim(itemPasswordEditText.toCharArray())) &&
+					Arrays.equals(currentItem.getItemComment(), Helpers.trim(itemCommentEditText.toCharArray())) &&
             		(currentItem.getColorCode() == ColorHelper.getColorList().get(itemColorSpinner.getSelectedItemPosition()).colorCode ||
             		currentItem.getColorCode() == -1)
             	);
 
 				boolean extendedItemChange =
 						currentItem.isExtendedItem() && !(
-								currentItem.getItemAccount().equals(itemAccountEditText.getText().toString().trim()) &&
-										currentItem.getItemUrl().equals(itemUrlEditText.getText().toString().trim()) &&
-										Helpers.compareDeepElements(currentItem.getCustomElements(), customElementsAdapter.getDataSet())
+								Arrays.equals(currentItem.getItemAccount(), Helpers.trim(itemAccountEditText.toCharArray())) &&
+								Arrays.equals(currentItem.getItemUrl(), Helpers.trim(itemUrlEditText.toCharArray())) &&
+								Helpers.compareDeepElements(currentItem.getCustomElements(), customElementsAdapter.getDataSet())
 						);
             	
             	if(itemChanged || extendedItemChange || isItemConversionInProgress())
@@ -2333,6 +2408,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
     {
         if(ked != null) ked.stopDetection();
         wipeEncryptor();
+		StringSentinel.destroy(VaultV2.SS_GROUP_ID);
 		super.onDestroy();
     }
     
@@ -2369,72 +2445,72 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
     };
     
     /** Create default Vault Object on the first run */
-    private Vault getVaultOnFirstRun(Vault v)
+    private VaultV2 getVaultOnFirstRun(VaultV2 v)
     {
-    	Vault vault;
-    	if(v == null) vault = Vault.getInstance();
+    	VaultV2 vault;
+    	if(v == null) vault = VaultV2.getInstance();
     		else vault = v;
     	
     	//Items
-    	VaultItem v00 = new VaultItem();
-    	v00.setItemName(getResources().getString(R.string.pwv_data_item_00));
-    	v00.setItemPassword(getResources().getString(R.string.pwv_data_item_00_password));
-    	v00.setItemComment(getResources().getString(R.string.pwv_data_item_00_comment));
+    	VaultItemV2 v00 = new VaultItemV2();
+    	v00.setItemName(getResources().getString(R.string.pwv_data_item_00).toCharArray());
+    	v00.setItemPassword(getResources().getString(R.string.pwv_data_item_00_password).toCharArray());
+    	v00.setItemComment(getResources().getString(R.string.pwv_data_item_00_comment).toCharArray());
     	v00.setDateModified();
     	v00.setColorCode(Color.rgb(255, 0, 0));
     	waitPlease(3);
     	
-    	VaultItem v01 = new VaultItem();
-    	v01.setItemName(getResources().getString(R.string.pwv_data_item_01));
-    	v01.setItemPassword(getResources().getString(R.string.pwv_data_item_01_password));
-    	v01.setItemComment(getResources().getString(R.string.pwv_data_item_00_comment));
+    	VaultItemV2 v01 = new VaultItemV2();
+    	v01.setItemName(getResources().getString(R.string.pwv_data_item_01).toCharArray());
+    	v01.setItemPassword(getResources().getString(R.string.pwv_data_item_01_password).toCharArray());
+    	v01.setItemComment(getResources().getString(R.string.pwv_data_item_00_comment).toCharArray());
     	v01.setDateModified();
     	v01.setColorCode(Color.rgb(0, 0, 255));
     	
-    	VaultItem v02 = new VaultItem();
-    	v02.setItemName(getResources().getString(R.string.pwv_data_item_02));
-    	v02.setItemPassword(getResources().getString(R.string.pwv_data_item_02_password));
-    	v02.setItemComment(getResources().getString(R.string.pwv_data_item_02_comment));
+    	VaultItemV2 v02 = new VaultItemV2();
+    	v02.setItemName(getResources().getString(R.string.pwv_data_item_02).toCharArray());
+    	v02.setItemPassword(getResources().getString(R.string.pwv_data_item_02_password).toCharArray());
+    	v02.setItemComment(getResources().getString(R.string.pwv_data_item_02_comment).toCharArray());
     	v02.setDateModified();
     	v02.setColorCode(Color.rgb(255, 255, 0));
 
-		VaultItem v03 = new VaultItem();
+		VaultItemV2 v03 = new VaultItemV2();
 		v03.enableExtendedItem();
-		v03.setItemName("⚡ " + getResources().getString(R.string.pwv_newItemExtended));
-		v03.setItemPassword(getResources().getString(R.string.common_password_text).toLowerCase());
+		v03.setItemName(("⚡ " + getResources().getString(R.string.pwv_newItemExtended)).toCharArray());
+		v03.setItemPassword(getResources().getString(R.string.common_password_text).toLowerCase().toCharArray());
 		v03.setDateModified();
 		v03.setColorCode(Color.rgb(170, 0, 255));
-		v03.setItemAccount(getResources().getString(R.string.pwv_data_extended_item_01_account));
-		v03.setItemURL(getResources().getString(R.string.pwv_data_extended_item_01_url));
-		v03.addCustomElement(Helpers.capitalizeAllFirstLetters(getResources().getString(R.string.pwv_newItemElementTitle)) + " A",
-				Helpers.capitalizeAllFirstLetters(getResources().getString(R.string.pwv_newItemElementValue)));
-		v03.addCustomElement(Helpers.capitalizeAllFirstLetters(getResources().getString(R.string.pwv_newItemElementTitle)) + " B",
-				Helpers.capitalizeAllFirstLetters(getResources().getString(R.string.pwv_newItemElementValue)));
+		v03.setItemAccount(getResources().getString(R.string.pwv_data_extended_item_01_account).toCharArray());
+		v03.setItemURL(getResources().getString(R.string.pwv_data_extended_item_01_url).toCharArray());
+		v03.addCustomElement((Helpers.capitalizeAllFirstLetters(getResources().getString(R.string.pwv_newItemElementTitle)) + " A").toCharArray(),
+				Helpers.capitalizeAllFirstLetters(getResources().getString(R.string.pwv_newItemElementValue)).toCharArray());
+		v03.addCustomElement((Helpers.capitalizeAllFirstLetters(getResources().getString(R.string.pwv_newItemElementTitle)) + " B").toCharArray(),
+				Helpers.capitalizeAllFirstLetters(getResources().getString(R.string.pwv_newItemElementValue)).toCharArray());
     	
     	//Folders
-    	VaultFolder v0 = new VaultFolder();
-    	v0.setFolderName(getResources().getString(R.string.pwv_data_folder_00));
+    	VaultFolderV2 v0 = new VaultFolderV2();
+    	v0.setFolderName(getResources().getString(R.string.pwv_data_folder_00).toCharArray());
     	v0.setColorCode(Color.rgb(255, 150, 0));
     	waitPlease(3);
     	vault.addFolder(v0);
     	
-    	VaultFolder v1 = new VaultFolder();
-    	v1.setFolderName(getResources().getString(R.string.pwv_data_folder_01));
+    	VaultFolderV2 v1 = new VaultFolderV2();
+    	v1.setFolderName(getResources().getString(R.string.pwv_data_folder_01).toCharArray());
     	v1.setColorCode(Color.rgb(0, 121, 240));
     	waitPlease(3);
     	vault.addFolder(v1);  	
     	
-    	VaultFolder v2 = new VaultFolder();
-    	v2.setFolderName(getResources().getString(R.string.pwv_data_folder_02));
+    	VaultFolderV2 v2 = new VaultFolderV2();
+    	v2.setFolderName(getResources().getString(R.string.pwv_data_folder_02).toCharArray());
     	v2.setColorCode(Color.rgb(255, 255, 2));
-    	v2.setAttribute(VaultFolder.VAULTFOLDER_ATTRIBUTE_POSITION, 2);
+    	v2.setAttribute(VaultFolderV2.VAULTFOLDER_ATTRIBUTE_POSITION, 2);
     	vault.addFolder(v2);
     	waitPlease(3);
     	
-    	VaultFolder v3 = new VaultFolder();
-    	v3.setFolderName(getResources().getString(R.string.pwv_data_folder_03));
+    	VaultFolderV2 v3 = new VaultFolderV2();
+    	v3.setFolderName(getResources().getString(R.string.pwv_data_folder_03).toCharArray());
     	v3.setColorCode(Color.rgb(255, 255, 2));
-    	v3.setAttribute(VaultFolder.VAULTFOLDER_ATTRIBUTE_POSITION, 1);
+    	v3.setAttribute(VaultFolderV2.VAULTFOLDER_ATTRIBUTE_POSITION, 1);
     	v3.addItem(v00);
     	v3.addItem(v01);
     	v3.addItem(v02);
@@ -2497,7 +2573,7 @@ public class PasswordVaultActivity extends CryptActivity implements Lockable {
     /** Prepare new Item */
     private void createNewItem(int position, boolean extendedItem)
 	{
-		currentItem = new VaultItem();
+		currentItem = new VaultItemV2();
 		if(extendedItem) currentItem.enableExtendedItem();
 		itemDeleteButton.setEnabled(false);
 		itemMoveToButton.setEnabled(false);

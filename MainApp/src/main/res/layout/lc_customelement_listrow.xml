@@ -17,7 +17,7 @@
 			android:layout_marginTop="3dp"
 			android:gravity="bottom"
 			>
-			<TextView
+			<com.paranoiaworks.unicus.android.sse.components.TextViewMod
 				android:text="..."
 				android:id="@+id/CELR_nameTV"
 				android:layout_width="fill_parent"
@@ -25,7 +25,7 @@
 				style="@style/TextViewTitle"
 				android:paddingBottom="2dp"
 				android:layout_weight="1.0"
-				></TextView>
+				></com.paranoiaworks.unicus.android.sse.components.TextViewMod>
 			<com.paranoiaworks.unicus.android.sse.components.SecureEditText
 				android:text=""
 				android:hint="@string/pwv_newItemElementTitle"

@@ -13,7 +13,7 @@ import java.util.Map;
  * Keeps VaultItems objects
  * 
  * @author Paranoia Works
- * @version 1.0.1
+ * @version 1.0.2
  * @related Vault.java, VaultItem.java
  */
 public class VaultFolder implements Serializable, Comparable<VaultFolder> {
@@ -137,6 +137,11 @@ public class VaultFolder implements Serializable, Comparable<VaultFolder> {
 	{
 		folderFutureMap.put(attributeID, attribute);
 		setDateModified();
+	}
+
+	public Map<Integer, Object> getAttributes()
+	{
+		return folderFutureMap;
 	}
 	
 	public String toString() {

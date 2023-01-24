@@ -106,7 +106,7 @@ import sse.org.bouncycastle.util.encoders.SSEBase64;
  * Main Encryptor Class 
  *
  * @author Paranoia Works
- * @version 2.0.1 Revision 0
+ * @version 2.1.0 Revision 0
  */
 public class Encryptor {
 	
@@ -497,7 +497,7 @@ public class Encryptor {
 	/** Encrypt byte array using EAX mode, Argon2 as key derivation function, attach algorithm code and KDF config */
 	public byte[] encryptEAXWithAlgCodeAndKdf(byte input[]) throws Exception
 	{
-		int version = 3;
+		int version = 4;
 		AlgorithmBean ab = getAvailableAlgorithms().get((Integer)encryptAlgorithmCode);
 		byte[] inputCopy = input.clone();
 
@@ -506,28 +506,31 @@ public class Encryptor {
 		byte[] salt = getRandomBA(saltSize / 8);
 
 		byte customParamsByte = Argon2Params.getCustomParamsBytePWV(3, 0);
-		List<byte[]> encParams = deriveParamsArgon2id(salt, customParamsByte, ab.keySize / 8, ab.blockSize / 8, 64, Argon2Params.APP_CODE_PASSWORD_VAULT, 3);
+		List<byte[]> encParams = deriveParamsArgon2id(salt, customParamsByte, ab.keySize / 8, ab.blockSize / 8, 64, Argon2Params.APP_CODE_PASSWORD_VAULT, version);
 
 		byte[] algCode = new byte[1];
 		algCode[0] = (byte)encryptAlgorithmCode;
 
-		byte[] outputBytes = encryptEAX(inputCopy, encParams.get(0), encParams.get(1), Helpers.concat(new byte[]{(byte)version}, algCode, new byte[]{customParamsByte}, salt));
+		byte[] outputBytes = encryptEAX(inputCopy, encParams.get(0), encParams.get(1), Helpers.concat(new byte[]{(byte)version}, algCode, new byte[]{customParamsByte}, salt), CipherProvider.REVISION_1);
 
-		outputBytes = Helpers.concat(algCode, new byte[]{customParamsByte}, salt, outputBytes);
+		byte[] encryptedAlgCode = new byte[1];
+		encryptedAlgCode[0] = (byte) (algCode[0] ^ encParams.get(3)[0]);
+		outputBytes = Helpers.concat(encryptedAlgCode, new byte[]{customParamsByte}, new byte[]{(byte)Argon2Params.saltSizeCode(saltSize)}, salt, outputBytes);
 
 		Arrays.fill(encParams.get(0), (byte) 0);
 		Arrays.fill(encParams.get(1), (byte) 0);
+		Arrays.fill(encParams.get(3), (byte) 0);
 
 		// Verification - little paranoid, but can be useful in case of some hardware failure.
 		byte[] testDecryption = null;
-		try{testDecryption = decryptEAXWithAlgCodeAndKdfV3(outputBytes);}catch(Exception e){}
+		try{testDecryption = decryptEAXWithAlgCodeAndKdfV4(outputBytes);}catch(Exception e){}
 		if(!Arrays.equals(testDecryption, input))
 			throw new Exception("Unexpected error during encryption process - CODE BVV31.");
 
 		return outputBytes;
 	}
 
-	/** Decrypt byte array using EAX mode, scrypt as key derivation function, algorithm code is read from first byte */
+	/** Decrypt byte array using EAX mode, algorithm code is read from first byte */
 	public byte[] decryptEAXWithAlgCodeAndKdfV3(byte input[]) throws Exception
 	{
 		int version = 3;
@@ -549,6 +552,31 @@ public class Encryptor {
 
 		Arrays.fill(encParams.get(0), (byte) 0);
 		Arrays.fill(encParams.get(1), (byte) 0);
+
+		return outputBytes;
+	}
+
+	/** Decrypt byte array using EAX mode */
+	public byte[] decryptEAXWithAlgCodeAndKdfV4(byte input[]) throws Exception
+	{
+		int version = 4;
+		byte[] encryptedConfig = new byte[]{input[0]};
+		byte customParamsByte = input[1];
+		int saltSize = Argon2Params.saltSizeInBits(input[2]);
+		byte[] salt = Helpers.getSubarray(input, 3, saltSize / 8);
+		List<byte[]> encParams = deriveParamsArgon2id(salt, customParamsByte, 64, Argon2Params.APP_CODE_PASSWORD_VAULT, version, encryptedConfig);
+
+		int algorithmCode = encryptedConfig[0];
+		decryptAlgorithmCode = algorithmCode;
+
+		AlgorithmBean ab = getAvailableAlgorithms().get((Integer)decryptAlgorithmCode);
+
+		input = Helpers.getSubarray(input, saltSize / 8 + 3, input.length - 3 - saltSize / 8);
+		byte[] outputBytes = decryptEAX(input, encParams.get(0), encParams.get(1), Helpers.concat(new byte[]{(byte)version}, new byte[]{(byte)decryptAlgorithmCode}, new byte[]{customParamsByte}, salt), CipherProvider.REVISION_1);
+
+		Arrays.fill(encParams.get(0), (byte) 0);
+		Arrays.fill(encParams.get(1), (byte) 0);
+		Arrays.fill(encParams.get(3), (byte) 0);
 
 		return outputBytes;
 	}
@@ -628,8 +656,15 @@ public class Encryptor {
 	/** Encrypt Byte Array using EAX Mode - Execution  */
 	private byte[] encryptEAX(byte[] inputText, byte[] key, byte[] nonce, byte[] additionalData) throws IllegalStateException, InvalidCipherTextException
 	{
+		return encryptEAX(inputText, key, nonce, additionalData, CipherProvider.REVISION_DISABLED);
+	}
+
+	/** Encrypt Byte Array using EAX Mode - Execution  */
+	private byte[] encryptEAX(byte[] inputText, byte[] key, byte[] nonce, byte[] additionalData, int providerRevision) throws IllegalStateException, InvalidCipherTextException
+	{
 		AlgorithmBean ab = getAvailableAlgorithms().get((Integer)encryptAlgorithmCode);
 		EncryptorPI encryptorPI = new EncryptorPI();
+		encryptorPI.setProviderRevision(providerRevision);
 		byte[] output = encryptorPI.encryptByteArrayEAX(nonce, key, inputText, additionalData, ab);
 
 		return output;
@@ -638,8 +673,15 @@ public class Encryptor {
 	/** Decrypt Byte Array using EAX Mode  - Execution  */
 	private byte[] decryptEAX(byte[] inputText, byte[] key, byte[] nonce, byte[] additionalData) throws IllegalStateException, InvalidCipherTextException
 	{
+		return decryptEAX(inputText, key, nonce, additionalData, CipherProvider.REVISION_DISABLED);
+	}
+
+	/** Decrypt Byte Array using EAX Mode  - Execution  */
+	private byte[] decryptEAX(byte[] inputText, byte[] key, byte[] nonce, byte[] additionalData, int providerRevision) throws IllegalStateException, InvalidCipherTextException
+	{
 		AlgorithmBean ab = getAvailableAlgorithms().get((Integer)decryptAlgorithmCode);
 		EncryptorPI encryptorPI = new EncryptorPI();
+		encryptorPI.setProviderRevision(providerRevision);
 		byte[] output = encryptorPI.decryptByteArrayEAX(nonce, key, inputText, additionalData, ab);
 
 		return output;
@@ -1557,8 +1599,20 @@ public class Encryptor {
     	return outputValues;
     }
 
-	/** Generate key/nonce/MAC key from l0PWHash using Argon2id - return List object where: index 0 = key; index 1 = nonce; index 2 = MAC key */
+	/** Generate key/nonce/MAC key from l0PWHash using Argon2id */
+	private List<byte[]> deriveParamsArgon2id(byte[] salt, Byte customParamsByte, Integer macKeyLength, Integer applicationCode, Integer formatVersion, byte[] encryptedConfig) throws GeneralSecurityException, UnsupportedEncodingException
+	{
+		return deriveParamsArgon2id(salt, customParamsByte, null, null, macKeyLength, applicationCode, formatVersion, encryptedConfig);
+	}
+
+	/** Generate key/nonce/MAC key from l0PWHash using Argon2id */
 	private List<byte[]> deriveParamsArgon2id(byte[] salt, Byte customParamsByte, int keyLength, int nonceLength, Integer macKeyLength, Integer applicationCode, Integer formatVersion) throws GeneralSecurityException, UnsupportedEncodingException
+	{
+		return deriveParamsArgon2id(salt, customParamsByte, keyLength, nonceLength, macKeyLength, applicationCode, formatVersion, null);
+	}
+
+	/** Generate key/nonce/MAC key from l0PWHash using Argon2id - return List object where: index 0 = key; index 1 = nonce; index 2 = MAC key; index 3 = XOR Key */
+	private List<byte[]> deriveParamsArgon2id(byte[] salt, Byte customParamsByte, Integer keyLength, Integer nonceLength, Integer macKeyLength, Integer applicationCode, Integer formatVersion, byte[] encryptedConfig) throws GeneralSecurityException, UnsupportedEncodingException
 	{
 		if(l0PWHash == null || l0PWHashV3 == null || l0PWHashB == null) throw new Error("MKE Error: Master Key is NULL");
 
@@ -1570,10 +1624,33 @@ public class Encryptor {
 
 		byte[] argonOutput = Argon2Provider.Argon2idHash(l0PWHashV3, salt, ap, 256);
 
+		// XOR Key
+		byte[] xorKey = new byte[5];
+		HKDFParameters params = new HKDFParameters(argonOutput, "xorKeySalt".getBytes("UTF-8"), "xorKeyInfo".getBytes("UTF-8"));
+		HKDFBytesGenerator hkdf = new HKDFBytesGenerator(new SHA3Digest(512));
+		hkdf.init(params);
+		hkdf.generateBytes(xorKey, 0, xorKey.length);
+
+		if(encryptedConfig != null)
+		{
+			if(keyLength != null || nonceLength != null) throw  new IllegalStateException("Too many parameters");
+			if(applicationCode == Argon2Params.APP_CODE_PASSWORD_VAULT)
+			{
+				if(formatVersion == 4)
+				{
+					encryptedConfig[0] = (byte)(encryptedConfig[0] ^ xorKey[0]);
+					int algorithm = encryptedConfig[0];
+					AlgorithmBean ab = getAvailableAlgorithms().get(algorithm);
+					keyLength = ab.keySize / 8;
+					nonceLength = ab.blockSize / 8;
+				}
+			}
+		}
+
 		// Key
 		byte[] encKey = new byte[keyLength];
-		HKDFParameters params = new HKDFParameters(argonOutput, "encKeySalt".getBytes("UTF-8"), "encKeyInfo".getBytes("UTF-8"));
-		HKDFBytesGenerator hkdf = new HKDFBytesGenerator(new SHA3Digest(512));
+		params = new HKDFParameters(argonOutput, "encKeySalt".getBytes("UTF-8"), "encKeyInfo".getBytes("UTF-8"));
+		hkdf = new HKDFBytesGenerator(new SHA3Digest(512));
 		hkdf.init(params);
 		hkdf.generateBytes(encKey, 0, encKey.length);
 
@@ -1599,6 +1676,7 @@ public class Encryptor {
 		outputValues.add(encKey);
 		outputValues.add(nonce);
 		outputValues.add(authKey);
+		outputValues.add(xorKey);
 
 		return outputValues;
 	}

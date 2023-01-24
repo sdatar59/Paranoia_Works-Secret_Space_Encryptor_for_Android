@@ -39,11 +39,15 @@ import com.paranoiaworks.unicus.android.sse.components.SimpleWaitDialog;
 import com.paranoiaworks.unicus.android.sse.dao.SettingDataHolder;
 import com.paranoiaworks.unicus.android.sse.dao.Vault;
 import com.paranoiaworks.unicus.android.sse.dao.VaultFolder;
+import com.paranoiaworks.unicus.android.sse.dao.VaultFolderV2;
 import com.paranoiaworks.unicus.android.sse.dao.VaultItem;
+import com.paranoiaworks.unicus.android.sse.dao.VaultItemV2;
+import com.paranoiaworks.unicus.android.sse.dao.VaultV2;
 import com.paranoiaworks.unicus.android.sse.misc.CryptFile;
 import com.paranoiaworks.unicus.android.sse.misc.CryptFileWrapper;
 import com.paranoiaworks.unicus.android.sse.misc.ProgressBarToken;
 import com.paranoiaworks.unicus.android.sse.misc.ProgressMessage;
+import com.paranoiaworks.unicus.android.sse.misc.StringSentinel;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -601,6 +605,16 @@ public class Helpers {
 		return result;
 	}
 
+	public static char[] concatAndWipe(char[] a, char[] b)
+	{
+		char result[] = new char[a.length + b.length];
+		System.arraycopy(a, 0, result, 0, a.length);
+		System.arraycopy(b, 0, result, a.length, b.length);
+		Arrays.fill(a, '\u0000');
+		Arrays.fill(b, '\u0000');
+		return result;
+	}
+
 	public static String removeExt(String fileName, String extension)
     {
     	String name = fileName;
@@ -639,6 +653,16 @@ public class Helpers {
 		sList[i] = files.get(i).getName();
 		return sList;
     }
+
+	public static byte[] longToBytes(long l)
+	{
+		byte[] result = new byte[Long.BYTES];
+		for (int i = Long.BYTES - 1; i >= 0; i--) {
+			result[i] = (byte)(l & 0xFF);
+			l >>= Byte.SIZE;
+		}
+		return result;
+	}
 
 	public static long[] getDirectorySizeWrapped(CryptFileWrapper directory) 
 	{
@@ -1907,14 +1931,63 @@ public class Helpers {
 			return path.replaceFirst(Pattern.quote(emulString), Matcher.quoteReplacement("[StorEm]/"));
 		else return path;
 	}
+
+	public static VaultV2 migrateVault(Vault origin)
+	{
+		VaultV2 newVault = VaultV2.getInstance();
+
+		for(int i = 0; i < origin.getFolderCount(); ++i)
+		{
+			VaultFolder vf = origin.getFolderByIndex(i);
+			VaultFolderV2 vf2 = new VaultFolderV2();
+
+			vf2.setFolderName(vf.getFolderName().toCharArray());
+			vf2.setFolderComment(vf.getFolderComment().toCharArray());
+			vf2.setColorCode(vf.getColorCode());
+			vf2.setDateModified(new Date(vf.getDateModified()));
+			vf2.setAttributes(vf.getAttributes());
+			for(int j = 0; j < vf.getItemCount(); ++j)
+			{
+				VaultItem vi = vf.getItemByIndex(j);
+				VaultItemV2 vi2 = new VaultItemV2();
+
+				vi2.setItemName(vi.getItemName().toCharArray());
+				vi2.setItemAccount(vi.getItemAccount().toCharArray());
+				vi2.setItemComment(vi.getItemComment().toCharArray());
+				vi2.setItemPassword(vi.getItemPassword().toCharArray());
+				vi2.setItemURL(vi.getItemUrl().toCharArray());
+				vi2.setColorCode(vi.getColorCode());
+				vi2.setDateModified(new Date(vi.getDateModified()));
+				if(vi.isExtendedItem()) vi2.enableExtendedItem();
+
+				if(vi.isExtendedItem())
+				{
+					List<String[]> cel = vi.getCustomElements();
+					List<StringSentinel[]> cel2 = new ArrayList<>();
+					for (int k = 0; k < cel.size(); ++k )
+					{
+						String[] ce = (String[])cel.get(k);
+						StringSentinel[] ce2 = new StringSentinel[2];
+						ce2[0] = new StringSentinel(ce[0].toCharArray(), VaultV2.SS_GROUP_ID);
+						ce2[1] = new StringSentinel(ce[1].toCharArray(), VaultV2.SS_GROUP_ID);
+						cel2.add(ce2);
+					}
+					vi2.addOrReplaceCustomElements(cel2);
+				}
+				vf2.addItem(vi2);
+			}
+			newVault.addFolder(vf2);
+		}
+		return newVault;
+	}
 	
-	public static List<Integer> mergeVaults(Vault baseVault, Vault addVault) 
+	public static List<Integer> mergeVaults(VaultV2 baseVault, VaultV2 addVault)
 	{
 		int newFolders = 0;
 		int newItems = 0;
 		int replacedItems = 0;
 		
-		List<VaultFolder> folderList = new ArrayList<VaultFolder>();
+		List<VaultFolderV2> folderList = new ArrayList<VaultFolderV2>();
 		for(int i = 0; i < baseVault.getFolderCount(); ++i) {
 			folderList.add(baseVault.getFolderByIndex(i));
 		}
@@ -1922,18 +1995,18 @@ public class Helpers {
 		for(int i = 0; i < addVault.getFolderCount(); ++i) 
 		{
 			boolean isNewFolder = true;
-			VaultFolder newFolder = addVault.getFolderByIndex(i);
+			VaultFolderV2 newFolder = addVault.getFolderByIndex(i);
 			
 			for(int j = 0; j < folderList.size(); ++j)
 			{
-				VaultFolder testFolder = folderList.get(j);
+				VaultFolderV2 testFolder = folderList.get(j);
 				if(testFolder == null) continue;
-				
-				if(newFolder.getFolderName().equals(testFolder.getFolderName()) && testFolder.getColorCode() == newFolder.getColorCode())
+
+				if(newFolder.getFolderNameSS().equals(testFolder.getFolderNameSS()) && testFolder.getColorCode() == newFolder.getColorCode())
 				{
 					isNewFolder = false;
 					
-					List<VaultItem> itemList = new ArrayList<VaultItem>();
+					List<VaultItemV2> itemList = new ArrayList<VaultItemV2>();
 					for(int k = 0; k < testFolder.getItemCount(); ++k) {
 						itemList.add(testFolder.getItemByIndex(k));
 					}
@@ -1941,21 +2014,20 @@ public class Helpers {
 					for(int k = 0; k < newFolder.getItemCount(); ++k)
 					{
 						boolean isNewItem = true;
-						VaultItem newItem = newFolder.getItemByIndex(k);
+						VaultItemV2 newItem = newFolder.getItemByIndex(k);
 						
 						for(int l = 0; l < itemList.size(); ++l)
 						{
-							VaultItem testItem = itemList.get(l);
+							VaultItemV2 testItem = itemList.get(l);
 							if(testItem == null) continue;
 							
-							if(newItem.getItemName().equals(testItem.getItemName()) && newItem.getColorCode() == testItem.getColorCode())
+							if(newItem.getItemNameSS().equals(testItem.getItemNameSS()) && newItem.getColorCode() == testItem.getColorCode())
 							{
 								isNewItem = false;
 								
 								if(newItem.getDateModified() > testItem.getDateModified()) { // replace values
-									testItem.setItemPassword(newItem.getItemPassword());
-									testItem.setItemComment(newItem.getItemComment());
-									testItem.setItemFutureMap(newItem.getItemFutureMap());
+									testItem.addOrReplaceItemMainMap(newItem.getItemMainMap());
+									testItem.addOrReplaceCustomElements(newItem.getCustomElements());
 									testItem.setDateModified(new Date(newItem.getDateModified()));
 									++replacedItems;
 								}
@@ -2186,16 +2258,18 @@ public class Helpers {
 
 	public static boolean compareDeepElements(List a, List b)
 	{
+		boolean result = false;
 		if(a.size() != b.size()) return false;
 		for(int i = 0; i < a.size(); ++i)
 		{
-			String[] ae = (String[])a.get(i);
-			String[] be = (String[])b.get(i);
-			if(!ae[0].equals(be[0])) return false;
-			if(!ae[1].equals(be[1])) return false;
+			StringSentinel[] ae = (StringSentinel[])a.get(i);
+			StringSentinel[] be = (StringSentinel[])b.get(i);
+			if(!ae[0].equals(be[0])) break;
+			if(!ae[1].equals(be[1])) break;
+			if(i + 1 == a.size()) result = true;
 		}
 
-		return true;
+		return result;
 	}
 
 	public static void checkAllAppDirectoriesAndShowError(SettingDataHolder sdh)
