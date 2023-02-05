@@ -128,6 +128,8 @@
   <string name="common_text_newFolderName">Назва нової папки</string>
   <string name="common_text_folderAlreadyExists"><![CDATA[папка <b><1></b> уже існує]]></string>
   <string name="common_proVersionOnly_Text">тільки версія PRO</string>
+  <string name="common_search_Text">Пошук</string>
+  <string name="common_search_Important">Важливо</string>
   <string name="main_passwordVaultButton">Сейф паролів</string>
   <string name="main_messageEncButton">Шифрувач тексту</string>
   <string name="main_fileEncButton">Шифрувач файлів</string>
@@ -305,6 +307,11 @@
   <string name="pwv_data_item_02_password">мій пароль</string>
   <string name="pwv_data_item_00_comment">"Увесь сейф зашифровано як один об'єкт. Всі атрибути (заголовок, пароль, замітки, ...) збережено так само безпечно як і пароль. Так ви діяти над ним."</string>
   <string name="pwv_data_item_02_comment">1) Зразок рядка\n2) Спробуйте кнопку Копіювати(скопіювати рядки/абзаци)\n\nКінці абзаців за допомогою кнопки Enter.\n\nhttp://paranoiaworks.mobi\n\nОстанній рядок</string>
+  <string name="pwv_search_searchInText">Пошук в</string>
+  <string name="pwv_search_inAllFields">Усі поля (крім пароля)</string>
+  <string name="pwv_search_latestSearchResults">Результати пошуку</string>
+  <string name="pwv_search_noResults">Немає результатів пошуку.</string>
+  <string name="pwv_search_searchString">пошуковий рядок</string>
   <string name="ou_passwordGenerator">Генератор паролів</string>
   <string name="ou_clipboardCleaner">Прибиральник буферу обміну</string>
   <string name="ou_algorithmBenchmark">Атестація алгоритмів</string>

@@ -14,7 +14,7 @@ import com.paranoiaworks.unicus.android.sse.R;
  * Provides icons and other resources for chosen color (android.graphics.Color)
  * 
  * @author Paranoia Works
- * @version 1.0.4
+ * @version 1.0.6
  */
 public class ColorHelper {
 
@@ -46,6 +46,11 @@ public class ColorHelper {
 		color = Color.rgb(0, 0, 255);
 		mainColorMap.put(color, (new ColorHelper()).new ColorBean(color, 
 				R.string.color_blue, R.drawable.folder_blue, R.drawable.password_item_blue));
+		color = Color.rgb(255, 1, 1);
+		ColorBean cb = (new ColorHelper()).new ColorBean(color,
+				R.string.common_search_Important, R.drawable.folder_spec_important, R.drawable.password_item_important);
+		cb.virtualColorCode = Color.rgb(0, 0, 254);
+		mainColorMap.put(color, cb);
 		
 		//+ Special Icons
 		color = Color.rgb(0, 120, 240);
@@ -156,6 +161,7 @@ public class ColorHelper {
 	public class ColorBean implements Comparable<ColorBean>
     {    
     	public int colorCode;
+		public Integer virtualColorCode; // for sorting purposes
         public int colorNameRId;
         public Integer folderIconRId;
         public Integer itemIconRId;
@@ -172,8 +178,10 @@ public class ColorHelper {
     	{
     		if(this.itemIconRId == null && cb.itemIconRId != null) return 1;  //Special Icons to End (folderIconRId not used in this version - need to be defined if needed)
     		if(this.itemIconRId != null && cb.itemIconRId == null) return -1; //Special Icons to End...
-    		if(this.colorCode < cb.colorCode) return 1;
-    		if(this.colorCode > cb.colorCode) return -1;
+    		int colorCodeThis = this.virtualColorCode != null ? this.virtualColorCode : this.colorCode;
+			int colorCodeCB = cb.virtualColorCode != null ? cb.virtualColorCode : cb.colorCode;
+			if(colorCodeThis < colorCodeCB) return 1;
+    		if(colorCodeThis > colorCodeCB) return -1;
     		return 0;
     	}
     }

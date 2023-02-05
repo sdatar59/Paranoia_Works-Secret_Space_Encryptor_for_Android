@@ -152,7 +152,8 @@
 	<string name="main_lastStartup_text">Předešlé spuštění: </string>
 	<string name="main_numberOfStartups_text">Počet spuštění: </string>
 	<string name="main_dbIntegrity_text">Integrita databáze: </string>
-	
+	<string name="common_search_Text">Hledat</string>
+	<string name="common_search_Important">Důležité</string>
 	
 	<!-- FileEnc Activity -->
 	<string name="fe_goButton">Šifrovat/Dešifrovat</string>
@@ -325,6 +326,11 @@
 	<string name="pwv_newItemElementValue">hodnota elementu</string>
 	<string name="pwv_newItemNewElement">Přidat nový element</string>
 	<string name="pwv_newItemConversionQuestion"><![CDATA[Konverze: \"<b><1></b>\" ⇒ \"<b><2></b>\"?]]></string>
+	<string name="pwv_search_searchInText">Hledat v</string>
+	<string name="pwv_search_inAllFields">Všechny pole (kromě hesla)</string>
+	<string name="pwv_search_latestSearchResults">Výsledky vyhledávání</string>
+	<string name="pwv_search_noResults">Žádné výsledky vyhledávání.</string>
+	<string name="pwv_search_searchString">hledaný řetězec</string>
 	
 	<string name="pwv_data_folder_00">Zaměstnání</string>
 	<string name="pwv_data_folder_01">Osobní</string>

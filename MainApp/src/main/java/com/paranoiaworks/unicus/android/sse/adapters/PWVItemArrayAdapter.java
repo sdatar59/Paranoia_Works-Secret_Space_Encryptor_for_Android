@@ -1,11 +1,11 @@
 package com.paranoiaworks.unicus.android.sse.adapters;
 
-import java.util.List;
-
 import android.app.Activity;
+import android.graphics.Bitmap;
 import android.graphics.LinearGradient;
 import android.graphics.Shader;
 import android.graphics.Shader.TileMode;
+import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
@@ -18,9 +18,12 @@ import android.widget.RelativeLayout.LayoutParams;
 
 import com.paranoiaworks.unicus.android.sse.R;
 import com.paranoiaworks.unicus.android.sse.components.TextViewMod;
+import com.paranoiaworks.unicus.android.sse.dao.VaultFolderV2;
 import com.paranoiaworks.unicus.android.sse.dao.VaultItemV2;
 import com.paranoiaworks.unicus.android.sse.utils.ColorHelper;
 import com.paranoiaworks.unicus.android.sse.utils.Helpers;
+
+import java.util.List;
 
 import ext.com.andraskindler.quickscroll.Scrollable;
 
@@ -28,7 +31,7 @@ import ext.com.andraskindler.quickscroll.Scrollable;
  * Provides "Password Item Row" appearance (for the Items section of Password Vault)
  * 
  * @author Paranoia Works
- * @version 1.1.0
+ * @version 1.1.1
  */
 public class PWVItemArrayAdapter extends BaseAdapter implements Scrollable {
 	private final Activity context;
@@ -122,6 +125,17 @@ public class PWVItemArrayAdapter extends BaseAdapter implements Scrollable {
 		if (!tempItem.isSpecial())
 		{
 			holder.itemName.setCharArrayAndWipe(tempItem.getItemName());
+			if(items.get(items.size() - 1).getSpecialCode() == VaultItemV2.SPEC_SEARCH) {
+				VaultFolderV2 parentFolder = tempItem.getParentFolder();
+				if(parentFolder != null) {
+					Drawable dr = context.getResources().getDrawable(ColorHelper.getColorBean(parentFolder.getColorCode()).folderIconRId);
+					Bitmap bitmap = ((BitmapDrawable) dr).getBitmap();
+					int size = holder.itemName.getLineHeight();
+					Drawable d = new BitmapDrawable(context.getResources(), Bitmap.createScaledBitmap(bitmap, size, size, true));
+					holder.itemName.setCompoundDrawablesWithIntrinsicBounds(null, null, d, null);
+				}
+			}
+			else holder.itemName.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
 			if(tempItem.isExtendedItem() && Helpers.trim(tempItem.getItemAccount()).length > 0) {
 				holder.itemAccount.setVisibility(View.VISIBLE);
 				holder.namePaswordDelimeter.setVisibility(View.GONE);
@@ -156,10 +170,10 @@ public class PWVItemArrayAdapter extends BaseAdapter implements Scrollable {
 			int code = tempItem.getSpecialCode();
 			holder.itemAccount.setVisibility(View.GONE);
 			holder.namePaswordDelimeter.setVisibility(View.VISIBLE);
+			holder.itemName.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
 			switch (code) 
 	        {
 		        case VaultItemV2.SPEC_GOBACKITEM:
-		        	
 		        	Shader textShader = new LinearGradient(0, 0, 0, holder.itemName.getTextSize(), 
 		        			new int[]{tempItem.getColorCode(), holder.originalColor},
 		        			new float[]{0, 1}, TileMode.CLAMP);
@@ -181,6 +195,14 @@ public class PWVItemArrayAdapter extends BaseAdapter implements Scrollable {
 		        	holder.passDateLine.setLayoutParams(new LayoutParams(0, 0));
 		        	rowView.setBackgroundResource(R.drawable.d_filerow_a);
 		        	break;
+				case VaultItemV2.SPEC_SEARCH:
+					holder.itemName.setText(rowView.getResources().getString(R.string.common_search_Text));
+					holder.itemIcon.setImageResource(R.drawable.item_search);
+					holder.itemIcon.setBackgroundResource(R.drawable.null_image);
+					holder.itemPassword.setText("");
+					holder.passDateLine.setLayoutParams(new LayoutParams(0, 0));
+					rowView.setBackgroundResource(R.drawable.d_filerow_a);
+					break;
 	        }
 			
 			holder.lastRenderSpecial = true;

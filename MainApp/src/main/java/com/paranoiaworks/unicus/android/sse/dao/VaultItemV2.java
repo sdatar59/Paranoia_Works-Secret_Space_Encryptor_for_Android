@@ -15,12 +15,17 @@ import java.util.Map;
  * Item Password Vault - code has similar structure as VaultV2.java
  * 
  * @author Paranoia Works
- * @version 2.0.0
+ * @version 2.0.1
  * @related VaultV2.java, VaultFolderV2.java
  */
 public class VaultItemV2 implements Serializable, Comparable<VaultItemV2>{
 
 	private static final long serialVersionUID = VaultV2.serialVersionUID;
+
+	public static final int SEARCH_IN_TITLE = 0;
+	public static final int SEARCH_IN_TITLE_ACCOUNT = 1;
+	public static final int SEARCH_IN_URL = 2;
+	public static final int SEARCH_IN_ALL = 3;
 	
 	private static final String TAG_ITEM_NAME = "NAME";
 	private static final String TAG_PASSWORD = "PWD";
@@ -35,9 +40,11 @@ public class VaultItemV2 implements Serializable, Comparable<VaultItemV2>{
 	private List<StringSentinel[]> customElements;
 	private int special = 0;
 	private transient boolean selected = false;
+	private transient VaultFolderV2 parentFolder; // Only for search result purposes
 
 	public static final int SPEC_GOBACKITEM = 1;
 	public static final int SPEC_NEWITEM = 2;
+	public static final int SPEC_SEARCH = 3;
 	
 	public VaultItemV2()
 	{
@@ -224,7 +231,17 @@ public class VaultItemV2 implements Serializable, Comparable<VaultItemV2>{
 	{
 		StringSentinel tempDataSS = ((StringSentinel)itemMainMap.get(TAG_ITEM_NAME));
 		byte[] tempData = tempDataSS == null ? new byte[1] : tempDataSS.getEncryptedData();
-		return VaultV2.getBlake2Hash(Helpers.concat(tempData, Helpers.longToBytes(getDateCreated())), 128);
+		return VaultV2.getBlake2Hash(Helpers.concat(tempData, Helpers.longToBytes(getDateCreated()), Helpers.longToBytes(this.hashCode())), 256);
+	}
+
+	public VaultFolderV2 getParentFolder()
+	{
+		return this.parentFolder;
+	}
+
+	public void setParentFolder(VaultFolderV2 parentFolder)
+	{
+		this.parentFolder = parentFolder;
 	}
 	
 	public boolean isSpecial()
@@ -258,9 +275,57 @@ public class VaultItemV2 implements Serializable, Comparable<VaultItemV2>{
 	        	specItem = new VaultItemV2();
 	        	specItem.special = SPEC_NEWITEM;
 	        	break;
+			case SPEC_SEARCH:  // "search" (last in list of Items for search results)
+				specItem = new VaultItemV2();
+				specItem.special = SPEC_SEARCH;
+				break;
 	        default: return null;
         }
 		return specItem;
+	}
+
+	public int searchIndexOf(char [] searchFor, int searchIn)
+	{
+		switch (searchIn)
+		{
+			case SEARCH_IN_TITLE: {
+				String[] tagList = {TAG_ITEM_NAME};
+				return search(searchFor, tagList, false);
+			}
+			case SEARCH_IN_TITLE_ACCOUNT: {
+				String[] tagList = {TAG_ITEM_NAME, TAG_ACCOUNT};
+				return search(searchFor, tagList, false);
+			}
+			case SEARCH_IN_URL: {
+				String[] tagList = {TAG_URL};
+				return search(searchFor, tagList, false);
+			}
+			case SEARCH_IN_ALL: {
+				String[] tagList = {TAG_ITEM_NAME, TAG_ACCOUNT, TAG_URL, TAG_COMMENT};
+				return search(searchFor, tagList, true);
+			}
+			default: return -1;
+		}
+	}
+
+	private int search(char [] searchFor, String[] tagList, boolean extendedItems)
+	{
+		int index = -1;
+		for(int i = 0; i < tagList.length; ++i) {
+			StringSentinel currentSS = (StringSentinel)itemMainMap.get(tagList[i]);
+			if(currentSS != null) index = currentSS.searchIndexOf(searchFor);
+			if(index > -1) break;
+		}
+		if(extendedItems && index < 0 && customElements != null) {
+			for (int i = 0; i < customElements.size(); ++i) {
+				StringSentinel[] currentElement = (StringSentinel[]) customElements.get(i);
+				index = ((StringSentinel) currentElement[0]).searchIndexOf(searchFor);
+				if (index > -1) break;
+				index = ((StringSentinel) currentElement[1]).searchIndexOf(searchFor);
+				if (index > -1) break;
+			}
+		}
+		return index;
 	}
 	
 	public int compareTo(VaultItemV2 item)
@@ -268,7 +333,7 @@ public class VaultItemV2 implements Serializable, Comparable<VaultItemV2>{
 		int i = this.getItemNameSS().compareTo(item.getItemNameSS());
 		if(i != 0) return i;
 		if(this.getColorCode() > item.getColorCode()) return 1;
-		else if(this.getColorCode() < item.getColorCode()) return -1;
+		if(this.getColorCode() < item.getColorCode()) return -1;
 		if(this.getDateCreated() > item.getDateCreated()) return 1;
 		else return -1;
 	}

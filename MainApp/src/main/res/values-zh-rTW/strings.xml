@@ -137,6 +137,8 @@
 	<string name="common_initialization_text">初始化</string>
 	<string name="common_confirm_text">確認</string>
 	<string name="common_proVersionOnly_Text">僅PRO版本</string>
+	<string name="common_search_Text">搜索</string>
+	<string name="common_search_Important">重要的</string>
 	
 	<!-- Main Activity -->
 	<string name="main_passwordVaultButton">密碼保險箱</string>
@@ -330,6 +332,11 @@
 	<string name="pwv_newItemElementValue">元素值</string>
 	<string name="pwv_newItemNewElement">新增新元素</string>
 	<string name="pwv_newItemConversionQuestion"><![CDATA[轉換：\"<b><1></b>\" ⇒ \"<b><2></b>\"?]]></string>
+	<string name="pwv_search_searchInText">搜索範圍</string>
+	<string name="pwv_search_inAllFields">所有字段（密碼除外）</string>
+	<string name="pwv_search_latestSearchResults">搜索結果</string>
+	<string name="pwv_search_noResults">沒有搜索結果。</string>
+	<string name="pwv_search_searchString">搜索字符串</string>
 	
 	<string name="pwv_data_folder_00">我的工作</string>
 	<string name="pwv_data_folder_01">個人</string>

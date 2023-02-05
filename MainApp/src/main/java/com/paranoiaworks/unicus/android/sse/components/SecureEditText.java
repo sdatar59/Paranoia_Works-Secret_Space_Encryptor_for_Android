@@ -19,7 +19,7 @@ import java.util.Arrays;
  * Suppress Autofill + Set/Get Text as char[]
  *
  * @author Paranoia Works
- * @version 1.1.1
+ * @version 1.1.2
  */
 
 @SuppressLint("AppCompatCustomView")
@@ -47,6 +47,14 @@ public class SecureEditText extends EditText {
         Editable currentText = this.getText();
         char[] chArray = new char[currentText.length()];
         currentText.getChars(0, currentText.length(), chArray, 0);
+        return chArray;
+    }
+
+    public char[] toLowerCaseCharArray()
+    {
+        char[] chArray = toCharArray();
+        for(int i = 0; i < chArray.length; ++i)
+            chArray[i] = Character.toLowerCase(chArray[i]);
         return chArray;
     }
 

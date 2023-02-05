@@ -19,10 +19,10 @@ import java.util.Map;
 import sse.org.bouncycastle.crypto.modes.SICBlockCipher;
 
 /**
- * Stores texts in the operating memory in an encrypted form
+ * Stores texts in operating memory in encrypted form
  *
  * @author Paranoia Works
- * @version 1.0.0
+ * @version 1.0.1
  */
 public class StringSentinel implements Serializable, Cloneable, Comparable<StringSentinel> {
 
@@ -41,13 +41,11 @@ public class StringSentinel implements Serializable, Cloneable, Comparable<Strin
     public StringSentinel(int groupID)
     {
         this.groupID = groupID;
-        setNonce();
     }
 
     public StringSentinel(char[] text, int groupID)
     {
         this.groupID = groupID;
-        setNonce();
         setString(text);
     }
 
@@ -84,6 +82,7 @@ public class StringSentinel implements Serializable, Cloneable, Comparable<Strin
         byte[] inputData = toBytes(text);
         KeyData keyData = keyMap.get(groupID);
         if(keyData == null) throw new IllegalStateException("Group ID does not exist");
+        setNonce();
         SICBlockCipher cipher = CipherProvider.getCTRCipher(true, nonce, keyData.key, 0, 0);
         cipher.processBytes(inputData, 0, inputData.length, inputData, 0);
         this.keyStamp = keyData.keyStamp;
@@ -124,6 +123,19 @@ public class StringSentinel implements Serializable, Cloneable, Comparable<Strin
     public int compareTo(StringSentinel stringSentinel)
     {
         return compareDestructively(this.getString(), stringSentinel.getString(), false);
+    }
+
+    public int searchIndexOf(char[] searchFor)
+    {
+        return searchIndexOf(searchFor, false);
+    }
+
+    public int searchIndexOf(char[] searchFor, boolean sourceCaseSensitive)
+    {
+        char[] source = getString();
+        int index = Helpers.indexOf(source, 0, source.length, searchFor, 0, searchFor.length, 0, sourceCaseSensitive);
+        Arrays.fill(source, '\u0000');
+        return index;
     }
 
     @Override

@@ -45,7 +45,7 @@ import io.lktk.NativeBlake3;
  * Other Utils activity class
  * 
  * @author Paranoia Works
- * @version 1.0.21
+ * @version 1.0.22
  */
 public class OtherUtilsActivity extends CryptActivity {
 	
@@ -153,7 +153,7 @@ public class OtherUtilsActivity extends CryptActivity {
 		    	while (ks.hasNext())
 		    	{
 			    	int key = ks.next();
-			    	if(key == 3 || key == -1) continue;
+			    	if(key == 3 || key == 5 || key == -1) continue;
 			    	if((key == 7 || key == 8 || key == 9) && settingDataHolder.getLicenceLevel() < 1) continue;
 		    		AlgorithmBean ab = abMap.get(key);
 		    		itemList.add(ab.getComment());
@@ -365,7 +365,7 @@ public class OtherUtilsActivity extends CryptActivity {
 	    while (ks.hasNext())
 	    {
 	    	int key = ks.next();
-	    	if(key == 3 || key == -1) continue;
+	    	if(key == 3 || key == 5 || key == -1) continue;
 	    	if((key == 7 || key == 8 || key == 9) && settingDataHolder.getLicenceLevel() < 1) continue;
 	    	AlgorithmBean ab = abMap.get(key);
 	    	reportText.append("<br/>" + ab.getComment());

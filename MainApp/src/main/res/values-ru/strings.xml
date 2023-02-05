@@ -232,6 +232,8 @@
     <string name="common_xmlParsing_unexpectedElement">Неожиданный элемент</string>
     <string name="common_yes_text">Да</string>
     <string name="common_proVersionOnly_Text">только версия PRO</string>
+    <string name="common_search_Text">Поиск</string>
+    <string name="common_search_Important">Важный</string>
     <string name="encDecChoiceDialog_allToOneFile">&amp;nbsp;&amp;nbsp;зашифровать все в &lt;b>один&lt;/b> файл</string>
     <string name="encDecChoiceDialog_alreadyExistsWarning">"Внимание:\nФайл уже существует (будет заменен)"</string>
     <string name="encDecChoiceDialog_oneOftheSourceFiles">Имя файла совпадает с одним из исходных файлов.</string>
@@ -505,5 +507,10 @@
     <string name="pwv_newItemRemoveElementQuestion">Удалить элемент &lt;b>&lt;1>&lt;/b>?</string>
     <string name="pwv_newItem_text">Добавить новый элемент</string>
     <string name="pwv_start_helpMe">Помогите мне войти!</string>
+    <string name="pwv_search_searchInText">Искать в</string>
+    <string name="pwv_search_inAllFields">Все поля (кроме пароля)</string>
+    <string name="pwv_search_latestSearchResults">результаты поиска</string>
+    <string name="pwv_search_noResults">Нет Результатов Поиска.</string>
+    <string name="pwv_search_searchString">строка поиска</string>
     <string name="s_saveSettings">Сохранить изменения</string>
 </resources>

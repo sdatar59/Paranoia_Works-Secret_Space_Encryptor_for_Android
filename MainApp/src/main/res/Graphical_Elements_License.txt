@@ -68,6 +68,8 @@ forder_spec_computer.png
 forder_spec_files.png
 forder_spec_texts.png
 folder_spec_tip.png (MBPW)
+folder_search.png
+item_search.png
 main_text.png
 main_utils.png
 main_file.png

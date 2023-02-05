@@ -141,6 +141,8 @@
 	<string name="common_initialization_text">Initialization</string>
 	<string name="common_confirm_text">Confirm</string>
 	<string name="common_proVersionOnly_Text">PRO version only</string>
+	<string name="common_search_Text">Search</string>
+	<string name="common_search_Important">Important</string>
 
 	<!-- Main Activity -->
 	<string name="main_passwordVaultButton">Password Vault</string>
@@ -334,6 +336,11 @@
 	<string name="pwv_newItemElementValue">element value</string>
 	<string name="pwv_newItemNewElement">Add New Element</string>
 	<string name="pwv_newItemConversionQuestion"><![CDATA[Convert \"<b><1></b>\" to \"<b><2></b>\"?]]></string>
+	<string name="pwv_search_searchInText">Search in</string>
+	<string name="pwv_search_inAllFields">All fields (except password)</string>
+	<string name="pwv_search_latestSearchResults">Search Results</string>
+	<string name="pwv_search_noResults">No search results.</string>
+	<string name="pwv_search_searchString">search string</string>
 	
 	<string name="pwv_data_folder_00">My Job</string>
 	<string name="pwv_data_folder_01">Personal</string>

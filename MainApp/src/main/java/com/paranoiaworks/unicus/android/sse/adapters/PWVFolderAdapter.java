@@ -20,11 +20,12 @@ import com.paranoiaworks.unicus.android.sse.utils.ColorHelper;
  * Provides "Text under Folder icon" appearance for Vault object
  * 
  * @author Paranoia Works
- * @version 1.0.1
+ * @version 1.1.0
  */
 public class PWVFolderAdapter extends BaseAdapter {
     private Context mContext;
     private VaultV2 passwordVault;
+    private VaultFolderV2 searchResultsFolder;
     
     public PWVFolderAdapter(Context c, VaultV2 passwordVault) {
         mContext = c;
@@ -32,7 +33,7 @@ public class PWVFolderAdapter extends BaseAdapter {
     }
 
     public int getCount() {
-        return passwordVault.getFolderCount();
+        return passwordVault.getFolderCount() + (searchResultsFolder != null ? 1 : 0);
     }
 
     public Object getItem(int position) {
@@ -60,14 +61,32 @@ public class PWVFolderAdapter extends BaseAdapter {
             textView = (TextViewMod) layout.findViewById(R.id.iconTextPW);
         }
     	
-        VaultFolderV2 actualFolder = passwordVault.getFolderByIndex(position);
+        boolean searchResults = position >= passwordVault.getFolderCount();
+
+        VaultFolderV2 actualFolder = !searchResults ? passwordVault.getFolderByIndex(position) : searchResultsFolder;
         
     	textView.setCharArrayAndWipe(actualFolder.getFolderName());
     	textView.setTag(actualFolder.getFolderSecurityHash());
            	
     	colorCode = actualFolder.getColorCode();
-    	imageView.setImageResource(ColorHelper.getColorBean(colorCode).folderIconRId);
+    	if(!searchResults) imageView.setImageResource(ColorHelper.getColorBean(colorCode).folderIconRId);
+        else imageView.setImageResource(R.drawable.folder_search);
 
         return layout;
+    }
+
+    public boolean hasSearchResultFolder()
+    {
+        return this.searchResultsFolder != null;
+    }
+
+    public VaultFolderV2 getSearchResultFolder()
+    {
+        return this.searchResultsFolder;
+    }
+
+    public void setSearchResultFolder(VaultFolderV2 searchResultFolder)
+    {
+        this.searchResultsFolder = searchResultFolder;
     }
 }

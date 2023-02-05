@@ -9,6 +9,7 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -17,7 +18,7 @@ import java.util.Map;
  * Keeps VaultItems objects
  * 
  * @author Paranoia Works
- * @version 2.0.0
+ * @version 2.0.1
  * @related VaultV2.java, VaultItemV2.java
  */
 public class VaultFolderV2 implements Serializable, Comparable<VaultFolderV2> {
@@ -36,6 +37,7 @@ public class VaultFolderV2 implements Serializable, Comparable<VaultFolderV2> {
 	private Map<Integer, Object> folderAttributeMap;
 	
 	private transient boolean lockedDataChanges = false;
+	private transient boolean isSearchResult = false;
 	
 	public VaultFolderV2()
 	{
@@ -156,7 +158,34 @@ public class VaultFolderV2 implements Serializable, Comparable<VaultFolderV2> {
 	{
 		StringSentinel tempDataSS = ((StringSentinel)folderMainMap.get(TAG_FOLDER_NAME));
 		byte[] tempData = tempDataSS == null ? new byte[1] : tempDataSS.getEncryptedData();
-		return VaultV2.getBlake2Hash(Helpers.concat(tempData, Helpers.longToBytes(getDateCreated())), 128);
+		return VaultV2.getBlake2Hash(Helpers.concat(tempData, Helpers.longToBytes(getDateCreated()), Helpers.longToBytes(this.hashCode())), 256);
+	}
+
+	public Integer getItemPosition(String itemHash) throws IllegalStateException
+	{
+		int counter = 0;
+		Integer position = null;
+		for(int i = 0; i < getItemCount(); ++i)
+		{
+			if(getItemByIndex(i).getItemSecurityHash().equalsIgnoreCase(itemHash))
+			{
+				position = i;
+				++counter;
+			}
+		}
+		if(counter > 1) throw new IllegalStateException("Hash Collision");
+
+		return position;
+	}
+
+	public boolean isSearchResult()
+	{
+		return this.isSearchResult;
+	}
+
+	public void setIsSearchResult(boolean isSearchResult)
+	{
+		this.isSearchResult = isSearchResult;
 	}
 	
 	public Object getAttribute(int attributeID)
@@ -185,7 +214,7 @@ public class VaultFolderV2 implements Serializable, Comparable<VaultFolderV2> {
 		int i = this.getFolderNameSS().compareTo(folder.getFolderNameSS());
 		if(i != 0) return i;
 		if(this.getColorCode() > folder.getColorCode()) return 1;
-		else if(this.getColorCode() < folder.getColorCode()) return -1;
+		if(this.getColorCode() < folder.getColorCode()) return -1;
 		if(this.getDateCreated() > folder.getDateCreated()) return 1;
 		else return -1;
 	}

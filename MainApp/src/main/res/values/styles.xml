@@ -144,6 +144,11 @@
 	<style name="ButtonNewFolder" parent="Button_B">
         <item name="android:drawableLeft">@drawable/new_folder_icon</item>
     </style>
+
+    <style name="ButtonSearch" parent="Button_B">
+        <item name="android:drawableLeft">@drawable/item_search</item>
+        <item name="android:drawableRight">@drawable/button_expander_2d</item>
+    </style>
     
     <style name="ButtonMore" parent="Button_B">
         <item name="android:drawableLeft">@drawable/ic_menu_more_mod</item>
