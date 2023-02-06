@@ -32,6 +32,8 @@ import com.paranoiaworks.unicus.android.sse.StaticApp;
 /**
  * Root object of Password Vault object structure
  * Keeps VaultFolder objects
+ *
+ * OBSOLETE - Replaced by Version 2 - VaultV2.java
  * 
  * @author Paranoia Works
  * @version 1.0.7

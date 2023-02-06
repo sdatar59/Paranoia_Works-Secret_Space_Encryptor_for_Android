@@ -11,6 +11,8 @@ import java.util.Map;
  * Leaf object of Password Vault object structure
  * Item Password Vault - code has similar structure as Vault.java
  * 
+ * OBSOLETE - Replaced by Version 2 - VaultItemV2.java
+ * 
  * @author Paranoia Works
  * @version 1.0.2
  * @related Vault.java, VaultFolder.java

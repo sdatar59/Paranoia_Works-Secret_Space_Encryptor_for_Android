@@ -11,6 +11,8 @@ import java.util.Map;
  * Part of Password Vault object structure
  * Folder Password Vault - code has similar structure as Vault.java
  * Keeps VaultItems objects
+ *
+ * OBSOLETE - Replaced by Version 2 - VaultfolderV2.java
  * 
  * @author Paranoia Works
  * @version 1.0.2
