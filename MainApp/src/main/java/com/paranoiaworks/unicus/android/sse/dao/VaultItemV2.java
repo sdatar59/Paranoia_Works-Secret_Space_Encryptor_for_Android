@@ -15,7 +15,7 @@ import java.util.Map;
  * Item Password Vault - code has similar structure as VaultV2.java
  * 
  * @author Paranoia Works
- * @version 2.0.1
+ * @version 2.0.2
  * @related VaultV2.java, VaultFolderV2.java
  */
 public class VaultItemV2 implements Serializable, Comparable<VaultItemV2>{
@@ -154,6 +154,11 @@ public class VaultItemV2 implements Serializable, Comparable<VaultItemV2>{
 		StringSentinel account = (StringSentinel)itemMainMap.get(TAG_ACCOUNT);
 		if(account != null) return account.getString();
 		else return "".toCharArray();
+	}
+
+	public StringSentinel getItemAccountSS()
+	{
+		return (StringSentinel)itemMainMap.get(TAG_ACCOUNT);
 	}
 
 	public void setItemAccount(char[] account)

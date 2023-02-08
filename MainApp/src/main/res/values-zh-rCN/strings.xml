@@ -337,6 +337,7 @@
 	<string name="pwv_search_latestSearchResults">搜索结果</string>
 	<string name="pwv_search_noResults">没有搜索结果。</string>
 	<string name="pwv_search_searchString">搜索字符串</string>
+	<string name="pwv_search_filter">过滤器</string>
 
 	<string name="pwv_data_folder_00">我的工作</string>
 	<string name="pwv_data_folder_01">个人</string>

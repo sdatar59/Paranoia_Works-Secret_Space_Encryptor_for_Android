@@ -312,6 +312,7 @@
   <string name="pwv_search_latestSearchResults">Результати пошуку</string>
   <string name="pwv_search_noResults">Немає результатів пошуку.</string>
   <string name="pwv_search_searchString">пошуковий рядок</string>
+  <string name="pwv_search_filter">фільтр</string>
   <string name="ou_passwordGenerator">Генератор паролів</string>
   <string name="ou_clipboardCleaner">Прибиральник буферу обміну</string>
   <string name="ou_algorithmBenchmark">Атестація алгоритмів</string>

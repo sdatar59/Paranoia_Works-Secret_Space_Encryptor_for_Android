@@ -1,6 +1,7 @@
 package com.paranoiaworks.unicus.android.sse.adapters;
 
 import android.app.Activity;
+import android.content.ClipData;
 import android.graphics.Bitmap;
 import android.graphics.LinearGradient;
 import android.graphics.Shader;
@@ -12,17 +13,25 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
+import android.widget.Filter;
+import android.widget.Filterable;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.RelativeLayout.LayoutParams;
+import android.widget.TextView;
 
 import com.paranoiaworks.unicus.android.sse.R;
 import com.paranoiaworks.unicus.android.sse.components.TextViewMod;
 import com.paranoiaworks.unicus.android.sse.dao.VaultFolderV2;
 import com.paranoiaworks.unicus.android.sse.dao.VaultItemV2;
+import com.paranoiaworks.unicus.android.sse.misc.StringSentinel;
 import com.paranoiaworks.unicus.android.sse.utils.ColorHelper;
+import com.paranoiaworks.unicus.android.sse.utils.Encryptor;
 import com.paranoiaworks.unicus.android.sse.utils.Helpers;
 
+import java.nio.CharBuffer;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import ext.com.andraskindler.quickscroll.Scrollable;
@@ -31,26 +40,28 @@ import ext.com.andraskindler.quickscroll.Scrollable;
  * Provides "Password Item Row" appearance (for the Items section of Password Vault)
  * 
  * @author Paranoia Works
- * @version 1.1.1
+ * @version 1.2.0
  */
-public class PWVItemArrayAdapter extends BaseAdapter implements Scrollable {
+public class PWVItemArrayAdapter extends BaseAdapter implements Scrollable, Filterable {
 	private final Activity context;
 	private final List<VaultItemV2> items;
+	private List<VaultItemV2> filteredItems;
 	private float customFontSizeMultiplier = 1.0F;
 	private boolean dataHasChanged = false;
 	
 	public PWVItemArrayAdapter(Activity context, List<VaultItemV2> items)
 	{
 		this.context = context;
-		this.items = items;	
+		this.items = items;
+		this.filteredItems = items;
 	}
 	
     public int getCount() {
-        return items.size();
+        return filteredItems.size();
     }
     
     public Object getItem(int position) {
-    	return items.get(position);
+    	return filteredItems.get(position);
     }
     
     public long getItemId(int position) {
@@ -118,21 +129,18 @@ public class PWVItemArrayAdapter extends BaseAdapter implements Scrollable {
 			holder = (ViewHolder) rowView.getTag();
 		}
 			
-		VaultItemV2 tempItem = items.get(position);
+		VaultItemV2 tempItem = filteredItems.get(position);
 		holder.itemName.setTag(tempItem.getItemSecurityHash());
 		if (holder.lastRenderSpecial) resetView(holder, rowView);
 		
 		if (!tempItem.isSpecial())
 		{
 			holder.itemName.setCharArrayAndWipe(tempItem.getItemName());
-			if(items.get(items.size() - 1).getSpecialCode() == VaultItemV2.SPEC_SEARCH) {
+			if(filteredItems.get(filteredItems.size() - 1).getSpecialCode() == VaultItemV2.SPEC_SEARCH) {
 				VaultFolderV2 parentFolder = tempItem.getParentFolder();
 				if(parentFolder != null) {
 					Drawable dr = context.getResources().getDrawable(ColorHelper.getColorBean(parentFolder.getColorCode()).folderIconRId);
-					Bitmap bitmap = ((BitmapDrawable) dr).getBitmap();
-					int size = holder.itemName.getLineHeight();
-					Drawable d = new BitmapDrawable(context.getResources(), Bitmap.createScaledBitmap(bitmap, size, size, true));
-					holder.itemName.setCompoundDrawablesWithIntrinsicBounds(null, null, d, null);
+					holder.itemName.setCompoundDrawablesWithIntrinsicBounds(null, null, getMiniatureForTextView(dr, holder.itemName), null);
 				}
 			}
 			else holder.itemName.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
@@ -178,7 +186,7 @@ public class PWVItemArrayAdapter extends BaseAdapter implements Scrollable {
 		        			new int[]{tempItem.getColorCode(), holder.originalColor},
 		        			new float[]{0, 1}, TileMode.CLAMP);
 		        	
-		        	holder.itemName.setCharArrayAndWipe(Helpers.concatAndWipe(((rowView.getResources().getString(R.string.pwv_folder_text)) + ": ").toCharArray(), tempItem.getItemName()));
+		        	holder.itemName.setCharArrayAndWipe(tempItem.getItemName());
 		        	holder.itemName.getPaint().setShader(textShader);
 		        	holder.itemIcon.setImageResource(R.drawable.item_back);
 		        	holder.itemIcon.setBackgroundResource(R.drawable.null_image);
@@ -186,6 +194,10 @@ public class PWVItemArrayAdapter extends BaseAdapter implements Scrollable {
 		        	holder.itemDate.setText("");
 		        	holder.passDateLine.setLayoutParams(new LayoutParams(0, 0));
 		        	rowView.setBackgroundResource(R.drawable.d_filerow_a);
+					if(filteredItems.get(filteredItems.size() - 1).getSpecialCode() != VaultItemV2.SPEC_SEARCH) {
+						Drawable dr = context.getResources().getDrawable(ColorHelper.getColorBean(tempItem.getColorCode()).folderIconRId);
+						holder.itemName.setCompoundDrawablesWithIntrinsicBounds(null, null, getMiniatureForTextView(dr, holder.itemName), null);
+					}
 		        	break;
 		        case VaultItemV2.SPEC_NEWITEM:
 		        	holder.itemName.setText(rowView.getResources().getString(R.string.pwv_newItem_text));
@@ -233,9 +245,9 @@ public class PWVItemArrayAdapter extends BaseAdapter implements Scrollable {
 	}
 	
 	public String getIndicatorForPosition(int childposition, int groupposition) {
-		VaultItemV2 tempItem = items.get(childposition);
+		VaultItemV2 tempItem = filteredItems.get(childposition);
 		if(tempItem.isSpecial()) {
-			if(tempItem.getSpecialCode() == VaultItemV2.SPEC_NEWITEM) return "+:Y";
+			if(tempItem.getSpecialCode() == VaultItemV2.SPEC_NEWITEM || tempItem.getSpecialCode() == VaultItemV2.SPEC_SEARCH) return "+:Y";
 			else return "..:Y";
 		}
 		return Character.toUpperCase(tempItem.getItemName()[0]) + ":W";
@@ -250,5 +262,51 @@ public class PWVItemArrayAdapter extends BaseAdapter implements Scrollable {
 		boolean temp = dataHasChanged;
 		dataHasChanged = false;
 		return temp;
+	}
+
+	public Filter getFilter() {
+		return new ItemFilter();
+	}
+
+	private Drawable getMiniatureForTextView(Drawable original, TextView textView)
+	{
+		Bitmap bitmap = ((BitmapDrawable) original).getBitmap();
+		int size = textView.getLineHeight();
+		return new BitmapDrawable(context.getResources(), Bitmap.createScaledBitmap(bitmap, size, size, true));
+	}
+
+	public class ItemFilter extends Filter
+	{
+		@SuppressWarnings("unchecked")
+		@Override
+		protected void publishResults(CharSequence constraint, FilterResults results) {
+			filteredItems = (List<VaultItemV2>)results.values;
+			notifyDataSetChanged();
+		}
+
+		@Override
+		protected FilterResults performFiltering(CharSequence constraint) {
+			FilterResults results = new FilterResults();
+			List<VaultItemV2> filteredList= new ArrayList<VaultItemV2>();
+			if (constraint == null || constraint.length() == 0) {
+				results.values = items;
+				results.count = items.size();
+			}
+			else {
+				for (int i = 0; i < items.size(); i++) {
+					VaultItemV2 currentItem = items.get(i);
+					StringSentinel name = currentItem.getItemNameSS();
+					StringSentinel account = currentItem.getItemAccountSS();
+					char[] constraintCA = Helpers.toLowerCaseCharArray(constraint);
+					if (name.searchIndexOf(constraintCA) > -1 || (account != null && account.searchIndexOf(constraintCA) > -1) || currentItem.isSpecial()) {
+						filteredList.add(currentItem);
+					}
+					Arrays.fill(constraintCA, '\u0000');
+				}
+				results.values = filteredList;
+				results.count = filteredList.size();
+			}
+			return results;
+		}
 	}
 }

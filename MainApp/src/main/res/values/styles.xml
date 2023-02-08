@@ -55,7 +55,7 @@
     <style name="ButtonFullScreenCropped" parent="Button_C">
         <item name="android:drawableLeft">@drawable/go_fullscreen_cropped</item>
     </style>
-    
+
     <style name="ButtonCopyToTextEncryptorCropped" parent="Button_C">
         <item name="android:drawableLeft">@drawable/to_text_encryptor</item>
     </style>
@@ -90,6 +90,14 @@
 
     <style name="ButtonConvertItemCropped" parent="Button_C">
         <item name="android:drawableLeft">@drawable/convert_item_cropped</item>
+    </style>
+
+    <style name="ButtonShowHideCropped" parent="Button_E">
+        <item name="android:drawableLeft">@drawable/visible_icon_cropped</item>
+        <item name="android:layout_marginLeft">0dp</item>
+        <item name="android:layout_marginRight">1dp</item>
+        <item name="android:layout_marginBottom">0dp</item>
+        <item name="android:layout_marginTop">1dp</item>
     </style>
     
     <style name="ButtonPasswordGenerator" parent="Button_E">
@@ -143,6 +151,10 @@
     
 	<style name="ButtonNewFolder" parent="Button_B">
         <item name="android:drawableLeft">@drawable/new_folder_icon</item>
+    </style>
+
+    <style name="ButtonNewItem" parent="Button_B">
+        <item name="android:drawableLeft">@drawable/add_new</item>
     </style>
 
     <style name="ButtonSearch" parent="Button_B">

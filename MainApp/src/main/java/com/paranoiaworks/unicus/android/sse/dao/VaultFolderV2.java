@@ -18,7 +18,7 @@ import java.util.Map;
  * Keeps VaultItems objects
  * 
  * @author Paranoia Works
- * @version 2.0.1
+ * @version 2.0.2
  * @related VaultV2.java, VaultItemV2.java
  */
 public class VaultFolderV2 implements Serializable, Comparable<VaultFolderV2> {
@@ -94,6 +94,14 @@ public class VaultFolderV2 implements Serializable, Comparable<VaultFolderV2> {
 	public VaultItemV2 getItemByIndex(int i)
 	{
 		return items.get(i);
+	}
+
+	public Integer getIndexByReference(VaultItemV2 item)
+	{
+		for(int i = 0; i < getItemCount(); ++i) {
+			if(item == getItemByIndex(i)) return i;
+		}
+		return null;
 	}
 	
 	public char[] getFolderName()

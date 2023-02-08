@@ -32,6 +32,10 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 
+import androidx.core.content.ContextCompat;
+import androidx.core.os.EnvironmentCompat;
+import androidx.documentfile.provider.DocumentFile;
+
 import com.paranoiaworks.unicus.android.sse.CryptActivity;
 import com.paranoiaworks.unicus.android.sse.R;
 import com.paranoiaworks.unicus.android.sse.StaticApp;
@@ -85,9 +89,6 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import androidx.core.content.ContextCompat;
-import androidx.core.os.EnvironmentCompat;
-import androidx.documentfile.provider.DocumentFile;
 import f5.engine.RawImage;
 
 public class Helpers {
@@ -1674,6 +1675,36 @@ public class Helpers {
 		return length;
 	}
 
+	public static char[] toCharArray(final CharSequence source) {
+		final int len = source.length();
+		if (len == 0) {
+			return new char[0];
+		}
+		if (source instanceof String) {
+			return ((String) source).toCharArray();
+		}
+		final char[] array = new char[len];
+		for (int i = 0; i < len; i++) {
+			array[i] = source.charAt(i);
+		}
+		return array;
+	}
+
+	public static char[] toLowerCaseCharArray(final CharSequence source) {
+		final int len = source.length();
+		if (len == 0) {
+			return new char[0];
+		}
+		if (source instanceof String) {
+			return ((String) source).toLowerCase(Locale.ROOT).toCharArray();
+		}
+		final char[] array = new char[len];
+		for (int i = 0; i < len; i++) {
+			array[i] = Character.toLowerCase(source.charAt(i));
+		}
+		return array;
+	}
+
 	public static byte[] toBytes(char[] chars, boolean defaultCharset)
 	{
 		CharBuffer charBuffer = CharBuffer.wrap(chars);
@@ -1975,6 +2006,24 @@ public class Helpers {
 		else if(path.startsWith(emulString))
 			return path.replaceFirst(Pattern.quote(emulString), Matcher.quoteReplacement("[StorEm]/"));
 		else return path;
+	}
+
+	public static void trimChildMargins(ViewGroup vg)
+	{
+		final int childCount = vg.getChildCount();
+		for (int i = 0; i < childCount; i++) {
+			final View child = vg.getChildAt(i);
+
+			if (child instanceof ViewGroup) {
+				trimChildMargins((ViewGroup) child);
+			}
+
+			final ViewGroup.LayoutParams lp = child.getLayoutParams();
+			if (lp instanceof ViewGroup.MarginLayoutParams) {
+				((ViewGroup.MarginLayoutParams) lp).leftMargin = 0;
+			}
+			child.setPadding(0, 0, 0, 0);
+		}
 	}
 
 	public static VaultV2 migrateVault(Vault origin)

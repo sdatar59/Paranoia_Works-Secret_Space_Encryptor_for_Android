@@ -331,6 +331,7 @@
 	<string name="pwv_search_latestSearchResults">Výsledky vyhledávání</string>
 	<string name="pwv_search_noResults">Žádné výsledky vyhledávání.</string>
 	<string name="pwv_search_searchString">hledaný řetězec</string>
+	<string name="pwv_search_filter">Filter</string>
 	
 	<string name="pwv_data_folder_00">Zaměstnání</string>
 	<string name="pwv_data_folder_01">Osobní</string>

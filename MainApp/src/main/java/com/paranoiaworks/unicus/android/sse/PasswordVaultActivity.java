@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
@@ -16,6 +17,7 @@ import android.text.ClipboardManager;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
+import android.text.method.PasswordTransformationMethod;
 import android.text.method.ScrollingMovementMethod;
 import android.text.util.Linkify;
 import android.util.TypedValue;
@@ -36,6 +38,7 @@ import android.widget.GridView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.RelativeLayout;
+import android.widget.SearchView;
 import android.widget.Spinner;
 import android.widget.SpinnerAdapter;
 import android.widget.TextView;
@@ -93,7 +96,7 @@ import ext.com.andraskindler.quickscroll.QuickScroll;
  * Password Vault activity class
  *
  * @author Paranoia Works
- * @version 2.0.1
+ * @version 2.0.2
  */
 public class PasswordVaultActivity extends CryptActivity implements Lockable {
 
@@ -132,10 +135,15 @@ private Button foldersHelpButton;
 private Button showMenuButton;
 
 // Items Layout
+private LinearLayout itemsBottomMenu;
 private VaultFolderV2 currentFolder;
 private PWVItemArrayAdapter itemsArrayAdapter;
 private ListView itemsListView;
 private QuickScroll itemsQuickscroll;
+private Button showMenuItemsButton;
+private Button itemsHelpButton;
+private Button itemsNewItemButton;
+private SearchView searchItemView;
 
 // Item Detail Layout
 private VaultItemV2 currentItem;
@@ -152,6 +160,7 @@ private TextView itemMoveToButton;
 private Button passwordGeneratorButton;
 private Button convertToExtendedButton;
 private Button nameToClipboardButton;
+private Button passwordShowHide;
 private Button passwordToClipboardButton;
 private Button accountToClipboardButton;
 private Button urlToClipboardButton;
@@ -404,6 +413,7 @@ void processMessage() {
 			if (am.getAttachement().equals(new Integer(1))) {
 				String[] mm = am.getMainMessage().split(":");
 				vault.removeFolderWithIndex(Integer.parseInt(mm[0]), mm[1]);
+				iconAdapter.setSearchResultFolder(null);
 				try {
 					saveVaultToDB();
 				} catch (Exception e) {
@@ -427,7 +437,8 @@ void processMessage() {
 					if (iconAdapter.hasSearchResultFolder()) {
 						VaultFolderV2 srFolder = iconAdapter.getSearchResultFolder();
 						Integer itemPosition = srFolder.getItemPosition(mm[1]);
-						if (itemPosition != null) srFolder.removeItemWithIndex(itemPosition, mm[1]);
+						if (itemPosition != null)
+							srFolder.removeItemWithIndex(itemPosition, mm[1]);
 					}
 				} else {
 					int index = Integer.parseInt(mm[0]);
@@ -477,7 +488,8 @@ void processMessage() {
 				VaultFolderV2 itemParentFolder = searchedItem.getParentFolder();
 				itemParentFolder.removeItemWithIndex(itemParentFolder.getItemPosition(mm[3]), mm[3]);
 			}
-			if (itemToMove.getParentFolder() != null) itemToMove.setParentFolder(destinationFolder);
+			if (itemToMove.getParentFolder() != null)
+				itemToMove.setParentFolder(destinationFolder);
 			try {
 				saveVaultToDB();
 			} catch (Exception e) {
@@ -962,6 +974,7 @@ private void initLayoutFolders() {
 		@Override
 		public synchronized void onClick(View v) {
 			showBottomMenu();
+			showBottomMenuItems();
 		}
 	});
 }
@@ -972,6 +985,12 @@ private void initLayoutFolders() {
  */
 private void initLayoutItems() {
 	itemsListView = (ListView) findViewById(R.id.PWVL_Items_listView);
+	itemsBottomMenu = (LinearLayout) findViewById(R.id.PWVL_Items_buttons);
+	showMenuItemsButton = (Button) findViewById(R.id.PWVL_Items_showMenuButton);
+	itemsNewItemButton = (Button) findViewById(R.id.PWVL_Items_newItemButton);
+	itemsHelpButton = (Button) findViewById(R.id.PWVL_Items_helpButton);
+	searchItemView = (SearchView) findViewById(R.id.PWVL_Items_searchView);
+	Helpers.trimChildMargins(searchItemView);
 
 	itemsArrayAdapter = (new PWVItemArrayAdapter(this, currentItems));
 	try {
@@ -982,7 +1001,7 @@ private void initLayoutItems() {
 	((PWVItemArrayAdapter) itemsArrayAdapter).setFontSizeMultiplier(fontSizeMultiplier);
 	itemsListView.setAdapter(itemsArrayAdapter);
 
-	if (android.os.Build.VERSION.SDK_INT >= 12) {
+	if (Build.VERSION.SDK_INT >= 12) {
 		itemsQuickscroll = (QuickScroll) findViewById(R.id.PWVL_quickscroll);
 		itemsQuickscroll.init(QuickScroll.TYPE_INDICATOR_WITH_HANDLE, itemsListView, itemsArrayAdapter, QuickScroll.STYLE_HOLO);
 		itemsQuickscroll.setFixedSize(1);
@@ -993,67 +1012,101 @@ private void initLayoutItems() {
 	itemsListView.setOnItemClickListener(new OnItemClickListener() {
 		// click on item
 		public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-			VaultItemV2 tvi = null;
+			searchItemView.clearFocus();
+			VaultItemV2 tvi = (VaultItemV2) itemsListView.getAdapter().getItem(position);
 
-			if (position == 0) // first item - return to folder layout
-			{
-				layoutSwitcher.showPrevious();
-				return;
-			}
-			--position;
-
-			try {
-				tvi = currentFolder.getItemByIndex(position);
-				tvi.setSelected(!tvi.isSelected());
-				itemsArrayAdapter.notifyDataSetChanged();
-			} catch (
-					IndexOutOfBoundsException e) { // create new item (last position in the items list)
-				if (!currentFolder.isSearchResult()) showCreateNewItemDialog(position);
-				else {
+			if (tvi.isSpecial()) {
+				if (tvi.getSpecialCode() == VaultItemV2.SPEC_GOBACKITEM) {
+					layoutSwitcher.showPrevious();
+					searchItemView.setQuery("", false);
+				} else if (tvi.getSpecialCode() == VaultItemV2.SPEC_NEWITEM) {
+					showCreateNewItemDialog(currentFolder.getItemCount());
+				} else if (tvi.getSpecialCode() == VaultItemV2.SPEC_SEARCH) {
 					layoutSwitcher.showPrevious();
 					getSearchDialog().show();
 				}
+			} else {
+				tvi.setSelected(!tvi.isSelected());
+				itemsArrayAdapter.notifyDataSetChanged();
 			}
 		}
 	});
 
 	itemsListView.setOnItemLongClickListener(new OnItemLongClickListener() {
 		public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
-			VaultItemV2 tvi = null;
+			searchItemView.clearFocus();
+			VaultItemV2 tvi = (VaultItemV2) itemsListView.getAdapter().getItem(position);
 			String itemHash = (String) view.findViewById(R.id.PWVI_itemName).getTag(); // hash
 
-			if (position == 0) // first item - return to folder layout
-			{
-				layoutSwitcher.showPrevious();
-				return true;
-			}
-			--position;
-
-			try {
-				tvi = currentFolder.getItemByIndex(position);
-				currentItem = tvi;
-
-				if (!itemHash.equals(currentItem.getItemSecurityHash())) return false;
-
-			} catch (
-					IndexOutOfBoundsException e) { // create new item (last position in the items list)
-				if (!currentFolder.isSearchResult()) showCreateNewItemDialog(position);
-				else {
+			if (tvi.isSpecial()) {
+				if (tvi.getSpecialCode() == VaultItemV2.SPEC_GOBACKITEM) {
 					layoutSwitcher.showPrevious();
+					searchItemView.setQuery("", false);
+				} else if (tvi.getSpecialCode() == VaultItemV2.SPEC_NEWITEM) {
+					showCreateNewItemDialog(currentFolder.getItemCount());
+				} else if (tvi.getSpecialCode() == VaultItemV2.SPEC_SEARCH) {
+					layoutSwitcher.showPrevious();
+					searchItemView.setQuery("", false);
 					getSearchDialog().show();
 				}
-				return true;
+			} else {
+				currentItem = tvi;
+				if (!itemHash.equals(currentItem.getItemSecurityHash())) return false;
+
+				int realPosition = currentFolder.getIndexByReference(tvi);
+				List tagMessage = new ArrayList();
+				tagMessage.add(currentItem.getItemSecurityHash());
+				tagMessage.add(realPosition);
+				itemNameEditText.setTag(tagMessage); // hash + position
+				prepareLayoutItemDetailForShow(currentItem.isExtendedItem());
+				layoutSwitcher.showNext();
+				solveViewAnimatorBug();
 			}
-
-			List tagMessage = new ArrayList();
-			tagMessage.add(currentItem.getItemSecurityHash());
-			tagMessage.add(position);
-			itemNameEditText.setTag(tagMessage); // hash + position
-			prepareLayoutItemDetailForShow(currentItem.isExtendedItem());
-			layoutSwitcher.showNext();
-			solveViewAnimatorBug();
-
 			return true;
+		}
+	});
+
+	this.itemsHelpButton.setOnClickListener(new OnClickListener() {
+		@Override
+		public synchronized void onClick(View v) {
+			if (detectDoubleClick()) return;
+
+			searchItemView.clearFocus();
+			SimpleHTMLDialog simpleHTMLDialog = new SimpleHTMLDialog(v);
+			simpleHTMLDialog.addValue("API_VERSION", Integer.toString(Build.VERSION.SDK_INT));
+			simpleHTMLDialog.loadURL(getResources().getString(R.string.helpLink_PasswordVault));
+			simpleHTMLDialog.show();
+		}
+	});
+
+	this.itemsNewItemButton.setOnClickListener(new OnClickListener() {
+		@Override
+		public synchronized void onClick(View v) {
+			if (detectDoubleClick()) return;
+
+			searchItemView.clearFocus();
+			showCreateNewItemDialog(currentFolder.getItemCount());
+		}
+	});
+
+	this.showMenuItemsButton.setOnClickListener(new OnClickListener() {
+		@Override
+		public synchronized void onClick(View v) {
+			showBottomMenu();
+			showBottomMenuItems();
+		}
+	});
+
+	searchItemView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+		@Override
+		public boolean onQueryTextSubmit(String s) {
+			return false;
+		}
+
+		@Override
+		public boolean onQueryTextChange(String s) {
+			itemsArrayAdapter.getFilter().filter(s);
+			return false;
 		}
 	});
 }
@@ -1089,6 +1142,7 @@ private void initLayoutItemDetail() {
 	passwordGeneratorButton = (Button) findViewById(R.id.PWVD_passwordGeneratorButton);
 	nameToClipboardButton = (Button) findViewById(R.id.PWVD_nameToClipboardButton);
 	passwordToClipboardButton = (Button) findViewById(R.id.PWVD_passwordToClipboardButton);
+	passwordShowHide = (Button) findViewById(R.id.PWVD_passwordShowHide);
 	accountToClipboardButton = (Button) findViewById(R.id.PWVD_accountToClipboardButton);
 	urlToClipboardButton = (Button) findViewById(R.id.PWVD_urlToClipboardButton);
 	openUrlButton = (Button) findViewById(R.id.PWVD_openUrlButton);
@@ -1257,6 +1311,16 @@ private void initLayoutItemDetail() {
 		@Override
 		public synchronized void onClick(View v) {
 			handleBasicCopy(itemUrlEditText.getText().toString().trim());
+		}
+	});
+
+	this.passwordShowHide.setOnClickListener(new OnClickListener() {
+		@Override
+		public synchronized void onClick(View v) {
+			if(itemPasswordEditText.getTransformationMethod() == null)
+				itemPasswordEditText.setTransformationMethod(new PasswordTransformationMethod());
+			else
+				itemPasswordEditText.setTransformationMethod(null);
 		}
 	});
 
@@ -1498,7 +1562,7 @@ private synchronized VaultV2 loadVaultfromDB(int[] outputFlags) throws Exception
 
 /**
  * Search Items
- */ //TODO
+ */
 private synchronized void search(char[] searchFor, int searchIn) {
 	waitDialog = new SimpleWaitDialog(this);
 	waitDialog.show();
@@ -1771,6 +1835,7 @@ private void makeLayoutItemDetailReadOnly() {
 	makeReadOnlyEditText(itemPasswordEditText);
 	makeReadOnlyEditText(itemAccountEditText);
 	makeReadOnlyEditText(itemUrlEditText);
+	itemPasswordEditText.setTransformationMethod(new PasswordTransformationMethod());
 	//makeReadOnlyEditText(itemCommentEditText);
 	itemCommentEditText.setVisibility(View.GONE);
 	itemCommentTextView.setVisibility(View.VISIBLE);
@@ -1782,6 +1847,7 @@ private void makeLayoutItemDetailReadOnly() {
 	itemEditSaveButton.setText(getResources().getString(R.string.common_edit_text));
 	itemEditSaveButton.setTag("edit");
 	passwordGeneratorButton.setVisibility(Button.GONE);
+	passwordShowHide.setVisibility(Button.VISIBLE);
 	topLeftContainer.setVisibility(View.VISIBLE);
 	bottomRightContainer.setVisibility(View.VISIBLE);
 	bottomDelimiter.setVisibility(View.VISIBLE);
@@ -1801,6 +1867,7 @@ private void makeLayoutItemDetailEditable() {
 	makeEditableEditText(itemPasswordEditText);
 	makeEditableEditText(itemAccountEditText);
 	makeEditableEditText(itemUrlEditText);
+	itemPasswordEditText.setTransformationMethod(null);
 	itemCommentTextView.setVisibility(View.GONE);
 	itemCommentEditText.setVisibility(View.VISIBLE);
 	if (currentItem.isExtendedItem()) addNewCustomElementButton.setVisibility(View.VISIBLE);
@@ -1818,6 +1885,7 @@ private void makeLayoutItemDetailEditable() {
 	itemEditSaveButton.setText(getResources().getString(R.string.common_save_text));
 	itemEditSaveButton.setTag("save");
 	passwordGeneratorButton.setVisibility(Button.VISIBLE);
+	passwordShowHide.setVisibility(Button.GONE);
 	moveCursorToEnd();
 	//if(android.os.Build.VERSION.SDK_INT >= 19) itemCommentEditText.setText(itemCommentEditText.getText().toString());
 	passwordContainer.setVisibility(View.VISIBLE);
@@ -1838,6 +1906,7 @@ private void resetItemsList() {
 		currentItems.add(VaultItemV2.getSpecial(VaultItemV2.SPEC_NEWITEM));
 	else currentItems.add(VaultItemV2.getSpecial(VaultItemV2.SPEC_SEARCH));
 
+	itemsArrayAdapter.getFilter().filter(searchItemView.getQuery());
 	itemsArrayAdapter.notifyDataSetChanged();
 }
 
@@ -2353,6 +2422,8 @@ public void onBackPressed() {
 		}
 		case PWV_LAYOUT_ITEMS: {
 			layoutSwitcher.showPrevious();
+			searchItemView.setQuery("", false);
+			foldersSearchButton.requestFocus();
 			break;
 		}
 		case PWV_LAYOUT_ITEMDETAIL: {
@@ -2561,6 +2632,14 @@ private void solveViewAnimatorBug() {
 private void showBottomMenu() {
 	showMenuButton.setVisibility(LinearLayout.GONE);
 	foldersBottomMenu.setVisibility(LinearLayout.VISIBLE);
+}
+
+/**
+ * Show Bottom Menu (Items Layout)
+ */
+private void showBottomMenuItems() {
+	showMenuItemsButton.setVisibility(LinearLayout.GONE);
+	itemsBottomMenu.setVisibility(LinearLayout.VISIBLE);
 }
 
 /**

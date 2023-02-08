@@ -341,6 +341,7 @@
 	<string name="pwv_search_latestSearchResults">Search Results</string>
 	<string name="pwv_search_noResults">No search results.</string>
 	<string name="pwv_search_searchString">search string</string>
+	<string name="pwv_search_filter">Filter</string>
 	
 	<string name="pwv_data_folder_00">My Job</string>
 	<string name="pwv_data_folder_01">Personal</string>
