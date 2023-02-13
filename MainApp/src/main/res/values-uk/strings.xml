@@ -130,6 +130,12 @@
   <string name="common_proVersionOnly_Text">тільки версія PRO</string>
   <string name="common_search_Text">Пошук</string>
   <string name="common_search_Important">Важливо</string>
+  <string name="common_incorrectBase64">Недійсне кодування BASE64</string>
+  <string name="common_incorrectSize">Неправильний розмір</string>
+  <string name="common_size_text">Розмір</string>
+  <string name="common_expectedSize">Очікуваний розмір</string>
+  <string name="common_bytes_text">байтів</string>
+  <string name="common_missingInput_text">Відсутні вхідні дані</string>
   <string name="main_passwordVaultButton">Сейф паролів</string>
   <string name="main_messageEncButton">Шифрувач тексту</string>
   <string name="main_fileEncButton">Шифрувач файлів</string>
@@ -313,6 +319,16 @@
   <string name="pwv_search_noResults">Немає результатів пошуку.</string>
   <string name="pwv_search_searchString">пошуковий рядок</string>
   <string name="pwv_search_filter">фільтр</string>
+  <string name="pwv_pqc_item">Пара ключів KEM</string>
+  <string name="pwv_pqc_itemComment">(зберігання, генерація, інкапсуляція, екстракція)</string>
+  <string name="pwv_pqc_publicKey">Відкритий ключ</string>
+  <string name="pwv_pqc_privateKey">Приватний ключ</string>
+  <string name="pwv_pqc_sharedSecret">Спільний секрет</string>
+  <string name="pwv_pqc_sharedSecretEncapsulated">Інкапсульований секрет</string>
+  <string name="pwv_pqc_sharedSecretExtracted">Витягнутий секрет</string>
+  <string name="pwv_pqc_generateKeyPair">Створити нову пару ключів</string>
+  <string name="pwv_pqc_Encapsulate">Створити новий спільний секрет</string>
+  <string name="pwv_pqc_Extract">Витягти спільний секрет</string>
   <string name="ou_passwordGenerator">Генератор паролів</string>
   <string name="ou_clipboardCleaner">Прибиральник буферу обміну</string>
   <string name="ou_algorithmBenchmark">Атестація алгоритмів</string>
@@ -456,6 +472,7 @@
   <string name="icon_spec_computer">Спец. Комп\'ютер</string>
   <string name="icon_spec_phone">Спец. Телефон</string>
   <string name="icon_spec_tip">Спец. Порада</string>
+  <string name="icon_spec_keys">Спец. Ключі</string>
   <string name="fe_favouriteDialog_setAs">Задати поточну папку як ...</string>
   <string name="fe_favouriteDialog_homeDir">Домашня папка</string>
   <string name="fe_favouriteDialog_encFileDir">Папка зашифрованих файлів</string>

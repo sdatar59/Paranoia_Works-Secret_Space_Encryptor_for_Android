@@ -106,7 +106,7 @@ import sse.org.bouncycastle.util.encoders.SSEBase64;
  * Main Encryptor Class 
  *
  * @author Paranoia Works
- * @version 2.1.0 Revision 0
+ * @version 2.1.0 Revision 1
  */
 public class Encryptor {
 	
@@ -501,8 +501,9 @@ public class Encryptor {
 		AlgorithmBean ab = getAvailableAlgorithms().get((Integer)encryptAlgorithmCode);
 		byte[] inputCopy = input.clone();
 
-		int saltSize = ab.blockSize;
-		if(saltSize > 256) saltSize = 256;
+		//int saltSize = ab.blockSize;
+		//if(saltSize > 256) saltSize = 256;
+		int saltSize = 256; // fixed salt size
 		byte[] salt = getRandomBA(saltSize / 8);
 
 		byte customParamsByte = Argon2Params.getCustomParamsBytePWV(3, 0);

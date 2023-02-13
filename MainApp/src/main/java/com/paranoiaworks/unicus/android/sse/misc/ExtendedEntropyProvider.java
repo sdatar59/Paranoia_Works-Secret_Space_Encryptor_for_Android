@@ -7,7 +7,9 @@ import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.os.SystemClock;
 
-import com.paranoiaworks.unicus.android.sse.StaticApp;
+import com.paranoiaworks.unicus.android.sse.utils.Helpers;
+
+import java.util.concurrent.CyclicBarrier;
 
 import sse.org.bouncycastle.crypto.digests.SHA3Digest;
 import sse.org.bouncycastle.crypto.digests.SkeinDigest;
@@ -16,7 +18,7 @@ import sse.org.bouncycastle.crypto.digests.SkeinDigest;
  * Additional Entropy Provider
  * 
  * @author Paranoia Works
- * @version 1.0.2
+ * @version 1.0.3
  */
 public class ExtendedEntropyProvider implements SensorEventListener {
 	
@@ -150,7 +152,9 @@ public class ExtendedEntropyProvider implements SensorEventListener {
 		if((acc0.length() + acc1.length() + acc2.length() + mg0.length() + mg1.length() + mg2.length()) < 1)
 			return null;
 
-		String output = iterations + " : " + acc0.toString() + " | " + acc1.toString() + " | " + acc2.toString()  + " || " + mg0.toString()  + " | " + mg1.toString()  + " | " + mg2.toString();
+		String output = iterations + " : " + acc0.toString() + " | " + acc1.toString()
+				+ " | " + acc2.toString()  + " || " + mg0.toString()  + " | " + mg1.toString()
+				+ " | " + mg2.toString() + " || " + getSystemStateData();
 		return output;
 	}
 	
@@ -205,27 +209,36 @@ public class ExtendedEntropyProvider implements SensorEventListener {
 		return hash;
 	}
     
-	// + Test
-	/*
-	final ExtendedEntropyProvider eep = new ExtendedEntropyProvider();
-	eep.startCollectors();
-	  	
-	Thread collectorThread = new Thread (new Runnable() {
-		public void run() {			        	   
-			try {
-				Thread.sleep(2000);
-			} catch (InterruptedException e) {
-				e.printStackTrace();
+	public static ExtendedEntropyProvider getFilledInstance(Context context, long collectingTimeMs) throws Exception
+	{
+		CyclicBarrier barrier = new CyclicBarrier(2);
+
+		final ExtendedEntropyProvider eep = new ExtendedEntropyProvider(context);
+		eep.startCollectors();
+
+		Thread collectorThread = new Thread(new Runnable() {
+			public void run() {
+				try {
+					Thread.sleep(collectingTimeMs);
+				} catch (InterruptedException e) {
+					e.printStackTrace();
+				}
+
+				eep.stopCollectors();
+
+				//System.out.println("DATA P: " + eep.getActualData());
+				//System.out.println("DATA D: " + Helpers.byteArrayToHexString(eep.getActualDataDigested()));
+
+				try {
+					barrier.await();
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
 			}
-			
-			eep.stopCollectors();
-			System.out.println("DATA P: " + eep.getActualData());
-			System.out.println("DATA D: " + Helpers.byteArrayToHexString(eep.getActualDataDigested()));
-			
-       }
-    });
-	
-	collectorThread.start();
-	*/
-	// - Test
+		});
+
+		collectorThread.start();
+		barrier.await();
+		return eep;
+	}
 }

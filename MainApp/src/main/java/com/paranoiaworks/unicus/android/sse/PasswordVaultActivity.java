@@ -7,6 +7,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -46,6 +47,7 @@ import android.widget.Toast;
 import android.widget.ViewAnimator;
 
 import com.paranoiaworks.android.sse.interfaces.Lockable;
+import com.paranoiaworks.unicus.android.sse.adapters.BasicListAdapter;
 import com.paranoiaworks.unicus.android.sse.components.ImageToast;
 import com.paranoiaworks.unicus.android.sse.components.PWVNewEditFolderDialog;
 import com.paranoiaworks.unicus.android.sse.components.PWVSearchDialog;
@@ -69,6 +71,7 @@ import com.paranoiaworks.unicus.android.sse.dao.VaultItemV2;
 import com.paranoiaworks.unicus.android.sse.dao.VaultV2;
 import com.paranoiaworks.unicus.android.sse.misc.CryptFile;
 import com.paranoiaworks.unicus.android.sse.misc.CryptFileWrapper;
+import com.paranoiaworks.unicus.android.sse.misc.ExtendedEntropyProvider;
 import com.paranoiaworks.unicus.android.sse.misc.KeyboardAppearanceDetector;
 import com.paranoiaworks.unicus.android.sse.misc.KeyboardAppearanceDetector.KeyboardVisibilityChangedListener;
 import com.paranoiaworks.unicus.android.sse.misc.StringSentinel;
@@ -76,6 +79,7 @@ import com.paranoiaworks.unicus.android.sse.utils.ColorHelper;
 import com.paranoiaworks.unicus.android.sse.utils.ComponentProvider;
 import com.paranoiaworks.unicus.android.sse.utils.Encryptor;
 import com.paranoiaworks.unicus.android.sse.utils.Helpers;
+import com.paranoiaworks.unicus.android.sse.utils.KEMCipherProvider;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -96,7 +100,7 @@ import ext.com.andraskindler.quickscroll.QuickScroll;
  * Password Vault activity class
  *
  * @author Paranoia Works
- * @version 2.0.2
+ * @version 2.0.3
  */
 public class PasswordVaultActivity extends CryptActivity implements Lockable {
 
@@ -111,6 +115,7 @@ private VaultV2 vault = null;
 private PWVFolderAdapter iconAdapter = null;
 private ViewAnimator layoutSwitcher;
 private SpinnerAdapter itemColorSpinnerAdapter = new ColorListAdapter(this, ColorHelper.getColorList(), ColorListAdapter.ICONSET_ITEMS);
+private SpinnerAdapter kemAlgorithmSpinnerAdapter = new BasicListAdapter(this, KEMCipherProvider.getAvailableAlgorithms());
 private Dialog waitDialog;
 private ScreenLockDialog sld;
 private PasswordDialog changePasswordDialog;
@@ -153,14 +158,38 @@ private SecureEditText itemCommentEditText;
 private TextViewMod itemCommentTextView;
 private SecureEditText itemAccountEditText;
 private SecureEditText itemUrlEditText;
+private SecureEditText kemPrivateKey;
+private SecureEditText kemPublicKey;
+private SecureEditText kemSharedSecret;
+private SecureEditText kemSharedSecretEncapsulated;
+private SecureEditText kemSharedSecretExtracted;
 private Spinner itemColorSpinner;
+private Spinner kemAlgorithmSpinner;
 private TextView itemDeleteButton;
 private TextView itemEditSaveButton;
 private TextView itemMoveToButton;
 private Button passwordGeneratorButton;
 private Button convertToExtendedButton;
 private Button nameToClipboardButton;
-private Button passwordShowHide;
+private Button passwordShowHideButton;
+private Button kemPrivateKeyShowHideButton;
+private Button kemSecretShowHideButton;
+private Button kemSecretExtractedShowHideButton;
+private Button kemPrivateKeyToClipboardButton;
+private Button kemPublicKeyToClipboardButton;
+private Button kemSharedSecretToClipboardButton;
+private Button kemSharedSecretEncapsulatedToClipboardButton;
+private Button kemSharedSecretExtractedToClipboardButton;
+private Button kemPrivateKeyFromClipboardButton;
+private Button kemPublicKeyFromClipboardButton;
+private Button kemSharedSecretFromClipboardButton;
+private Button kemSharedSecretEncapsulatedFromClipboardButton;
+private Button kemSharedSecretExtractedFromClipboardButton;
+private Button kemPrivateKeyCleanButton;
+private Button kemPublicKeyCleanButton;
+private Button kemSharedSecretCleanButton;
+private Button kemSharedSecretEncapsulatedCleanButton;
+private Button kemSharedSecretExtractedCleanButton;
 private Button passwordToClipboardButton;
 private Button accountToClipboardButton;
 private Button urlToClipboardButton;
@@ -170,16 +199,25 @@ private Button openUrlButton;
 private Button passwordToTextEncryptorButton;
 private Button passwordToFileEncryptorButton;
 private Button addNewCustomElementButton;
+private TextView kemGenerateNewKeyPairButton;
+private TextView kemGenerateNewSecretButton;
+private TextView kemExtractSharedSecretButton;
 private TextView noteCharCounter;
 private ViewGroup topLeftContainer;
 private ViewGroup bottomRightContainer;
 private ViewGroup commentWrapContainer;
 private ViewGroup commentExtendedContainer;
 private ViewGroup convertToExtendedContainer;
+private ViewGroup kemPrivateKeyEditOnlyContainer;
+private ViewGroup kemPublicKeyEditOnlyContainer;
+private ViewGroup kemSharedSecretEditOnlyContainer;
+private ViewGroup kemSharedSecretEncapsulatedEditOnlyContainer;
+private ViewGroup kemSharedSecretExtractedEditOnlyContainer;
 private View bottomButtonLine;
 private View bottomDelimiter;
 private View passwordContainer;
 private View accountContainer;
+private View kemContainer;
 private View urlContainer;
 private ListView customElementsView;
 private CustomElementsAdapter customElementsAdapter;
@@ -219,6 +257,9 @@ public static final int PWV_UNIVERSALHANDLER_HIDE_WAITDIALOG = -1502;
 public static final int PWV_UNIVERSALHANDLER_SHOW_ERRORDIALOG = -1503;
 public static final int PWV_UNIVERSALHANDLER_MERGE_FINALIZE = -1504;
 public static final int PWV_UNIVERSALHANDLER_SEARCH_FINISH = -1505;
+public static final int PWV_UNIVERSALHANDLER_KEM_SETKEYS = -1506;
+public static final int PWV_UNIVERSALHANDLER_KEM_SETSECRETS = -1507;
+public static final int PWV_UNIVERSALHANDLER_KEM_SETEXTRACTEDSECRET = -1508;
 
 private static final int PWV_LAYOUT_START = 0;
 private static final int PWV_LAYOUT_FOLDERS = 1;
@@ -744,8 +785,9 @@ void processMessage() {
 		case PWV_MESSAGE_ITEM_CREATE: {
 			String ica = (String) am.getAttachement();
 			int position = (int) am.getAttachement2();
-			if (ica.equals("B")) createNewItem(position, false);
-			else if (ica.equals("E")) createNewItem(position, true);
+			if (ica.equals("B")) createNewItem(position, false, false);
+			else if (ica.equals("E")) createNewItem(position, true, false);
+			else if (ica.equals("K")) createNewItem(position, false, true);
 		}
 		this.resetMessage();
 		break;
@@ -1058,7 +1100,7 @@ private void initLayoutItems() {
 				tagMessage.add(currentItem.getItemSecurityHash());
 				tagMessage.add(realPosition);
 				itemNameEditText.setTag(tagMessage); // hash + position
-				prepareLayoutItemDetailForShow(currentItem.isExtendedItem());
+				prepareLayoutItemDetailForShow(currentItem.isExtendedItem(), currentItem.isKemItem());
 				layoutSwitcher.showNext();
 				solveViewAnimatorBug();
 			}
@@ -1133,16 +1175,40 @@ private void initLayoutItemDetail() {
 	itemAccountEditText = (SecureEditText) findViewById(R.id.PWVD_account);
 	itemUrlEditText = (SecureEditText) findViewById(R.id.PWVD_url);
 	itemCommentEditText = (SecureEditText) findViewById(R.id.PWVD_comment);
+	kemPrivateKey = (SecureEditText) findViewById(R.id.PWVD_kemPrivateKey);
+	kemPublicKey = (SecureEditText) findViewById(R.id.PWVD_kemPublicKey);
+	kemSharedSecret = (SecureEditText) findViewById(R.id.PWVD_kemSharedSecret);
+	kemSharedSecretEncapsulated = (SecureEditText) findViewById(R.id.PWVD_kemSharedSecretEncapsulated);
+	kemSharedSecretExtracted = (SecureEditText) findViewById(R.id.PWVD_kemSharedSecretExtracted);
 	itemCommentTextView = (TextViewMod) findViewById(R.id.PWVD_comment_readonly);
 	itemColorSpinner = (Spinner) findViewById(R.id.PWVD_colorCombo);
+	kemAlgorithmSpinner = (Spinner) findViewById(R.id.PWVD_kemAlgorithmSpinner);
 	itemDeleteButton = (TextView) findViewById(R.id.PWVD_buttonDelete);
 	itemEditSaveButton = (TextView) findViewById(R.id.PWVD_buttonEditSave);
 	itemMoveToButton = (TextView) findViewById(R.id.PWVD_buttonMoveTo);
 	convertToExtendedButton = (Button) findViewById(R.id.PWVD_convertToExtendedButton);
 	passwordGeneratorButton = (Button) findViewById(R.id.PWVD_passwordGeneratorButton);
 	nameToClipboardButton = (Button) findViewById(R.id.PWVD_nameToClipboardButton);
+	kemPrivateKeyToClipboardButton = (Button) findViewById(R.id.PWVD_kemPrivateKeyToClipboardButton);
+	kemPublicKeyToClipboardButton = (Button) findViewById(R.id.PWVD_kemPublicKeyToClipboardButton);
+	kemSharedSecretToClipboardButton = (Button) findViewById(R.id.PWVD_kemSharedSecretToClipboardButton);
+	kemSharedSecretEncapsulatedToClipboardButton = (Button) findViewById(R.id.PWVD_kemSharedSecretEncapsulatedToClipboardButton);
+	kemSharedSecretExtractedToClipboardButton = (Button) findViewById(R.id.PWVD_kemSharedSecretExtractedToClipboardButton);
+	kemPrivateKeyFromClipboardButton = (Button) findViewById(R.id.PWVD_kemPrivateKeyFromClipboardButton);
+	kemPublicKeyFromClipboardButton = (Button) findViewById(R.id.PWVD_kemPublicKeyFromClipboardButton);
+	kemSharedSecretFromClipboardButton = (Button) findViewById(R.id.PWVD_kemSharedSecretFromClipboardButton);
+	kemSharedSecretEncapsulatedFromClipboardButton = (Button) findViewById(R.id.PWVD_kemSharedSecretEncapsulatedFromClipboardButton);
+	kemSharedSecretExtractedFromClipboardButton = (Button) findViewById(R.id.PWVD_kemSharedSecretExtractedFromClipboardButton);
+	kemPrivateKeyCleanButton = (Button) findViewById(R.id.PWVD_kemPrivateKeyCleanButton);
+	kemPublicKeyCleanButton = (Button) findViewById(R.id.PWVD_kemPublicKeyCleanButton);
+	kemSharedSecretCleanButton = (Button) findViewById(R.id.PWVD_kemSharedSecretCleanButton);
+	kemSharedSecretEncapsulatedCleanButton = (Button) findViewById(R.id.PWVD_kemSharedSecretEncapsulatedCleanButton);
+	kemSharedSecretExtractedCleanButton = (Button) findViewById(R.id.PWVD_kemSharedSecretExtractedCleanButton);
 	passwordToClipboardButton = (Button) findViewById(R.id.PWVD_passwordToClipboardButton);
-	passwordShowHide = (Button) findViewById(R.id.PWVD_passwordShowHide);
+	passwordShowHideButton = (Button) findViewById(R.id.PWVD_passwordShowHide);
+	kemPrivateKeyShowHideButton = (Button) findViewById(R.id.PWVD_kemPrivateKeyShowHide);
+	kemSecretShowHideButton = (Button) findViewById(R.id.PWVD_kemSharedSecretShowHide);
+	kemSecretExtractedShowHideButton = (Button) findViewById(R.id.PWVD_kemSharedSecretExtractedShowHide);
 	accountToClipboardButton = (Button) findViewById(R.id.PWVD_accountToClipboardButton);
 	urlToClipboardButton = (Button) findViewById(R.id.PWVD_urlToClipboardButton);
 	openUrlButton = (Button) findViewById(R.id.PWVD_openUrlButton);
@@ -1150,6 +1216,9 @@ private void initLayoutItemDetail() {
 	passwordToFileEncryptorButton = (Button) findViewById(R.id.PWVD_passwordToFileEncryptorButton);
 	noteToClipboardButton = (Button) findViewById(R.id.PWVD_noteToClipboardButton);
 	addNewCustomElementButton = (Button) findViewById(R.id.PWVD_addNewElementButton);
+	kemGenerateNewKeyPairButton = (TextView) findViewById(R.id.PWVD_kemGenerateNewKeyPairButton);
+	kemGenerateNewSecretButton = (TextView) findViewById(R.id.PWVD_kemGenerateNewSecretButton);
+	kemExtractSharedSecretButton = (TextView) findViewById(R.id.PWVD_kemExtractSharedSecretButton);
 	noteCharCounter = (TextView) findViewById(R.id.PWVD_noteCharCounter);
 	switchTopBottomButton = (Button) findViewById(R.id.PWVD_switchTopBottomButton);
 	topLeftContainer = findViewById(R.id.PWVD_mainTopLeft);
@@ -1157,10 +1226,16 @@ private void initLayoutItemDetail() {
 	commentWrapContainer = findViewById(R.id.PWVD_commentWrap);
 	commentExtendedContainer = findViewById(R.id.PWVD_commentExtendedContainer);
 	convertToExtendedContainer = (ViewGroup) findViewById(R.id.PWVD_convertToExtendedWrapper);
+	kemPrivateKeyEditOnlyContainer = (ViewGroup) findViewById(R.id.PWVD_kemPrivateKeyEditOnlyContainer);
+	kemPublicKeyEditOnlyContainer = (ViewGroup) findViewById(R.id.PWVD_kemPublicKeyEditOnlyContainer);
+	kemSharedSecretEditOnlyContainer = (ViewGroup) findViewById(R.id.PWVD_kemSharedSecretEditOnlyContainer);
+	kemSharedSecretEncapsulatedEditOnlyContainer = (ViewGroup) findViewById(R.id.PWVD_kemSharedSecretEncapsulatedEditOnlyContainer);
+	kemSharedSecretExtractedEditOnlyContainer = (ViewGroup) findViewById(R.id.PWVD_kemSharedSecretExtractedEditOnlyContainer);
 	bottomButtonLine = findViewById(R.id.PWVD_buttonLine);
 	bottomDelimiter = findViewById(R.id.PWVD_bottomDelimiter);
 	passwordContainer = (View) findViewById(R.id.PWVD_passwordContainer);
 	accountContainer = (View) findViewById(R.id.PWVD_accountContainer);
+	kemContainer = (View) findViewById(R.id.PWVD_kemContainer);
 	urlContainer = (View) findViewById(R.id.PWVD_urlContainer);
 	customElementsView = (ListView) findViewById(R.id.PWVD_customElements_LV);
 
@@ -1173,8 +1248,14 @@ private void initLayoutItemDetail() {
 
 	itemNameEditText.setInputType(InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
 	itemPasswordEditText.setInputType(InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+	kemPrivateKey.setInputType(InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+	kemPublicKey.setInputType(InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+	kemSharedSecret.setInputType(InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+	kemSharedSecretEncapsulated.setInputType(InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+	kemSharedSecretExtracted.setInputType(InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
 	itemEditSaveButton.setTag("edit");
 	itemColorSpinner.setAdapter(itemColorSpinnerAdapter);
+	kemAlgorithmSpinner.setAdapter(kemAlgorithmSpinnerAdapter);
 
 	makeEditableEditText(itemCommentEditText);
 
@@ -1259,6 +1340,34 @@ private void initLayoutItemDetail() {
 		}
 	});
 
+	this.kemGenerateNewKeyPairButton.setOnClickListener(new OnClickListener() {
+		@Override
+		public synchronized void onClick(View v) {
+			if (detectDoubleClick()) return;
+
+			kemGenerateNewKeyPair(KEMCipherProvider.getAlgorithmNameByIndex(kemAlgorithmSpinner.getSelectedItemPosition()));
+		}
+	});
+
+	this.kemGenerateNewSecretButton.setOnClickListener(new OnClickListener() {
+		@Override
+		public synchronized void onClick(View v) {
+			if (detectDoubleClick()) return;
+
+			kemGenerateNewSecret(KEMCipherProvider.getAlgorithmNameByIndex(kemAlgorithmSpinner.getSelectedItemPosition()), kemPublicKey.toCharArray());
+		}
+	});
+
+	this.kemExtractSharedSecretButton.setOnClickListener(new OnClickListener() {
+		@Override
+		public synchronized void onClick(View v) {
+			if (detectDoubleClick()) return;
+
+			kemExtractSharedSecret(KEMCipherProvider.getAlgorithmNameByIndex(kemAlgorithmSpinner.getSelectedItemPosition()),
+					kemPrivateKey.toCharArray(), kemSharedSecretEncapsulated.toCharArray());
+		}
+	});
+
 	this.convertToExtendedButton.setTag("");
 	this.convertToExtendedButton.setOnClickListener(new OnClickListener() {
 		@Override
@@ -1269,7 +1378,7 @@ private void initLayoutItemDetail() {
 						convertToExtendedContainer.setVisibility(ViewGroup.GONE);
 						addNewCustomElementButton.setVisibility(View.VISIBLE);
 						switchTopBottomButton.setVisibility(View.GONE);
-						prepareLayoutItemDetailForShow(true, true);
+						prepareLayoutItemDetailForShow(true, false, true);
 					}
 				}
 			};
@@ -1290,37 +1399,6 @@ private void initLayoutItemDetail() {
 			if (detectDoubleClick()) return;
 
 			new PasswordGeneratorDialog(v, PWV_MESSAGE_PWGDIALOG_SET).show();
-		}
-	});
-
-	this.nameToClipboardButton.setOnClickListener(new OnClickListener() {
-		@Override
-		public synchronized void onClick(View v) {
-			handleBasicCopy(itemNameEditText.getText().toString().trim());
-		}
-	});
-
-	this.accountToClipboardButton.setOnClickListener(new OnClickListener() {
-		@Override
-		public synchronized void onClick(View v) {
-			handleBasicCopy(itemAccountEditText.getText().toString().trim());
-		}
-	});
-
-	this.urlToClipboardButton.setOnClickListener(new OnClickListener() {
-		@Override
-		public synchronized void onClick(View v) {
-			handleBasicCopy(itemUrlEditText.getText().toString().trim());
-		}
-	});
-
-	this.passwordShowHide.setOnClickListener(new OnClickListener() {
-		@Override
-		public synchronized void onClick(View v) {
-			if(itemPasswordEditText.getTransformationMethod() == null)
-				itemPasswordEditText.setTransformationMethod(new PasswordTransformationMethod());
-			else
-				itemPasswordEditText.setTransformationMethod(null);
 		}
 	});
 
@@ -1454,9 +1532,82 @@ private void initLayoutItemDetail() {
 		}
 	});
 
+	installShowHideButtonListener(passwordShowHideButton, itemPasswordEditText);
+	installShowHideButtonListener(kemPrivateKeyShowHideButton, kemPrivateKey);
+	installShowHideButtonListener(kemSecretShowHideButton, kemSharedSecret);
+	installShowHideButtonListener(kemSecretExtractedShowHideButton, kemSharedSecretExtracted);
+
+	installCopyToClipboardButtonListener(nameToClipboardButton, itemNameEditText);
+	installCopyToClipboardButtonListener(accountToClipboardButton, itemAccountEditText);
+	installCopyToClipboardButtonListener(urlToClipboardButton, itemUrlEditText);
+	installCopyToClipboardButtonListener(kemPrivateKeyToClipboardButton, kemPrivateKey);
+	installCopyToClipboardButtonListener(kemPublicKeyToClipboardButton, kemPublicKey);
+	installCopyToClipboardButtonListener(kemSharedSecretToClipboardButton, kemSharedSecret);
+	installCopyToClipboardButtonListener(kemSharedSecretEncapsulatedToClipboardButton, kemSharedSecretEncapsulated);
+	installCopyToClipboardButtonListener(kemSharedSecretExtractedToClipboardButton, kemSharedSecretExtracted);
+
+	installPasteFromClipboardButtonListener(kemPrivateKeyFromClipboardButton, kemPrivateKey);
+	installPasteFromClipboardButtonListener(kemPublicKeyFromClipboardButton, kemPublicKey);
+	installPasteFromClipboardButtonListener(kemSharedSecretFromClipboardButton, kemSharedSecret);
+	installPasteFromClipboardButtonListener(kemSharedSecretEncapsulatedFromClipboardButton, kemSharedSecretEncapsulated);
+	installPasteFromClipboardButtonListener(kemSharedSecretExtractedFromClipboardButton, kemSharedSecretExtracted);
+
+	installCleanButtonListener(kemPrivateKeyCleanButton, kemPrivateKey);
+	installCleanButtonListener(kemPublicKeyCleanButton, kemPublicKey);
+	installCleanButtonListener(kemSharedSecretCleanButton, kemSharedSecret);
+	installCleanButtonListener(kemSharedSecretEncapsulatedCleanButton, kemSharedSecretEncapsulated);
+	installCleanButtonListener(kemSharedSecretExtractedCleanButton, kemSharedSecretExtracted);
+
 	makeLayoutItemDetailReadOnly();
 }
 
+private void installCleanButtonListener(Button button, EditText editText)
+{
+	button.setOnClickListener(new OnClickListener() {
+		@Override
+		public synchronized void onClick(View v) {
+			editText.setText("");
+		}
+	});
+}
+
+private void installCopyToClipboardButtonListener(Button button, EditText editText)
+{
+	button.setOnClickListener(new OnClickListener() {
+		@Override
+		public synchronized void onClick(View v) {
+			handleBasicCopy(editText.getText().toString().trim());
+		}
+	});
+}
+
+private void installPasteFromClipboardButtonListener(Button button, EditText editText)
+{
+	button.setOnClickListener(new OnClickListener() {
+		@Override
+		public synchronized void onClick(View v) {
+			ClipboardManager clipMan = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+			String text = null;
+			try {
+				text = clipMan.getText().toString().trim();
+			} catch (Exception e) {
+				// Empty clipboard (Android 3.0+)
+			}
+			if (text == null) text = "";
+			editText.setText(text);
+		}
+	});
+}
+
+private void installShowHideButtonListener(Button button, EditText editText)
+{
+	button.setOnClickListener(new OnClickListener() {
+		@Override
+		public synchronized void onClick(View v) {
+			handleShowHide(button, editText);
+		}
+	});
+}
 
 /**
  * Serialize, Compress and Encrypt given Vault Object
@@ -1560,6 +1711,7 @@ private synchronized VaultV2 loadVaultfromDB(int[] outputFlags) throws Exception
 	return tempVault;
 }
 
+
 /**
  * Search Items
  */
@@ -1573,7 +1725,6 @@ private synchronized void search(char[] searchFor, int searchIn) {
 			wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "SSE:PWV_SEARCH");
 
 			wakeLock.acquire();
-			universalHandler.sendMessage(Message.obtain(universalHandler, PWV_UNIVERSALHANDLER_SHOW_WAITDIALOG));
 
 			//+ Process
 			try {
@@ -1628,7 +1779,6 @@ private synchronized void saveVaultToDBAsync() throws Exception {
 			wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "SSE:PWV_SAVE_VAULT");
 
 			wakeLock.acquire();
-			universalHandler.sendMessage(Message.obtain(universalHandler, PWV_UNIVERSALHANDLER_SHOW_WAITDIALOG));
 
 			//+ Process
 			try {
@@ -1746,16 +1896,133 @@ public void exportVaultToFile(String fileName, File exportDir, boolean xmlExport
 }
 
 /**
- * Set and Reset Item Detail Variables before show
+ * Simple input validation for KEM items
  */
-private void prepareLayoutItemDetailForShow(boolean extendedItem) {
-	prepareLayoutItemDetailForShow(extendedItem, false);
+private void simpleInputValidationKEM(String errorFragmentName, char[] data) {
+	if (data.length == 0)
+		throw new IllegalArgumentException(getResources().getString(R.string.common_missingInput_text) + ": " + getStringResource(errorFragmentName));
+	if (data.length % 4 != 0)
+		throw new IllegalArgumentException(getResources().getString(R.string.common_incorrectBase64) + ":<br/> " + getStringResource(errorFragmentName));
+}
+
+/**
+ * Generate New KEM Key Pair
+ */
+private void kemGenerateNewKeyPair(String algorithm) {
+	waitDialog = new SimpleWaitDialog(this);
+	waitDialog.show();
+	new Thread(new Runnable() {
+		public void run() {
+			PowerManager.WakeLock wakeLock;
+			PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+			wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "SSE:PWV_NewKeyPair");
+
+			wakeLock.acquire();
+
+			//+ Process
+			try {
+				KEMCipherProvider kcp = new KEMCipherProvider(algorithm, true);
+				kcp.setContext(PasswordVaultActivity.this);
+				char[][] keys = kcp.generateKeyPairEncoded();
+				universalHandler.sendMessage(Message.obtain(universalHandler, PWV_UNIVERSALHANDLER_KEM_SETKEYS, keys));
+
+			} catch (Exception e) {
+				e.printStackTrace();
+				universalHandler.sendMessage(Message.obtain(universalHandler, PWV_UNIVERSALHANDLER_SHOW_ERRORDIALOG,
+						Helpers.getShortenedStackTrace(e, 1)));
+			}
+			//- Process
+
+			universalHandler.sendMessage(Message.obtain(universalHandler, PWV_UNIVERSALHANDLER_HIDE_WAITDIALOG));
+			wakeLock.release();
+		}
+	}).start();
+}
+
+/**
+ * Generate New KEM Secret
+ */
+private void kemGenerateNewSecret(String algorithm, char[] publicKey) {
+	waitDialog = new SimpleWaitDialog(this);
+	waitDialog.show();
+	new Thread(new Runnable() {
+		public void run() {
+			PowerManager.WakeLock wakeLock;
+			PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+			wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "SSE:PWV_NewSecret");
+
+			wakeLock.acquire();
+
+			//+ Process
+			try {
+				simpleInputValidationKEM("pwv_pqc_publicKey", publicKey);
+
+				KEMCipherProvider kcp = new KEMCipherProvider(algorithm, true);
+				kcp.setContext(PasswordVaultActivity.this);
+				char[][] secrets = kcp.generateKeySecretsEncoded(publicKey);
+				universalHandler.sendMessage(Message.obtain(universalHandler, PWV_UNIVERSALHANDLER_KEM_SETSECRETS, secrets));
+
+			} catch (Exception e) {
+				e.printStackTrace();
+				String message = e.getLocalizedMessage();
+				universalHandler.sendMessage(Message.obtain(universalHandler, PWV_UNIVERSALHANDLER_SHOW_ERRORDIALOG, message));
+			}
+			//- Process
+
+			universalHandler.sendMessage(Message.obtain(universalHandler, PWV_UNIVERSALHANDLER_HIDE_WAITDIALOG));
+			wakeLock.release();
+		}
+	}).start();
+}
+
+/**
+ * Extract KEM Secret
+ */
+private void kemExtractSharedSecret(String algorithm, char[] privateKey, char[] secretEncapsulated) {
+	waitDialog = new SimpleWaitDialog(this);
+	waitDialog.show();
+	new Thread(new Runnable() {
+		public void run() {
+			PowerManager.WakeLock wakeLock;
+			PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+			wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "SSE:PWV_ExtractSecret");
+
+			wakeLock.acquire();
+
+			//+ Process
+			try {
+				simpleInputValidationKEM("pwv_pqc_privateKey", privateKey);
+				simpleInputValidationKEM("pwv_pqc_sharedSecretEncapsulated", secretEncapsulated);
+
+				KEMCipherProvider kcp = new KEMCipherProvider(algorithm);
+				kcp.setContext(PasswordVaultActivity.this);
+				char[][] secret = kcp.extractSecretEncoded(privateKey, secretEncapsulated);
+				universalHandler.sendMessage(Message.obtain(universalHandler, PWV_UNIVERSALHANDLER_KEM_SETEXTRACTEDSECRET, secret));
+
+			} catch (Exception e) {
+				e.printStackTrace();
+				String message = e.getLocalizedMessage();
+				universalHandler.sendMessage(Message.obtain(universalHandler, PWV_UNIVERSALHANDLER_SHOW_ERRORDIALOG, message));
+			}
+			//- Process
+
+			universalHandler.sendMessage(Message.obtain(universalHandler, PWV_UNIVERSALHANDLER_HIDE_WAITDIALOG));
+			wakeLock.release();
+		}
+	}).start();
 }
 
 /**
  * Set and Reset Item Detail Variables before show
  */
-private void prepareLayoutItemDetailForShow(boolean extendedItem, boolean conversionInProgress) {
+private void prepareLayoutItemDetailForShow(boolean extendedItem, boolean kemItem) {
+	prepareLayoutItemDetailForShow(extendedItem, kemItem, false);
+}
+
+/**
+ * Set and Reset Item Detail Variables before show
+ */
+private void prepareLayoutItemDetailForShow(boolean extendedItem, boolean kemItem, boolean conversionInProgress) {
 	if (conversionInProgress) convertToExtendedButton.setTag("inProgress");
 	else convertToExtendedButton.setTag("");
 	convertToExtendedContainer.setTag("");
@@ -1764,15 +2031,30 @@ private void prepareLayoutItemDetailForShow(boolean extendedItem, boolean conver
 
 	bottomRightContainer.removeAllViews();
 	commentExtendedContainer.removeAllViews();
+	itemColorSpinner.setVisibility(View.VISIBLE);
 
 	if (extendedItem || conversionInProgress) {
 		switchTopBottomButton.setVisibility(View.GONE);
 		accountContainer.setVisibility(View.VISIBLE);
 		urlContainer.setVisibility(View.VISIBLE);
 		customElementsView.setVisibility(View.VISIBLE);
+		kemContainer.setVisibility(View.GONE);
 
 		customElementsAdapter = new CustomElementsAdapter(this, currentItem.getCustomElementsClone(), fontSizeMultiplier);
 		customElementsView.setAdapter(customElementsAdapter);
+
+		commentExtendedContainer.addView(commentWrapContainer);
+		commentExtendedContainer.setVisibility(View.VISIBLE);
+		bottomRightContainer.setVisibility(View.GONE);
+
+		convertToExtendedContainer.setTag("hide");
+	} else if (kemItem) {
+		switchTopBottomButton.setVisibility(View.GONE);
+		accountContainer.setVisibility(View.GONE);
+		urlContainer.setVisibility(View.GONE);
+		customElementsView.setVisibility(View.GONE);
+		itemColorSpinner.setVisibility(View.GONE);
+		kemContainer.setVisibility(View.VISIBLE);
 
 		commentExtendedContainer.addView(commentWrapContainer);
 		commentExtendedContainer.setVisibility(View.VISIBLE);
@@ -1785,6 +2067,7 @@ private void prepareLayoutItemDetailForShow(boolean extendedItem, boolean conver
 		accountContainer.setVisibility(View.GONE);
 		urlContainer.setVisibility(View.GONE);
 		customElementsView.setVisibility(View.GONE);
+		kemContainer.setVisibility(View.GONE);
 
 		customElementsAdapter = new CustomElementsAdapter(this, new ArrayList<StringSentinel[]>(), fontSizeMultiplier);
 		customElementsView.setAdapter(customElementsAdapter);
@@ -1799,6 +2082,13 @@ private void prepareLayoutItemDetailForShow(boolean extendedItem, boolean conver
 		itemPasswordEditText.setCharArrayAndWipe(currentItem.getItemPassword());
 		itemAccountEditText.setCharArrayAndWipe(currentItem.getItemAccount());
 		itemUrlEditText.setCharArrayAndWipe(currentItem.getItemUrl());
+		if (currentItem.getItemKemAlgorithm().length > 0)
+			kemAlgorithmSpinner.setSelection(KEMCipherProvider.getAlgorithmIndex(new String(currentItem.getItemKemAlgorithm())));
+		kemPrivateKey.setCharArrayAndWipe(currentItem.getItemKemPrivateKey());
+		kemPublicKey.setCharArrayAndWipe(currentItem.getItemKemPublicKey());
+		kemSharedSecret.setCharArrayAndWipe(currentItem.getItemKemSharedSecret());
+		kemSharedSecretEncapsulated.setCharArrayAndWipe(currentItem.getItemKemSharedSecretEncapsulated());
+		kemSharedSecretExtracted.setCharArrayAndWipe(currentItem.getItemKemSharedSecretExtracted());
 		itemCommentEditText.setCharArrayAndWipe(currentItem.getItemComment());
 		itemCommentTextView.setCharArrayAndWipe(currentItem.getItemComment());
 	}
@@ -1814,13 +2104,12 @@ private void prepareLayoutItemDetailForShow(boolean extendedItem, boolean conver
 	itemColorSpinner.setSelection(ColorHelper.getColorPosition(currentItem.getColorCode()));
 	if (android.os.Build.VERSION.SDK_INT >= 19 && !disableAutoLinks)
 		Linkify.addLinks(itemCommentTextView, Linkify.WEB_URLS | Linkify.EMAIL_ADDRESSES);
-	if (itemPasswordEditText.getText().toString().trim().equals("")
+	if ((itemPasswordEditText.getText().toString().trim().equals("")
 			&& !itemNameEditText.getText().toString().trim().equals("")
-			&& !currentItem.isExtendedItem() && !isItemConversionInProgress())
+			&& !currentItem.isExtendedItem() && !isItemConversionInProgress()))
 		passwordContainer.setVisibility(View.GONE);
 	else passwordContainer.setVisibility(View.VISIBLE);
 }
-
 
 /**
  * Prepare Item Detail Layout for View
@@ -1835,19 +2124,41 @@ private void makeLayoutItemDetailReadOnly() {
 	makeReadOnlyEditText(itemPasswordEditText);
 	makeReadOnlyEditText(itemAccountEditText);
 	makeReadOnlyEditText(itemUrlEditText);
+	makeReadOnlyEditText(kemPrivateKey);
+	makeReadOnlyEditText(kemPublicKey);
+	makeReadOnlyEditText(kemSharedSecret);
+	makeReadOnlyEditText(kemSharedSecretEncapsulated);
+	makeReadOnlyEditText(kemSharedSecretExtracted);
 	itemPasswordEditText.setTransformationMethod(new PasswordTransformationMethod());
+	kemPrivateKey.setTransformationMethod(new PasswordTransformationMethod());
+	kemSharedSecret.setTransformationMethod(new PasswordTransformationMethod());
+	kemSharedSecretExtracted.setTransformationMethod(new PasswordTransformationMethod());
 	//makeReadOnlyEditText(itemCommentEditText);
 	itemCommentEditText.setVisibility(View.GONE);
 	itemCommentTextView.setVisibility(View.VISIBLE);
 	addNewCustomElementButton.setVisibility(View.GONE);
 	convertToExtendedContainer.setVisibility(View.GONE);
 
+	kemPrivateKeyEditOnlyContainer.setVisibility(View.GONE);
+	kemPublicKeyEditOnlyContainer.setVisibility(View.GONE);
+	kemSharedSecretEditOnlyContainer.setVisibility(View.GONE);
+	kemSharedSecretEncapsulatedEditOnlyContainer.setVisibility(View.GONE);
+	kemSharedSecretExtractedEditOnlyContainer.setVisibility(View.GONE);
+	kemGenerateNewKeyPairButton.setVisibility(View.GONE);
+	kemGenerateNewSecretButton.setVisibility(View.GONE);
+	kemExtractSharedSecretButton.setVisibility(View.GONE);
+
 	itemColorSpinner.setEnabled(false);
+	kemAlgorithmSpinner.setEnabled(false);
 	itemColorSpinner.setBackgroundResource(R.drawable.d_edittext_readonly);
+	kemAlgorithmSpinner.setBackgroundResource(R.drawable.d_edittext_readonly);
 	itemEditSaveButton.setText(getResources().getString(R.string.common_edit_text));
 	itemEditSaveButton.setTag("edit");
 	passwordGeneratorButton.setVisibility(Button.GONE);
-	passwordShowHide.setVisibility(Button.VISIBLE);
+	passwordShowHideButton.setVisibility(Button.VISIBLE);
+	kemPrivateKeyShowHideButton.setVisibility(Button.VISIBLE);
+	kemSecretShowHideButton.setVisibility(Button.VISIBLE);
+	kemSecretExtractedShowHideButton.setVisibility(Button.VISIBLE);
 	topLeftContainer.setVisibility(View.VISIBLE);
 	bottomRightContainer.setVisibility(View.VISIBLE);
 	bottomDelimiter.setVisibility(View.VISIBLE);
@@ -1867,11 +2178,22 @@ private void makeLayoutItemDetailEditable() {
 	makeEditableEditText(itemPasswordEditText);
 	makeEditableEditText(itemAccountEditText);
 	makeEditableEditText(itemUrlEditText);
+	makeEditableEditText(kemPrivateKey);
+	makeEditableEditText(kemPublicKey);
+	makeEditableEditText(kemSharedSecret);
+	makeEditableEditText(kemSharedSecretEncapsulated);
+	makeEditableEditText(kemSharedSecretExtracted);
 	itemPasswordEditText.setTransformationMethod(null);
+	kemPrivateKey.setTransformationMethod(null);
+	kemSharedSecret.setTransformationMethod(null);
+	kemSharedSecretExtracted.setTransformationMethod(null);
 	itemCommentTextView.setVisibility(View.GONE);
 	itemCommentEditText.setVisibility(View.VISIBLE);
 	if (currentItem.isExtendedItem()) addNewCustomElementButton.setVisibility(View.VISIBLE);
-	else {
+	else if (currentItem.isKemItem()) {
+		addNewCustomElementButton.setVisibility(View.GONE);
+		switchTopBottomButton.setVisibility(View.GONE);
+	} else {
 		addNewCustomElementButton.setVisibility(View.GONE);
 		if (isOrientationPortrait()) switchTopBottomButton.setVisibility(View.VISIBLE);
 	}
@@ -1880,15 +2202,30 @@ private void makeLayoutItemDetailEditable() {
 		convertToExtendedContainer.setVisibility(View.GONE);
 	else convertToExtendedContainer.setVisibility(View.VISIBLE);
 
+	kemPrivateKeyEditOnlyContainer.setVisibility(View.VISIBLE);
+	kemPublicKeyEditOnlyContainer.setVisibility(View.VISIBLE);
+	kemSharedSecretEditOnlyContainer.setVisibility(View.VISIBLE);
+	kemSharedSecretEncapsulatedEditOnlyContainer.setVisibility(View.VISIBLE);
+	kemSharedSecretExtractedEditOnlyContainer.setVisibility(View.VISIBLE);
+	kemGenerateNewKeyPairButton.setVisibility(View.VISIBLE);
+	kemGenerateNewSecretButton.setVisibility(View.VISIBLE);
+	kemExtractSharedSecretButton.setVisibility(View.VISIBLE);
+
 	itemColorSpinner.setEnabled(true);
+	kemAlgorithmSpinner.setEnabled(true);
 	itemColorSpinner.setBackgroundResource(R.drawable.d_edittext);
+	kemAlgorithmSpinner.setBackgroundResource(R.drawable.d_edittext);
 	itemEditSaveButton.setText(getResources().getString(R.string.common_save_text));
 	itemEditSaveButton.setTag("save");
 	passwordGeneratorButton.setVisibility(Button.VISIBLE);
-	passwordShowHide.setVisibility(Button.GONE);
+	passwordShowHideButton.setVisibility(Button.GONE);
+	kemPrivateKeyShowHideButton.setVisibility(Button.GONE);
+	kemSecretShowHideButton.setVisibility(Button.GONE);
+	kemSecretExtractedShowHideButton.setVisibility(Button.GONE);
 	moveCursorToEnd();
 	//if(android.os.Build.VERSION.SDK_INT >= 19) itemCommentEditText.setText(itemCommentEditText.getText().toString());
-	passwordContainer.setVisibility(View.VISIBLE);
+	if (!currentItem.isKemItem()) passwordContainer.setVisibility(View.VISIBLE);
+	else passwordContainer.setVisibility(View.GONE);
 }
 
 
@@ -1960,7 +2297,7 @@ private void setLayoutItemDetailOrientation() {
 	if (ked != null) handleKeyboardAppear(ked.isOpen());
 
 	int orientation = this.getResources().getConfiguration().orientation;
-	if (orientation == Configuration.ORIENTATION_PORTRAIT || (currentItem != null && currentItem.isExtendedItem()) || isItemConversionInProgress()) {
+	if (orientation == Configuration.ORIENTATION_PORTRAIT || (currentItem != null && (currentItem.isExtendedItem() || currentItem.isKemItem())) || isItemConversionInProgress()) {
 		{
 			RelativeLayout.LayoutParams relativeParams =
 					new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.FILL_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -2038,7 +2375,7 @@ private void handleKeyboardAppear(boolean isKeyboardVisible) {
 	boolean orientationPortrait = this.getResources().getConfiguration().orientation == Configuration.ORIENTATION_PORTRAIT;
 
 	if (layoutSwitcher.getDisplayedChild() == PWV_LAYOUT_ITEMDETAIL) {
-		if (currentItem != null && currentItem.isExtendedItem() || isItemConversionInProgress())
+		if (currentItem != null && (currentItem.isExtendedItem() || currentItem.isKemItem()) || isItemConversionInProgress())
 			return;
 
 		if (!orientationPortrait) {
@@ -2111,11 +2448,11 @@ private void handleItemSave(String mode) {
 	if (!((String) tagMessage.get(0)).equals(currentItem.getItemSecurityHash()))
 		throw new IllegalStateException("hash doesn't match");
 
-
 	currentItem.setItemName(Helpers.trim(itemNameEditText.toCharArray()));
 	currentItem.setItemPassword(Helpers.trim(itemPasswordEditText.toCharArray()));
 	currentItem.setItemComment(Helpers.trim(itemCommentEditText.toCharArray()));
-	currentItem.setColorCode(ColorHelper.getColorList().get(itemColorSpinner.getSelectedItemPosition()).colorCode);
+	if (!currentItem.isKemItem())
+		currentItem.setColorCode(ColorHelper.getColorList().get(itemColorSpinner.getSelectedItemPosition()).colorCode);
 	currentItem.setDateModified();
 
 	if (isItemConversionInProgress()) currentItem.enableExtendedItem();
@@ -2124,6 +2461,16 @@ private void handleItemSave(String mode) {
 		currentItem.setItemAccount(Helpers.trim(itemAccountEditText.toCharArray()));
 		currentItem.setItemURL(Helpers.trim(itemUrlEditText.toCharArray()));
 		currentItem.addOrReplaceCustomElements(customElementsAdapter.getDataSet());
+	}
+
+	if (currentItem.isKemItem()) {
+		currentItem.setItemKemAlgorithm(KEMCipherProvider.getAlgorithmNameByIndex(kemAlgorithmSpinner.getSelectedItemPosition()).toCharArray());
+		currentItem.setItemKemPrivateKey(Helpers.trim(kemPrivateKey.toCharArray()));
+		currentItem.setItemKemPublicKey(Helpers.trim(kemPublicKey.toCharArray()));
+		currentItem.setItemKemSharedSecret(Helpers.trim(kemSharedSecret.toCharArray()));
+		currentItem.setItemKemSharedSecretEncapsulated(Helpers.trim(kemSharedSecretEncapsulated.toCharArray()));
+		currentItem.setItemKemSharedSecretExtracted(Helpers.trim(kemSharedSecretExtracted.toCharArray()));
+		currentItem.setColorCode(Color.rgb(254, 254, 254));
 	}
 
 	try {
@@ -2285,6 +2632,7 @@ private void importOrMergePWV(String fileName, boolean merge) {
  */
 private synchronized void mergeVaults(final VaultV2 mergeVault) {
 	waitDialog = new SimpleWaitDialog(this);
+	waitDialog.show();
 	new Thread(new Runnable() {
 		public void run() {
 			PowerManager.WakeLock wakeLock;
@@ -2292,7 +2640,6 @@ private synchronized void mergeVaults(final VaultV2 mergeVault) {
 			wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "SSE:PWV_MERGE_VAULTS");
 
 			wakeLock.acquire();
-			universalHandler.sendMessage(Message.obtain(universalHandler, PWV_UNIVERSALHANDLER_SHOW_WAITDIALOG));
 
 			//+ Process
 			try {
@@ -2313,6 +2660,16 @@ private synchronized void mergeVaults(final VaultV2 mergeVault) {
 			wakeLock.release();
 		}
 	}).start();
+}
+
+/**
+ * Show/Hide passwords
+ */
+private void handleShowHide(Button button, EditText editText) {
+	if (editText.getTransformationMethod() == null)
+		editText.setTransformationMethod(new PasswordTransformationMethod());
+	else
+		editText.setTransformationMethod(null);
 }
 
 /**
@@ -2443,7 +2800,17 @@ public void onBackPressed() {
 									Helpers.compareDeepElements(currentItem.getCustomElements(), customElementsAdapter.getDataSet())
 					);
 
-			if (itemChanged || extendedItemChange || isItemConversionInProgress()) {
+			boolean kemItemChange =
+					currentItem.isKemItem() && !(
+							Arrays.equals(currentItem.getItemKemAlgorithm(), KEMCipherProvider.getAlgorithmNameByIndex(kemAlgorithmSpinner.getSelectedItemPosition()).toCharArray()) &&
+									Arrays.equals(currentItem.getItemKemPrivateKey(), Helpers.trim(kemPrivateKey.toCharArray())) &&
+									Arrays.equals(currentItem.getItemKemPublicKey(), Helpers.trim(kemPublicKey.toCharArray())) &&
+									Arrays.equals(currentItem.getItemKemSharedSecret(), Helpers.trim(kemSharedSecret.toCharArray())) &&
+									Arrays.equals(currentItem.getItemKemSharedSecretEncapsulated(), Helpers.trim(kemSharedSecretEncapsulated.toCharArray())) &&
+									Arrays.equals(currentItem.getItemKemSharedSecretExtracted(), Helpers.trim(kemSharedSecretExtracted.toCharArray()))
+					);
+
+			if (itemChanged || extendedItemChange || kemItemChange || isItemConversionInProgress()) {
 				ComponentProvider.getBaseQuestionDialog(this,
 						getResources().getString(R.string.common_save_text),
 						getResources().getString(R.string.common_question_saveChanges),
@@ -2667,16 +3034,20 @@ private void setToSystemClipboard(CharSequence text) {
 /**
  * Prepare new Item
  */
-private void createNewItem(int position, boolean extendedItem) {
+private void createNewItem(int position, boolean extendedItem, boolean kemItem) {
 	currentItem = new VaultItemV2();
 	if (extendedItem) currentItem.enableExtendedItem();
+	if (kemItem) {
+		currentItem.enableKemItem();
+		kemAlgorithmSpinner.setSelection(KEMCipherProvider.getAlgorithmIndex(KEMCipherProvider.ALGORITHM_CRYSTALS_KYBER_1024));
+	}
 	itemDeleteButton.setEnabled(false);
 	itemMoveToButton.setEnabled(false);
 	List tagMessage = new ArrayList();
 	tagMessage.add(currentItem.getItemSecurityHash());
 	tagMessage.add(position);
 	itemNameEditText.setTag(tagMessage); // hash + position
-	prepareLayoutItemDetailForShow(extendedItem);
+	prepareLayoutItemDetailForShow(extendedItem, kemItem);
 	makeLayoutItemDetailEditable();
 	itemEditSaveButton.setTag("new");
 	layoutSwitcher.showNext();
@@ -2698,6 +3069,9 @@ private void showCreateNewItemDialog(int position) {
 	title.add(getResources().getString(R.string.pwv_newItemExtended));
 	comment.add(getResources().getString(R.string.pwv_newItemExtendedComment));
 	tag.add("E");
+	title.add(getResources().getString(R.string.pwv_pqc_item));
+	comment.add(getResources().getString(R.string.pwv_pqc_itemComment));
+	tag.add("K");
 
 	SelectionDialog createItemDialog = new SelectionDialog(this, title, comment, null, tag, getResources().getString(R.string.pwv_newItem_text));
 	createItemDialog.setAttachment(position);
@@ -2813,6 +3187,26 @@ Handler universalHandler = new Handler() {
 					getResources().getString(R.string.pwv_mergeVaults),
 					mergeReport.toString(),
 					iconCode).show();
+
+			return;
+		}
+		if (msg.what == PWV_UNIVERSALHANDLER_KEM_SETKEYS) {
+			char[][] keys = (char[][]) msg.obj;
+			kemPrivateKey.setCharArrayAndWipe(keys[0]);
+			kemPublicKey.setCharArrayAndWipe(keys[1]);
+
+			return;
+		}
+		if (msg.what == PWV_UNIVERSALHANDLER_KEM_SETSECRETS) {
+			char[][] keys = (char[][]) msg.obj;
+			kemSharedSecret.setCharArrayAndWipe(keys[0]);
+			kemSharedSecretEncapsulated.setCharArrayAndWipe(keys[1]);
+
+			return;
+		}
+		if (msg.what == PWV_UNIVERSALHANDLER_KEM_SETEXTRACTEDSECRET) {
+			char[][] keys = (char[][]) msg.obj;
+			kemSharedSecretExtracted.setCharArrayAndWipe(keys[0]);
 
 			return;
 		}

@@ -2046,13 +2046,15 @@ public class Helpers {
 				VaultItemV2 vi2 = new VaultItemV2();
 
 				vi2.setItemName(vi.getItemName().toCharArray());
-				vi2.setItemAccount(vi.getItemAccount().toCharArray());
 				vi2.setItemComment(vi.getItemComment().toCharArray());
 				vi2.setItemPassword(vi.getItemPassword().toCharArray());
-				vi2.setItemURL(vi.getItemUrl().toCharArray());
 				vi2.setColorCode(vi.getColorCode());
 				vi2.setDateModified(new Date(vi.getDateModified()));
-				if(vi.isExtendedItem()) vi2.enableExtendedItem();
+				if(vi.isExtendedItem()) {
+					vi2.enableExtendedItem();
+					vi2.setItemAccount(vi.getItemAccount().toCharArray());
+					vi2.setItemURL(vi.getItemUrl().toCharArray());
+				}
 
 				if(vi.isExtendedItem())
 				{

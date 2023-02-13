@@ -7,7 +7,7 @@ import java.util.List;
  * Argon2 KDF parameters (t, m, h) for Application/Format Version
  * 
  * @author Paranoia Works
- * @version 1.0.2
+ * @version 1.0.3
  */ 
 public class Argon2Params {
 
@@ -147,6 +147,7 @@ public class Argon2Params {
 
 	public static int saltSizeInBits(int saltSizeCode)
 	{
+		if(saltSizeCode > 8) throw new IllegalArgumentException("Brutally Oversalted");
 		return (int)Math.pow(2, saltSizeCode) * 64;
 	}
 

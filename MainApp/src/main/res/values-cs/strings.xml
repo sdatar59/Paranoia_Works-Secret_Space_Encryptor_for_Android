@@ -137,6 +137,12 @@
 	<string name="common_initialization_text">Inicializace</string>
 	<string name="common_confirm_text">Potvrdit</string>
 	<string name="common_proVersionOnly_Text">pouze PRO verze</string>
+	<string name="common_incorrectBase64">Chybné kódování BASE64</string>
+	<string name="common_incorrectSize">Nesprávná velikost</string>
+	<string name="common_size_text">Velikost</string>
+	<string name="common_expectedSize">Očekávaná velikost</string>
+	<string name="common_bytes_text">B</string>
+	<string name="common_missingInput_text">Chybí vstup</string>
 	
 	<!-- Main Activity -->
 	<string name="main_passwordVaultButton">Správce Hesel</string>
@@ -332,6 +338,16 @@
 	<string name="pwv_search_noResults">Žádné výsledky vyhledávání.</string>
 	<string name="pwv_search_searchString">hledaný řetězec</string>
 	<string name="pwv_search_filter">Filter</string>
+	<string name="pwv_pqc_item">KEM Klíče</string>
+	<string name="pwv_pqc_itemComment">(uložení, generování, zapouzdření, extrakce)</string>
+	<string name="pwv_pqc_publicKey">Veřejný klíč</string>
+	<string name="pwv_pqc_privateKey">Soukromý klíč</string>
+	<string name="pwv_pqc_sharedSecret">Sdílené tajemství</string>
+	<string name="pwv_pqc_sharedSecretEncapsulated">Zapouzdřené tajemství</string>
+	<string name="pwv_pqc_sharedSecretExtracted">Extrahované tajemství</string>
+	<string name="pwv_pqc_generateKeyPair">Vygenerovat nový pár klíčů</string>
+	<string name="pwv_pqc_Encapsulate">Vygenerovat nové sdílené tajemství</string>
+	<string name="pwv_pqc_Extract">Extrahovat sdílené tajemství</string>
 	
 	<string name="pwv_data_folder_00">Zaměstnání</string>
 	<string name="pwv_data_folder_01">Osobní</string>
@@ -532,5 +548,6 @@
 	<string name="icon_spec_computer">Spec. Počítač</string>
 	<string name="icon_spec_phone">Spec. Telefon</string>
 	<string name="icon_spec_tip">Spec. Tip</string>
+	<string name="icon_spec_keys">Spec. Klíče</string>
 	
 </resources>

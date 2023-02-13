@@ -143,6 +143,12 @@
 	<string name="common_proVersionOnly_Text">PRO version only</string>
 	<string name="common_search_Text">Search</string>
 	<string name="common_search_Important">Important</string>
+	<string name="common_incorrectBase64">Incorrect BASE64 encoding</string>
+	<string name="common_incorrectSize">Incorrect size</string>
+	<string name="common_size_text">Size</string>
+	<string name="common_expectedSize">Expected size</string>
+	<string name="common_bytes_text">bytes</string>
+	<string name="common_missingInput_text">Missing input</string>
 
 	<!-- Main Activity -->
 	<string name="main_passwordVaultButton">Password Vault</string>
@@ -342,6 +348,17 @@
 	<string name="pwv_search_noResults">No search results.</string>
 	<string name="pwv_search_searchString">search string</string>
 	<string name="pwv_search_filter">Filter</string>
+	<string name="pwv_pqc_item">KEM Key Pair</string>
+	<string name="pwv_pqc_itemComment">(storage, generation, encapsulation, extraction)</string>
+	<string name="pwv_pqc_publicKey">Public Key</string>
+	<string name="pwv_pqc_privateKey">Private Key</string>
+	<string name="pwv_pqc_sharedSecret">Shared Secret</string>
+	<string name="pwv_pqc_sharedSecretEncapsulated">Secret Encapsulated</string>
+	<string name="pwv_pqc_sharedSecretExtracted">Secret Extracted</string>
+	<string name="pwv_pqc_generateKeyPair">Generate New Key Pair</string>
+	<string name="pwv_pqc_Encapsulate">Generate New Shared Secret</string>
+	<string name="pwv_pqc_Extract">Extract Shared Secret</string>
+
 	
 	<string name="pwv_data_folder_00">My Job</string>
 	<string name="pwv_data_folder_01">Personal</string>
@@ -550,5 +567,6 @@
 	<string name="icon_spec_computer">Spec. Computer</string>
 	<string name="icon_spec_phone">Spec. Phone</string>
 	<string name="icon_spec_tip">Spec. Tip</string>
+	<string name="icon_spec_keys">Spec. Keys</string>
 
 </resources>

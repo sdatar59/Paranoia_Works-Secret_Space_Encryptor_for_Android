@@ -16,7 +16,7 @@
 	<img src="../../img/pwv_format_v4.svg" style="width:700px; max-width: 100%;" alt="Password Vault Format"/>
 	<br/><br/>
 	<b>*A - Compression: </b><a href="http://tukaani.org/xz/xz-file-format.txt" target="_blank">XZ format</a> (LZMA2 compression);<br/>
-	<b>*B - Encryption: </b>Chosen algorithm in EAX mode; Tag size - chosen blockcipher block size or 256bit max;<br/>
+	<b>*B - Encryption: </b>Chosen algorithm in EAX mode; Tag size - chosen blockcipher block size or 256 bits max;<br/>
 	<b>*C - Algorithm Codes (encrypted config byte): </b><br/>
 	<div style="margin-left: 1.35em;">
 		• 0 = AES (256 bit)<br/> 
@@ -29,8 +29,8 @@
 		• 9 = Paranoia C4 (2048 bit) : <small>(for PRO version - cascade of Threefish–Serpent–AES–SHACAL2))</small>
 	</div>
 	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- XORed with 1B key generated for this purpose;<br/>
-	<b>*D - Custom KDF parameters: </b>related to Argon2id; lower 4 bits for <i><b>t</b></i> parameter multiplier; higher 4 bits for <i><b>m</b></i>; <i><b>t = t<span style="vertical-align: sup; font-size: 60%;">base</span> * 2^multiplier</b></i>;<br/>
-	<b>*E - Salt size: </b>Multiplier, where for size in bits applies: <i><b>size = 64 * 2^multiplier</b></i>; Chosen blockcipher block size or 256bit max;<br/>
+	<b>*D - Custom KDF parameters: </b>related to Argon2id; lower 4 bits for <b>t</b> parameter multiplier; higher 4 bits for <b>m</b>; <b>t = t<span style="vertical-align: sup; font-size: 60%;">base</span> * 2^multiplier</b>;<br/>
+	<b>*E - Salt size: </b>Multiplier, where for size in bits applies: <b>size = 64 * 2^multiplier</b>; current default 256 bits;<br/>
 	<b>*F - Salt</b><br/>
 	<b>*G - Hash: </b>SHA-3 (256 bits) hash of the "DB Format" section; Used only for import purposes;<br/>
 	<hr/>

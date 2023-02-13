@@ -139,6 +139,12 @@
 	<string name="common_proVersionOnly_Text">僅PRO版本</string>
 	<string name="common_search_Text">搜索</string>
 	<string name="common_search_Important">重要的</string>
+	<string name="common_incorrectBase64">無效的 BASE64 編碼</string>
+	<string name="common_incorrectSize">尺碼不正確</string>
+	<string name="common_size_text">尺寸</string>
+	<string name="common_expectedSize">預期尺寸</string>
+	<string name="common_bytes_text">字節</string>
+	<string name="common_missingInput_text">缺少輸入數據</string>
 	
 	<!-- Main Activity -->
 	<string name="main_passwordVaultButton">密碼保險箱</string>
@@ -338,6 +344,16 @@
 	<string name="pwv_search_noResults">沒有搜索結果。</string>
 	<string name="pwv_search_searchString">搜索字符串</string>
 	<string name="pwv_search_filter">過濾器</string>
+	<string name="pwv_pqc_item">KEM 密鑰對</string>
+	<string name="pwv_pqc_itemComment">（存儲、生成、封裝、提取）</string>
+	<string name="pwv_pqc_publicKey">公鑰</string>
+	<string name="pwv_pqc_privateKey">私鑰</string>
+	<string name="pwv_pqc_sharedSecret">共享秘密</string>
+	<string name="pwv_pqc_sharedSecretEncapsulated">封裝的秘密</string>
+	<string name="pwv_pqc_sharedSecretExtracted">提取的秘密</string>
+	<string name="pwv_pqc_generateKeyPair">生成新的密鑰對</string>
+	<string name="pwv_pqc_Encapsulate">生成新的共享密鑰</string>
+	<string name="pwv_pqc_Extract">提取共享密鑰</string>
 	
 	<string name="pwv_data_folder_00">我的工作</string>
 	<string name="pwv_data_folder_01">個人</string>
@@ -539,5 +555,7 @@
 	<string name="icon_spec_computer">特殊計算機</string>
 	<string name="icon_spec_phone">特殊電話</string>
 	<string name="icon_spec_tip">特殊忠告</string>
+	<string name="icon_spec_keys">特殊鑰匙</string>
+
 	
 </resources>

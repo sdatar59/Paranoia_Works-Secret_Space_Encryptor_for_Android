@@ -69,6 +69,7 @@ forder_spec_files.png
 forder_spec_texts.png
 folder_spec_tip.png (MBPW)
 folder_search.png
+from_clipboard.png  (MBPW)
 item_search.png
 main_text.png
 main_utils.png
@@ -77,6 +78,7 @@ to_clipboard.png (MBPW)
 expand_up.png (MBPW)
 expand_up_light.png (MBPW)
 clean_icon.png
+clean_icon_cropped.png
 home_icon_cropped.png
 key_act.png
 key_inact.png
@@ -150,5 +152,9 @@ YOOtheme (www.yootheme.com) - GPL
 ---------------------------------
 folder_spec_social.png (MBPW) 
 
+Paomedia (http://www.paomedia.com) - CC0 1.0 Public Domain
+----------------------------------------------------------
+folder_kem.png
+password_item_kem.png
 
 NOTE: graphical elements, that are not present in the list above are modified "standard Android icons" or Public Domain

@@ -72,6 +72,14 @@
         <item name="android:drawableLeft">@drawable/to_clipboard_num</item>
     </style>
 
+    <style name="ButtonFromClipboardCropped" parent="Button_C">
+        <item name="android:drawableLeft">@drawable/from_clipboard</item>
+    </style>
+
+    <style name="ButtonCleanCropped" parent="Button_C">
+        <item name="android:drawableLeft">@drawable/clean_icon_cropped</item>
+    </style>
+
     <style name="ButtonUpCropped" parent="Button_C">
         <item name="android:drawableLeft">@drawable/up_cropped</item>
     </style>
@@ -181,8 +189,8 @@
         <item name="android:textColor">@color/white_file</item>
         <item name="android:textSize">20sp</item>
         <item name="android:paddingTop">3.0dp</item>
-    </style>   
-        <style name="TextViewTitleWhite">
+    </style>
+    <style name="TextViewTitleWhite">
         <item name="android:textColor">@color/white_file</item>
         <item name="android:textSize">20sp</item>
         <item name="android:paddingTop">3.0dp</item>
@@ -260,9 +268,19 @@
         <item name="android:layout_marginRight">20.0dp</item>
         <item name="android:layout_width">fill_parent</item>
         <item name="android:layout_height">2.0dp</item>
-    </style> 
-    
-	<style name="DelimiterWhiteVertical">
+    </style>
+
+    <style name="DelimiterWhiteThin">
+        <item name="android:background">@color/white_file</item>
+        <item name="android:layout_marginLeft">0.0dp</item>
+        <item name="android:layout_marginBottom">6.0dp</item>
+        <item name="android:layout_marginTop">6.0dp</item>
+        <item name="android:layout_marginRight">0.0dp</item>
+        <item name="android:layout_width">fill_parent</item>
+        <item name="android:layout_height">1.0dp</item>
+    </style>
+
+    <style name="DelimiterWhiteVertical">
         <item name="android:background">@color/white_file</item>
         <item name="android:layout_marginLeft">3.0dp</item>
         <item name="android:layout_marginRight">3.0dp</item>

@@ -53,6 +53,22 @@
 												</xs:sequence>
 											</xs:complexType>
 										</xs:element>
+										<xs:element name="KemItem" minOccurs="0" maxOccurs="unbounded">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Name" type="String300maxNotEmpty"/>
+													<xs:element name="Algorithm" type="String300maxNotEmpty"/>
+													<xs:element name="PrivateKey" type="String20000max"/>
+													<xs:element name="PublicKey" type="String20000max"/>
+													<xs:element name="Secret" type="String300max"/>
+													<xs:element name="SecretEncapsulated" type="String20000max"/>
+													<xs:element name="SecretExtracted" type="String300max"/>
+													<xs:element name="Comment" type="String8000max"/>
+													<xs:element name="Modified" type="DateTimeOrEmpty"/>
+													<xs:element name="IconCode" type="IntOrEmpty"/>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
 									</xs:sequence>
 								</xs:complexType>
 							</xs:element>
@@ -124,6 +140,13 @@
 	<xs:simpleType name="String8000max">
 		<xs:restriction base="xs:string">
 			<xs:maxLength value="8000"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<!-- String Length 20000 Max -->
+	<xs:simpleType name="String20000max">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="20000"/>
 		</xs:restriction>
 	</xs:simpleType>
 	

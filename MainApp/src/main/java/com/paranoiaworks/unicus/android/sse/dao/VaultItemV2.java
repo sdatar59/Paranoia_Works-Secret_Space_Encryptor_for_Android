@@ -15,7 +15,7 @@ import java.util.Map;
  * Item Password Vault - code has similar structure as VaultV2.java
  * 
  * @author Paranoia Works
- * @version 2.0.2
+ * @version 2.0.3
  * @related VaultV2.java, VaultFolderV2.java
  */
 public class VaultItemV2 implements Serializable, Comparable<VaultItemV2>{
@@ -35,7 +35,14 @@ public class VaultItemV2 implements Serializable, Comparable<VaultItemV2>{
 	private static final String TAG_COLOR_CODE = "CLR";
 	private static final String TAG_DATE_CREATED = "DC";
 	private static final String TAG_DATE_MODIFIED = "DM";
+	private static final String TAG_KEM_ALGORITHM = "KEM_ALG";
+	private static final String TAG_KEM_PRIVATE_KEY = "KEM_SK";
+	private static final String TAG_KEM_PUBLIC_KEY = "KEM_PK";
+	private static final String TAG_KEM_SHARED_SECRET = "KEM_SS";
+	private static final String TAG_KEM_SHARED_SECRET_ENCAPSULATED = "KEM_SSE";
+	private static final String TAG_KEM_SHARED_SECRET_EXTRACTED = "KEM_SSEX";
 	private static final String TAG_EXTENDED_ITEM_FLAG = "EXT";
+	private static final String TAG_KEM_ITEM_FLAG = "KEM";
 	private Map itemMainMap;
 	private List<StringSentinel[]> customElements;
 	private int special = 0;
@@ -83,7 +90,8 @@ public class VaultItemV2 implements Serializable, Comparable<VaultItemV2>{
 
 	public void setItemPassword(char[] itemPassword)
 	{
-		itemMainMap.put(TAG_PASSWORD, new StringSentinel(Helpers.trim(itemPassword), VaultV2.SS_GROUP_ID));
+		if(itemPassword != null)
+			itemMainMap.put(TAG_PASSWORD, new StringSentinel(Helpers.trim(itemPassword), VaultV2.SS_GROUP_ID));
 	}
 
 	public char[] getItemComment()
@@ -93,7 +101,8 @@ public class VaultItemV2 implements Serializable, Comparable<VaultItemV2>{
 
 	public void setItemComment(char[] itemComment)
 	{
-		itemMainMap.put(TAG_COMMENT, new StringSentinel(Helpers.trim(itemComment), VaultV2.SS_GROUP_ID));
+		if(itemComment != null)
+			itemMainMap.put(TAG_COMMENT, new StringSentinel(Helpers.trim(itemComment), VaultV2.SS_GROUP_ID));
 	}
 
 	public int getColorCode()
@@ -151,8 +160,8 @@ public class VaultItemV2 implements Serializable, Comparable<VaultItemV2>{
 
 	public char[] getItemAccount()
 	{
-		StringSentinel account = (StringSentinel)itemMainMap.get(TAG_ACCOUNT);
-		if(account != null) return account.getString();
+		StringSentinel data = (StringSentinel)itemMainMap.get(TAG_ACCOUNT);
+		if(data != null) return data.getString();
 		else return "".toCharArray();
 	}
 
@@ -163,19 +172,21 @@ public class VaultItemV2 implements Serializable, Comparable<VaultItemV2>{
 
 	public void setItemAccount(char[] account)
 	{
-		itemMainMap.put(TAG_ACCOUNT, new StringSentinel(Helpers.trim(account), VaultV2.SS_GROUP_ID));
+		if(account != null)
+			itemMainMap.put(TAG_ACCOUNT, new StringSentinel(Helpers.trim(account), VaultV2.SS_GROUP_ID));
 	}
 
 	public char[] getItemUrl()
 	{
-		StringSentinel url = (StringSentinel)itemMainMap.get(TAG_URL);
-		if(url != null) return url.getString();
+		StringSentinel data = (StringSentinel)itemMainMap.get(TAG_URL);
+		if(data != null) return data.getString();
 		else return "".toCharArray();
 	}
 
 	public void setItemURL(char[] url)
 	{
-		itemMainMap.put(TAG_URL, new StringSentinel(Helpers.trim(url), VaultV2.SS_GROUP_ID));
+		if(url != null)
+			itemMainMap.put(TAG_URL, new StringSentinel(Helpers.trim(url), VaultV2.SS_GROUP_ID));
 	}
 
 	public void addOrReplaceCustomElements(List<StringSentinel[]> customElements)
@@ -223,7 +234,99 @@ public class VaultItemV2 implements Serializable, Comparable<VaultItemV2>{
 		return celClone;
 	}
 	//- Extended Item
-	
+
+	//+ KEM Item
+	public void enableKemItem()
+	{
+		this.itemMainMap.put(TAG_KEM_ITEM_FLAG, true);
+	}
+
+	public boolean isKemItem()
+	{
+		Boolean test = (Boolean)itemMainMap.get(TAG_KEM_ITEM_FLAG);
+		if(test == null || !test) return false;
+		else return true;
+	}
+
+	public char[] getItemKemAlgorithm()
+	{
+		StringSentinel data = (StringSentinel)itemMainMap.get(TAG_KEM_ALGORITHM);
+		if(data != null) return data.getString();
+		else return "".toCharArray();
+	}
+
+	public void setItemKemAlgorithm(char[] kemAlgorithm)
+	{
+		if(kemAlgorithm != null)
+			itemMainMap.put(TAG_KEM_ALGORITHM, new StringSentinel(Helpers.trim(kemAlgorithm), VaultV2.SS_GROUP_ID));
+	}
+
+	public char[] getItemKemPrivateKey()
+	{
+		StringSentinel data  = (StringSentinel)itemMainMap.get(TAG_KEM_PRIVATE_KEY);
+		if(data != null) return data.getString();
+		else return "".toCharArray();
+	}
+
+	public void setItemKemPrivateKey(char[] kemPrivateKey)
+	{
+		if(kemPrivateKey != null)
+			itemMainMap.put(TAG_KEM_PRIVATE_KEY, new StringSentinel(Helpers.trim(kemPrivateKey), VaultV2.SS_GROUP_ID));
+	}
+
+	public char[] getItemKemPublicKey()
+	{
+		StringSentinel data = (StringSentinel)itemMainMap.get(TAG_KEM_PUBLIC_KEY);
+		if(data != null) return data.getString();
+		else return "".toCharArray();
+	}
+
+	public void setItemKemPublicKey(char[] kemPublicKey)
+	{
+		if(kemPublicKey != null)
+			itemMainMap.put(TAG_KEM_PUBLIC_KEY, new StringSentinel(Helpers.trim(kemPublicKey), VaultV2.SS_GROUP_ID));
+	}
+
+	public char[] getItemKemSharedSecret()
+	{
+		StringSentinel data = (StringSentinel)itemMainMap.get(TAG_KEM_SHARED_SECRET);
+		if(data != null) return data.getString();
+		else return "".toCharArray();
+	}
+
+	public void setItemKemSharedSecret(char[] kemSharedSecret)
+	{
+		if(kemSharedSecret != null)
+			itemMainMap.put(TAG_KEM_SHARED_SECRET, new StringSentinel(Helpers.trim(kemSharedSecret), VaultV2.SS_GROUP_ID));
+	}
+
+	public char[] getItemKemSharedSecretEncapsulated()
+	{
+		StringSentinel data = (StringSentinel)itemMainMap.get(TAG_KEM_SHARED_SECRET_ENCAPSULATED);
+		if(data != null) return data.getString();
+		else return "".toCharArray();
+	}
+
+	public void setItemKemSharedSecretEncapsulated(char[] kemSharedSecretEncapsulated)
+	{
+		if(kemSharedSecretEncapsulated != null)
+			itemMainMap.put(TAG_KEM_SHARED_SECRET_ENCAPSULATED, new StringSentinel(Helpers.trim(kemSharedSecretEncapsulated), VaultV2.SS_GROUP_ID));
+	}
+
+	public char[] getItemKemSharedSecretExtracted()
+	{
+		StringSentinel data = (StringSentinel)itemMainMap.get(TAG_KEM_SHARED_SECRET_EXTRACTED);
+		if(data != null) return data.getString();
+		else return "".toCharArray();
+	}
+
+	public void setItemKemSharedSecretExtracted(char[] kemSharedSecretExtracted)
+	{
+		if(kemSharedSecretExtracted != null)
+			itemMainMap.put(TAG_KEM_SHARED_SECRET_EXTRACTED, new StringSentinel(Helpers.trim(kemSharedSecretExtracted), VaultV2.SS_GROUP_ID));
+	}
+	//- KEM Item
+
 	public boolean isSelected() {
 		return selected;
 	}
@@ -306,7 +409,7 @@ public class VaultItemV2 implements Serializable, Comparable<VaultItemV2>{
 				return search(searchFor, tagList, false);
 			}
 			case SEARCH_IN_ALL: {
-				String[] tagList = {TAG_ITEM_NAME, TAG_ACCOUNT, TAG_URL, TAG_COMMENT};
+				String[] tagList = {TAG_ITEM_NAME, TAG_ACCOUNT, TAG_URL, TAG_COMMENT, TAG_KEM_ALGORITHM};
 				return search(searchFor, tagList, true);
 			}
 			default: return -1;

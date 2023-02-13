@@ -38,7 +38,7 @@ import sse.org.bouncycastle.crypto.digests.Blake2bDigest;
  * Keeps VaultFolder objects
  * 
  * @author Paranoia Works
- * @version 2.0.0
+ * @version 2.0.1
  * @related VaultfolderV2.java, VaultItemV2.java
  */
 public final class VaultV2 implements Serializable {
@@ -51,6 +51,8 @@ public final class VaultV2 implements Serializable {
 	public static final int URL_MAXCHARS = 2048;
 	public static final int CE_NAME_MAXCHARS = 300;
 	public static final int CE_VALUE_MAXCHARS = 2048;
+	public static final int KEM_SECRET_MAXCHARS = 300;
+	public static final int KEM_KEYS_MAXCHARS = 20000;
 
 	private transient String stampHash = null;
 	private transient boolean lockedDataChanges = false;
@@ -143,7 +145,8 @@ public final class VaultV2 implements Serializable {
 					if(!tempNode.hasChildNodes()) continue;
 
 					String itemNameS = getValueByTagName(tempNode, "Name");
-					String itemPasswordS = getValueByTagName(tempNode, "Password");
+					String itemPasswordS = null;
+					try{ itemPasswordS = getValueByTagName(tempNode, "Password");} catch (Exception e){}
 					String itemCommentS = getValueByTagName(tempNode, "Comment");
 					String itemIconCodeS = getValueByTagName(tempNode, "IconCode");
 					String itemModifiedS = getValueByTagName(tempNode, "Modified");
@@ -221,12 +224,51 @@ public final class VaultV2 implements Serializable {
 						}
 					}
 
+					// KEM Item
+					if(tempNode.getNodeName().equals("KemItem"))
+					{
+						newItem.enableKemItem();
+
+						String itemAlgorithmS = getValueByTagName(tempNode, "Algorithm");
+						String itemPrivateKeyS = getValueByTagName(tempNode, "PrivateKey");
+						String itemPublicKeyS = getValueByTagName(tempNode, "PublicKey");
+						String itemSecretS = getValueByTagName(tempNode, "Secret");
+						String itemSecretEncapsulatedS = getValueByTagName(tempNode, "SecretEncapsulated");
+						String itemSecretExtractedS = getValueByTagName(tempNode, "SecretExtracted");
+
+						if(itemAlgorithmS == null) itemAlgorithmS = "";
+						if(itemAlgorithmS.length() > 300 || itemAlgorithmS.length() < 1) throw new DataFormatException("Item(" + i + "/" + j + "):Algorithm: " + cryptActivity.getStringResource("common_xmlParsing_incorrectSize") + "1-300");
+						
+						if(itemPrivateKeyS == null) itemPrivateKeyS = "";
+						if(itemPrivateKeyS.length() > KEM_KEYS_MAXCHARS) throw new DataFormatException("Item(" + i + "/" + j + "):PrivateKey: " + cryptActivity.getStringResource("common_xmlParsing_incorrectSize") + " (>" + KEM_KEYS_MAXCHARS + ")");
+
+						if(itemPublicKeyS == null) itemPublicKeyS = "";
+						if(itemPublicKeyS.length() > KEM_KEYS_MAXCHARS) throw new DataFormatException("Item(" + i + "/" + j + "):PublicKey: " + cryptActivity.getStringResource("common_xmlParsing_incorrectSize") + " (>" + KEM_KEYS_MAXCHARS + ")");
+
+						if(itemSecretS == null) itemSecretS = "";
+						if(itemSecretS.length() > KEM_SECRET_MAXCHARS) throw new DataFormatException("Item(" + i + "/" + j + "):Secret: " + cryptActivity.getStringResource("common_xmlParsing_incorrectSize") + " (>" + KEM_SECRET_MAXCHARS + ")");
+
+						if(itemSecretEncapsulatedS == null) itemSecretEncapsulatedS = "";
+						if(itemSecretEncapsulatedS.length() > KEM_KEYS_MAXCHARS) throw new DataFormatException("Item(" + i + "/" + j + "):SecretEncapsulated: " + cryptActivity.getStringResource("common_xmlParsing_incorrectSize") + " (>" + KEM_KEYS_MAXCHARS + ")");
+
+						if(itemSecretExtractedS == null) itemSecretExtractedS = "";
+						if(itemSecretExtractedS.length() > KEM_SECRET_MAXCHARS) throw new DataFormatException("Item(" + i + "/" + j + "):SecretExtractedS: " + cryptActivity.getStringResource("common_xmlParsing_incorrectSize") + " (>" + KEM_SECRET_MAXCHARS + ")");
+
+						newItem.setItemKemAlgorithm(itemAlgorithmS.toCharArray());
+						newItem.setItemKemPrivateKey(itemPrivateKeyS.toCharArray());
+						newItem.setItemKemPublicKey(itemPublicKeyS.toCharArray());
+						newItem.setItemKemSharedSecret(itemSecretS.toCharArray());
+						newItem.setItemKemSharedSecretEncapsulated(itemSecretEncapsulatedS.toCharArray());
+						newItem.setItemKemSharedSecretExtracted(itemSecretExtractedS.toCharArray());
+					}
+
 					newFolder.addItem(newItem);
 				}
 				newFolder.notifyItemDataSetChanged();
 			}
 			
 		} catch (Exception e) {
+			//e.printStackTrace();
 			throw new DataFormatException(e.getLocalizedMessage());
 		}
 		
@@ -378,7 +420,8 @@ public final class VaultV2 implements Serializable {
 			{
 				VaultItemV2 vi = vf.getItemByIndex(j);
 				if(vi.isExtendedItem()) xml.append("\t\t\t<ExtendedItem>\n");
-					else xml.append("\t\t\t<Item>\n");
+				else if(vi.isKemItem()) xml.append("\t\t\t<KemItem>\n");
+				else xml.append("\t\t\t<Item>\n");
 				
 				xml.append("\t\t\t\t");
 				xml.append("<Name>");
@@ -391,15 +434,58 @@ public final class VaultV2 implements Serializable {
 					xml.append("</Account>\n");
 					xml.append("\t\t\t\t");
 				}
-				xml.append("<Password>");
-				xml.append("<![CDATA[" + escapeCdataEndToken(String.valueOf(vi.getItemPassword())) + "]]>");
-				xml.append("</Password>\n");
-				xml.append("\t\t\t\t");
+				if(!vi.isKemItem()) {
+					xml.append("<Password>");
+					xml.append("<![CDATA[" + escapeCdataEndToken(String.valueOf(vi.getItemPassword())) + "]]>");
+					xml.append("</Password>\n");
+					xml.append("\t\t\t\t");
+				}
 				if(vi.isExtendedItem()) {
 					xml.append("<URL>");
 					xml.append("<![CDATA[" + escapeCdataEndToken(String.valueOf(vi.getItemUrl())) + "]]>");
 					xml.append("</URL>\n");
 					xml.append("\t\t\t\t");
+				}
+				if(vi.isKemItem()) {
+					xml.append("<Algorithm>");
+					xml.append("<![CDATA[" + escapeCdataEndToken(String.valueOf(vi.getItemKemAlgorithm())) + "]]>");
+					xml.append("</Algorithm>\n");
+					xml.append("\t\t\t\t");
+					char[] kemTemp = vi.getItemKemPrivateKey();
+					if(kemTemp != null) {
+						xml.append("<PrivateKey>");
+						xml.append("<![CDATA[" + escapeCdataEndToken(String.valueOf(kemTemp)) + "]]>");
+						xml.append("</PrivateKey>\n");
+						xml.append("\t\t\t\t");
+					}
+					kemTemp = vi.getItemKemPublicKey();
+					if(kemTemp != null) {
+						xml.append("<PublicKey>");
+						xml.append("<![CDATA[" + escapeCdataEndToken(String.valueOf(kemTemp)) + "]]>");
+						xml.append("</PublicKey>\n");
+						xml.append("\t\t\t\t");
+					}
+					kemTemp = vi.getItemKemSharedSecret();
+					if(kemTemp != null) {
+						xml.append("<Secret>");
+						xml.append("<![CDATA[" + escapeCdataEndToken(String.valueOf(kemTemp)) + "]]>");
+						xml.append("</Secret>\n");
+						xml.append("\t\t\t\t");
+					}
+					kemTemp = vi.getItemKemSharedSecretEncapsulated();
+					if(kemTemp != null) {
+						xml.append("<SecretEncapsulated>");
+						xml.append("<![CDATA[" + escapeCdataEndToken(String.valueOf(kemTemp)) + "]]>");
+						xml.append("</SecretEncapsulated>\n");
+						xml.append("\t\t\t\t");
+					}
+					kemTemp = vi.getItemKemSharedSecretExtracted();
+					if(kemTemp != null) {
+						xml.append("<SecretExtracted>");
+						xml.append("<![CDATA[" + escapeCdataEndToken(String.valueOf(kemTemp)) + "]]>");
+						xml.append("</SecretExtracted>\n");
+						xml.append("\t\t\t\t");
+					}
 				}
 				xml.append("<Comment>");
 				xml.append("<![CDATA[" + escapeCdataEndToken(String.valueOf(vi.getItemComment())) + "]]>");
@@ -433,7 +519,8 @@ public final class VaultV2 implements Serializable {
 				}
 
 				if(vi.isExtendedItem()) xml.append("\t\t\t</ExtendedItem>\n");
-					else xml.append("\t\t\t</Item>\n");
+				else if(vi.isKemItem()) xml.append("\t\t\t</KemItem>\n");
+				else xml.append("\t\t\t</Item>\n");
 			}
 			xml.append("\t\t</Items>\n");
 			xml.append("\t</Folder>\n");

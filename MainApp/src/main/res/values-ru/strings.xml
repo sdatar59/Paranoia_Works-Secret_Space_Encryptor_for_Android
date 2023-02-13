@@ -234,6 +234,12 @@
     <string name="common_proVersionOnly_Text">только версия PRO</string>
     <string name="common_search_Text">Поиск</string>
     <string name="common_search_Important">Важный</string>
+    <string name="common_incorrectBase64">Неверная кодировка BASE64.</string>
+    <string name="common_incorrectSize">Неверный размер</string>
+    <string name="common_size_text">Размер</string>
+    <string name="common_expectedSize">Ожидаемый размер</string>
+    <string name="common_bytes_text">байты</string>
+    <string name="common_missingInput_text">Отсутствуют входные данные</string>
     <string name="encDecChoiceDialog_allToOneFile">&amp;nbsp;&amp;nbsp;зашифровать все в &lt;b>один&lt;/b> файл</string>
     <string name="encDecChoiceDialog_alreadyExistsWarning">"Внимание:\nФайл уже существует (будет заменен)"</string>
     <string name="encDecChoiceDialog_oneOftheSourceFiles">Имя файла совпадает с одним из исходных файлов.</string>
@@ -357,6 +363,7 @@
     <string name="icon_spec_texts">Спец. Текст</string>
     <string name="icon_spec_tip">Спец. Совет</string>
     <string name="icon_spec_wifi">Спец. Wi-Fi</string>
+    <string name="icon_spec_keys">Спец. Ключи</string>
     <string name="main_AvailableAlgorithmsText">&lt;br/>&lt;b>Доступные алгоритмы:&lt;/b></string>
     <string name="main_dbIntegrity_text">Целостность базы данных:</string>
     <string name="main_exitButton">Выход</string>
@@ -513,5 +520,15 @@
     <string name="pwv_search_noResults">Нет Результатов Поиска.</string>
     <string name="pwv_search_searchString">строка поиска</string>
     <string name="pwv_search_filter">фильтр</string>
+    <string name="pwv_pqc_item">Пара ключей KEM</string>
+    <string name="pwv_pqc_itemComment">(хранение, генерация, инкапсуляция, извлечение)</string>
+    <string name="pwv_pqc_publicKey">Открытый ключ</string>
+    <string name="pwv_pqc_privateKey">Закрытый ключ</string>
+    <string name="pwv_pqc_sharedSecret">Общий секрет</string>
+    <string name="pwv_pqc_sharedSecretEncapsulated">Инкапсулированный секрет</string>
+    <string name="pwv_pqc_sharedSecretExtracted">Извлеченный секрет</string>
+    <string name="pwv_pqc_generateKeyPair">Создать новую пару ключей</string>
+    <string name="pwv_pqc_Encapsulate">Создать новый общий секрет</string>
+    <string name="pwv_pqc_Extract">Извлечь общий секрет</string>
     <string name="s_saveSettings">Сохранить изменения</string>
 </resources>

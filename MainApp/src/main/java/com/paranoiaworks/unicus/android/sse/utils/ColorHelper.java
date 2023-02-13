@@ -14,7 +14,7 @@ import com.paranoiaworks.unicus.android.sse.R;
  * Provides icons and other resources for chosen color (android.graphics.Color)
  * 
  * @author Paranoia Works
- * @version 1.0.6
+ * @version 1.0.7
  */
 public class ColorHelper {
 
@@ -128,6 +128,9 @@ public class ColorHelper {
 		color = Color.rgb(255, 255, 2);
 		mainColorMap.put(color, (new ColorHelper()).new ColorBean(color,
 				R.string.icon_spec_tip, R.drawable.folder_spec_tip, null));
+		color = Color.rgb(254, 254, 254);
+		mainColorMap.put(color, (new ColorHelper()).new ColorBean(color,
+				R.string.icon_spec_keys, R.drawable.folder_spec_keys, null));
 		
 		//- Special Icons
 		
