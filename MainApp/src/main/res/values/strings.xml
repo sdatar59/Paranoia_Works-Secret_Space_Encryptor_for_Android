@@ -364,8 +364,8 @@
 	<string name="pwv_data_folder_01">Personal</string>
 	<string name="pwv_data_folder_02">A tip: long tap for Details</string>
 	<string name="pwv_data_folder_03">A tip: tap to view Items</string>
-	<string name="pwv_data_item_00">Long tap to view Details</string>
-	<string name="pwv_data_item_01">Tap to view Password</string>
+	<string name="pwv_data_item_00">A tip: Long tap to view Details</string>
+	<string name="pwv_data_item_01">A tip: Tap to view Password</string>
 	<string name="pwv_data_item_02">Panoramio / mylogin</string>
 	<string name="pwv_data_item_00_password">secret password</string>
 	<string name="pwv_data_item_01_password">secret password</string>

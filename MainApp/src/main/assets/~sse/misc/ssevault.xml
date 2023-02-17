@@ -14,8 +14,8 @@
 							<xs:element name="IconCode" type="IntOrEmpty"/>
 							<xs:element name="Items" minOccurs="0" maxOccurs="1">
 								<xs:complexType mixed="true">
-									<xs:sequence>
-										<xs:element name="Item" minOccurs="0" maxOccurs="unbounded">
+									<xs:choice minOccurs="0" maxOccurs="unbounded">
+										<xs:element name="Item">
 											<xs:complexType>
 												<xs:sequence>
 													<xs:element name="Name" type="String300maxNotEmpty"/>
@@ -26,13 +26,13 @@
 												</xs:sequence>
 											</xs:complexType>
 										</xs:element>
-										<xs:element name="ExtendedItem" minOccurs="0" maxOccurs="unbounded">
+										<xs:element name="ExtendedItem">
 											<xs:complexType>
 												<xs:sequence>
 													<xs:element name="Name" type="String300maxNotEmpty"/>
 													<xs:element name="Account" type="String300max"/>
 													<xs:element name="Password" type="String1024max"/>
-													<xs:element name="URL" type="String300max"/>
+													<xs:element name="URL" type="String2048max"/>
 													<xs:element name="Comment" type="String8000max"/>
 													<xs:element name="Modified" type="DateTimeOrEmpty"/>
 													<xs:element name="IconCode" type="IntOrEmpty"/>
@@ -53,7 +53,7 @@
 												</xs:sequence>
 											</xs:complexType>
 										</xs:element>
-										<xs:element name="KemItem" minOccurs="0" maxOccurs="unbounded">
+										<xs:element name="KemItem">
 											<xs:complexType>
 												<xs:sequence>
 													<xs:element name="Name" type="String300maxNotEmpty"/>
@@ -69,7 +69,7 @@
 												</xs:sequence>
 											</xs:complexType>
 										</xs:element>
-									</xs:sequence>
+									</xs:choice>
 								</xs:complexType>
 							</xs:element>
 						</xs:sequence>

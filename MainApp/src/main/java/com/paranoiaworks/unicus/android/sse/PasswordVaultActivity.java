@@ -100,7 +100,7 @@ import ext.com.andraskindler.quickscroll.QuickScroll;
  * Password Vault activity class
  *
  * @author Paranoia Works
- * @version 2.0.3
+ * @version 2.0.4
  */
 public class PasswordVaultActivity extends CryptActivity implements Lockable {
 
@@ -1604,7 +1604,7 @@ private void installShowHideButtonListener(Button button, EditText editText)
 	button.setOnClickListener(new OnClickListener() {
 		@Override
 		public synchronized void onClick(View v) {
-			handleShowHide(button, editText);
+			handleShowHide(button, editText, null);
 		}
 	});
 }
@@ -2129,10 +2129,10 @@ private void makeLayoutItemDetailReadOnly() {
 	makeReadOnlyEditText(kemSharedSecret);
 	makeReadOnlyEditText(kemSharedSecretEncapsulated);
 	makeReadOnlyEditText(kemSharedSecretExtracted);
-	itemPasswordEditText.setTransformationMethod(new PasswordTransformationMethod());
-	kemPrivateKey.setTransformationMethod(new PasswordTransformationMethod());
-	kemSharedSecret.setTransformationMethod(new PasswordTransformationMethod());
-	kemSharedSecretExtracted.setTransformationMethod(new PasswordTransformationMethod());
+	handleShowHide(passwordShowHideButton, itemPasswordEditText, false);
+	handleShowHide(kemPrivateKeyShowHideButton, kemPrivateKey, false);
+	handleShowHide(kemSecretShowHideButton, kemSharedSecret, false);
+	handleShowHide(kemSecretExtractedShowHideButton, kemSharedSecretExtracted, false);
 	//makeReadOnlyEditText(itemCommentEditText);
 	itemCommentEditText.setVisibility(View.GONE);
 	itemCommentTextView.setVisibility(View.VISIBLE);
@@ -2183,10 +2183,10 @@ private void makeLayoutItemDetailEditable() {
 	makeEditableEditText(kemSharedSecret);
 	makeEditableEditText(kemSharedSecretEncapsulated);
 	makeEditableEditText(kemSharedSecretExtracted);
-	itemPasswordEditText.setTransformationMethod(null);
-	kemPrivateKey.setTransformationMethod(null);
-	kemSharedSecret.setTransformationMethod(null);
-	kemSharedSecretExtracted.setTransformationMethod(null);
+	handleShowHide(passwordShowHideButton, itemPasswordEditText, true);
+	handleShowHide(kemPrivateKeyShowHideButton, kemPrivateKey, true);
+	handleShowHide(kemSecretShowHideButton, kemSharedSecret, true);
+	handleShowHide(kemSecretExtractedShowHideButton, kemSharedSecretExtracted, true);
 	itemCommentTextView.setVisibility(View.GONE);
 	itemCommentEditText.setVisibility(View.VISIBLE);
 	if (currentItem.isExtendedItem()) addNewCustomElementButton.setVisibility(View.VISIBLE);
@@ -2662,14 +2662,19 @@ private synchronized void mergeVaults(final VaultV2 mergeVault) {
 	}).start();
 }
 
-/**
- * Show/Hide passwords
- */
-private void handleShowHide(Button button, EditText editText) {
-	if (editText.getTransformationMethod() == null)
+private synchronized void handleShowHide(Button button, EditText editText, Boolean show) {
+	Drawable img = null;
+	if(show == null) show = editText.getTransformationMethod() != null;
+
+	if (!show) {
 		editText.setTransformationMethod(new PasswordTransformationMethod());
-	else
+		img = getResources().getDrawable(R.drawable.invisible_icon_cropped);
+	}
+	else {
 		editText.setTransformationMethod(null);
+		img = getResources().getDrawable(R.drawable.visible_icon_cropped);
+	}
+	button.setCompoundDrawablesWithIntrinsicBounds(img, null, null, null);
 }
 
 /**
@@ -3039,7 +3044,8 @@ private void createNewItem(int position, boolean extendedItem, boolean kemItem) 
 	if (extendedItem) currentItem.enableExtendedItem();
 	if (kemItem) {
 		currentItem.enableKemItem();
-		kemAlgorithmSpinner.setSelection(KEMCipherProvider.getAlgorithmIndex(KEMCipherProvider.ALGORITHM_CRYSTALS_KYBER_1024));
+		currentItem.setItemKemAlgorithm(KEMCipherProvider.ALGORITHM_CRYSTALS_KYBER_1024.toCharArray());
+		kemAlgorithmSpinner.setSelection(KEMCipherProvider.getAlgorithmIndex(new String(currentItem.getItemKemAlgorithm())));
 	}
 	itemDeleteButton.setEnabled(false);
 	itemMoveToButton.setEnabled(false);

@@ -38,14 +38,6 @@
 				/>
 		</shape>
 	</item>
-	<item>
-		<shape>
-			<gradient
-				android:startColor="#222222"
-				android:centerColor="#4A4A4A"
-				android:endColor="#222222"
-				android:angle="90"
-				/>
-		</shape>
-	</item>
+	<item android:drawable="@drawable/d_filerow_a_l3"/>
+
 </selector>

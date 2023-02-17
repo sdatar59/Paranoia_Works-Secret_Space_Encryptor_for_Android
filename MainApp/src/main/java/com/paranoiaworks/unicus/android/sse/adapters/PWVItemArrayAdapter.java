@@ -40,7 +40,7 @@ import ext.com.andraskindler.quickscroll.Scrollable;
  * Provides "Password Item Row" appearance (for the Items section of Password Vault)
  * 
  * @author Paranoia Works
- * @version 1.2.1
+ * @version 1.2.2
  */
 public class PWVItemArrayAdapter extends BaseAdapter implements Scrollable, Filterable {
 	private final Activity context;
@@ -162,6 +162,7 @@ public class PWVItemArrayAdapter extends BaseAdapter implements Scrollable, Filt
 				holder.mainLayout.setBackgroundResource(R.drawable.d_itemicon_bg);
 				holder.itemPassword.setCharArrayAndWipe(tempPassword);
 				holder.lastRenderSpecial = true;
+				holder.itemIcon.setBackgroundResource(R.drawable.null_image);
 				holder.itemDate.setText("");
 			}		
 			else
