@@ -8,7 +8,7 @@ android {
         minSdkVersion 14
         targetSdkVersion 31
         versionCode 118
-        versionName "3.1.0.1"
+        versionName "3.1.0.2"
         buildToolsVersion "33.0.0"
         ndkVersion "25.1.8937393"
 
@@ -37,6 +37,13 @@ android {
     task ndkBuild(type: Exec) {
             workingDir file('jni-pwncenc')
             commandLine getNdkBuildCmd(), 'V=1', 'NDK_PROJECT_PATH=.', 'NDK_APPLICATION_MK=Application.mk', 'NDK_LIBS_OUT=../libs/', 'NDK_APP_LDFLAGS="-Wl,--build-id=none"', 'NDK_DEBUG=0'
+   
+        doLast {
+            copy {
+                from "TempLibs"
+                into "./libs/"
+            }
+        }
     }
 
     task cleanNative(type: Exec) {
@@ -47,7 +54,7 @@ android {
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
-    }
+    }	
 
     preBuild.dependsOn ndkBuild
     clean.dependsOn cleanNative
