@@ -60,6 +60,10 @@ esac
 echo "Rust target: $RUST_TARGET"
 echo "Current Dir: $PWD"
 cargo fetch
-cargo build --target $RUST_TARGET --verbose --release --frozen --locked 
+if [ "$ANDROID_ABI" = "arm64-v8a" ]; then
+	cargo build --target $RUST_TARGET --features neon --verbose --release --frozen --locked
+else
+	cargo build --target $RUST_TARGET --verbose --release --frozen --locked
+fi
 mkdir -p ../../../MainApp/TempLibs/$ANDROID_ABI
 cp target/$RUST_TARGET/release/libblake3mt.so ../../../MainApp/TempLibs/$ANDROID_ABI
