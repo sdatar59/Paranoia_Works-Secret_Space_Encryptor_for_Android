@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+</head>
+<body>
+	<b>Modo SAF</b><br/>
+	<span style="font-size: 80%;">Este directorio es de solo lectura en modo de acceso directo. Para obtener acceso completo a esta carpeta, intente usar el modo <b>SAF</b>.</span><br/>
+	<br/>
+	<h2>¿Dónde?</h2>
+	<img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;" alt="Botón SAF"/><br/>
+	<span id="SAF01">
+		<br/>
+		<ul><li>botón <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png" alt="Botón SAF A"/> o <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png" alt="Botón SAF B"/></li></ul>
+	</span>
+	<br/>
+	<span style="font-size: 80%;" id="DEST01">
+		O, se puede usar solo para operaciones de salida (si las carpetas de destino personalizadas están activadas en los ajustes de la aplicación - <i><b>Ajustes: Cifrador de Archivos → Destino de Archivos Cifrados/Descifrados</b></i>).<br/>
+		Si establece el/los destino(s) en <b>"Preguntar"</b>, se mostrará el siguiente diálogo para todas las tareas de cifrado/descifrado:<br/><br/>
+	</span>
+	<span style="font-size: 80%;" id="DEST02">
+		O, después de presionar el botón "Cifrar / Descifrar", use la siguiente opción:<br/><br/>
+	</span>
+	<img src="../../img/saf_dest.png" style="width:300px; max-width: 100%;" alt="Destino SAF"/><br/>
+	<br/><br/>
+	<h2>Notas y Limitaciones</h2>
+	<span style="font-size: 80%;">
+		<ul>
+			<li>En general, las <span class="strokeYellow">tarjetas SD externas suelen ser mucho menos confiables</span> (especialmente algunas combinaciones de dispositivos/tarjetas SD) que una memoria interna.</li>
+			<li>La API SAF ofrece un rendimiento mucho menor que el modo de acceso directo estándar a archivos (<span class="strokeYellow">especialmente con directorios que contienen muchos archivos/subdirectorios</span>).</li>
+			<li>Los directorios de Inicio/Personalizados no se pueden establecer en SAF; sin embargo, la última URI SAF seleccionada se guarda automáticamente: <b>Botón Inicio → Ir al Último Dir SAF Seleccionado</b>.</li>
+			<li>La función de borrado no funciona. Si la opción “Borrar después del Cifrado” está marcada en los ajustes de la aplicación, el/los archivo(s) solo se eliminarán.</li>
+		</ul>
+	</span>
+	<script language="JavaScript">
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+			}
+			if(getValue("FILE_DESTINATIONS") == 22) {
+				document.getElementById("DEST01").style.display = 'none';
+			}
+			else {
+				document.getElementById("DEST02").style.display = 'none';
+			}
+
+		}catch(err){}
+	</script>
+
+</body>
+</html>

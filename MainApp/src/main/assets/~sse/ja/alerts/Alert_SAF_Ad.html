@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+</head>
+<body>
+	<b>SAFモード</b><br/>
+	<span style="font-size: 80%;">このディレクトリは直接アクセスモードでは読み取り専用です。 このフォルダーへの完全なアクセス権を取得するには、<b>SAF</b>モードを使用してみてください。</span><br/>
+	<br/>
+	<h2>場所は？</h2>
+	<img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;"/><br/>
+	<span id="SAF01">
+		<br/>
+		<ul><li>ボタン <img style="vertical-align: middle;"
+ width="37px" height="20px" src="../../img/safbutton_a.png"/> または <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/></li></ul>
+	</span>
+	<br/>
+	<span style="font-size: 80%;"
+ id="DEST01">
+		または、出力操作にのみ使用できます（カスタム宛先フォルダーがアプリケーション設定で有効になっている場合 - <i><b>設定: ファイル暗号化 → 暗号化/復号ファイルの宛先</b></i>）。<br/>
+		宛先を<b>「毎回確認」</b>に設定すると、すべての暗号化/復号タスクに対して次のダイアログが表示されます:<br/><br/>
+	</span>
+	<span style="font-size: 80%;"
+ id="DEST02">
+		または、「暗号化/復号」ボタンを押した後、次のオプションを使用します:<br/><br/>
+	</span>
+	<img src="../../img/saf_dest.png" style="width:300px; max-width: 100%;"/><br/>
+	<br/><br/>
+	<h2>注意と制限事項</h2>
+	<span style="font-size: 80%;">
+		<ul>
+			<li>一般的に、<span class="strokeYellow">外部SDカードは通常、内部メモリよりもはるかに信頼性が低い</span>（特にデバイス/SDカードの組み合わせによっては）。</li>
+			<li>SAF APIは、標準の直接ファイルアクセスモードよりもはるかに低いパフォーマンスを提供します（<span class="strokeYellow">特に多くのファイル/サブディレクトリを含むディレクトリの場合</span>）。</li>
+			<li>ホーム/カスタムディレクトリはSAFでは設定できません。ただし、最後に選択したSAF URIは自動的に保存されます: <b>ホームボタン → 最後に選択したSAFディレクトリへ移動</b>。</li>
+			<li>消去機能は機能しません。 アプリ設定で「暗号化後に消去」オプションがチェックされている場合、ファイルは削除されるだけです。</li>
+		</ul>
+	</span>
+	<script language="JavaScript">
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+			}
+			if(getValue("FILE_DESTINATIONS") == 22) {
+				document.getElementById("DEST01").style.display = 'none';
+			}
+			else {
+				document.getElementById("DEST02").style.display = 'none';
+			}
+
+		}catch(err){}
+	</script>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+	<title>Secret Space Encryptor para Android - Ajustes</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad" id="anchor_main">
+		Ajustes
+		<div class="smallFont">(Toque una letra o desplácese hacia abajo para más temas)</div>
+	</h1>
+
+	<div class="screenShot">
+		<img src="../../img/settings_SSB.png" usemap="#ScreenShotMap" id="img_ID" style="width:400px; max-width: 100%;" alt="Ajustes Android"/>
+	</div>
+
+	<map name="ScreenShotMap" id="map_ID">
+		<area shape='rect' coords='598,292,707,405' href="#anchor_a"/>
+		<area shape='rect' coords='351,764,460,877' href="#anchor_b"/>
+	</map>
+
+	<div class="anchor" id="anchor_a">
+		<h2>A - Ajustes Disponibles</h2>
+		<ul>
+			<li id="anchor_pv"><b class="font120">Bóveda de Contraseñas</b>
+				<ul>
+					<li><b>Algoritmo: </b>Algoritmo de cifrado para la Bóveda de Contraseñas.</li>
+					<li><b>Tamaño de Fuente de Lista de Contraseñas: </b>Tamaño del texto en la sección de la lista de contraseñas (elementos) (tamaño del nombre de la contraseña y la contraseña).</li>
+					<li><b>Carpeta de Copia de Seguridad Automática: </b>Si está habilitado, los datos de la bóveda de contraseñas se exportan (archivo PWV_AutoBackup.pwv) a la carpeta elegida en cada cambio de contenido de la bóveda de contraseñas. Se puede respaldar en un almacenamiento en la nube, por ejemplo.</li>
+					<li><b>Bloquear Pantalla: </b>Bloquear la pantalla de la Bóveda de Contraseñas cuando la aplicación pasa a segundo plano (cuando la aplicación se "minimiza").</li>
+				</ul>
+			</li>
+			<hr/>
+			<li id="anchor_te"><b class="font120">Cifrador de Texto</b>
+				<ul>
+					<li><b>Algoritmo: </b>Algoritmo de cifrado para el Cifrador de Texto.</li>
+					<li><b>Tamaño de Fuente: </b>Tamaño del texto en los campos de texto no cifrado/cifrado.</li>
+					<li><b>Codificación Final: </b>Codificación del texto de salida. Codificaciones disponibles: Base64 (predeterminado PTE), Base32 (RFC 4648), Solo Números (0-9).</li>
+					<li><b>Añadir Espacio: </b>Añadir espacio después de cada N caracteres (a textos codificados).</li>
+					<li><b>Ocultar Mensajes Informativos: </b>Ocultar mensajes emergentes menos importantes (por ejemplo: <i>mensaje fue copiado a...</i>).</li>
+					<li><b>Bloquear Pantalla: </b>Bloquear la pantalla del Cifrador de Texto cuando la aplicación pasa a segundo plano (cuando la aplicación se "minimiza").</li>
+				</ul>
+			</li>
+			<hr/>
+			<li id="anchor_fe"><b class="font120">Cifrador de Archivos</b>
+				<ul>
+					<li><b>Algoritmo: </b>algoritmo de cifrado para el Cifrador de Archivos.</li>
+					<li><b>Selección Múltiple de Archivos: (solo versión PRO)</b> - Activar/desactivar el modo de selección múltiple de archivos (procesamiento por lotes).</li>
+					<li><b>Destino de Archivos Cifrados: </b><br/>
+						<b>Igual que Fuente:</b> Los archivos de salida se colocan en el mismo directorio donde se encuentran los archivos de entrada.<br/>
+						<b>Ubicación Predefinida:</b> Use el botón "Directorios Personalizados" (esquina superior izquierda - <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/favbutton.png" alt="Botón Favoritos"/> ) en el Cifrador de Archivos para establecer la ubicación (<b>Establecer Dir Actual como... → Directorio de Archivos Cifrados</b>).<br/>
+						<b>Preguntar:</b> La aplicación le preguntará por la ubicación de los archivos de salida antes de cada proceso de cifrado.<br/>
+					</li>
+					<li><b>Destino de Archivos Descifrados:</b> El mismo enfoque que "Destino de Archivos Cifrados" arriba.</li>
+					<li><b>Borrar Fuente Después del Cifrado: </b>Eliminar o borrar (si es posible en la ubicación actual) los archivos fuente automáticamente después del cifrado. El borrado no es posible en modo SAF (botón <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png" alt="Botón SAF A"/> o <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png" alt="Botón SAF B"/> ).</li>
+					<li><b>Eliminar Archivo .enc Después del Descifrado: </b>Eliminar un archivo fuente (archivo .enc cifrado) automáticamente después del descifrado.</li>
+					<li><b>Mostrar Advertencia de Reemplazo de Archivo(s) .enc:</b> Mostrar diálogo "continuar/cancelar" cuando ya existe(n) archivo(s) .enc con el nombre dado.</li>
+					<li><b>Tamaño de Miniatura:</b> Establecer un tamaño de miniaturas de imagen o desactivar las miniaturas.</li>
+					<li><b>Bloquear Pantalla: </b>Bloquear la pantalla del Cifrador de Archivos cuando la aplicación pasa a segundo plano (cuando la aplicación se "minimiza"); la contraseña de sesión tiene que estar establecida.</li>
+				</ul>
+			</li>
+			<hr/>
+			<li id="anchor_spec_a"><b class="font120">Ajustes Comunes</b>
+				<ul>
+					<li><b>Ruta de Importación/Exportación: </b>Directorio de importación/exportación de la aplicación.</li>
+					<li><b>Protección de Inicio de Aplicación: </b>Pedir autenticación en cada inicio de la aplicación. Esta contraseña se usa solo para la autenticación de inicio. No tiene nada que ver con las funciones de cifrado, o las funciones de bloqueo de pantalla relacionadas, y está básicamente destinada a proteger los ajustes de la aplicación. Solo se almacena una derivada (salida de funciones KDF complejas) de una contraseña de autenticación, sin embargo, no se recomienda usar la misma contraseña para fines de cifrado.</li>
+					<li><b>Prevenir Capturas de Pantalla: </b>Tratar el contenido de la ventana como seguro, impidiendo que aparezca en capturas de pantalla. Esta opción está disponible en Android 4.4 o posterior. Se requiere reiniciar la aplicación.</li>
+					<li><b>Permitir Contraseñas Unicode: </b>Solo los caracteres ASCII 32-126 están permitidos para contraseñas por defecto ( => compatibilidad - casi todos los dispositivos/sistemas tienen un teclado suficiente). Si permite "Contraseñas Unicode", puede usar cada carácter que su teclado permita.</li>
+					<li><b>Mostrar Diálogo de Salida de Subaplicaciones: </b>Confirmar el regreso al menú principal (solo al hacer clic en el botón "Atrás"; los botones directos del "Menú Principal" no se verán afectados).</li>
+					<li><b>Permitir Autocompletar Externo: </b>Permitir que aplicaciones externas rellenen campos de texto dentro de SSE. Esta opción está disponible en Android 8.0 o posterior.</li>
+					<li><b>Limpiar Portapapeles al Salir: </b>Al salir de la aplicación (usando el botón salir), iniciar el limpiador de portapapeles del sistema. La salida con el botón "Atrás" no activa esta función.</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_b">
+		<h2>B - Guardar Cambios</h2>
+		<ul>
+			<li>Guardar cambios y volver al menú principal.</li>
+		</ul>
+	</div>
+
+	<div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; Menú Principal SSE</a></div>
+	<div id="reserveSpace"></div>
+	<script language="JavaScript">
+		formatPage();
+		imageMapResize(document.getElementById("map_ID"));
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), 0);
+			}
+		};
+	</script>
+
+</body>
+</html>

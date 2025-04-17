@@ -1,0 +1,159 @@
+﻿<!doctype html>
+<html lang="ja">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+	<title>S.S.E. - よくある質問</title>
+    <script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="icon" type="image/png" href="/sse/img/sse_icon.png"/>
+	<link rel="apple-touch-icon" href="/_common/img/sse_logo192.png" />
+</head>
+<body>
+	<h1 id="anchor_main">FAQ - Secret Space Encryptor</h1>
+		<b class="strokeYellow" id="anchor_migracion">新しいデバイスにデータを移行するにはどうすればよいですか？</b>
+		<br/><br/>
+		<b>パスワード保管庫:</b><br/>
+		- パスワード保管庫にはエクスポート/インポート機能があります（圧縮され、完全に暗号化された.pwvファイル形式と、暗号化されていない編集可能な.xml形式を選択できます）。<br/>
+		- Android 5.0以降では、標準（システム提供）のバックアップ/復元機能も使用できます。<br/>
+		<br/>
+		手動転送:<br/>
+		<a href="javascript:swapContent('pvmtMoreExpander', 'pvmtMoreContent')" id="pvmtMoreExpander">詳細を表示...</a>
+		<span id="pvmtMoreContent" style="display: none;">
+		1. 保管庫をpwvファイルにエクスポートします（<a href="passwordvault_help.html">パスワード保管庫アプリケーション</a>の「その他」ボタンを使用）。 それはアプリケーションのインポート/エクスポートディレクトリに表示されます。<br/>
+		(デフォルト: <span id="A10M01"><b><code class="breakBlue">[内部ストレージ]/SSE/</code></b> または </span><b><code class="breakBlue">[内部ストレージ]/Android/media/com.paranoiaworks.unicus.android.sse/</code></b> - システム/アプリケーションのバージョンによって異なります）;<br/>
+		2. ファイルを新しいデバイスのインポート/エクスポートディレクトリにコピーします;<br/>
+		3. ファイルをインポートします: <b><i>パスワード保管庫</i></b>を開始 → <b><i>パスワードダイアログ</i></b>をキャンセル → <b><i>助けて！</i></b>をタップ → <b><i>保管庫をインポート</i></b>を選択 → リストからインポートしたいファイルを選択します（リスト内の名前はインポート/エクスポートディレクトリ内のファイル名に対応します—pwvファイルが見つからない場合、正しいディレクトリに配置されていません）;
+		</span>
+		<br/><br/>
+		<b>テキスト + ファイル暗号化:</b><br/>
+		これらのアプリケーションはファイルを扱うため、他のファイルと同様にバックアップ/転送できます。 テキスト暗号化のデフォルトディレクトリは<span id="A10M02"><b><code class="breakBlue">[内部ストレージ]/SSE/Texts/</code></b> または </span><b><code class="breakBlue">[内部ストレージ]/Android/media/com.paranoiaworks.unicus.android.sse/Texts/</code></b> および <b><code class="breakBlue">../Steganograms/</code></b>です。 ファイル暗号化は、デフォルトでは元の（暗号化されていない）ファイルと同じディレクトリに新しいアーカイブを保存します。 宛先は<b><i>設定 → ファイル暗号化: 暗号化ファイルの宛先</i></b>で変更できます）。
+		<br/><br/>
+		<font color="red"><b>重要事項:</b>
+		<div class="delimiterThin">&nbsp;</div>
+		<b>1) </b><i>現在のインポート/エクスポートディレクトリはアプリケーション設定<b>（設定 → 共通設定: インポート/エクスポートパス）</b>で確認/変更できます</i></br>
+		<div class="delimiterThin">&nbsp;</div>
+		<b>2) <code class="breakBlue">../Android/<table style="display: inline-table; vertical-align: text-bottom;"><tr><td style="font-size: 83%;">(data)</td></tr><tr><td>media</td></tr></table>/com.paranoiaworks.unicus.android.sse</code></b><i> ディレクトリは、アプリケーションがアンインストールされると自動的に削除されます（システム機能）<b>（必要に応じて、事前にバックアップを作成してください）</b></font></i>
+
+		<br/><br/><hr/><br/>
+
+		<b class="strokeYellow" id="anchor_forgottenpassword">パスワードを忘れました。 助けてもらえますか？</b>
+		<br/><br/>
+		いいえ、バックドアはありません。 それがこのアプリケーションの目的です。 すべてのデータはパスワードを使用して暗号化（数学的に変更）されます。 パスワードなしでは、プロセスを逆転させて元のデータを「再構築」することはできません。 私たちはあなたを助けることはできません。 誰も助けることはできません。 正しいパスワードが唯一の方法です。
+		<br/><br/><hr/><br/>
+
+		<b class="strokeYellow" id="anchor_fingerprints">なぜこのアプリケーションは、ファイル/テキスト暗号化やパスワード保管庫へのアクセスに指紋を使用しないのですか？</b>
+		<br/><br/>
+		すべてのデータは完全に暗号化（数学的に変更）されており、復号を実行するには正確な暗号化キーの一致が必要です。 100%正しいキーがなければ、プロセスを逆転させて元のデータを「再構築」することはできません。 指紋は通常、認証に使用されます - オリジナルはどこかに保存され、認証プロセス中に比較されます - しかし、データはそのプロセスの背後に隠されているだけです。 指紋を暗号化に使用する信頼できる方法はありません（指紋から適切な暗号化キーを生成する方法） - これまで信頼性の低い実験がいくつか行われただけです。 さらに、<b>指紋は秘密ではなく、変更できません</b>。 誰かがあなたの指紋のコピーを持っている場合（あなたが触れるすべてのものに文字通りパスワードを書いているので、本当にそれを望む人にとってはかなり簡単に入手できます）、あなたのすべてのデータ（過去、現在、未来）は彼/彼女/彼らにとって「開かれた本」になります。 S.S.E.は、暗号化目的で生体認証データ（直接または間接的に）を使用することは<b>絶対にありません</b>。
+		<br/><br/><hr/><br/>
+
+		<b class="strokeYellow" id="anchor_otherapps">なぜ同じ暗号を使用する他のアプリケーションを使用できないのですか？ 例えば、ファイル/テキストを復号するためのAESなど？</b>
+		<br/><br/>
+		それは暗号化アルゴリズムだけではありません。他にも多くの要素があります：暗号化モード（CBC、CFB、PCBC、OFB、CRT、CWC、EAX、...）、パスワード処理（KDF - キー派生関数）、整合性チェック、ファイルアーカイブタイプ、圧縮など...詳細なフォーマット仕様は<a href="javascript:gotoRootAndRoll('formats_specifications.html', 'anchor_main')">こちら</a>で確認できます。
+		<br/><br/><hr/><br/>
+
+		<b class="strokeYellow" id="anchor_invalid_password">データを復号できません。アプリケーションは「無効なパスワードまたは破損したデータ」と表示しますが、パスワードが正しいことは100%確信しています。</b>
+		<br/><br/>
+		<b>A) 確率—99.9%以上:</b> あなたのパスワードは本当に無効です。 パスワードを設定/入力する際にはタイプミスを避け、特定のデータに対して正しいパスワードを覚えておいてください。 ソフトウェアキーボードでのタイプミスは非常に起こりやすく、「不正なパスワード」の状況に既にある場合は、文字の欠落/入れ替わり/重複、隣接文字による置換/余分な隣接文字の追加を確認してください - 意図したキーの周辺のすべてのキーの組み合わせを試してください（一つずつ — 面倒ですが、一文字のエラーの場合は可能です — 多くのユーザーがこの手順を使用してデータを回復しました）。 多くの「100%確信しているユーザー」も最終的には正しいパスワードを思い出しました（もちろん試した場合 — 自分が間違いを犯さないと思っている人は、この信念のためにデータを犠牲にすることを好みます）。 <br/><br/>
+		<b>B) 確率—低い:</b> ハードウェア障害。 アプリケーションは、計算またはメモリエラーを回避するために、暗号化後にすべてのデータ（パスワード保管庫およびテキスト暗号化）および.encファイルのヘッダー全体を検証（復号）します。 ほとんどの（残念ながら予防不可能な）ハードウェアエラーはストレージ障害によって引き起こされます。 <font color="red"><b>SDカードは通常、内部メモリよりもはるかに信頼性が低い（特にデバイス/SDカードの組み合わせによっては）</b></font>（それも故障する可能性がありますが、まともなデバイスを購入すれば確率はかなり低いです）。 Androidはオープンなプラットフォームであり、市場には多くの信頼性の低いデバイスがあります。 データが貴重な場合は、それらから離れてください。 また、取り外す前に<b>常にSDカード（および他の外部ストレージ）を安全に取り外す</b>ようにしてください。
+		<br/><br/><hr/><br/>
+
+		<b class="strokeYellow" id="anchor_piracy">アプリケーションは、さまざまな自動「パッチャー」によって簡単に「クラック」（「Pro版機能の取得」を意味する）できます。 強力な暗号はどこにありますか？</b>
+		<br/><br/>
+		 アプリケーションの「強力な暗号」およびすべての暗号化機能は、Pro版の海賊版対策とはまったく関係ありません。 このアプリケーションには特別な海賊版対策は存在しません（そして今後もありません）。なぜなら、それは完全に無意味だからです。 このタイプのアプリケーションは信頼できる必要があり、その最強の属性は：<b>オープンソース</b>、難読化されていないビルド、可能であれば完全にオフラインなどです。 これらはすべて海賊版対策に反しますが、アプリケーションをはるかに信頼性の高いものにします。 強みを弱点と見なさないでください。 これは「金儲け」プロジェクトではありません（始まる前に終わっていたでしょう）。 もし誰かがクラックされたセキュリティアプリに頼り、「クラッカーやパッチャー」で満たされたルート化されたデバイスを持っているなら、それは彼の戦いであり、私たちはそれで構いません — 好き嫌いは説明できません。
+		<br/><br/><hr/><br/>
+
+		<b class="strokeYellow" id="anchor_prolicense">Pro版ライセンス: 購入したSSEを再利用できますか、それとも再度購入する必要がありますか？</b>
+		<br/><br/>
+		 <b>A) Google Play版:</b> ライセンスは生涯有効で、無制限の数のデバイスで使用できます - 購入はGoogle（Google Play）アカウントに紐付けられているためです。 （購入に使用したアカウントでログインしている限り）無制限の数のデバイスで機能します。 アプリケーションは通常、初回起動時に自動的にアクティベートされます。 そうでない場合は、<b>その他のユーティリティ → Pro版にアップグレード</b>に移動し、<b>Pro版にアップグレード</b>ボタンをタップします。 警告メッセージ（「既にこのアイテムを所有しています」のようなもの）が表示され、アプリケーションがアクティベートされます。 また、所有するすべてのデバイスで無制限の数のデスクトップバージョン（<a href="https://paranoiaworks.mobi/pc_pro_versions.html">詳細</a>）をアクティベートすることもできます。 <br/><br/>
+		 <b>B) 「F」フレーバー版（Google Playストア外で配布され、アクティベーションキーでアクティベートされたバージョンのオリジナルビルド）:</b> Playストア版と同様 — 所有するすべてのデバイス（Android + デスクトップ）で使用できます。<br/><br/> アクティベーションプロセスで問題が発生した場合は、遠慮なくお問い合わせください。
+		<br/><br/><hr/><br/>
+
+		<b class="strokeYellow">クリップボードクリーナーが機能しません — なぜですか？</b>
+		<br/><br/>
+		この問題は<a href="otherutils_help.html#anchor_clipboardCleaner">こちら</a>で説明されています。
+		<br/><br/><hr/><br/>
+
+		<b class="strokeYellow">電話を充電するにはどうすればよいですか？ アプリケーションを実行するにはどうすればよいですか？ 電話がトイレに落ちたらどうすればよいですか？ など</b>
+		<br/><br/>
+		 このタイプの質問については、DuckDuckGo、Google（または他の検索エンジン）を使用してください。 私たちはAndroidや他の開発者のアプリケーションのサービスセンターやトレーニングセンターでも、あなたの電話の製造元でもありません。
+		<br/><br/>
+
+	<h2 id="anchor_fe">ファイル暗号化固有</h2>
+		<b class="strokeYellow" id="anchor_fe_visiblefiles">暗号化後もファイルが表示されたままです。 アプリケーションが機能しないのか、それとも何か間違っているのでしょうか？</b>
+		<br/><br/>
+		SSEファイル暗号化はアーカイバとして機能します（新しい.encファイルが作成されます）。 暗号化プロセス完了後に元のファイルを削除/消去するか、自動的に行うことができます: <i><b>設定: ファイル暗号化 → 暗号化後にソースを消去</b></i>
+		<br/><br/><hr/><br/>
+
+		<b class="strokeYellow" id="anchor_thumbnails">画像/ビデオ（または他のドキュメント）が暗号化/削除されましたが、画像ビューア/ギャラリーアプリケーションではまだサムネイルが表示されます。 どうすればよいですか？</b>
+		<br/><br/>
+		 利用可能なギャラリー/画像ビューアアプリケーションは多数あるため、この問題には普遍的な解決策はありません。 画像ファイルが削除されると、ギャラリーソフトウェアにはまだその「縮小」コピー（サムネイル）が残っており、このステータスの更新はギャラリーソフトウェア次第です。 サムネイルはギャラリーソフトウェアのデータスペース内に（キャッシュされて）保存される場合があり（そのため、他のアプリケーションはそのデータにアクセスする権限がありません）。 ターゲットアプリケーションが、例えば、ドキュメントの自動保存コピーを保持している場合、<b>他のドキュメントでも同様の問題が発生する可能性があります</b>。
+		<br/><br/>
+
+		<span id="externalSD">
+			<hr/><br/>
+			<b class="strokeYellow" id="anchor_fe_kitkat">Android 4.4以降: 外部SDカード（またはUSBドライブ）が読み取り専用（または表示されない）。 メッセージ: EACCESS（権限が拒否されました）。</b>
+			<br/><br/>
+			Android 4.4以降では、プリインストールされたアプリ（デバイスまたはシステムイメージの製造元によってプリインストールされたもの）を除くすべてのアプリに対して、外部SDカードへの直接書き込みアクセスは許可されていません。 Android 4.4での唯一の解決策は、デバイスをルート化して権限を変更することです。<b>Android 5以降では</b> <a href="fileenc_help.html#anchor_saf">SAF</a>を使用してください。
+			<br/><br/>
+			<img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;"/>
+			<br/>
+			<span id="SAF01">
+				<br/>
+				<ul><li>ボタン <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> または <img style="vertical-align: middle;"
+ width="37px" height="20px" src="../../img/safbutton_b.png"/></li></ul>
+			</span>
+			<br/>
+			詳細についてはGoogleで検索してください - 例: <code><b><font color="blue">android 4.4 外部カード 読み取り専用</font></b></code>
+			<br/><br/>
+			<b>☯ または ☯</b><br/>
+			次のディレクトリを使用（存在しない場合は作成）してください（外部SDカード上）:<br/>
+			<code><b><font color="blue">Android/data/</font><br/><font color="red">com.paranoiaworks.unicus.android.sse</font></b></code><br/>
+			または
+			<br/>
+			<code><b><font color="blue">Android/media/</font><br/><font color="red">com.paranoiaworks.unicus.android.sse</font></b></code><br/><br/>
+			これらのフォルダーはアプリケーションに属しており、アプリケーションはこれらのフォルダーへの書き込み権限を持つはずです。</br>
+			<i>注意: アプリケーションをアンインストールすると、これらのフォルダーの内容は自動的に削除されます（必要に応じて事前にバックアップを作成してください）。</i>
+			<br/><br/>
+		</span>
+
+	<h2 id="anchor_te">テキスト暗号化固有</h2>
+		<b class="strokeYellow" id="anchor_te_algdet">アプリケーション設定でアルゴリズムを変更しても、テキストは復号されます。 なぜですか？</b>
+		<br/><br/>
+		設定できるのは<b>暗号化</b>アルゴリズムです（復号アルゴリズムは自動的に検出されます - 使用されたアルゴリズムに関する情報はアプリケーションデータ形式の一部です）。
+		<br/><br/><hr/><br/>
+
+		<b class="strokeYellow" id="anchor_te_salt">暗号化ボタンをタップするたびに、アプリケーションは（同じ入力を使用して）完全に異なる出力を生成します。 なぜですか？</b>
+		<br/><br/>
+		DuckDuckGo、Google（または他の検索エンジン）用の2つの単語:<br/> <code class="font120"><b><font color="blue">暗号学的ソルト</font></b></code>
+		<br/><br/>
+
+	<div id="toMainMenu" class="gradient">
+		<span class="floatLeft"><a href="/sse/">&lt;&lt; SSEメインメニュー</a></span>
+		<div class="textToRight" style="margin-top: 0.0em; margin-bottom: -0.7em;" id='signHere'></div>
+	</div>
+	<script language="JavaScript">
+		setSignElement('signHere', 'paranoiaworks', 'protonmail.com');
+		formatPage();
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), -10);
+			}
+		};
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+				document.getElementById("A10M01").style.display = 'none';
+				document.getElementById("A10M02").style.display = 'none';
+				document.getElementById("externalSD").style.display = 'none';
+			}
+			else {
+				document.getElementById("A10M03").style.display = 'none';
+			}
+		}catch(err){
+			document.getElementById("A10M03").style.display = 'none';
+		}
+	</script>
+</body>
+</html>

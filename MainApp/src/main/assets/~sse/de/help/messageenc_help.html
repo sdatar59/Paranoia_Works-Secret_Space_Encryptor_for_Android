@@ -1,0 +1,206 @@
+﻿<!doctype html>
+<html lang="de">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>Secret Space Encryptor für Android - Textverschlüsseler</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad" id="anchor_main">
+		Textverschlüsseler
+		<div class="smallFont">(Berühren Sie einen Buchstaben oder scrollen Sie nach unten für weitere Themen)</div>
+	</h1>
+	
+	<div class="screenShot">
+		<img src="../../img/messageencryptor_SSB.png" usemap="#ScreenShotMap" style="width:400px; max-width: 100%;" alt="Nachrichten-, Textverschlüsselung Android"/>
+	</div>
+	
+	<map name="ScreenShotMap" id="map_ID">
+		<area shape='rect' coords='205,154,314,267' href="#anchor_a"/>
+		<area shape='rect' coords='205,488,314,600' href="#anchor_b"/>
+		<area shape='rect' coords='585,193,694,306' href="#anchor_c"/>
+		<area shape='rect' coords='585,345,694,458' href="#anchor_d"/>
+		<area shape='rect' coords='585,559,694,672' href="#anchor_e"/>
+		<area shape='rect' coords='526,762,635,875' href="#anchor_f"/>
+		<area shape='rect' coords='205,762,314,875' href="#anchor_g"/>
+		<area shape='rect' coords='340,154,449,267' href="#anchor_h"/>
+	</map>
+	
+	<div class="anchor" id="other_menu">
+		<h2>Weitere Themen</h2>
+		<ul class="menu">
+			<li><a href="#quick_start" class="large">Schnellstart</a></li>
+			<li><a href="#steganography" class="large">Steganographie</a></li>
+			<li><a href="#session_password" class="large">Sitzungspasswort</a></li>
+			<li><a href="#forgotten_password" class="large">Vergessenes Passwort</a></li>
+			<li><a href="#pasteboard" class="large">System-Zwischenablage</a></li>
+			<li><a href="sse_faq.html#anchor_te" class="large">FAQ</a></li>
+			<hr/>
+			<div><span class="outer25"><span class="iconRelatedSettings"/></span>&nbsp;<a href="settings_help.html#anchor_te" class="large">Zugehörige Einstellungen</a></div>
+			<div class="delimiterThin">&nbsp;</div>
+			<div><span class="outer25"><span class="iconVideoTutorial"/></span>&nbsp;<a href="http://www.paranoiaworks.mobi/rd/006.htm" class="large">Video-Tutorial</a></div>
+			<hr/>
+			<div><span class="outer25"><span class="iconOnline"/></span>&nbsp;<a href="https://pteo.paranoiaworks.mobi/" class="large">Online-Version (Client-seitiges AES)</a></div>
+		</ul>	
+	</div>
+	
+	<div class="anchor" id="quick_start">
+		<h2>Schnellstart</h2>
+		<ul>
+		<b>Verschlüsselung</b>
+		<ul>
+			<li>Legen Sie ein <a href="javascript:scrollToElement('session_password')">Passwort</a> für die aktuelle Sitzung fest.</li>
+			<li>Schreiben oder fügen Sie einen Text in den Bereich „<a href="javascript:scrollToElement('anchor_c')">Unverschlüsselter Text</a>“ ein (Abschnitt <b>C</b> im <a href="javascript:scrollToElement('anchor_main')">Bild</a>).</li>
+			<li>Drücken Sie die Verschlüsseln-Taste.</li>
+			<li>Der verschlüsselte Text erscheint im Bereich „<a href="javascript:scrollToElement('anchor_e')">Verschlüsselter Text</a>“ (Abschnitt <b>E</b> im <a href="javascript:scrollToElement('anchor_main')">Bild</a>).</li>
+			<li>Kopieren Sie den verschlüsselten Text in die System-<a href="javascript:scrollToElement('pasteboard')">Zwischenablage</a> und verwenden Sie ihn, wo immer Sie möchten, oder speichern Sie ihn zur späteren Verwendung in der App-Datenbank (Taste <b>F</b>).</li>
+		</ul>
+		<br/>
+		<b>Entschlüsselung</b>
+		<ul>
+			<li>Legen Sie ein <a href="javascript:scrollToElement('session_password')">Passwort</a> für die aktuelle Sitzung fest.</li>
+			<li>Schreiben oder fügen Sie einen verschlüsselten Text in den Bereich „<a href="javascript:scrollToElement('anchor_e')">Verschlüsselter Text</a>“ ein (Abschnitt <b>E</b> im <a href="javascript:scrollToElement('anchor_main')">Bild</a>).</li>
+			<li>Drücken Sie die Entschlüsseln-Taste. (<i>Hinweis: Der <b>Entschlüsselungsalgorithmus</b> wird automatisch erkannt.</i>)</li>
+			<li>Der entschlüsselte Text erscheint im Bereich „<a href="javascript:scrollToElement('anchor_c')">Unverschlüsselter Text</a>“ (Abschnitt <b>C</b> im <a href="javascript:scrollToElement('anchor_main')">Bild</a>).</li>
+			<li>Kopieren Sie den unverschlüsselten Text in die System-<a href="javascript:scrollToElement('pasteboard')">Zwischenablage</a> und verwenden Sie ihn, wo immer Sie möchten.</li>
+		</ul>
+		</ul>	
+	</div>
+	
+	<div class="anchor" id="steganography">
+		<h2>Steganographie</h2>
+		<ul>
+			<li>Eine steganographische Funktion ist enthalten (Verbergen eines Textes in einem Bild - JPG). Ein steganographischer Algorithmus <b>(F5-Algorithmus)</b> wird in Kombination mit dem gewählten symmetrischen Chiffrieralgorithmus verwendet, um ein finales Steganogramm (JPEG-Bild) zu erstellen.</li>
+			<li><font color="red"><b>WICHTIGER HINWEIS:</b> <i>Einige Kommunikationsanwendungen (wie WhatsApp, Viber, Messenger, ...) können Bilder zur Verringerung der Bandbreite verkleinern oder neu komprimieren. Verborgene Daten werden während des Vorgangs beschädigt (JPGs verwenden verlustbehaftete Komprimierung)</i> => <i>Bitte testen Sie alle Ihre beabsichtigten Arbeitsabläufe und Anwendungsfälle, um den Prozess zu überprüfen.</i></font></li>
+		</ul>
+		<br/>
+		<ul>
+			<b>Steganogramm erstellen</b>
+			<ul>
+				<li>Legen Sie ein <a href="javascript:scrollToElement('session_password')">Passwort</a> für die aktuelle Sitzung fest.</li>
+				<li>Schreiben oder fügen Sie einen Text, den Sie verschlüsseln (und verbergen) möchten, in den Bereich „<a href="javascript:scrollToElement('anchor_c')">Unverschlüsselter Text</a>“ ein (Abschnitt <b>C</b> im <a href="javascript:scrollToElement('anchor_main')">Bild</a>).</li>
+				<li>Tippen Sie auf die „Mehr“-Taste (unten rechts - <b>F</b>).</li>
+				<li>Wählen Sie „Verschlüsseln und Steganogramm erstellen“.</li>
+				<li>Wählen Sie ein Trägerbild (jpg, png, bmp).</li>
+				<li>Tippen Sie auf die „Weiter“-Taste.</li>
+				<li>Das Steganogramm wird erstellt und gespeichert (bitte haben Sie Geduld, dies kann einige Zeit dauern).</li>
+			</ul>
+			<br/>
+			<b>Aus Steganogramm entschlüsseln</b>
+			<ul>
+				<li>Legen Sie ein <a href="javascript:scrollToElement('session_password')">Passwort</a> für die aktuelle Sitzung fest.</li>
+				<li>Tippen Sie auf die „Mehr“-Taste (unten rechts - <b>F</b>).</li>
+				<li>Wählen Sie „Aus Steganogramm entschlüsseln“.</li>
+				<li>Wählen Sie ein Steganogramm aus.</li>
+				<li>Der entschlüsselte Text erscheint im Bereich „<a href="javascript:scrollToElement('anchor_c')">Unverschlüsselter Text</a>“ (Abschnitt <b>C</b> im <a href="javascript:scrollToElement('anchor_main')">Bild</a>).</li>
+				<li>Kopieren Sie den unverschlüsselten Text in die System-<a href="javascript:scrollToElement('pasteboard')">Zwischenablage</a> und verwenden Sie ihn, wo immer Sie möchten.</li>
+			</ul>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="session_password">
+		<h2>Sitzungspasswort</h2>
+		<ul>
+			<li>Die Textverschlüsseler-App funktioniert nicht wie eine Standard-„Tresor-Anwendung“. Ein Passwort wird nicht zum Betreten der Anwendung festgelegt, sondern für die aktuelle Verschlüsselungs-/Entschlüsselungssitzung. Sie können eine unbegrenzte Anzahl von Passwörtern für jeden Zweck haben (Notizen, E-Mails, Kommunikation mit Personen A, B, C usw.).</li>
+		</ul>
+	</div>
+	
+	 <div class="anchor" id="forgotten_password">
+		<h2>Vergessenes Passwort</h2>
+		<ul>
+			<li>Es gibt keine „Hintertür“, um einen Text ohne korrektes Passwort zu entschlüsseln. Wenn Sie Ihr Passwort vergessen, „tut es uns leid“. ;-)</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="pasteboard">
+		<h2>System-Zwischenablage</h2>
+		<ul>
+			<li>Einige andere Systeme verwenden den Namen „<b>Pasteboard</b>“.</li>
+			<li>Verwenden Sie einfach Google für weitere Informationen, suchen Sie beispielsweise nach etwas wie: <i><b>android kopieren einfügen verwenden</b></i> </li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_a">
+		<h2>A - Unverschlüsselten Text importieren/exportieren</h2>
+		<ul>
+			<li>Verschiedene Optionen zum Importieren/Exportieren von <b>unverschlüsselten Texten</b> in/aus der Anwendung.</li>
+			<li>Kopieren/Einfügen in/aus der System-Zwischenablage, Dateien speichern/laden usw.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_b">
+		<h2>B - Text verschlüsseln/entschlüsseln</h2>
+		<ul>
+			<li><i><b>Verschlüsseln</b></i> Sie Text im Bereich „<a href="javascript:scrollToElement('anchor_c')">Unverschlüsselter Text</a>“ und legen Sie das Ergebnis im Bereich „<a href="javascript:scrollToElement('anchor_e')">Verschlüsselter Text</a>“ ab.</li>
+			<li><i><b>Entschlüsseln</b></i> Sie verschlüsselten Text im Bereich „<a href="javascript:scrollToElement('anchor_e')">Verschlüsselter Text</a>“ und legen Sie das Ergebnis im Bereich „<a href="javascript:scrollToElement('anchor_c')">Unverschlüsselter Text</a>“ ab.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_c">
+		<h2>C - Bereich für unverschlüsselten Text</h2>
+		<ul>
+			<li>Platzieren Sie hier den Text, den Sie verschlüsseln möchten.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_d">
+		<h2>D - Taste zum Festlegen des Passworts</h2>
+		<ul>
+			<li>Legen Sie ein <a href="javascript:scrollToElement('session_password')">Sitzungspasswort</a> fest.</li>
+			<li>Die Farbe dieser Taste hängt von der aktuellen Passwortstärke ab (rot = schwach, gelb = mittel, grün = stark).</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_e">
+		<h2>E - Bereich für verschlüsselten Text</h2>
+		<ul>
+			<li>Platzieren Sie hier den Text, den Sie entschlüsseln möchten.</li>
+			<li>Der Text in diesem Bereich ist <span style="color: red;">rot</span>, wenn eines der Textfelder (unverschlüsselt/verschlüsselt) geändert wird, sodass die Daten im anderen Feld nicht dem tatsächlichen Wert entsprechen.</li>
+			<li>Der Text in diesem Bereich ist <span style="color: blue;">blau</span>, wenn der verschlüsselte Text „nicht verwendet“ wurde (kopiert, gespeichert).</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_f">
+		<h2>F - Taste für weitere Optionen</h2>
+		<ul>
+			<li><b>Text aus DB oder aus Datei laden: </b>Laden Sie zuvor gespeicherte Daten aus der Anwendungsdatenbank (oder aus einer Datei).</li>
+			<li><b>Text in DB oder in Datei speichern: </b>Speichern Sie Daten im Bereich „<a href="javascript:scrollToElement('anchor_e')">Verschlüsselter Text</a>“ zur späteren Verwendung in der Anwendungsdatenbank (oder in einer Datei).</li>
+			<li><b>Text aus DB löschen oder Datei löschen: </b>Löschen Sie ausgewählte Daten aus der Anwendungsdatenbank (oder löschen Sie eine Datei).</li>
+			<li>+ <b><a href="#steganography" class="large">steganographische Funktionen</a></b></li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_g">
+		<h2>G - Verschlüsselten Text importieren/exportieren</h2>
+		<ul>
+			<li>Verschiedene Optionen zum Importieren/Exportieren von <b>verschlüsselten Texten</b> in/aus der Anwendung.</li>
+			<li>Kopieren/Einfügen in/aus der System-Zwischenablage, Dateien speichern/laden usw.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_h">
+		<h2>H - Textbereiche löschen</h2>
+		<ul>
+			<li>Textbereiche leeren.</li>
+		</ul>
+	</div>
+	
+	<div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; SSE-Hauptmenü</a></div>
+	<div id="reserveSpace"></div>
+	<script language="JavaScript">
+		formatPage();
+		imageMapResize(document.getElementById("map_ID"));
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), 0);
+			}
+		};
+	</script>
+
+</body>
+</html>

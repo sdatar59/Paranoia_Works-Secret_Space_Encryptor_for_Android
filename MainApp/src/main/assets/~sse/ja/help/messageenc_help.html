@@ -1,0 +1,207 @@
+﻿<!doctype html>
+<html lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+	<title>Secret Space Encryptor for Android - テキスト暗号化</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad" id="anchor_main">
+		テキスト暗号化
+		<div class="smallFont">(文字をタッチするか、下にスクロールして他のトピックを表示)</div>
+	</h1>
+
+	<div class="screenShot">
+		<img src="../../img/messageencryptor_SSB.png" usemap="#ScreenShotMap" style="width:400px; max-width: 100%;"
+ alt="メッセージ、テキスト暗号化 Android"/>
+	</div>
+
+	<map name="ScreenShotMap" id="map_ID">
+		<area shape='rect' coords='205,154,314,267' href="#anchor_a"/>
+		<area shape='rect' coords='205,488,314,600' href="#anchor_b"/>
+		<area shape='rect' coords='585,193,694,306' href="#anchor_c"/>
+		<area shape='rect' coords='585,345,694,458' href="#anchor_d"/>
+		<area shape='rect' coords='585,559,694,672' href="#anchor_e"/>
+		<area shape='rect' coords='526,762,635,875' href="#anchor_f"/>
+		<area shape='rect' coords='205,762,314,875' href="#anchor_g"/>
+		<area shape='rect' coords='340,154,449,267' href="#anchor_h"/>
+	</map>
+
+	<div class="anchor" id="other_menu">
+		<h2>その他のトピック</h2>
+		<ul class="menu">
+			<li><a href="#quick_start" class="large">クイックスタート</a></li>
+			<li><a href="#steganography" class="large">ステガノグラフィー</a></li>
+			<li><a href="#session_password" class="large">セッションパスワード</a></li>
+			<li><a href="#forgotten_password" class="large">パスワードを忘れた場合</a></li>
+			<li><a href="#pasteboard" class="large">システムクリップボード</a></li>
+			<li><a href="sse_faq.html#anchor_te" class="large">FAQ</a></li>
+			<hr/>
+			<div><span class="outer25"><span class="iconRelatedSettings"/></span>&nbsp;<a href="settings_help.html#anchor_te" class="large">関連設定</a></div>
+			<div class="delimiterThin">&nbsp;</div>
+			<div><span class="outer25"><span class="iconVideoTutorial"/></span>&nbsp;<a href="http://www.paranoiaworks.mobi/rd/006.htm" class="large">ビデオチュートリアル</a></div>
+			<hr/>
+			<div><span class="outer25"><span class="iconOnline"/></span>&nbsp;<a href="https://pteo.paranoiaworks.mobi/" class="large">オンライン版（クライアントサイドAES）</a></div>
+		</ul>
+	</div>
+
+	<div class="anchor" id="quick_start">
+		<h2>クイックスタート</h2>
+		<ul>
+		<b>暗号化</b>
+		<ul>
+			<li>現在のセッションの<a href="javascript:scrollToElement('session_password')">パスワード</a>を設定します。</li>
+			<li>「<a href="javascript:scrollToElement('anchor_c')">暗号化されていないテキスト</a>」エリア（<a href="javascript:scrollToElement('anchor_main')">画像</a>のセクション<b>C</b>）にテキストを書き込むか貼り付けます。</li>
+			<li>暗号化ボタンを押します。</li>
+			<li>暗号化されたテキストが「<a href="javascript:scrollToElement('anchor_e')">暗号化されたテキスト</a>」エリア（<a href="javascript:scrollToElement('anchor_main')">画像</a>のセクション<b>E</b>）に表示されます。</li>
+			<li>暗号化されたテキストをシステム<a href="javascript:scrollToElement('pasteboard')">クリップボード</a>にコピーして好きな場所で使用するか、後で使用するためにアプリデータベースに保存します（<b>F</b>ボタン）。</li>
+		</ul>
+		<br/>
+		<b>復号</b>
+		<ul>
+			<li>現在のセッションの<a href="javascript:scrollToElement('session_password')">パスワード</a>を設定します。</li>
+			<li>「<a href="javascript:scrollToElement('anchor_e')">暗号化されたテキスト</a>」エリア（<a href="javascript:scrollToElement('anchor_main')">画像</a>のセクション<b>E</b>）に暗号化されたテキストを書き込むか貼り付けます。</li>
+			<li>復号ボタンを押します。(<i>注意: <b>復号アルゴリズム</b>は自動的に検出されます。</i>)</li>
+			<li>復号されたテキストが「<a href="javascript:scrollToElement('anchor_c')">暗号化されていないテキスト</a>」エリア（<a href="javascript:scrollToElement('anchor_main')">画像</a>のセクション<b>C</b>）に表示されます。</li>
+			<li>暗号化されていないテキストをシステム<a href="javascript:scrollToElement('pasteboard')">クリップボード</a>にコピーして好きな場所で使用します。</li>
+		</ul>
+		</ul>
+	</div>
+
+	<div class="anchor" id="steganography">
+		<h2>ステガノグラフィー</h2>
+		<ul>
+			<li>ステガノグラフィー機能が含まれています（画像内にテキストを隠す - JPG）。ステガノグラフィーアルゴリズム<b>（F5アルゴリズム）</b>が、選択された対称暗号アルゴリズムと組み合わせて使用され、最終的なステガノグラム（JPEG画像）が作成されます。</li>
+			<li><font color="red"><b>重要事項:</b> <i>WhatsApp、Viber、Messengerなどの一部の通信アプリケーションは、帯域幅を削減するために画像をリサイズまたは再圧縮する場合があります。その過程で隠されたデータは破損します（JPGは非可逆圧縮を使用します）</i> => <i>意図したすべてのワークフローとユースケースを試して、プロセスを確認してください。</i></font></li>
+		</ul>
+		<br/>
+		<ul>
+			<b>ステガノグラムを作成</b>
+			<ul>
+				<li>現在のセッションの<a href="javascript:scrollToElement('session_password')">パスワード</a>を設定します。</li>
+				<li>暗号化（および隠蔽）したいテキストを「<a href="javascript:scrollToElement('anchor_c')">暗号化されていないテキスト</a>」エリア（<a href="javascript:scrollToElement('anchor_main')">画像</a>のセクション<b>C</b>）に書き込むか貼り付けます。</li>
+				<li>「その他」ボタン（右下隅 - <b>F</b>）をタップします。</li>
+				<li>「暗号化してステガノグラムを作成」を選択します。</li>
+				<li>キャリア画像（jpg、png、bmp）を選択します。</li>
+				<li>「続行」ボタンをタップします。</li>
+				<li>ステガノグラムが作成され、保存されます（時間がかかる場合がありますので、しばらくお待ちください）。</li>
+			</ul>
+			<br/>
+			<b>ステガノグラムから復号</b>
+			<ul>
+				<li>現在のセッションの<a href="javascript:scrollToElement('session_password')">パスワード</a>を設定します。</li>
+				<li>「その他」ボタン（右下隅 - <b>F</b>）をタップします。</li>
+				<li>「ステガノグラムから復号」を選択します。</li>
+				<li>ステガノグラムを選択します。</li>
+				<li>復号されたテキストが「<a href="javascript:scrollToElement('anchor_c')">暗号化されていないテキスト</a>」エリア（<a href="javascript:scrollToElement('anchor_main')">画像</a>のセクション<b>C</b>）に表示されます。</li>
+				<li>暗号化されていないテキストをシステム<a href="javascript:scrollToElement('pasteboard')">クリップボード</a>にコピーして好きな場所で使用します。</li>
+			</ul>
+		</ul>
+	</div>
+
+	<div class="anchor" id="session_password">
+		<h2>セッションパスワード</h2>
+		<ul>
+			<li>テキスト暗号化アプリは、標準の「保管庫アプリケーション」としては機能しません。パスワードはアプリケーションに入るために設定されるのではなく、現在の暗号化/復号セッション用に設定されます。あらゆる目的（ノート、メール、人物A、B、Cとの通信など）のために無制限の数のパスワードを持つことができます。</li>
+		</ul>
+	</div>
+
+	 <div class="anchor" id="forgotten_password">
+		<h2>パスワードを忘れた場合</h2>
+		<ul>
+			<li>正しいパスワードなしでテキストを復号する「バックドア」の方法はありません。パスワードを忘れた場合は、「申し訳ありません」としか言えません。 ;-)</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="pasteboard">
+		<h2>システムクリップボード</h2>
+		<ul>
+			<li>他のシステムでは「<b>ペーストボード</b>」という名前を使用しています。</li>
+			<li>詳細についてはGoogleで検索してください。例: <i><b>android コピー ペースト 使い方</b></i></li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_a">
+		<h2>A - 暗号化されていないテキストのインポート/エクスポート</h2>
+		<ul>
+			<li>アプリケーションとの間で<b>暗号化されていないテキスト</b>をインポート/エクスポートするためのさまざまなオプション。</li>
+			<li>システムクリップボードへのコピー/ペースト、ファイルの保存/読み込みなど。</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_b">
+		<h2>B - テキストの暗号化/復号</h2>
+		<ul>
+			<li>「<a href="javascript:scrollToElement('anchor_c')">暗号化されていないテキスト</a>」エリアのテキストを<i><b>暗号化</b></i>し、結果を「<a href="javascript:scrollToElement('anchor_e')">暗号化されたテキスト</a>」エリアに入れます。</li>
+			<li>「<a href="javascript:scrollToElement('anchor_e')">暗号化されたテキスト</a>」エリアの暗号化されたテキストを<i><b>復号</b></i>し、結果を「<a href="javascript:scrollToElement('anchor_c')">暗号化されていないテキスト</a>」エリアに入れます。</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_c">
+		<h2>C - 暗号化されていないテキストエリア</h2>
+		<ul>
+			<li>暗号化したいテキストをここに配置します。</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_d">
+		<h2>D - パスワード設定ボタン</h2>
+		<ul>
+			<li><a href="javascript:scrollToElement('session_password')">セッションパスワード</a>を設定します。</li>
+			<li>このボタンの色は、現在のパスワードの強度によって変わります（赤 = 弱い、黄 = 普通、緑 = 強い）。</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_e">
+		<h2>E - 暗号化されたテキストエリア</h2>
+		<ul>
+			<li>復号したいテキストをここに配置します。</li>
+			<li>このエリアのテキストは、いずれかのテキストフィールド（暗号化されていない/暗号化された）が変更され、他のフィールドのデータが実際の値に対応しなくなった場合に<span style="color: red;">赤く</span>なります。</li>
+			<li>このエリアのテキストは、暗号化されたテキストが「使用されていない」（コピー、保存されていない）場合に<span style="color: blue;">青く</span>なります。</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_f">
+		<h2>F - その他のオプションボタン</h2>
+		<ul>
+			<li><b>DBまたはファイルからテキストを読み込む: </b>以前に保存したデータをアプリケーションデータベース（またはファイル）から読み込みます。</li>
+			<li><b>DBまたはファイルにテキストを保存: </b>「<a href="javascript:scrollToElement('anchor_e')">暗号化されたテキスト</a>」エリアのデータを、後で使用するためにアプリケーションデータベース（またはファイル）に保存します。</li>
+			<li><b>DBからテキストを削除またはファイルを削除: </b>選択したデータをアプリケーションデータベースから削除（またはファイルを削除）します。</li>
+			<li>+ <b><a href="#steganography" class="large">ステガノグラフィー機能</a></b></li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_g">
+		<h2>G - 暗号化されたテキストのインポート/エクスポート</h2>
+		<ul>
+			<li>アプリケーションとの間で<b>暗号化されたテキスト</b>をインポート/エクスポートするためのさまざまなオプション。</li>
+			<li>システムクリップボードへのコピー/ペースト、ファイルの保存/読み込みなど。</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_h">
+		<h2>H - テキストエリアを消去</h2>
+		<ul>
+			<li>テキストエリアをクリアします。</li>
+		</ul>
+	</div>
+
+	<div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; SSEメインメニュー</a></div>
+	<div id="reserveSpace"></div>
+	<script language="JavaScript">
+		formatPage();
+		imageMapResize(document.getElementById("map_ID"));
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), 0);
+ }
+		};
+	</script>
+
+</body>
+</html>

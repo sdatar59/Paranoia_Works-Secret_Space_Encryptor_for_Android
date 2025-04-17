@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+</head>
+<body>
+	<b>SAF-Modus</b><br/>
+	<span style="font-size: 80%;">Dieses Verzeichnis ist im Direktzugriffsmodus schreibgeschützt. Um vollen Zugriff auf diesen Ordner zu erhalten, versuchen Sie den <b>SAF</b>-Modus zu verwenden.</span><br/>
+	<br/>
+	<h2>Wo?</h2>
+	<img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;"/><br/>
+	<span id="SAF01">
+		<br/>
+		<ul><li>Taste <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> oder <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/></li></ul>
+	</span>
+	<br/>
+	<span style="font-size: 80%;" id="DEST01">
+		Oder er kann nur für Ausgabeoperationen verwendet werden (wenn benutzerdefinierte Zielordner in den Anwendungseinstellungen aktiviert sind - <i><b>Einstellungen: Dateiverschlüsseler → Ziel für verschlüsselte/entschlüsselte Dateien</b></i>).<br/>
+		Wenn Sie das/die Ziel(e) auf <b>„Fragen“</b> setzen, wird der folgende Dialog für alle Verschlüsselungs-/Entschlüsselungsaufgaben angezeigt:<br/><br/>
+	</span>
+	<span style="font-size: 80%;" id="DEST02">
+		Oder verwenden Sie nach dem Drücken der „Verschlüsseln / Entschlüsseln“-Taste die folgende Option:<br/><br/>
+	</span>
+	<img src="../../img/saf_dest.png" style="width:300px; max-width: 100%;"/><br/>
+	<br/><br/>
+	<h2>Hinweise & Einschränkungen</h2>
+	<span style="font-size: 80%;">
+		<ul>
+			<li>Im Allgemeinen sind <span class="strokeYellow">externe SD-Karten normalerweise viel weniger zuverlässig</span> (insbesondere einige Kombinationen von Geräten/SD-Karten) als ein interner Speicher.</li>
+			<li>Die SAF-API bietet eine viel geringere Leistung als der standardmäßige direkte Dateizugriffsmodus (<span class="strokeYellow">insbesondere bei Verzeichnissen, die viele Dateien/Unterverzeichnisse enthalten</span>).</li>
+			<li>Home-/Benutzerdefinierte Verzeichnisse können nicht in SAF festgelegt werden; die zuletzt ausgewählte SAF-URI wird jedoch automatisch gespeichert: <b>Home-Taste → Zum zuletzt gewählten SAF-Verzeichnis</b>.</li>
+			<li>Die Funktion zum sicheren Löschen funktioniert nicht. Wenn die Option „Nach Verschlüsselung sicher löschen“ in den App-Einstellungen aktiviert ist, werden die Datei(en) nur gelöscht.</li>
+		</ul>
+	</span>
+	<script language="JavaScript">
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+			}
+			if(getValue("FILE_DESTINATIONS") == 22) {
+				document.getElementById("DEST01").style.display = 'none';
+			}
+			else {
+				document.getElementById("DEST02").style.display = 'none';
+			}
+			
+		}catch(err){} 
+	</script>
+
+</body>
+</html>

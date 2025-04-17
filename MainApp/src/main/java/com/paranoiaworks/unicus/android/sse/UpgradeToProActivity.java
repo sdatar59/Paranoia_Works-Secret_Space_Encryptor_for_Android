@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.Html;
+import android.text.method.LinkMovementMethod;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
@@ -20,8 +21,10 @@ public class UpgradeToProActivity extends CryptActivity {
 
     private ViewGroup firstPageVG;
     private ViewGroup secondPageVG;
+    private ViewGroup gpPageVG;
     private ViewGroup firstPageButtons;
     private TextView detailsTV;
+    private TextView detailsGP;
     private EditText enterKeyET;
     private Button getKeyButton;
     private Button enterKeyButton;
@@ -39,6 +42,7 @@ public class UpgradeToProActivity extends CryptActivity {
         setContentView(R.layout.la_upgradetopro);
         firstPageVG = (ViewGroup)findViewById(R.id.UTPV_firstPage);
         secondPageVG = (ViewGroup)findViewById(R.id.UTPV_secondPage);
+        gpPageVG = (ViewGroup)findViewById(R.id.UTPV_gpPage);
         firstPageButtons = (ViewGroup)findViewById(R.id.UTPV_firstPageButtons);
         enterKeyET = (EditText)findViewById(R.id.UTPV_enterKeyET);
         getKeyButton = (Button)findViewById(R.id.UTPV_getKeyButton);
@@ -46,8 +50,16 @@ public class UpgradeToProActivity extends CryptActivity {
         confirmKeyButton = (Button)findViewById(R.id.UTPV_confirmKeyButton);
         detailsTV = (TextView)findViewById(R.id.UTPV_details);
         detailsTV.setText(Html.fromHtml(getResources().getString(R.string.activation_text)));
-
+        detailsGP = (TextView)findViewById(R.id.GP_details);
+        detailsGP.setText(Html.fromHtml(getResources().getString(R.string.common_pro_detailsGP)));
+        detailsGP.setMovementMethod(LinkMovementMethod.getInstance());
         enterKeyET.setBackgroundResource(R.drawable.d_edittext);
+
+        if(StaticApp.VERSION_FLAVOR.equals("")) {
+            firstPageVG.setVisibility(View.GONE);
+            secondPageVG.setVisibility(View.GONE);
+            gpPageVG.setVisibility(View.VISIBLE);
+        }
 
         getKeyButton.setOnClickListener(new View.OnClickListener()
         {

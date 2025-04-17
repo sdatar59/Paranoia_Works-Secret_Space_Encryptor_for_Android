@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+</head>
+<body>
+
+<b>背景</b><br/>
+<span style="font-size: 80%;">Android 4.4 (KitKat)で、Googleは突然、外部/リムーバブルストレージへの書き込み権限をすべてのサードパーティ（プリインストールされていない）アプリケーションから切り離しました。 この決定により、多くのアプリケーションが機能不全に陥り、一部は完全に役に立たなくなりました。 Googleへの圧力により、Android 5に統合された妥協案が生まれました。 アプリケーションは、新しいAPIとSAF（Storage Access Framework）を使用して、外部ストレージへの書き込み権限を回復できます。 ただし、一般的に、<span class="strokeYellow">外部SDカードは常に内部メモリよりもはるかに信頼性が低い</span>（特にデバイス/SDカードの組み合わせによっては）。</span><br/>
+<br/>
+<b>初回起動</b><br/>
+<span style="font-size: 80%;">
+	<ul>
+		<li>ディレクトリピッカーが表示されます。 作業したいディレクトリ（またはボリューム）を選択する必要があります。</li>
+		<li><b>その他ボタン</b>（右上隅）をタップし、<b>SDカードを表示</b>を選択します。</li>
+		<li><b>メニューボタン</b>（左上隅）をタップし、使用したいストレージを選択します。</li>
+		<li><b>選択</b>（下部）をタップします。</li>
+	</ul>
+</span>
+<br/>
+<b>制限事項</b><br/>
+<span style="font-size: 80%;">
+	SAFモードにはいくつかの制限がありますので、知っておく必要があります。 <ul>
+		<li>SAF APIは、標準の直接ファイルアクセスモードよりもはるかに低いパフォーマンスを提供します（<span class="strokeYellow">特に多くのファイル/サブディレクトリを含むディレクトリの場合</span>）。</li>
+		<li>ホーム/カスタムディレクトリはSAFでは設定できません。 ただし、最後に選択したSAF URIは自動的に保存されます: <b>ホームボタン → 最後に選択したSAFディレクトリへ移動</b>。</li>
+		<li>消去機能は機能しません。 アプリ設定で「暗号化後に消去」オプションがチェックされている場合、ファイルは削除されるだけです。</li>
+		<li>「ファイルを開く」機能は、宛先アプリケーションがSAF URIをデコードできる場合にのみ機能します。</li>
+	</ul>
+</span>
+
+</body>
+</html>

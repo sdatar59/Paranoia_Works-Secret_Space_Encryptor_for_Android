@@ -1,0 +1,285 @@
+﻿<!doctype html>
+<html lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+	<title>Secret Space Encryptor for Android - ファイル暗号化</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad" id="anchor_main">
+		ファイル暗号化
+		<div class="smallFont">(文字をタッチするか、下にスクロールして他のトピックを表示)</div>
+	</h1>
+
+	<div class="screenShot">
+		<img src="../../img/fileencryptor_SSB.png" usemap="#ScreenShotMap" id="img_ID" style="width:400px; max-width: 100%;"
+ alt="ファイル暗号化 Android"/>
+	</div>
+
+	<map name="ScreenShotMap" id="map_ID">
+		<area shape='rect' coords='224,13,333,126' href="#anchor_a"/>
+		<area shape='rect' coords='586,29,695,142' href="#anchor_b"/>
+		<area shape='rect' coords='586,214,695,327' href="#anchor_c"/>
+		<area shape='rect' coords='586,475,695,588' href="#anchor_d"/>
+		<area shape='rect' coords='441,820,550,933' href="#anchor_e"/>
+		<area shape='rect' coords='186,820,299,933' href="#anchor_f"/>
+		<area shape='rect' coords='52,820,165,933' href="#anchor_g"/>
+		<area shape='rect' coords='304,622,413,735' href="#anchor_h"/>
+		<area shape='rect' coords='163,622,272,735' href="#anchor_i"/>
+	</map>
+
+	<div class="anchor" id="other_menu">
+		<h2>その他のトピック</h2>
+		<ul class="menu">
+			<li><a href="#quick_start" class="large">クイックスタート</a></li>
+			<li><a href="#anchor_multiSelect" class="large">バッチ処理</a></li>
+			<li><a href="#anchor_more" class="large">その他...</a></li>
+			<li id="SAF01"><a href="#anchor_saf" class="large">SAFモード (Android 5+)</a></li>
+			<li><a href="sse_faq.html#anchor_fe" class="large">FAQ</a></li>
+			<hr/>
+			<div><span class="outer25"><span class="iconRelatedSettings"/></span>&nbsp;<a href="settings_help.html#anchor_fe" class="large">関連設定</a></div>
+			<div class="delimiterThin">&nbsp;</div>
+			<div><span class="outer25"><span class="iconVideoTutorial"/></span>&nbsp;<a href="http://www.paranoiaworks.mobi/rd/005.htm" class="large">ビデオチュートリアル</a></div>
+		</ul>
+	</div>
+
+	<div class="anchor" id="quick_start">
+		<h2>クイックスタート</h2>
+		<b>暗号化</b>
+		<ul>
+			<li>ファイルまたはフォルダーを選択します（ファイル/フォルダーアイコンをタッチ）。</li>
+			<li>暗号化ボタン（右下隅）をタップします。</li>
+			<li>パスワードを設定します。</li>
+			<li>新しい「.encファイル」が作成されます。</li>
+			(注意: 暗号化後に元のファイルを削除/<a href="javascript:scrollToElement('anchor_more')">消去</a>するか、自動的に行うことができます: <i><b>設定: ファイル暗号化 → 暗号化後にソースを消去</b></i>)
+		</ul>
+		<br/>
+		<b>復号</b>
+		<ul>
+			<li>暗号化されたファイルを選択します（ファイルをタッチ）。</li>
+			<li>復号ボタン（右下隅）をタップします。</li>
+			<li>正しいパスワードを入力します。</li>
+			<li>選択したファイルが復号されます。</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_a">
+		<h2>A - 利用可能なドライブとディレクトリ</h2>
+		<ul>
+			<li>ユーザー定義のホーム/デフォルトディレクトリ、利用可能なボリューム、アプリケーションディレクトリへのショートカット<span id="SAF02"> + ディレクトリセレクター（SAFディレクトリピッカーを使用）</span>。</li>
+			<li>カスタムディレクトリ - <img style="vertical-align: middle;"
+ width="37px" height="20px" src="../../img/favbutton.png"/><br/>
+				<ul>
+					<li>
+						暗号化/復号ファイルの出力ディレクトリはここで設定できます（<i><b>設定: ファイル暗号化 → 暗号化/復号ファイルの宛先</b></i>で有効になっている場合）<br/><br/>
+						<img src="../../img/fileencryptor_customdirs.png" style="width:260px; max-width: 100%;"/><br/>
+					</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_b">
+		<h2>B - 現在のボリュームパラメータ</h2>
+		<ul>
+			<li>利用可能なスペース / ボリュームサイズ</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_c">
+		<h2>C - 選択されたファイル/フォルダー</h2>
+		<ul>
+			<li>長押しで<b><i>フォルダー</i></b>を選択</li>
+			<li>短くクリックで<b><i>ファイル</i></b>を選択</li>
+			<li>またはファイル/フォルダーアイコンをタッチ</li>
+			<li><b>選択されたファイルまたはフォルダーは、以下の操作が可能です:</b>
+				<ul>
+					<li>選択されたファイルの状態に応じて<a href="javascript:scrollToElement('anchor_e')">暗号化/復号ボタン (E)</a>で<i><b>暗号化または復号</b></i>;</li>
+					<li>「メニューボタン」（下、右から2番目）を使用して<i><b>名前変更、開く、削除、または<a href="javascript:scrollToElement('anchor_more')">消去</a></b></i>;</li>
+					<li><i><b>注意:</b></i> <b>ファイル</b>を長押しすると、選択されたファイル/フォルダーでメニューボタンを使用するのと同じ動作になります。</li>
+				</ul>
+			</li>
+			<li><a href="#anchor_multiSelect">複数ファイル選択</a></li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_d">
+		<h2>D - 暗号化されたファイル</h2>
+		<ul>
+			<li>暗号化されたファイルは、<i><b>.enc</b></i>拡張子、紫色の背景、および「ロック」アイコンで認識できます。</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_e">
+		<h2>E - 暗号化/復号ボタン</h2>
+		<ul>
+			<li>選択されたアイテムに応じてファイルまたはフォルダーを暗号化または復号します。</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_f">
+		<h2>F - 圧縮 ON/OFF</h2>
+		<ul>
+			<li>データ圧縮を有効化/無効化します。</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_g">
+		<h2>G - メインメニューへ直接移動</h2>
+		<ul>
+			<li>アプリケーションの<i><b>メインメニュー</b></i>に直接移動します</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_h">
+		<h2>H - その他ボタン</h2>
+		<ul>
+			<li>選択されたファイル/フォルダーは<i><b>名前変更、削除、<a href="javascript:scrollToElement('anchor_more')">消去</a>、または開く（ファイル）</b></i>ことができます。</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_i">
+		<h2>I - セッションパスワードを設定</h2>
+		<ul>
+			<li>セッション（「マスター」）パスワードを設定します。</li>
+			<li>パスワードはアプリケーションに入るために設定されるのではなく、現在の暗号化/復号セッション用に設定されます。あらゆる目的のために無制限の数のパスワードを持つことができます。</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_multiSelect">
+		<h2>複数ファイル選択</h2>
+		<ul>
+			<li>複数ファイル選択（バッチ処理）- <b>(Pro版機能)</b></li>
+			<li>これはアプリケーション設定で有効化/無効化できます;
+<b>設定 → ファイル暗号化: 複数ファイル選択</b></li>
+		</ul>
+		<br/>
+		<img src="../../img/fileencryptor_multiselect.png" style="width:325px; max-width: 100%;"/>
+	</div>
+
+	<div class="anchor" id="anchor_more">
+		<h2>その他...</h2>
+		<ul>
+
+			<li>暗号化/復号プロセスは「戻るボタン」で中断できます。</li>
+			<li>
+				<b>消去:</b></br>
+				<ul>
+				<li>データは削除前に物理的に上書きされます（復元できません）。</li>
+				<li><b>警告:</b> 最新のシステムやハードウェア/ドライバーレベル自体のキャッシュ、再割り当てメカニズム、ウェアレベリングのため、「報告されたファイルシステムの状態」（アプリに報告される）と「実際の/物理的なメモリ状態」の間には不均衡があります。一部のデバイス（システム/フラッシュメモリドライバーに依存）では、消去機能が100%動作しない可能性があります。アプリは常に物理メディアの「仮想」イメージのみを扱うため、絶対に確実にする方法はありません。</li>
+				</ul>
+			</li>
+			<li>
+				<b>アイコン</b><br/>
+				<div class="delimiter">&nbsp;</div>
+				<table class="color">
+					<tr>
+						<td><img width="35px" height="31px" src="../../img/icons/directory.png"/></td>
+						<td>フォルダー</td>
+					</tr>
+					<tr>
+						<td><img width="35px" height="31px" src="../../img/icons/directory_readonly.png"/></td>
+						<td>読み取り専用フォルダー</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file.png"/></td>
+						<td>
+							ファイル
+							<br/>(他のタイプ: 画像、ビデオなど)
+						</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file_readonly.png"/></td>
+						<td>
+							読み取り専用ファイル
+							<br/>(他のタイプ: 画像、ビデオなど)
+						</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file_enc.png"/></td>
+						<td>暗号化されたファイル</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file_enc_readonly.png"/></td>
+						<td>読み取り専用の暗号化されたファイル</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/back_file.png"/></td>
+						<td>親フォルダーに戻る</td>
+					</tr>
+				</table>
+				<div class="delimiter">&nbsp;</div>
+			</li>
+			<li><b>不正なパスワード</b>
+				<ul>
+					<li>正しいパスワードなしでファイルを復号する方法はありません。</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_saf">
+		<h2>SAFモード (Android 5+)</h2>
+			<b>場所は？</b><br/><br/>
+			<img src="../../img/saf_button.jpg" style="width:300px;
+ max-width: 100%;"/><br/>
+			<span id="SAF03">
+				<br/>
+				<ul><li>ボタン <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> または <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/></li></ul>
+			</span>
+			<br/>
+			または、出力操作にのみ使用できます（カスタム宛先フォルダーがアプリケーション設定で有効になっている場合 - <i><b>設定: ファイル暗号化 → 暗号化/復号ファイルの宛先</b></i>）。<br/>
+			宛先を<b>「毎回確認」</b>に設定すると、すべての暗号化/復号タスクに対して次のダイアログが表示されます:<br/><br/>
+			<img src="../../img/saf_dest.png" style="width:300px;
+ max-width: 100%;"/><br/>
+			<br/><br/>
+
+			<b>背景</b><br/>
+			<span>Android 4.4 (KitKat) で、Googleは突然、外部/リムーバブルストレージへの書き込み権限をすべてのサードパーティ（プリインストールされていない）アプリケーションから切り離しました。この決定により、多くのアプリケーションが機能不全に陥り、一部は完全に役に立たなくなりました。Googleへの圧力により、Android 5に統合された妥協案が生まれました。アプリケーションは、新しいAPIとSAF（Storage Access Framework）を使用して、外部ストレージへの書き込み権限を回復できます。ただし、一般的に、<span class="strokeYellow">外部SDカードは通常、内部メモリよりも信頼性がはるかに低い</span>です（特に一部のデバイス/SDカードの組み合わせ）。</span></span><br/>
+			<br/>
+			<b>初回起動</b><br/>
+			<span>
+				<ul>
+					<li>ディレクトリピッカーが表示されます。作業したいディレクトリ（またはボリューム）を選択する必要があります。</li>
+					<li><b>その他ボタン</b>（右上隅）をタップし、<b>SDカードを表示</b>を選択します。</li>
+					<li><b>メニューボタン</b>（左上隅）をタップし、使用したいストレージを選択します。</li>
+					<li><b>選択</b>（下部）をタップします。</li>
+				</ul>
+			</span>
+			<br/>
+			<b>制限事項</b><br/>
+			<span>
+				SAFモードにはいくつかの制限がありますので、知っておく必要があります。 <ul>
+					<li>SAF APIは、標準の直接ファイルアクセスモードよりもパフォーマンスが低いです（実際には、はるかに低い）（<span class="strokeYellow">特に多くのファイル/サブディレクトリを含むディレクトリの場合</span>）。</li>
+					<li>ホーム/カスタムディレクトリはSAFでは設定できません。ただし、最後に選択したSAF URIは自動的に保存されます: <b>ホームボタン → 最後に選択したSAFディレクトリへ移動</b>。</li>
+					<li><a href="javascript:scrollToElement('anchor_more')">消去</a>機能は機能しません。アプリ設定で「暗号化後に消去」オプションがチェックされている場合、ファイルは削除されるだけです。「宛先を選択 (SAF)」を読み取り専用のソースファイルと一緒に使用する場合、ファイルはまったく削除されません。</li>
+					<li>「ファイルを開く」機能は、宛先アプリケーションがSAF URIをデコードできる場合にのみ機能します。</li>
+				</ul>
+			</span>
+	</div>
+
+	<div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; SSEメインメニュー</a></div>
+	<div id="reserveSpace"></div>
+	<script language="JavaScript">
+		formatPage();
+		imageMapResize(document.getElementById("map_ID"));
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), 0);
+ }
+		};
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+				document.getElementById("anchor_saf").style.display = 'none';
+			}
+		}catch(err){}
+	</script>
+
+</body>
+</html>

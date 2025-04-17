@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+</head>
+<body>
+
+<b>Contexto</b><br/>
+<span style="font-size: 80%;">En Android 4.4 (KitKat), Google repentinamente cortó el permiso de escritura en almacenamiento externo/removible a todas las aplicaciones de terceros (no preinstaladas). Gracias a esta decisión, muchas aplicaciones quedaron inutilizadas y algunas se volvieron completamente inútiles. La presión sobre Google llevó a una solución de compromiso que se integró en Android 5. Las aplicaciones pueden recuperar el permiso de escritura en almacenamiento externo usando una nueva API junto con SAF (Storage Access Framework). Sin embargo, en general, las <span class="strokeYellow">tarjetas SD externas siempre son mucho menos confiables</span> (especialmente algunas combinaciones de dispositivos/tarjetas SD) que una memoria interna.</span><br/>
+<br/>
+<b>Primer Inicio</b><br/>
+<span style="font-size: 80%;">
+	<ul>
+		<li>Aparecerá el selector de directorios. Necesita seleccionar el directorio (o volumen) con el que desea trabajar.</li>
+		<li>Toque el <b>Botón Más</b> (esquina superior derecha) y elija <b>Mostrar tarjeta SD</b>.</li>
+		<li>Toque el <b>Botón de Menú</b> (esquina superior izquierda) y elija el almacenamiento que desea usar.</li>
+		<li>Toque <b>SELECCIONAR</b> (abajo).</li>
+	</ul>
+</span>
+<br/>
+<b>Limitaciones</b><br/>
+<span style="font-size: 80%;">
+	Hay algunas limitaciones en el modo SAF que debe conocer. <ul>
+		<li>La API SAF ofrece un rendimiento mucho menor que el modo de acceso directo estándar a archivos (<span class="strokeYellow">especialmente con directorios que contienen muchos archivos/subdirectorios</span>).</li>
+		<li>Los directorios de Inicio/Personalizados no se pueden establecer en SAF; sin embargo, la última URI SAF seleccionada se guarda automáticamente: <b>Botón Inicio → Ir al Último Dir SAF Seleccionado</b>.</li>
+		<li>La función de borrado no funciona. Si la opción “Borrar después del Cifrado” está marcada en los ajustes de la aplicación, el/los archivo(s) solo se eliminarán.</li>
+		<li>La función “Abrir Archivo” funcionará solo si la aplicación de destino es capaz de decodificar la URI SAF.</li>
+	</ul>
+</span>
+
+</body>
+</html>

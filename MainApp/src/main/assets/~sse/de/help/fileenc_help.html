@@ -1,0 +1,280 @@
+﻿<!doctype html>
+<html lang="de">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>Secret Space Encryptor für Android - Dateiverschlüsseler</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad" id="anchor_main">
+		Dateiverschlüsseler
+		<div class="smallFont">(Berühren Sie einen Buchstaben oder scrollen Sie nach unten für weitere Themen)</div>
+	</h1>
+	
+	<div class="screenShot">
+		<img src="../../img/fileencryptor_SSB.png" usemap="#ScreenShotMap" id="img_ID" style="width:400px; max-width: 100%;" alt="Dateiverschlüsselung Android"/>
+	</div>
+	
+	<map name="ScreenShotMap" id="map_ID">
+		<area shape='rect' coords='224,13,333,126' href="#anchor_a"/>
+		<area shape='rect' coords='586,29,695,142' href="#anchor_b"/>
+		<area shape='rect' coords='586,214,695,327' href="#anchor_c"/>
+		<area shape='rect' coords='586,475,695,588' href="#anchor_d"/>
+		<area shape='rect' coords='441,820,550,933' href="#anchor_e"/>
+		<area shape='rect' coords='186,820,299,933' href="#anchor_f"/>
+		<area shape='rect' coords='52,820,165,933' href="#anchor_g"/>
+		<area shape='rect' coords='304,622,413,735' href="#anchor_h"/>	
+		<area shape='rect' coords='163,622,272,735' href="#anchor_i"/>	
+	</map>
+	
+	<div class="anchor" id="other_menu">
+		<h2>Weitere Themen</h2>
+		<ul class="menu">
+			<li><a href="#quick_start" class="large">Schnellstart</a></li>
+			<li><a href="#anchor_multiSelect" class="large">Stapelverarbeitung</a></li>
+			<li><a href="#anchor_more" class="large">Mehr...</a></li>
+			<li id="SAF01"><a href="#anchor_saf" class="large">SAF-Modus (Android 5+)</a></li>
+			<li><a href="sse_faq.html#anchor_fe" class="large">FAQ</a></li>
+			<hr/>
+			<div><span class="outer25"><span class="iconRelatedSettings"/></span>&nbsp;<a href="settings_help.html#anchor_fe" class="large">Zugehörige Einstellungen</a></div>
+			<div class="delimiterThin">&nbsp;</div>
+			<div><span class="outer25"><span class="iconVideoTutorial"/></span>&nbsp;<a href="http://www.paranoiaworks.mobi/rd/005.htm" class="large">Video-Tutorial</a></div>
+		</ul>	
+	</div>
+	
+	<div class="anchor" id="quick_start">
+		<h2>Schnellstart</h2>
+		<b>Verschlüsselung</b>
+		<ul>
+			<li>Wählen Sie eine Datei oder einen Ordner aus (berühren Sie ein Datei-/Ordnersymbol).</li>
+			<li>Tippen Sie auf die Schaltfläche „Verschlüsseln“ (unten rechts).</li>
+			<li>Legen Sie ein Passwort fest.</li>
+			<li>Eine neue „.enc-Datei“ wird erstellt.</li>
+			(Hinweis: Sie können die Originaldatei(en) nach der Verschlüsselung löschen/<a href="javascript:scrollToElement('anchor_more')">sicher löschen</a> oder dies automatisch tun lassen: <i><b>Einstellungen: Dateiverschlüsseler → Quelle nach Verschlüsselung sicher löschen</b></i>)
+		</ul>
+		<br/>
+		<b>Entschlüsselung</b>
+		<ul>
+			<li>Wählen Sie eine verschlüsselte Datei aus (berühren Sie eine Datei).</li>
+			<li>Tippen Sie auf die Schaltfläche „Entschlüsseln“ (unten rechts).</li>
+			<li>Geben Sie das korrekte Passwort ein.</li>
+			<li>Die ausgewählte Datei wird entschlüsselt.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_a">
+		<h2>A - Verfügbare Laufwerke und Verzeichnisse</h2>
+		<ul>
+			<li>Benutzerdefinierte Home-/Standardverzeichnisse, verfügbare Volumes und Verknüpfungen zu Anwendungsverzeichnissen<span id="SAF02"> + eine Verzeichnisauswahl (mittels SAF</a> Verzeichnisauswahl).</li>
+			<li>Benutzerdefinierte Verzeichnisse - <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/favbutton.png"/><br/>
+				<ul>
+					<li>
+						Ausgabeverzeichnisse für verschlüsselte/entschlüsselte Dateien können hier festgelegt werden (wenn in <i><b>Einstellungen: Dateiverschlüsseler → Ziel für verschlüsselte/entschlüsselte Dateien</b></i> aktiviert)<br/><br/>
+						<img src="../../img/fileencryptor_customdirs.png" style="width:260px; max-width: 100%;"/><br/>
+					</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_b">
+		<h2>B - Parameter des aktuellen Volumes</h2>
+		<ul>
+			<li>Verfügbarer Speicherplatz / Volume-Größe</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_c">
+		<h2>C - Ausgewählte Datei/Ordner</h2>
+		<ul>
+			<li>Langer Klick zur Auswahl von <b><i>Ordner</i></b></li>
+			<li>Kurzer Klick zur Auswahl von <b><i>Datei</i></b></li>
+			<li>oder berühren Sie ein Datei-/Ordnersymbol</li>
+			<li><b>Ausgewählte Datei oder Ordner kann:</b>
+				<ul>
+					<li><i><b>Verschlüsselt oder Entschlüsselt</b></i> werden (je nach Zustand der ausgewählten Datei) mit der <a href="javascript:scrollToElement('anchor_e')">Verschlüsseln/Entschlüsseln-Taste (E)</a>;</li>
+					<li><i><b>Umbenannt, geöffnet, gelöscht oder <a href="javascript:scrollToElement('anchor_more')">sicher gelöscht</a></b></i> werden über die „Menü-Taste“ (unten, zweite von rechts);</li>
+					<li><i><b>Hinweis:</b></i> Langes Klicken auf eine <b>Datei</b> führt zum gleichen Verhalten wie die Verwendung der Menü-Taste für die ausgewählte Datei/den ausgewählten Ordner.</li>
+				</ul>
+			</li>
+			<li><a href="#anchor_multiSelect">Mehrfachdateiauswahl</a></li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_d">
+		<h2>D - Verschlüsselte Datei</h2>
+		<ul>
+			<li>Verschlüsselte Dateien sind an den <i><b>.enc</b></i>-Erweiterungen, lila Hintergründen und „Schloss“-Symbolen erkennbar.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_e">
+		<h2>E - Verschlüsseln/Entschlüsseln-Taste</h2>
+		<ul>
+			<li>Verschlüsselt oder entschlüsselt (je nach ausgewähltem Element) Dateien oder Ordner.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_f">
+		<h2>F - Komprimierung EIN/AUS</h2>
+		<ul>
+			<li>Datenkomprimierung aktivieren/deaktivieren.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_g">
+		<h2>G - Direkt zum Hauptmenü</h2>
+		<ul>
+			<li>Gehen Sie direkt zum <i><b>Hauptmenü</b></i> der Anwendung</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_h">
+		<h2>H - Mehr-Taste</h2>
+		<ul>
+			<li>Ausgewählte Datei/Ordner kann <i><b>Umbenannt, Gelöscht, <a href="javascript:scrollToElement('anchor_more')">Sicher gelöscht</a> oder Geöffnet (Datei) werden.</b></i></li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_i">
+		<h2>I - Sitzungspasswort festlegen</h2>
+		<ul>
+			<li>Sitzungspasswort („Master“) festlegen.</li>
+			<li>Ein Passwort wird nicht zum Betreten der Anwendung festgelegt, sondern für die aktuelle Verschlüsselungs-/Entschlüsselungssitzung. Sie können eine unbegrenzte Anzahl von Passwörtern für jeden Zweck haben.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_multiSelect">
+		<h2>Mehrfachdateiauswahl</h2>
+		<ul>
+			<li>Mehrfachdateiauswahl (Stapelverarbeitung) - <b>(PRO-Version Funktion)</b></li>
+			<li>Dies kann in den Anwendungseinstellungen aktiviert/deaktiviert werden; <b>Einstellungen → Dateiverschlüsseler: Mehrfachdateiauswahl</b></li>
+		</ul>
+		<br/>
+		<img src="../../img/fileencryptor_multiselect.png" style="width:325px; max-width: 100%;"/>
+	</div>
+	
+	<div class="anchor" id="anchor_more">
+		<h2>Mehr...</h2>
+		<ul>
+
+			<li>Der Verschlüsselungs-/Entschlüsselungsprozess kann durch die „Zurück-Taste“ unterbrochen werden.</li>
+			<li>
+				<b>Sicheres Löschen:</b></br>
+				<ul>
+				<li>Daten werden vor dem Löschen physisch überschrieben (können nicht wiederhergestellt werden).</li>
+				<li><b>Warnung:</b> Aufgrund von Caches, Umverteilungsmechanismen und Wear-Leveling in modernen Systemen und auf Hardware-/Treiberebene selbst besteht eine Diskrepanz zwischen dem „gemeldeten Dateisystemstatus“ (der der App gemeldet wird) und dem „realen/physischen Speicherzustand“. Es besteht die Möglichkeit, dass die Funktion zum sicheren Löschen auf einigen Geräten (abhängig vom System-/Flash-Speichertreiber) manchmal nicht zu 100 % funktioniert. Es gibt keine Möglichkeit, absolut sicher zu sein, da die App immer nur mit einem „virtuellen“ Abbild eines physischen Mediums arbeitet.</li>
+				</ul>
+			</li>
+			<li>
+				<b>Symbole</b><br/>
+				<div class="delimiter">&nbsp;</div>
+				<table class="color">
+					<tr>
+						<td><img width="35px" height="31px" src="../../img/icons/directory.png"/></td>
+						<td>Ordner</td>
+					</tr>
+					<tr>
+						<td><img width="35px" height="31px" src="../../img/icons/directory_readonly.png"/></td>
+						<td>Schreibgeschützter Ordner</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file.png"/></td>
+						<td>
+							Datei
+							<br/>(mehr Typen: Bild, Video, ...)
+						</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file_readonly.png"/></td>
+						<td>
+							Schreibgeschützte Datei
+							<br/>(mehr Typen: Bild, Video, ...)
+						</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file_enc.png"/></td>
+						<td>Verschlüsselte Datei</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file_enc_readonly.png"/></td>
+						<td>Schreibgeschützte verschlüsselte Datei</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/back_file.png"/></td>
+						<td>Zurück zum übergeordneten Ordner</td>
+					</tr>
+				</table>
+				<div class="delimiter">&nbsp;</div>
+			</li>
+			<li><b>Falsches Passwort</b>
+				<ul>
+					<li>Es gibt keine Möglichkeit, eine Datei ohne korrektes Passwort zu entschlüsseln.</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_saf">
+		<h2>SAF-Modus (Android 5+)</h2>	
+			<b>Wo?</b><br/><br/>
+			<img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;"/><br/>
+			<span id="SAF03">
+				<br/>
+				<ul><li>Taste <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> oder <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/></li></ul>
+			</span>
+			<br/>
+			Oder er kann nur für Ausgabeoperationen verwendet werden (wenn benutzerdefinierte Zielordner in den Anwendungseinstellungen aktiviert sind - <i><b>Einstellungen: Dateiverschlüsseler → Ziel für verschlüsselte/entschlüsselte Dateien</b></i>).<br/>
+			Wenn Sie das/die Ziel(e) auf <b>„Fragen“</b> setzen, wird der folgende Dialog für alle Verschlüsselungs-/Entschlüsselungsaufgaben angezeigt:<br/><br/>
+			<img src="../../img/saf_dest.png" style="width:300px; max-width: 100%;"/><br/>
+			<br/><br/>
+			
+			<b>Hintergrund</b><br/>
+			<span>In Android 4.4 (KitKat) hat Google plötzlich allen Drittanbieter-(nicht vorinstallierten) Anwendungen die Berechtigung zum Schreiben auf externen/entfernbaren Speicher entzogen. Dank dieser Entscheidung wurden viele Anwendungen eingeschränkt und einige sind völlig nutzlos geworden. Der Druck auf Google hat zu einer Kompromisslösung geführt, die in Android 5 integriert wurde. Anwendungen können die Schreibberechtigung für externen Speicher über eine neue API zusammen mit SAF (Storage Access Framework) wiedererlangen. Im Allgemeinen sind <span class="strokeYellow">externe SD-Karten jedoch normalerweise viel weniger zuverlässig</span> (insbesondere einige Kombinationen von Geräten/SD-Karten) als interner Speicher.</span></span><br/>
+			<br/>
+			<b>Erster Start</b><br/>
+			<span>
+				<ul>
+					<li>Die Verzeichnisauswahl wird angezeigt. Sie müssen das Verzeichnis (oder Volume) auswählen, mit dem Sie arbeiten möchten.</li>
+					<li>Tippen Sie auf die <b>Mehr-Taste</b> (oben rechts) und wählen Sie <b>SD-Karte anzeigen</b>.</li>
+					<li>Tippen Sie auf die <b>Menü-Taste</b> (oben links) und wählen Sie den Speicher aus, den Sie verwenden möchten.</li>
+					<li>Tippen Sie auf <b>AUSWÄHLEN</b> (unten).</li>
+				</ul>
+			</span>
+			<br/>
+			<b>Einschränkungen</b><br/>
+			<span>
+				Es gibt einige Einschränkungen im SAF-Modus, die Sie kennen sollten. <ul>
+					<li>Die SAF-API bietet eine geringere Leistung (tatsächlich viel, viel geringer) als der standardmäßige direkte Dateizugriffsmodus (<span class="strokeYellow">insbesondere bei Verzeichnissen, die viele Dateien/Unterverzeichnisse enthalten</span>).</li>
+					<li>Home-/Benutzerdefinierte Verzeichnisse können nicht in SAF festgelegt werden; die zuletzt ausgewählte SAF-URI wird jedoch automatisch gespeichert: <b>Home-Taste → Zum zuletzt gewählten SAF-Verzeichnis</b>.</li>
+					<li>Die Funktion <a href="javascript:scrollToElement('anchor_more')">Sicher löschen</a> funktioniert nicht. Wenn die Option „Nach Verschlüsselung sicher löschen“ in den App-Einstellungen aktiviert ist, werden die Datei(en) nur gelöscht. Wenn Sie „Ziel auswählen (SAF)“ zusammen mit schreibgeschützten Quelldateien verwenden, werden die Datei(en) überhaupt nicht gelöscht.</li>
+					<li>Die Funktion „Datei öffnen“ funktioniert nur, wenn die Zielanwendung die SAF-URI decodieren kann.</li>
+				</ul>
+			</span>
+	</div>
+	
+	<div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; SSE-Hauptmenü</a></div>
+	<div id="reserveSpace"></div>
+	<script language="JavaScript">
+		formatPage();
+		imageMapResize(document.getElementById("map_ID"));
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), 0);
+			}
+		};
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+				document.getElementById("anchor_saf").style.display = 'none';
+			}
+		}catch(err){} 
+	</script>
+	
+</body>
+</html>

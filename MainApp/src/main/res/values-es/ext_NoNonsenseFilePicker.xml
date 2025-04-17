@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="FilePicker.Theme.Base" parent="android:Theme.Holo.Light">
+        <item name="isDialog">false</item>
+    </style>
+
+    <style name="FilePicker.Theme" parent="FilePicker.Theme.Base">
+        <item name="android:actionBarStyle">@style/FilePicker.ActionBar</item>
+        <item name="android:actionOverflowButtonStyle">@style/FilePicker.ActionButton.Overflow</item>
+        <item name="android:actionBarItemBackground">@drawable/ab_solid_filepickertheme</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowShowWallpaper">true</item>
+        <item name="android:textAppearance">?android:attr/textAppearanceLarge</item>
+    </style>
+
+    <style name="FilePicker.ActionBar" parent="android:Widget.Holo.Light.ActionBar.Solid.Inverse">
+        <item name="android:background">@drawable/ab_solid_filepickertheme</item>
+        <item name="android:displayOptions">disableHome|showTitle</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowShowWallpaper">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
+
+    <style name="FilePicker.ActionButton.Overflow" parent="android:Widget.Holo.ActionButton.Overflow">
+        </style>
+
+    <string name="nnfp_new_folder">Nueva carpeta</string>
+    <string name="nnfp_create_folder_error">Error al crear la carpeta</string>
+    <string name="nnfp_name">Nombre</string>
+    <string name="nnfp_go_back">Volver atrás</string>
+    <string name="nnfp_select_something_first">Por favor, seleccione algo primero</string>
+
+    <plurals name="nnfp_select_dir">
+        <item quantity="one">Seleccionar directorio</item>
+        <item quantity="other">Seleccionar directorios</item>
+    </plurals>
+
+    <plurals name="nnfp_select_file">
+        <item quantity="one">Seleccionar archivo</item>
+        <item quantity="other">Seleccionar archivos</item>
+    </plurals>
+
+    <plurals name="nnfp_select_dir_or_file">
+        <item quantity="one">Seleccionar directorio o archivo</item>
+        <item quantity="other">Seleccionar directorios o archivos</item>
+    </plurals>
+
+	<color name="nnfp_grey">#e6e6e6</color>
+    <color name="nnfp_dark_grey">#4d4d4d</color>
+    <color name="nnfp_action_select">#6d6d6d</color>
+
+
+    <declare-styleable name="FilePickerTheme">
+        <attr name="isDialog" format="boolean" />
+    </declare-styleable>
+
+</resources>

@@ -1,0 +1,104 @@
+﻿<!doctype html>
+<html lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+	<title>Secret Space Encryptor for Android - 設定</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad" id="anchor_main">
+		設定
+		<div class="smallFont">(文字をタッチするか、下にスクロールして他のトピックを表示)</div>
+	</h1>
+
+	<div class="screenShot">
+		<img src="../../img/settings_SSB.png" usemap="#ScreenShotMap" id="img_ID" style="width:400px; max-width: 100%;"/>
+	</div>
+
+	<map name="ScreenShotMap" id="map_ID">
+		<area shape='rect' coords='598,292,707,405' href="#anchor_a"/>
+		<area shape='rect' coords='351,764,460,877' href="#anchor_b"/>
+	</map>
+
+	<div class="anchor" id="anchor_a">
+		<h2>A - 利用可能な設定</h2>
+		<ul>
+			<li id="anchor_pv"><b class="font120">パスワード保管庫</b>
+				<ul>
+					<li><b>アルゴリズム: </b>パスワード保管庫の暗号化アルゴリズム。</li>
+					<li><b>パスワードリストのフォントサイズ: </b>パスワード（アイテム）リストセクションのテキストサイズ（パスワード名とパスワードのサイズ）。</li>
+					<li><b>自動バックアップフォルダー: </b>有効にすると、パスワード保管庫のコンテンツが変更されるたびに、パスワード保管庫データが選択したフォルダーにエクスポートされます（PWV_AutoBackup.pwvファイル）。例えば、クラウドストレージにバックアップできます。</li>
+					<li><b>画面ロック: </b>アプリケーションがバックグラウンドになったとき（アプリケーションが「最小化」されたとき）にパスワード保管庫画面をロックします。</li>
+				</ul>
+			</li>
+			<hr/>
+			<li id="anchor_te"><b class="font120">テキスト暗号化</b>
+				<ul>
+					<li><b>アルゴリズム: </b>テキスト暗号化の暗号化アルゴリズム。</li>
+					<li><b>フォントサイズ: </b>暗号化されていない/暗号化されたテキストフィールドのテキストサイズ。</li>
+					<li><b>最終エンコーディング: </b>出力テキストのエンコーディング。利用可能なエンコーディング: Base64（PTEデフォルト）、Base32（RFC 4648）、数字のみ（0-9）。</li>
+					<li><b>スペースを追加: </b>N文字ごとにスペースを追加（エンコードされたテキストへ）。</li>
+					<li><b>情報メッセージを非表示: </b>重要度の低いポップアップメッセージ（例: <i>メッセージが...にコピーされました</i>）を非表示にします。</li>
+					<li><b>画面ロック: </b>アプリケーションがバックグラウンドになったとき（アプリケーションが「最小化」されたとき）にテキスト暗号化画面をロックします。</li>
+				</ul>
+			</li>
+			<hr/>
+			<li id="anchor_fe"><b class="font120">ファイル暗号化</b>
+				<ul>
+					<li><b>アルゴリズム: </b>ファイル暗号化の暗号化アルゴリズム。</li>
+					<li><b>複数ファイル選択: (Pro版のみ)</b> - 複数ファイル選択モード（バッチ処理）を有効化/無効化します。</li>
+					<li><b>暗号化ファイルの宛先: </b><br/>
+						<b>ソースと同じ:</b> 出力ファイルは入力ファイルと同じディレクトリに配置されます。<br/>
+						<b>事前定義された場所:</b> ファイル暗号化の「カスタムディレクトリ」ボタン（左上隅 - <img style="vertical-align: middle;"
+ width="37px" height="20px" src="../../img/favbutton.png"/> ）を使用して場所を設定します（<b>現在のディレクトリを...として設定 → 暗号化ファイルディレクトリ</b>）。<br/>
+						<b>毎回確認:</b> アプリは各暗号化プロセスの前に出力ファイルの場所を尋ねます。<br/>
+					</li>
+					<li><b>復号ファイルの宛先:</b> 上記の「暗号化ファイルの宛先」と同じアプローチです。</li>
+					<li><b>暗号化後にソースを消去: </b>暗号化後にソースファイルを自動的に削除または消去します（現在の場所で可能な場合）。SAFモード（ボタン <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> または <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/> ）では消去はできません。</li>
+					<li><b>復号後に.encファイルを削除: </b>復号後にソースファイル（暗号化された.encファイル）を自動的に削除します。</li>
+					<li><b>.encファイルの置換警告を表示:</b> 指定された名前の.encファイルが既に存在する場合に「続行/キャンセル」ダイアログを表示します。</li>
+					<li><b>サムネイルサイズ:</b> 画像サムネイルのサイズを設定するか、サムネイルを無効にします。</li>
+					<li><b>画面ロック: </b>アプリケーションがバックグラウンドになったとき（アプリケーションが「最小化」されたとき）にファイル暗号化画面をロックします。セッションパスワードが設定されている必要があります。</li>
+				</ul>
+			</li>
+			<hr/>
+			<li id="anchor_spec_a"><b class="font120">共通設定</b>
+				<ul>
+					<li><b>インポート/エクスポートパス: </b>アプリケーションのインポート/エクスポートディレクトリ。</li>
+					<li><b>アプリケーション起動保護: </b>アプリケーションの起動ごとに認証を要求します。このパスワードは起動認証にのみ使用されます。暗号化機能や関連する画面ロック機能とは関係なく、基本的にはアプリケーション設定を保護することを目的としています。認証パスワードの派生（複雑なKDF関数の出力）のみが保存されますが、暗号化目的で同じパスワードを使用することはお勧めしません。</li>
+					<li><b>スクリーンショット撮影を防止: </b>ウィンドウの内容を安全なものとして扱い、スクリーンショットに表示されないようにします。このオプションはAndroid 4.4以降で利用可能です。アプリケーションの再起動が必要です。</li>
+					<li><b>Unicodeパスワードを許可: </b>デフォルトではパスワードにはASCII 32-126文字のみが許可されています（=> 互換性 - ほとんどすべてのデバイス/システムには十分なキーボードがあります）。「Unicodeパスワード」を許可すると、キーボードが許可するすべての文字を使用できます。</li>
+					<li><b>サブアプリケーション終了ダイアログを表示: </b>メインメニューへの戻りを確認します（「戻る」ボタンクリック時のみ。直接の「メインメニュー」ボタンは影響を受けません）。</li>
+					<li><b>外部自動入力を許可: </b>外部アプリケーションがSSE内のテキストフィールドに入力することを許可します。このオプションはAndroid 8.0以降で利用可能です。</li>
+					<li><b>終了時にクリップボードをクリア: </b>アプリケーション終了時（終了ボタン使用時）にシステムクリップボードクリーナーを起動します。「戻る」ボタンでの終了ではこの機能はトリガーされません。</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_b">
+		<h2>B - 変更を保存</h2>
+		<ul>
+			<li>変更を保存してメインメニューに戻ります。</li>
+		</ul>
+	</div>
+
+	<div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; SSEメインメニュー</a></div>
+	<div id="reserveSpace"></div>
+	<script language="JavaScript">
+		formatPage();
+		imageMapResize(document.getElementById("map_ID"));
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), 0);
+ }
+		};
+	</script>
+
+</body>
+</html>

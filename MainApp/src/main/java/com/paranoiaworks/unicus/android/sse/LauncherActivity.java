@@ -33,7 +33,7 @@ import androidx.core.app.ActivityCompat;
  * Application Launcher
  * 
  * @author Paranoia Works
- * @version 1.2.2
+ * @version 1.2.3
  */
 public class LauncherActivity extends CryptActivity  {
 	
@@ -159,8 +159,10 @@ public class LauncherActivity extends CryptActivity  {
 							new CryptFileWrapper(new CryptFile(impExpDir.getAbsolutePath() + File.separator + getResources().getString(R.string.filesSubdir))));
 				}
 
+				/*
 				if(settingDataHolder.getItem("SC_PasswordVault", "SI_AutoBackup").equals("///"))
 					settingDataHolder.addOrReplaceItem("SC_PasswordVault", "SI_AutoBackup", Helpers.getImportExportPath(settingDataHolder));
+				*/
 
 			} catch (Exception e) {
 				// swallow
@@ -181,9 +183,10 @@ public class LauncherActivity extends CryptActivity  {
 				if(settingDataHolder.getPersistentDataObject("FAVOURITES_ENCFILES") == null)
 					settingDataHolder.addOrReplacePersistentDataObject("FAVOURITES_ENCFILES",
 							new CryptFileWrapper(new CryptFile(impExpDir.getAbsolutePath() + File.separator + getResources().getString(R.string.filesSubdir))));
-
+				/*
 				if(settingDataHolder.getItem("SC_PasswordVault", "SI_AutoBackup").equals("///"))
 					settingDataHolder.addOrReplaceItem("SC_PasswordVault", "SI_AutoBackup", Helpers.getImportExportPath(settingDataHolder));
+				*/
 
 				settingDataHolder.save();
 				Helpers.isImportExportDirWritable(settingDataHolder);

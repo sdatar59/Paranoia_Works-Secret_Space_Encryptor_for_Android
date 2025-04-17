@@ -1,0 +1,103 @@
+﻿<!doctype html>
+<html lang="de">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>Secret Space Encryptor für Android - Einstellungen</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad" id="anchor_main">
+		Einstellungen
+		<div class="smallFont">(Berühren Sie einen Buchstaben oder scrollen Sie nach unten für weitere Themen)</div>
+	</h1>
+	
+	<div class="screenShot">
+		<img src="../../img/settings_SSB.png" usemap="#ScreenShotMap" id="img_ID" style="width:400px; max-width: 100%;"/>
+	</div>
+	
+	<map name="ScreenShotMap" id="map_ID">
+		<area shape='rect' coords='598,292,707,405' href="#anchor_a"/>
+		<area shape='rect' coords='351,764,460,877' href="#anchor_b"/>
+	</map>
+	
+	<div class="anchor" id="anchor_a">
+		<h2>A - Verfügbare Einstellungen</h2>
+		<ul>
+			<li id="anchor_pv"><b class="font120">Passwort-Tresor</b>
+				<ul>
+					<li><b>Algorithmus: </b>Verschlüsselungsalgorithmus für den Passwort-Tresor.</li>
+					<li><b>Schriftgröße der Passwortliste: </b>Textgröße im Abschnitt der Passwortliste (Einträge) (Größe des Passwortnamens und des Passworts).</li>
+					<li><b>Auto-Backup-Ordner: </b>Wenn aktiviert, werden die Passwort-Tresor-Daten bei jeder Änderung des Tresorinhalts in den ausgewählten Ordner exportiert (Datei PWV_AutoBackup.pwv). Dies kann beispielsweise zur Sicherung in einem Cloud-Speicher verwendet werden.</li>
+					<li><b>Bildschirm sperren: </b>Sperrt den Bildschirm des Passwort-Tresors, wenn die Anwendung in den Hintergrund wechselt (wenn die Anwendung „minimiert“ wird).</li>
+				</ul>
+			</li>
+			<hr/>
+			<li id="anchor_te"><b class="font120">Textverschlüsseler</b>
+				<ul>
+					<li><b>Algorithmus: </b>Verschlüsselungsalgorithmus für den Textverschlüsseler.</li>
+					<li><b>Schriftgröße: </b>Textgröße in den Feldern für unverschlüsselten/verschlüsselten Text.</li>
+					<li><b>Endgültige Kodierung: </b>Eine Ausgabetext-Kodierung. Verfügbare Kodierungen: Base64 (PTE-Standard), Base32 (RFC 4648), Nur Zahlen (0-9).</li>
+					<li><b>Leerzeichen hinzufügen: </b>Fügt nach jedem N-ten Zeichen ein Leerzeichen hinzu (zu kodierten Texten).</li>
+					<li><b>Infomeldungen ausblenden: </b>Blenden Sie weniger wichtige Pop-up-Meldungen aus (z. B.: <i>Nachricht wurde kopiert nach...</i>).</li>
+					<li><b>Bildschirm sperren: </b>Sperrt den Bildschirm des Textverschlüsselers, wenn die Anwendung in den Hintergrund wechselt (wenn die Anwendung „minimiert“ wird).</li>
+				</ul>
+			</li>
+			<hr/>
+			<li id="anchor_fe"><b class="font120">Dateiverschlüsseler</b>
+				<ul>
+					<li><b>Algorithmus: </b>Verschlüsselungsalgorithmus für den Dateiverschlüsseler.</li>
+					<li><b>Mehrfachdateiauswahl: (Nur PRO-Version)</b> - Aktiviert/deaktiviert den Modus zur Mehrfachdateiauswahl (Stapelverarbeitung).</li>
+					<li><b>Ziel für verschlüsselte Dateien: </b><br/>
+						<b>Wie Quelle:</b> Ausgabedateien werden im selben Verzeichnis abgelegt, in dem sich die Eingabedateien befinden.<br/>
+						<b>Vordefinierter Ort:</b> Verwenden Sie die Schaltfläche „Benutzerdefinierte Verzeichnisse“ (oben links - <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/favbutton.png"/> ) im Dateiverschlüsseler, um den Speicherort festzulegen (<b>Aktuelles Verzeichnis festlegen als... → Verzeichnis für verschlüsselte Dateien</b>).<br/>
+						<b>Fragen:</b> Die App fragt Sie vor jedem Verschlüsselungsvorgang nach dem Speicherort der Ausgabedateien.<br/>
+					</li>
+					<li><b>Ziel für entschlüsselte Dateien:</b> Derselbe Ansatz wie „Ziel für verschlüsselte Dateien“ oben.</li>
+					<li><b>Quelle nach Verschlüsselung sicher löschen: </b>Löscht oder löscht (falls am aktuellen Speicherort möglich) Quelldateien nach der Verschlüsselung automatisch sicher. Sicheres Löschen ist im SAF-Modus nicht möglich (Taste <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> oder <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/> ).</li>
+					<li><b>.enc-Datei nach Entschlüsselung löschen: </b>Löscht eine Quelldatei (verschlüsselte .enc-Datei) nach der Entschlüsselung automatisch.</li>
+					<li><b>Warnung zum Ersetzen von .enc-Datei(en) anzeigen:</b> Zeigt einen „Weiter/Abbrechen“-Dialog an, wenn .enc-Datei(en) mit dem angegebenen Namen bereits existieren.</li>
+					<li><b>Miniaturansichtgröße:</b> Legt eine Größe für Bildminiaturansichten fest oder deaktiviert die Miniaturansichten.</li>
+					<li><b>Bildschirm sperren: </b>Sperrt den Bildschirm des Dateiverschlüsselers, wenn die Anwendung in den Hintergrund wechselt (wenn die Anwendung „minimiert“ wird); das Sitzungspasswort muss festgelegt sein.</li>
+				</ul>
+			</li>
+			<hr/>
+			<li id="anchor_spec_a"><b class="font120">Allgemeine Einstellungen</b>
+				<ul>
+					<li><b>Import-/Exportpfad: </b>Import-/Exportverzeichnis der Anwendung.</li>
+					<li><b>Anwendungsstartschutz: </b>Fragt bei jedem Start der Anwendung nach einer Authentifizierung. Dieses Passwort wird nur für die Startauthentifizierung verwendet. Es hat nichts mit Verschlüsselungsfunktionen oder zugehörigen Bildschirmsperrfunktionen zu tun und dient im Grunde dem Schutz der Anwendungseinstellungen. Nur eine Ableitung (Ausgabe komplexer KDF-Funktionen) eines Authentifizierungspassworts wird gespeichert, es wird jedoch nicht empfohlen, dasselbe Passwort für Verschlüsselungszwecke zu verwenden.</li>
+					<li><b>Screenshots verhindern: </b>Behandelt den Inhalt des Fensters als sicher und verhindert, dass er in Screenshots erscheint. Diese Option ist ab Android 4.4 verfügbar. Ein Neustart der Anwendung ist erforderlich.</li>
+					<li><b>Unicode-Passwörter erlauben: </b>Standardmäßig sind nur ASCII-Zeichen 32-126 für Passwörter zulässig (=> Kompatibilität - fast jedes Gerät/System verfügt über eine ausreichende Tastatur). Wenn Sie „Unicode-Passwörter“ zulassen, können Sie jedes Zeichen verwenden, das Ihre Tastatur zulässt.</li>
+					<li><b>Dialogfeld zum Beenden von Unteranwendungen anzeigen: </b>Bestätigt die Rückkehr zum Hauptmenü (nur bei Klick auf die „Zurück“-Taste; direkte „Hauptmenü“-Tasten sind nicht betroffen).</li>
+					<li><b>Externes Autofill erlauben: </b>Erlaubt externen Anwendungen, Textfelder innerhalb von SSE auszufüllen. Diese Option ist ab Android 8.0 verfügbar.</li>
+					<li><b>Zwischenablage beim Beenden leeren: </b>Startet beim Verlassen der Anwendung (über die Beenden-Schaltfläche) den System-Zwischenablage-Reiniger. Das Beenden über die „Zurück“-Taste löst diese Funktion nicht aus.</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_b">
+		<h2>B - Änderungen speichern</h2>
+		<ul>
+			<li>Änderungen speichern und zum Hauptmenü zurückkehren.</li>
+		</ul>
+	</div>
+		
+	<div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; SSE-Hauptmenü</a></div>
+	<div id="reserveSpace"></div>
+	<script language="JavaScript">
+		formatPage();
+		imageMapResize(document.getElementById("map_ID"));
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), 0);
+			}
+		};
+	</script>
+	
+</body>
+</html>

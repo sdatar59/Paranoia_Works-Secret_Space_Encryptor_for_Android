@@ -1,0 +1,146 @@
+﻿<!doctype html>
+<html lang="de">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>S.S.E. - Häufig gestellte Fragen</title>
+    <script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="icon" type="image/png" href="/sse/img/sse_icon.png"/>
+	<link rel="apple-touch-icon" href="/_common/img/sse_logo192.png" />
+</head>
+<body>
+	<h1 id="anchor_main">FAQ - Secret Space Encryptor</h1>		
+		<b class="strokeYellow" id="anchor_migracion">Wie kann ich meine Daten auf ein neues Gerät migrieren?</b>
+		<br/><br/>		
+		<b>Passwort-Tresor:</b><br/>	
+		- Der Passwort-Tresor verfügt über eine Export-/Importfunktion (Sie können zwischen einem komprimierten, vollständig verschlüsselten .pwv-Dateiformat und einem unverschlüsselten, bearbeitbaren .xml-Format wählen).<br/>
+		- Für Android 5.0 und höher können auch Standard-Backup-/Wiederherstellungsfunktionen (vom System bereitgestellt) verwendet werden.<br/>
+		<br/>	
+		Manuelle Übertragung:<br/>
+		<a href="javascript:swapContent('pvmtMoreExpander', 'pvmtMoreContent')" id="pvmtMoreExpander">Mehr anzeigen ...</a>
+		<span id="pvmtMoreContent" style="display: none;">
+		1. Exportieren Sie den Tresor in eine pwv-Datei (verwenden Sie die „Mehr“-Taste in der <a href="passwordvault_help.html">Passwort-Tresor-Anwendung</a>) – Sie erscheint im Import-/Exportverzeichnis der Anwendung <br/>
+		(Standard: <span id="A10M01"><b><code class="breakBlue">[Interner Speicher]/SSE/</code></b> oder </span><b><code class="breakBlue">[Interner Speicher]/Android/media/com.paranoiaworks.unicus.android.sse/</code></b> - <span id="A10M03">kann </span>abhängig von System-/Anwendungsversionen sein);<br/>
+		2. Kopieren Sie die Datei in das Import-/Exportverzeichnis auf Ihrem neuen Gerät;<br/>	
+		3. Importieren Sie die Datei: Starten Sie <b><i>Passwort-Tresor</i></b> → brechen Sie den <b><i>Passwortdialog</i></b> ab → tippen Sie auf <b><i>Hilf mir reinzukommen!</i></b> → wählen Sie <b><i>Tresor importieren</i></b> → wählen Sie die zu importierende Datei aus der Liste aus (Namen in der Liste entsprechen Dateinamen im Import-/Exportverzeichnis – wenn Sie Ihre pwv-Datei nicht finden können, befindet sie sich nicht im richtigen Verzeichnis);</span>
+		<br/><br/>
+		<b>Text- + Dateiverschlüsseler:</b><br/>
+		Diese Anwendungen arbeiten mit Dateien, sodass Sie sie wie jede andere Datei sichern/übertragen können. Das Standardverzeichnis des Textverschlüsselers ist <span id="A10M02"><b><code class="breakBlue">[Interner Speicher]/SSE/Texts/</code></b> oder </span><b><code class="breakBlue">[Interner Speicher]/Android/media/com.paranoiaworks.unicus.android.sse/Texts/</code></b> und <b><code class="breakBlue">../Steganograms/</code></b>. Der Dateiverschlüsseler speichert ein neues Archiv standardmäßig im selben Verzeichnis, in dem sich die ursprüngliche (unverschlüsselte) Datei befindet. Das Ziel kann in <b><i>Einstellungen → Dateiverschlüsseler: Ziel für verschlüsselte Dateien</i></b> geändert werden. <br/><br/>
+		<font color="red"><b>WICHTIGE HINWEISE:</b>
+		<div class="delimiterThin">&nbsp;</div>
+		<b>1) </b><i>Sie können das aktuelle Import-/Exportverzeichnis in den Anwendungseinstellungen überprüfen/ändern <b>(Einstellungen → Allgemeine Einstellungen: Import-/Exportpfad)</b></i></br>
+		<div class="delimiterThin">&nbsp;</div>
+		<b>2) <code class="breakBlue">../Android/<table style="display: inline-table; vertical-align: text-bottom;"><tr><td style="font-size: 83%;">(data)</td></tr><tr><td>media</td></tr></table>/com.paranoiaworks.unicus.android.sse</code></b><i> Verzeichnisse werden bei der Deinstallation der Anwendung automatisch gelöscht (eine Systemfunktion) <b>(machen Sie bei Bedarf vorher ein Backup)</b></font></i>
+		
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_forgottenpassword">Ich habe mein Passwort vergessen. Können Sie mir helfen?</b>
+		<br/><br/>		
+		Nein, es gibt keine Hintertür. Das ist der Zweck der Anwendung. Alle Daten werden mit dem Passwort verschlüsselt (mathematisch verändert). Ohne das Passwort können Sie den Vorgang nicht umkehren und die Originaldaten „rekonstruieren“. Wir können Ihnen nicht helfen. Niemand kann das. Das korrekte Passwort ist der einzige Weg. <br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_fingerprints">Warum verwendet die Anwendung keine Fingerabdrücke für die Datei-/Textverschlüsselung und den Zugriff auf den Passwort-Tresor?</b>
+		<br/><br/>		
+		Alle Daten sind vollständig verschlüsselt (mathematisch verändert), und es muss eine exakte Übereinstimmung des Verschlüsselungsschlüssels vorliegen, um die Entschlüsselung durchzuführen. Ohne einen 100% korrekten Schlüssel können Sie den Vorgang nicht umkehren und die Originaldaten „rekonstruieren“. Fingerabdrücke werden normalerweise zur Authentifizierung verwendet – Originale werden irgendwo gespeichert und während eines Authentifizierungsprozesses verglichen – aber die Daten sind nur hinter dem Prozess verborgen. Es gibt keine zuverlässige Methode, Fingerabdrücke zur Verschlüsselung zu verwenden (wie man einen brauchbaren Verschlüsselungsschlüssel aus Fingerabdrücken generiert) – bisher wurden nur wenige unzuverlässige Experimente durchgeführt. Darüber hinaus sind <b>Fingerabdrücke nicht geheim und können nicht geändert werden</b>. Wenn jemand eine Kopie Ihrer Fingerabdrücke hat (was für jeden, der es wirklich will, ziemlich einfach zu bekommen ist – da Sie Ihr Passwort buchstäblich auf alles schreiben, was Sie berühren), werden alle Ihre Daten (Vergangenheit, Gegenwart, Zukunft) für ihn/sie/sie ein „offenes Buch“ sein. S.S.E. wird <b>NIEMALS</b> (direkt oder indirekt) biometrische Daten für VERSCHLÜSSELUNGSzwecke verwenden. <br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_otherapps">Warum kann ich keine anderen Anwendungen verwenden, die mit denselben Chiffren arbeiten? Zum Beispiel AES zum Entschlüsseln von Dateien/Texten?</b>
+		<br/><br/>		
+		 Es geht nicht nur um einen Verschlüsselungsalgorithmus, es gibt viele andere Teile: Verschlüsselungsmodus (CBC, CFB, PCBC, OFB, CRT, CWC, EAX, ...), Passwortverarbeitung (KDF - Key Derivation Function), Integritätsprüfung, Dateiarchivtyp, Komprimierung usw... Detaillierte Formatspezifikationen finden Sie <a href="javascript:gotoRootAndRoll('formats_specifications.html', 'anchor_main')">hier</a>. <br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_invalid_password">Ich kann meine Daten nicht entschlüsseln, die Anwendung sagt „Ungültiges Passwort oder beschädigte Daten“, aber ich bin 100% sicher, dass mein Passwort korrekt ist.</b>
+		<br/><br/>		
+		<b>A) Wahrscheinlichkeit – mehr als 99,9%:</b> Ihr Passwort ist wirklich ungültig. Vermeiden Sie Tippfehler, wenn Sie versuchen, Ihr Passwort festzulegen/einzugeben, und merken Sie sich das korrekte Passwort für das jeweilige Datenelement. Tippfehler sind auf einer Softwaretastatur leicht zu machen, und wenn Sie sich bereits in einer „falsches Passwort“-Situation befinden, überprüfen Sie bitte auf fehlende / vertauschte / doppelte Buchstaben, durch Nachbarbuchstaben ersetzte / hinzugefügte zusätzliche Nachbarbuchstaben – probieren Sie alle Tastenkombinationen in der Nähe Ihrer beabsichtigten Taste aus (nacheinander – es ist mühsam, aber im Falle eines einzelnen Zeichenfehlers möglich – viele Benutzer haben ihre Daten mit diesem Verfahren wiederhergestellt). Viele „100% sichere Benutzer“ haben sich schließlich auch an das richtige Passwort erinnert (wenn sie es natürlich versucht haben – diejenigen, die glauben, nie Fehler zu machen, opfern lieber ihre Daten diesem Glauben).<br/><br/>
+		<b>B) Wahrscheinlichkeit – gering:</b> Ein Hardwarefehler. Die Anwendung überprüft (entschlüsselt) alle Daten (Passwort-Tresor und Textverschlüsseler) und den erweiterten Header von .enc-Dateien nach der Verschlüsselung, um Berechnungs- oder Speicherfehler zu vermeiden. Die meisten (leider unvermeidbaren) Hardwarefehler werden durch Speicherfehler verursacht. <font color="red"><b>SD-Karten sind normalerweise viel weniger zuverlässig (insbesondere einige Kombinationen von Geräten/SD-Karten) als interner Speicher</b></font> (er kann auch ausfallen, aber wenn Sie ein anständiges Gerät kaufen, ist die Wahrscheinlichkeit ziemlich gering). Android ist eine offene Plattform, und es gibt viele unzuverlässige Geräte auf dem Markt. Wenn Ihnen Ihre Daten wichtig sind, halten Sie sich von ihnen fern. Stellen Sie außerdem sicher, dass Sie <b>SD-Karten (und andere externe Speicher) immer sicher aushängen</b>, bevor Sie sie entfernen. <br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_piracy">Die Anwendung kann leicht durch verschiedene automatische „Patcher“ „geknackt“ werden (bedeutet „PRO-Version-Funktionen erhalten“). Wo sind die starken Chiffren?</b>
+		<br/><br/>		
+		 Die „starken Chiffren“ und alle Verschlüsselungsfähigkeiten der Anwendung haben absolut nichts mit dem Anti-Piraterie-Schutz der PRO-Version zu tun. Es gibt keinen (und wird keinen) speziellen Anti-Piraterie-Schutz in dieser Anwendung geben, da dies völliger Unsinn ist. Anwendungen dieses Typs müssen vertrauenswürdig sein, und ihre stärksten Attribute sind: <b>Open Source</b>, nicht verschleierter Build, möglichst vollständig offline usw. All dies widerspricht Anti-Piraterie-Schutzmaßnahmen, macht die Anwendung aber viel zuverlässiger. Betrachten Sie Stärken nicht als Schwächen. Dies ist kein „Geldverdien“-Projekt (es würde enden, bevor es begann), und wenn jemand sich auf geknackte Sicherheits-Apps verlassen möchte und ein gerootetes Gerät voller „Cracker und Patcher“ hat, ist das sein Kampf, und wir sind damit einverstanden – über Geschmack lässt sich nicht streiten. <br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_prolicense">PRO-Version-Lizenz: Kann ich meine gekaufte SSE wiederverwenden oder muss ich sie erneut kaufen?</b>
+		<br/><br/>		
+		 <b>A) Google Play-Version:</b> Die Lizenz ist lebenslang gültig und kann für eine unbegrenzte Anzahl von Geräten verwendet werden – da der Kauf an Ihr Google-Konto (Google Play) gebunden ist. Sie funktioniert auf einer unbegrenzten Anzahl von Geräten (vorausgesetzt, Sie sind mit dem Konto angemeldet, das Sie für den Kauf verwendet haben). Die Anwendung sollte beim ersten Start automatisch aktiviert werden; falls nicht, gehen Sie zu <b>Weitere Dienstprogramme → Upgrade auf Pro-Version</b> und tippen Sie auf die Schaltfläche <b>Upgrade auf Pro-Version</b>. Eine Warnmeldung sollte erscheinen (etwa „Sie besitzen diesen Artikel bereits“) und die Anwendung wird aktiviert. Sie können auch eine unbegrenzte Anzahl von Desktop-Versionen (<a href="https://paranoiaworks.mobi/pc_pro_versions.html">mehr</a>) auf allen Geräten aktivieren, die Sie besitzen.<br/><br/>
+		 <b>B) „F“-Flavor-Version (der ursprüngliche Build der Version, die außerhalb des Google Play Stores vertrieben und mit einem Aktivierungsschlüssel aktiviert wird):</b> Ähnlich wie die Play Store-Version – Sie können sie auf allen Geräten verwenden, die Sie besitzen (Android + Desktop).<br/><br/> Falls Sie Probleme mit dem Aktivierungsprozess haben, zögern Sie nicht, uns zu kontaktieren. <br/><br/><hr/><br/>
+		
+		<b class="strokeYellow">Zwischenablage-Reiniger funktioniert nicht – Warum?</b>
+		<br/><br/>		
+		Dieses Problem wird <a href="otherutils_help.html#anchor_clipboardCleaner">hier</a> behandelt.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow">Wie lade ich mein Telefon auf? Wie führe ich Anwendungen aus? Was soll ich tun, wenn mein Telefon in die Toilette gefallen ist? usw.</b>
+		<br/><br/>		
+		 Bitte verwenden Sie DuckDuckGo, Google (oder eine andere Suchmaschine) für diese Art von Fragen. Wir sind weder ein Service- oder Schulungszentrum für Android und für Anwendungen anderer Entwickler noch der Hersteller Ihres Telefons. <br/><br/>
+	
+	<h2 id="anchor_fe">Spezifisch für Dateiverschlüsseler</h2>
+		<b class="strokeYellow" id="anchor_fe_visiblefiles">Meine Datei(en) sind nach einer Verschlüsselung immer noch sichtbar. Funktioniert die Anwendung nicht oder was mache ich falsch?</b>
+		<br/><br/>
+		SSE Dateiverschlüsseler funktioniert wie ein Archivierer (eine neue .enc-Datei wird erstellt). Sie können die Originaldatei(en) nach Abschluss des Verschlüsselungsvorgangs löschen/sicher löschen oder dies automatisch tun lassen: <i><b>Einstellungen: Dateiverschlüsseler → Quelle nach Verschlüsselung sicher löschen</b></i>
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_thumbnails">Meine Bilder/Videos (oder andere Dokumente) wurden verschlüsselt/gelöscht, aber ich kann immer noch Miniaturansichten in meiner Bildbetrachter-/Galerieanwendung sehen. Was soll ich dagegen tun?</b>
+		<br/><br/>		
+		 Es gibt eine Reihe von Galerie-/Bildbetrachteranwendungen, daher hat dieses Problem keine universelle Lösung. Wenn eine Bilddatei gelöscht wird, hat Ihre Galerie-Software immer noch eine eigene „verkleinerte“ Kopie davon (Miniaturansicht), und die Aktualisierung dieses Status liegt bei der Galerie-Software. Miniaturansichten können im Datenbereich der Galerie-Software gespeichert (zwischengespeichert) werden (sodass keine andere Anwendung Berechtigung zum Zugriff auf die Daten hat). Ein <b>ähnliches Problem kann bei anderen Dokumenten auftreten</b>, wenn die Zielanwendung beispielsweise AutoSave-Kopien Ihrer Dokumente enthält. <br/><br/>
+		
+		<span id="externalSD">
+			<hr/><br/>		
+			<b class="strokeYellow" id="anchor_fe_kitkat">Android 4.4 und höher: Externe SD-Karte (oder USB-Laufwerk) ist schreibgeschützt (oder nicht sichtbar). Meldung: EACCESS (Permission denied).</b>
+			<br/><br/>
+			Android 4.4+ erlaubt keinen direkten Schreibzugriff auf die externe SD-Karte für Apps außer vorinstallierten Apps (vorinstalliert vom Geräte- oder System-Image-Hersteller). Die einzige Lösung unter Android 4.4 besteht darin, Ihr Gerät zu rooten und die Berechtigungen zu ändern, <b>unter Android 5+ verwenden Sie</b> <a href="fileenc_help.html#anchor_saf">SAF</a>. <br/><br/>
+			<img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;"/>
+			<br/>
+			<span id="SAF01">
+				<br/>
+				<ul><li>Taste <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> oder <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/></li></ul>
+			</span>
+			<br/>
+			Verwenden Sie Google für weitere Informationen - suchen Sie nach etwas wie: <code><b><font color="blue">android 4.4 externe karte schreibgeschützt</font></b></code>		
+			<br/><br/>
+			<b>☯ Alternativ ☯</b><br/>
+			Verwenden (erstellen Sie, falls nicht vorhanden) Sie das folgende Verzeichnis (auf Ihrer externen SD-Karte):<br/>
+			<code><b><font color="blue">Android/data/</font><br/><font color="red">com.paranoiaworks.unicus.android.sse</font></b></code><br/>
+			oder
+			<br/>
+			<code><b><font color="blue">Android/media/</font><br/><font color="red">com.paranoiaworks.unicus.android.sse</font></b></code><br/><br/>
+			Diese Ordner gehören zur Anwendung, und die Anwendung sollte Schreibberechtigungen in diesen Ordnern haben.</br>
+			<i>Hinweis: Wenn Sie die Anwendung deinstallieren, wird der Inhalt dieser Ordner automatisch gelöscht (machen Sie bei Bedarf vorher ein Backup).</i>
+			<br/><br/>
+		</span>
+		
+	<h2 id="anchor_te">Spezifisch für Textverschlüsseler</h2>
+		<b class="strokeYellow" id="anchor_te_algdet">Der Text wird entschlüsselt, auch wenn ich den Algorithmus in den Anwendungseinstellungen ändere. Wie ist das möglich?</b>
+		<br/><br/>
+		Sie können einen <b>VERSCHLÜSSELUNGS</b>-Algorithmus festlegen (der Entschlüsselungsalgorithmus wird automatisch erkannt – Informationen über den verwendeten Algorithmus sind Teil des Anwendungsdatenformats). <br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_te_salt">Die Anwendung erzeugt jedes Mal eine völlig andere Ausgabe (bei gleicher Eingabe), wenn ich auf die Verschlüsseln-Taste tippe. Wie ist das möglich?</b>
+		<br/><br/>
+		Zwei Wörter für DuckDuckGo, Google (oder eine andere Suchmaschine):<br/> <code class="font120"><b><font color="blue">kryptographisches Salt</font></b></code>
+		<br/><br/>
+		
+	<div id="toMainMenu" class="gradient">
+		<span class="floatLeft"><a href="/sse/">&lt;&lt; SSE-Hauptmenü</a></span>
+		<div class="textToRight" style="margin-top: 0.0em; margin-bottom: -0.7em;" id='signHere'></div>		
+	</div>
+	<script language="JavaScript">
+		setSignElement('signHere', 'paranoiaworks', 'protonmail.com');
+		formatPage();
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), -10);
+			}
+		};
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+				document.getElementById("A10M01").style.display = 'none';
+				document.getElementById("A10M02").style.display = 'none';
+				document.getElementById("externalSD").style.display = 'none';
+			}
+			else {
+				document.getElementById("A10M03").style.display = 'none';
+			}
+		}catch(err){
+			document.getElementById("A10M03").style.display = 'none';
+		} 
+	</script>
+</body>
+</html>

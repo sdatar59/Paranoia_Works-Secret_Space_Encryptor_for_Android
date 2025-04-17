@@ -20,12 +20,12 @@
 	<string name="common_continue_text">Continue</string>
 	<string name="common_algorithm_text">Algorithm</string>
 	<string name="common_benchmark_text">Benchmark</string>
-	<string name="common_deleting_text">Deleting</string>
-	<string name="common_question_delete">Do you want to delete &lt;b&gt;&lt;1&gt;&lt;/b&gt;?</string>
-	<string name="common_question_wipe">Do you want to delete (with Wiping) &lt;b&gt;&lt;1&gt;&lt;/b&gt;?</string>
-	<string name="common_question_leave">Do you want to leave &lt;b&gt;&lt;1&gt;&lt;/b&gt;?</string>
-	<string name="common_question_saveChanges">Do you want to save changes?</string>
-	<string name="common_question_delete_confirm">selected item has been deleted</string>
+	<string name="common_deleting_text">Deleting ...</string>
+	<string name="common_question_delete">Are you sure you want to delete &lt;b&gt;&lt;1&gt;&lt;/b&gt;?</string>
+	<string name="common_question_wipe">Are you sure you want to wipe (permanently delete) &lt;b&gt;&lt;1&gt;&lt;/b&gt;?</string>
+	<string name="common_question_leave">Are you sure you want to leave &lt;b&gt;&lt;1&gt;&lt;/b&gt;?</string>
+	<string name="common_question_saveChanges">Do you want to save the changes?</string>
+	<string name="common_question_delete_confirm">The selected item has been deleted.</string>
 	<string name="common_name_text">Name</string>
 	<string name="common_title_text">Title</string>
 	<string name="common_account_text">Account</string>
@@ -60,21 +60,21 @@
 	<string name="common_importVault_text">Import Vault</string>
 	<string name="common_error_invalid_password_file_text">Invalid password or corrupted file</string>
 	<string name="common_error_invalid_checksum_file_text">Invalid check code</string>
-	<string name="common_error_invalid_mac_file">Incorrect MAC (Message authentication code). The encrypted file was altered.</string>
-	<string name="common_enterTheName_text">Set a &lt;b&gt;name&lt;/b&gt;</string>
-	<string name="common_enterThePassword_text">Set a &lt;b&gt;password&lt;/b&gt;</string>
-	<string name="common_enterFileName_text">Enter File Name</string>
-	<string name="common_fileNameAlreadyExists_text">File name &lt;b&gt;&lt;1&gt;&lt;/b&gt; already exists.</string>
-	<string name="common_fileRenamed_text">File &lt;b&gt;&lt;1&gt;&lt;/b&gt; has been renamed to &lt;b&gt;&lt;2&gt;&lt;/b&gt;</string>
-	<string name="common_fileFailedToRename">Failed to rename file &lt;b&gt;&lt;1&gt;&lt;/b&gt;</string>
-	<string name="common_fileFailedToDelete">Failed to delete file &lt;b&gt;&lt;1&gt;&lt;/b&gt;</string>
-	<string name="common_generatingKey_text">Generating Key</string>
-	<string name="common_compressing_text">Compressing</string>
-	<string name="common_encrypting_text">Encrypting</string>
-	<string name="common_decompressing_text">Decompressing</string>
-	<string name="common_decrypting_text">Decrypting</string>
-	<string name="common_wiping_text">Wiping</string>
-	<string name="common_checkingdir_text">Checking Dir: &lt;1&gt; files</string>
+	<string name="common_error_invalid_mac_file">Incorrect MAC (Message Authentication Code). The encrypted file may have been altered.</string>
+	<string name="common_enterTheName_text">Enter a &lt;b&gt;name&lt;/b&gt;</string>
+	<string name="common_enterThePassword_text">Enter a &lt;b&gt;password&lt;/b&gt;</string>
+	<string name="common_enterFileName_text">Enter file name</string>
+	<string name="common_fileNameAlreadyExists_text">A file named &lt;b&gt;&lt;1&gt;&lt;/b&gt; already exists.</string>
+	<string name="common_fileRenamed_text">File &lt;b&gt;&lt;1&gt;&lt;/b&gt; has been renamed to &lt;b&gt;&lt;2&gt;&lt;/b&gt;.</string>
+	<string name="common_fileFailedToRename">Failed to rename the file &lt;b&gt;&lt;1&gt;&lt;/b&gt;.</string>
+	<string name="common_fileFailedToDelete">Failed to delete the file &lt;b&gt;&lt;1&gt;&lt;/b&gt;.</string>
+	<string name="common_generatingKey_text">Generating Key...</string>
+	<string name="common_compressing_text">Compressing...</string>
+	<string name="common_encrypting_text">Encrypting...</string>
+	<string name="common_decompressing_text">Decompressing...</string>
+	<string name="common_decrypting_text">Decrypting...</string>
+	<string name="common_wiping_text">Wiping...</string>
+	<string name="common_checkingdir_text">Checking directory: &lt;1&gt; files</string>
 	<string name="common_current_text">Current</string>
 	<string name="common_unlock_text">Unlock</string>
 	<string name="common_locked_text">Locked</string>
@@ -128,17 +128,17 @@
 	<string name="common_invalidFile">Invalid file</string>
 	<string name="common_text_length">Length</string>
 	<string name="common_internal_storage">internal storage</string>
-	<string name="common_permission_files_explanation">This application needs the file access permission (to encrypt / decrypt files, saving / loading texts and steganograms, ...).</string>
-	<string name="common_permission_files_explanationAppendix">The application will run in restricted mode. Some functions will not be available, some others will be extremely slow.</string>
-	<string name="common_permission_files_goToSettings"><![CDATA[Please go to your device\'s <b>Settings</b> and grant the permission to this application.]]></string>
-	<string name="common_permission_files_cantAccessFile">Cannot access file system, please restart the application.</string>
+	<string name="common_permission_files_explanation">This application needs file access permission (to encrypt/decrypt files, save/load text and steganograms, etc.).</string>
+	<string name="common_permission_files_explanationAppendix">The application will run in restricted mode. Some functions may be unavailable or extremely slow.</string>
+	<string name="common_permission_files_goToSettings"><![CDATA[Please go to your device\'s <b>Settings</b> and grant this permission to the application.]]></string>
+	<string name="common_permission_files_cantAccessFile">Cannot access the file system, please restart the application.</string>
 	<string name="common_text_createFolder">Create Folder</string>
-	<string name="common_text_newFolderName">New Folder Name</string>
-	<string name="common_text_folderAlreadyExists"><![CDATA[folder <b><1></b> already exists]]></string>
-	<string name="common_cannotCreateAppDirectories"><![CDATA[Cannot create app subdirectories:<br/><small><1></small><br/><br/>in:<br/><small><2></small><br/><br/>Some features may be unavailable.]]></string>
+	<string name="common_text_newFolderName">New folder name</string>
+	<string name="common_text_folderAlreadyExists"><![CDATA[The folder <b><1></b> already exists.]]></string>
+	<string name="common_cannotCreateAppDirectories"><![CDATA[Cannot create app subdirectories:<br/><small><1></small><br/><br/>in:<br/><small><2></small><br/><br/>Some features might be unavailable.]]></string>
 	<string name="common_import_text">Import</string>
 	<string name="common_export_text">Export</string>
-	<string name="common_initialization_text">Initialization</string>
+	<string name="common_initialization_text">Initializing...</string>
 	<string name="common_confirm_text">Confirm</string>
 	<string name="common_proVersionOnly_Text">PRO version only</string>
 	<string name="common_search_Text">Search</string>
@@ -263,8 +263,8 @@
 	<string name="fes_forciblyTerminatedWarning"><![CDATA[The previous task in File Encryptor may have been forcibly prematurely terminated by the system. Please check the results.]]></string>
 	
 	<!-- MessageEnc Activity -->
-	<string name="me_encryptedToClipboard">encrypted text has been copied to system clipboard</string>
-	<string name="me_decryptedToClipboard">text has been copied to system clipboard</string>
+	<string name="me_encryptedToClipboard">encrypted text copied to system clipboard.</string>
+	<string name="me_decryptedToClipboard">decrypted text copied to system clipboard.</string>
 	<string name="me_decryptError">Incorrect password or corrupted data</string>
 	<string name="me_decryptChecksumError">Incorrect password or corrupted data</string>
 	<string name="me_emptyEncTextArea">no text to encrypt</string>
@@ -362,16 +362,16 @@
 	
 	<string name="pwv_data_folder_00">My Job</string>
 	<string name="pwv_data_folder_01">Personal</string>
-	<string name="pwv_data_folder_02">A tip: long tap for Details</string>
-	<string name="pwv_data_folder_03">A tip: tap to view Items</string>
-	<string name="pwv_data_item_00">A tip: Long tap to view Details</string>
-	<string name="pwv_data_item_01">A tip: Tap to view Password</string>
+	<string name="pwv_data_folder_02">Tip: Long-tap for Details</string>
+	<string name="pwv_data_folder_03">Tip: Tap to view Items</string>
+	<string name="pwv_data_item_00">Tip: Long-tap to view Details</string>
+	<string name="pwv_data_item_01">Tip: Tap to view Password</string>
 	<string name="pwv_data_item_02">Panoramio / mylogin</string>
 	<string name="pwv_data_item_00_password">secret password</string>
 	<string name="pwv_data_item_01_password">secret password</string>
 	<string name="pwv_data_item_02_password">mypassword</string>
-	<string name="pwv_data_item_00_comment">The whole vault is encrypted as one object. All attributes (titles, passwords, notes, etc.) are stored as secure as the password itself, so you can act on it.</string>
-	<string name="pwv_data_item_02_comment">1) Example Line\n2) Try to use the Copy button (copy lines/paragraphs feature)\n\nParagraphs end with the Enter key.\n\nhttps://paranoiaworks.mobi\n\nLast Line</string>
+	<string name="pwv_data_item_00_comment">The entire vault is encrypted as a single object. All attributes (titles, passwords, notes, etc.) are stored just as securely as the password itself.</string>
+	<string name="pwv_data_item_02_comment">1) Example Line\n2) Try using the Copy button (copy lines/paragraphs feature)\n\nParagraphs are separated by pressing Enter.\n\nhttps://paranoiaworks.mobi\n\nLast Line</string>
 	<string name="pwv_data_extended_item_01_account" translatable="false">Paranoia Works</string>
 	<string name="pwv_data_extended_item_01_url" translatable="false">https://paranoiaworks.mobi</string>
 
@@ -403,7 +403,7 @@
 	<string name="passwordGeneratorDialog_toClipboard_text">To Clipboard</string>
 	<string name="passwordGeneratorDialog_excludeCharacters"><![CDATA[&nbsp; Exclude chars: <b>0O\'`1l|I</b>]]></string>
 	<string name="passwordGeneratorDialog_replacePasswordQuestion">The password field is not empty. Replace the current password?</string>
-	<string name="passwordGeneratorDialog_copiedToClipboardOk">password has been copied to system clipboard</string>
+	<string name="passwordGeneratorDialog_copiedToClipboardOk">password copied to system clipboard.</string>
 	<string name="passwordGeneratorDialog_customCharSet">Custom Char Set</string>
 		
 	<!-- Password Dialog -->
@@ -433,25 +433,26 @@
 	
 	<!-- Others -->
 	<string name="main_exitDialog_title">Exit</string>
-	<string name="main_exitDialog_message">Exit Application?</string>
-	<string name="cad_typeCode">copy down the code above</string>
+	<string name="main_exitDialog_message">Exit the application?</string>
+	<string name="cad_typeCode">Enter the code shown above.</string>
 	<string name="cad_code_text">Code:</string>
-	<string name="encDecChoiceDialog_report"><![CDATA[Selected: <1><br/>Will be Encrypted: <b><2></b><br/>Will be Decrypted: <b><3></b><br/><small>(<b><2>x</b> new enc file + <b><3>x</b> new file/dir)</small><br/><br/>OR]]></string>
-	<string name="encDecChoiceDialog_allToOneFile"><![CDATA[&nbsp;&nbsp;encrypt all to <b>One</b> file]]></string>
-	<string name="encDecChoiceDialog_alreadyExistsWarning">Warning:\nFile already exists (will be replaced)</string>
-	<string name="encDecChoiceDialog_oneOftheSourceFiles">The file name is one of the source file names</string>
-	<string name="common_pro_upgrade">Upgrade to Pro Version</string>
-	<string name="common_pro_downloads">Pro Desktop (PC) Versions Downloads</string>
-	<string name="common_pro_thankyou"><![CDATA[<b>Thank you for upgrading to Pro Version!</b><br/>PRO features have been enabled.<br/><br/><small>Note: to enable PRO features in Desktop (PC) versions use: <b>Other Utils → Pro Version Downloads</b></small>]]></string>
-	<string name="common_pro_details"><![CDATA[The Pro version of SSE is intended for advanced users of the application. You can also consider it as a &quot;donate version&quot; of SSE, however, with some advanced bonus features. <br/><br/> For now:<br/>◆ You get new algorithms: <b>Threefish 1024bit, SHACAL-2 512bit</b> and <b>Paranoia C4 2048bit</b> (which is a cascade of Threefish–Serpent–AES–SHACAL2). All free versions of SSE will be able to decrypt data encrypted by Threefish, SHACAL-2 and Paranoia C4 algorithm, but encryption is only the domain of the Pro version.<br/>◆ The application will also provide you with a key to activate these advanced algorithms in desktop (PC) versions of file and text encryption applications.<br/>◆ <b>Multiple File Selection (batch processing)</b> for File Encryptor.]]></string>
-	<string name="common_pro_downloadDesktop_details"><![CDATA[1) Download a desktop version (Windows, Linux, Mac OS X, ...) of Text Encryptor or File Encryptor from:<br/><b>https://paranoiaworks.mobi/download</b><br/><br/>2) Run the application and open Help<br/>3) Click &quot;PRO button&quot; (bottom-left corner)<br/>4) Enter the key below<br/>5) Click OK and Restart the application<br/>]]></string>
-	<string name="common_pro_notSupported">Sorry, this feature is not supported on your system.</string>
-	<string name="activation_text"><![CDATA[The Pro version of SSE is intended for advanced users of the application. You can also consider it as a &quot;donate version&quot; of SSE, however, with some advanced bonus features. <br/><br/> For now:<br/>◆ You get new algorithms: <b>Threefish 1024bit, SHACAL-2 512bit</b> and <b>Paranoia C4 2048bit</b> (which is a cascade of Threefish–Serpent–AES–SHACAL2). All free versions of SSE will be able to decrypt data encrypted by Threefish, SHACAL-2 and Paranoia C4, but encryption is only the domain of the Pro version.<br/>◆ <b>Multiple File Selection (batch processing)</b> for File Encryptor.<br/>◆ The activation key can also be used to activate PRO features in desktop (PC) versions of file and text encryption applications.]]></string>
+	<string name="encDecChoiceDialog_report"><![CDATA[Selected: <1><br/>To Encrypt: <b><2></b><br/>To Decrypt: <b><3></b><br/><small>(Creates <b><2></b> new .enc file(s) + <b><3></b> new file(s)/dir(s))</small><br/><br/>Alternatively:]]></string>
+	<string name="encDecChoiceDialog_allToOneFile"><![CDATA[&nbsp;&nbsp;Encrypt all into a <b>single</b> file]]></string>
+	<string name="encDecChoiceDialog_alreadyExistsWarning">Warning:\nA file with this name already exists and will be replaced.</string>
+	<string name="encDecChoiceDialog_oneOftheSourceFiles">The chosen output file name matches one of the source files.</string>
+	<string name="common_pro_upgrade">Upgrade to PRO Version</string>
+	<string name="common_pro_downloads">Download PRO Desktop (PC) Versions</string>
+	<string name="common_pro_thankyou"><![CDATA[<b>Thank you for upgrading to the Pro Version!</b><br/>Pro features have been enabled.<br/><br/><small>Note: To enable Pro features in Desktop (PC) versions, go to: <b>Other Utilities → Download Pro Desktop Versions</b></small>]]></string>
+	<string name="common_pro_details"><![CDATA[The PRO version of SSE is designed for advanced users. You can also view it as a \'donation version\' that includes extra bonus features.<br/><br/>Current Pro Features:<br/>‣ Additional algorithms: <b>Threefish 1024bit, SHACAL-2 512bit</b>, and <b>Paranoia C4 2048bit</b> (a cascade of Threefish–Serpent–AES–SHACAL2). Free versions of SSE can decrypt data encrypted with these algorithms, but encryption requires the PRO version.<br/>‣ Includes a key to activate these advanced algorithms in the desktop (PC) versions of the file and text encryption applications.<br/>‣ <b>Multiple File Selection (batch processing)</b> is enabled for the File Encryptor.]]></string>
+	<string name="common_pro_detailsGP"><![CDATA[You\'re using the Google Play version of the app. This version can no longer be upgraded to PRO due to changes in the Google Play Store monetization policies that are unacceptable to us. To enable the upgrade, please update the app to the <b>\"F\" flavor version</b>, which is fully free of dependencies on the Google Play Store and its services.<br/><br/>The \"F\" flavor version can be downloaded from the following sources:<br/>1) <b><a href="https://paranoiaworks.mobi/download/">Developer Page</a></b><br/>2) <b><a href="https://f-droid.org/en/packages/com.paranoiaworks.unicus.android.sse/">F-Droid</a></b><br/><br/><b>Notes:</b><br/>‣ Install the app directly without uninstalling the original Google Play version — this way, all your data and settings will be preserved.<br/>‣ If you\'re migrating to a new device, your original Google Play license can be transferred to the \"F\" version <a href="https://paranoiaworks.mobi/buypro/play2f.html">using this method</a>.]]></string>
+	<string name="common_pro_downloadDesktop_details"><![CDATA[1) Download the desktop version (Windows, Linux, macOS, etc.) of Text Encryptor or File Encryptor from:<br/><b>https://paranoiaworks.mobi/download</b><br/><br/>2) Run the application and open Help.<br/>3) Click the \'PRO\' button (bottom-left corner).<br/>4) Enter the key provided below.<br/>5) Click OK and restart the application.<br/>]]></string>
+	<string name="common_pro_notSupported">Sorry, this feature is not supported on your device.</string>
+	<string name="activation_text"><![CDATA[The PRO version of SSE is designed for advanced users. You can also view it as a \'donation version\' that includes extra bonus features.<br/><br/>Current Pro Features:<br/>‣ Additional algorithms: <b>Threefish 1024bit, SHACAL-2 512bit</b>, and <b>Paranoia C4 2048bit</b> (a cascade of Threefish–Serpent–AES–SHACAL2). Free versions of SSE can decrypt data encrypted with these algorithms, but encryption requires the PRO version.<br/>‣ <b>Multiple File Selection (batch processing)</b> is enabled for the File Encryptor.<br/>‣ The activation key can also be used to activate Pro features in the desktop (PC) versions of the file and text encryption applications.]]></string>
 	<string name="activation_getKey">Get Activation Key</string>
 	<string name="activation_enterKey">Enter Activation Key</string>
-	<string name="activation_invalidKey">The entered key is not valid.</string>
-	<string name="activation_invalidKeyPc">The entered key is intended for desktop (PC) versions only.</string>
-	<string name="activation_thankYou"><![CDATA[<b>Thank you for upgrading to the Pro Version!</b><br/>PRO features have been enabled.]]></string>
+	<string name="activation_invalidKey">The entered key is invalid.</string>
+	<string name="activation_invalidKeyPc">The entered key is for desktop (PC) versions only.</string>
+	<string name="activation_thankYou"><![CDATA[<b>Thank you for upgrading to the PRO Version!</b><br/>Pro features have been enabled.]]></string>
 	
 	<!-- Settings -->
 	<string name="s_saveSettings">Save Changes</string>

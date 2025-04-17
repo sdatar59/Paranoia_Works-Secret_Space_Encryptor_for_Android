@@ -2,7 +2,7 @@
 <resources>
 
     <string name="APP_VERSION_NAME" translatable="false">3.1</string>
-    <string name="APP_YEAR" translatable="false">2023</string>
+    <string name="APP_YEAR" translatable="false">2025</string>
     
 	<!-- Settings -->
 	<string-array name="settings_categories" translatable="false"> <!-- (ID|Sequence) -->

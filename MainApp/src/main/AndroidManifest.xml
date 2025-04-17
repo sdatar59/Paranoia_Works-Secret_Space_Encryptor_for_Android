@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest
-	xmlns:android="http://schemas.android.com/apk/res/android"
-	package="com.paranoiaworks.unicus.android.sse">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+	package="com.paranoiaworks.unicus.android.sse"
+	xmlns:tools="http://schemas.android.com/tools">
 
 	<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
 	<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 	<uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
 	<uses-permission android:name="android.permission.WAKE_LOCK"/>
 	<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-	
+	<uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS"/>
+	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove"/>
+	<uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>
+
+
 	<supports-screens 
 		android:smallScreens="true"
 		android:normalScreens="true"

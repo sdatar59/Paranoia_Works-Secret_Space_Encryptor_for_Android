@@ -1,0 +1,85 @@
+﻿<!doctype html>
+<html lang="de">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>Secret Space Encryptor für Android - Passwortmanager, Dateiverschlüsselung, Text-(Nachrichten, Notizen, ...) Verschlüsselung</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/android_asset/img/sse_favicon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad">
+		<div class="normalLabelCenter">Secret Space Encryptor</div>
+		<div id="versionText" class="textToCenter smallerFont">(...)</div>
+	</h1>
+	<b>Anwendungen für Dateiverschlüsselung, Textverschlüsselung und Passwortmanager in einer Komplettlösung integriert.</b>
+	<br/><br/>
+	<b>Wichtiger Einführungshinweis:</b><br/><i>Diese Anwendung bietet viele Optionen und richtet sich an <b>erfahrene Benutzer</b>. Alle Daten werden wirklich <b>verschlüsselt</b> (mathematisch verändert) unter Verwendung von Schlüsseln, die von Ihrem Passwort abgeleitet sind. Wenn Sie das Passwort vergessen, sind Ihre Daten verloren, egal wie viele vulgäre Beleidigungen Sie an unsere E-Mail senden. Das korrekte Passwort ist der einzige Weg. Auch wenn Sie es bevorzugen, dass jemand / etwas Ihr Leben verwaltet und alle Entscheidungen für Sie trifft, dann ist <b>diese Anwendung nichts für Sie</b>.</i>
+	<br/><br/>	
+	<ul>	
+		<li><b>Passwort-Tresor: </b>Speichern und verwalten Sie alle Passwörter, PINs und Notizen an einem sicheren Ort, geschützt durch ein Master-Passwort. Import-/Exportfunktion ist verfügbar (komprimiertes, vollständig verschlüsseltes .pwv-Dateiformat oder unverschlüsseltes, bearbeitbares .xml-Dateiformat).</li>
+		<li><b>Textverschlüsseler: </b>Schützen Sie Ihre Nachrichten, Notizen und jeden anderen Text vor allen unerwünschten Lesern. Verwenden Sie die interne Datenbank oder kopieren/einfügen Sie einfach in/aus Ihren bevorzugten Anwendungen. Ein Passwort wird für die aktuelle Verschlüsselungs-/Entschlüsselungssitzung festgelegt, und Sie können eine unbegrenzte Anzahl von Passwörtern für jeden Zweck haben (Notizen, E-Mails, soziale Netzwerke, Kommunikation mit Personen A, B, C, ...).</li>
+		<li><b>Dateiverschlüsseler: </b>Verschlüsseln Sie Ihre privaten und vertraulichen Dateien oder ganze Ordner sicher.</li>
+		<li><b>Algorithmen: </b>Alles wird mit starken Verschlüsselungsalgorithmen verschlüsselt: AES (Rijndael) 256bit, RC6 256bit, Serpent 256bit, Blowfish 448bit, Twofish 256bit, GOST 256bit + <b>Threefish 1024bit, SHACAL-2 512bit und Paranoia C4 2048bit (für S.S.E. Pro Version)</b> Chiffren sind verfügbar.</li>
+		<li><b>Steganographie: </b>Der Textverschlüsseler enthält eine steganographische Funktion (Verbergen eines Textes in einem Bild - JPG). Ein steganographischer Algorithmus (F5-Algorithmus) wird in Kombination mit dem gewählten symmetrischen Chiffrieralgorithmus verwendet, um ein finales Steganogramm (JPEG-Bild) zu erstellen.</li>
+		<li>
+			<b>Detaillierte Formatspezifikationen:</b>
+			<ul>
+				<li><a href="pwv_specifications.html">Passwort-Tresor</a></li>
+				<li><a href="te_specifications.html">Textverschlüsseler</a></li>
+				<li><a href="fe_specifications.html">Dateiverschlüsseler</a></li>
+			</ul>
+		</li>
+		<li><b>Weitere Dienstprogramme: </b>Passwortgenerator, Zwischenablage-Reiniger, Algorithmus-Benchmark, ...</li>
+		<li id="noAds">Minimale Berechtigungen. Keine Werbung.</li>
+		<li>Die Verschlüsselungsengine basiert auf der Bouncy Castle Crypto Library (Java) und Crypto++ (C++).</li>
+		<li>Plattformübergreifende Desktop-Versionen <b class="strokeYellow">(Windows, Linux, Mac OS X, ...)</b> des <b>Textverschlüsselers</b> und <b>Dateiverschlüsselers</b> sind auf der Anwendungs-Homepage verfügbar (<a href="https://paranoiaworks.mobi/download" >Download-Bereich</a>).</li>
+		<li><b>Paranoia Text Encryption für <span class="strokeYellow">iOS (iPhone/iPad/iPod)</span></b> ist verfügbar auf <a href="https://paranoiaworks.mobi/pte" target="_blank">P.T.E. für iOS</a>.</li>
+		<li><b>Ein <span class="strokeYellow">webbasierter</span> Textverschlüsseler</b> (Client-seitiges AES) ist verfügbar unter: <a href="https://pteo.paranoiaworks.mobi">https://pteo.paranoiaworks.mobi</a></li>
+		<li>Diese Software ist Open Source.</li>
+	</ul>
+	<br/>
+	<b id="copyrightText">&#169; Paranoia Works</b><br/>
+	<br/>
+	<a href="license.html">Lizenzinformationen lesen</a><br/>
+	<br/>
+	<div>Wir würden uns über jedes Feedback von Ihnen bezüglich Verbesserungsvorschlägen, Berichten über technische Probleme usw. freuen. Sie können uns gerne per E-Mail kontaktieren:</div>
+	<div id='signHere'></div>
+	<div>Anwendungs-Homepage (aktuelle Hilfe, Quellcodes usw.):<br/>
+	<a href="https://paranoiaworks.mobi/sse">https://paranoiaworks.mobi/sse</a></div>
+	
+	<br/>
+	<ul id="rate" class="menu"><li><a href="https://play.google.com/store/apps/details?id=com.paranoiaworks.unicus.android.sse"><b>Wenn es Ihnen gefällt, können Sie es BEWERTEN.</b></a><b><span style="color:#0044EE;"> (Google Play)</span></b></li></ul>
+	<div class="anchor" id="anchor_b">
+		<h2>Besonderer Dank</h2>
+		<ul>
+			<li><b>Victor Khokhlov</b>: Russische und ukrainische Lokalisierung + weitere Beiträge</li>
+		</ul>
+	</div>
+	<br/>
+	
+	<div class="delimiter">&nbsp;</div>
+	<div class="gradient">&nbsp;</div>
+	<div id="toMainMenu" class="gradient"><a href="/sse">&lt;&lt; Zurück zum SSE-Hauptmenü</a></div>
+	<div id="reserveSpace"><br/><a href="license.html">Lizenz</a></div>
+	<script language="JavaScript">formatPage();</script>
+	<script language="JavaScript">
+		try {if(getValue("SHOW_REVIEW_ABOUT") == 0) document.getElementById("rate").style.display = 'none';}catch(err){} 
+		try {
+			document.getElementById("versionText").innerHTML = "(Version " + getValue("APP_VERSION_NAME") + ")";
+			document.getElementById("copyrightText").innerHTML = "&#169; Paranoia Works " + getValue("APP_YEAR");
+		}catch(err){}
+		try {
+			if(getValue("CN_VERSION") == 1)
+			{
+				document.getElementById("noAds").style.display = 'none';
+				var str = document.getElementById("versionText").innerHTML;
+				document.getElementById("versionText").innerHTML = str.replace(")", " CN)");
+			}
+		}catch(err){}
+	</script>
+	<script language="JavaScript">setSignElementDouble('signHere', 'oder', 'paranoiaworks.mobile', 'gmail.com', 'paranoiaworks', 'protonmail.com');</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+	<title>S.S.E. - Preguntas Frecuentes</title>
+    <script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="icon" type="image/png" href="/sse/img/sse_icon.png"/>
+	<link rel="apple-touch-icon" href="/_common/img/sse_logo192.png" />
+</head>
+<body>
+	<h1 id="anchor_main">FAQ - Secret Space Encryptor</h1>
+		<b class="strokeYellow" id="anchor_migracion">¿Cómo puedo migrar mis datos a un nuevo dispositivo?</b>
+		<br/><br/>
+		<b>Bóveda de Contraseñas:</b><br/>
+		- La bóveda de contraseñas tiene una función de exportar/importar (puede elegir entre un formato de archivo .pwv comprimido y totalmente cifrado y un formato .xml no cifrado y editable).<br/>
+		- Para Android 5.0 y superior - también se pueden usar las funciones estándar (proporcionadas por el sistema) de copia de seguridad/restauración.<br/>
+		<br/>
+		Transferencia Manual:<br/>
+		<a href="javascript:swapContent('pvmtMoreExpander', 'pvmtMoreContent')" id="pvmtMoreExpander">Mostrar más ...</a>
+		<span id="pvmtMoreContent" style="display: none;">
+		1. Exporte la bóveda a un archivo pwv (use el botón "más" en la <a href="passwordvault_help.html">aplicación de bóveda de contraseñas</a>) - Aparecerá en el directorio de importación/exportación de la aplicación <br/>
+		(predeterminado: <span id="A10M01"><b><code class="breakBlue">[Almacenamiento Interno]/SSE/</code></b> o </span><b><code class="breakBlue">[Almacenamiento Interno]/Android/media/com.paranoiaworks.unicus.android.sse/</code></b> - <span id="A10M03">puede depender </span>de las versiones del sistema/aplicación);<br/>
+		2. Copie el archivo al directorio de importación/exportación en su nuevo dispositivo;<br/>
+		3. Importe el archivo: inicie <b><i>Bóveda de Contraseñas</i></b> → cancele el <b><i>diálogo de contraseña</i></b> → toque <b><i>¡Ayúdame a entrar!</i></b> → elija <b><i>Importar Bóveda</i></b> → seleccione el archivo que desea importar de la lista (los nombres en la lista corresponden a los nombres de archivo en el directorio de importación/exportación—si no puede encontrar su archivo pwv, no está ubicado en el directorio correcto);
+		</span>
+		<br/><br/>
+		<b>Cifrador de Texto + Archivos:</b><br/>
+		Estas aplicaciones trabajan con archivos, por lo que puede hacer una copia de seguridad/transferirlos como cualquier otro archivo. El directorio predeterminado del cifrador de texto es <span id="A10M02"><b><code class="breakBlue">[Almacenamiento Interno]/SSE/Texts/</code></b> o </span><b><code class="breakBlue">[Almacenamiento Interno]/Android/media/com.paranoiaworks.unicus.android.sse/Texts/</code></b> y <b><code class="breakBlue">../Steganograms/</code></b>. El cifrador de archivos guarda un nuevo archivo en el mismo directorio donde se encuentra el archivo original (no cifrado) (esto se hace por defecto). El destino se puede cambiar en <b><i>Ajustes → Cifrador de Archivos: Destino de Archivos Cifrados</i></b>).
+		<br/><br/>
+		<font color="red"><b>NOTAS IMPORTANTES:</b>
+		<div class="delimiterThin">&nbsp;</div>
+		<b>1) </b><i>Puede verificar/cambiar el directorio actual de importación/exportación en los ajustes de la aplicación <b>(Ajustes → Ajustes Comunes: Ruta de Importación/Exportación)</b></i></br>
+		<div class="delimiterThin">&nbsp;</div>
+		<b>2) Los directorios <code class="breakBlue">../Android/<table style="display: inline-table; vertical-align: text-bottom;"><tr><td style="font-size: 83%;">(data)</td></tr><tr><td>media</td></tr></table>/com.paranoiaworks.unicus.android.sse</code></b><i> serán eliminados automáticamente (una función del sistema), cuando la aplicación sea desinstalada <b>(haga una copia de seguridad antes, si es necesario)</b></font></i>
+
+		<br/><br/><hr/><br/>
+
+		<b class="strokeYellow" id="anchor_forgottenpassword">Olvidé mi contraseña. ¿Pueden ayudarme?</b>
+		<br/><br/>
+		No, no hay puerta trasera. Ese es el propósito de la aplicación. Todos los datos están cifrados (alterados matemáticamente) usando la contraseña. Sin la contraseña no puede revertir el proceso y "reconstruir" los datos originales. No podemos ayudarle. Nadie puede. La contraseña correcta es la única forma.
+		<br/><br/><hr/><br/>
+
+		<b class="strokeYellow" id="anchor_fingerprints">¿Por qué la aplicación no usa huellas dactilares para el cifrado de archivos/texto y el acceso a la bóveda de contraseñas?</b>
+		<br/><br/>
+		Todos los datos están completamente cifrados (alterados matemáticamente), y debe haber una coincidencia exacta de la clave de cifrado para realizar el descifrado. Sin una clave 100% correcta no puede revertir el proceso y "reconstruir" los datos originales. Las huellas dactilares se usan generalmente para la autenticación - los originales se almacenan en algún lugar, y se comparan durante un proceso de autenticación - pero los datos solo están ocultos detrás del proceso. No hay una forma fiable de usar huellas dactilares para el cifrado (cómo generar una clave de cifrado decente a partir de huellas dactilares) - solo se han realizado unos pocos experimentos poco fiables hasta ahora. Además, <b>las huellas dactilares no son secretas y no se pueden cambiar</b>. Si alguien tiene una copia de sus huellas dactilares (lo cual es bastante fácil de obtener para cualquiera que realmente quiera—ya que literalmente escribe su contraseña en todo lo que toca), todos sus datos (pasados, presentes, futuros) serán un "libro abierto" para él/ella/ellos. S.S.E. <b>NUNCA</b> usará (directa o indirectamente) datos biométricos para fines de CIFRADO.
+		<br/><br/><hr/><br/>
+
+		<b class="strokeYellow" id="anchor_otherapps">¿Por qué no puedo usar otra(s) aplicación(es) que funcionan con los mismos cifrados? Por ejemplo, ¿AES para descifrar archivos/textos?</b>
+		<br/><br/>
+		 No se trata solo de un algoritmo de cifrado, hay muchas otras piezas: modo de cifrado (CBC, CFB, PCBC, OFB, CRT, CWC, EAX, ...), procesamiento de contraseñas (KDF - Función de Derivación de Clave), verificación de integridad, tipo de archivo de archivo, compresión, etc... Las especificaciones detalladas del formato se pueden encontrar <a href="javascript:gotoRootAndRoll('formats_specifications.html', 'anchor_main')">aquí</a>.
+		<br/><br/><hr/><br/>
+
+		<b class="strokeYellow" id="anchor_invalid_password">No puedo descifrar mis datos, la aplicación dice "Contraseña inválida o datos corruptos", pero estoy 100% seguro de que mi contraseña es correcta.</b>
+		<br/><br/>
+		<b>A) Probabilidad—más del 99.9%:</b> Su contraseña realmente es inválida. Evite errores tipográficos cuando intente establecer/introducir su contraseña y recuerde la contraseña correcta para el dato en particular. Los errores de escritura son bastante fáciles de cometer en un teclado de software y si ya está en una situación de "contraseña incorrecta", por favor verifique si faltan / se intercambiaron / duplicaron letras, se reemplazaron por vecinas / se añadieron letras vecinas extra - intente todas las combinaciones de teclas en las cercanías de su tecla deseada (una por una — es laborioso, pero posible en caso de error de un solo carácter — muchos usuarios han recuperado sus datos usando este procedimiento). Muchos "usuarios 100% seguros" también han recordado la contraseña correcta eventualmente (si lo intentaron, por supuesto — aquellos que piensan que nunca cometen errores prefieren sacrificar sus datos a esta creencia).<br/><br/>
+		<b>B) Probabilidad—baja:</b> Un fallo de hardware. La aplicación verifica (descifra) todos los datos (Bóveda de Contraseñas y Cifrador de Texto) y la cabecera más amplia de los archivos .enc después del cifrado para evitar errores de cálculo o memoria. La mayoría de los errores de hardware (desafortunadamente inevitables) son causados por fallos de almacenamiento. <font color="red"><b>Las tarjetas SD suelen ser mucho menos fiables (especialmente algunas combinaciones de dispositivos/tarjetas SD) que la memoria interna</b></font> (también puede fallar, pero cuando compra un dispositivo decente la probabilidad es bastante baja). Android es una plataforma abierta y hay muchos dispositivos poco fiables en el mercado. Si valora sus datos, manténgase alejado de ellos. Además, asegúrese de <b>siempre desmontar de forma segura las tarjetas SD</b> (y otros almacenamientos externos) antes de retirarlas.
+		<br/><br/><hr/><br/>
+
+		<b class="strokeYellow" id="anchor_piracy">La aplicación puede ser fácilmente "crackeada" (significa "obtener características de la versión PRO") por varios "patchers" automáticos. ¿Dónde están los cifrados fuertes?</b>
+		<br/><br/>
+		 Los "cifrados fuertes" y todas las capacidades de cifrado de la aplicación no tienen absolutamente nada que ver con la protección antipiratería de la versión PRO. No hay (ni habrá) ninguna protección antipiratería especial en esta aplicación, porque es un completo disparate. Las aplicaciones de este tipo tienen que ser confiables y sus atributos más fuertes son: <b>código abierto</b>, compilación no ofuscada, totalmente fuera de línea si es posible, etc. Todo esto va en contra de las protecciones antipiratería, pero hace que la aplicación sea mucho más fiable. No considere las fortalezas como debilidades. Este no es un proyecto para "hacer dinero" (terminaría antes de empezar) y si alguien quiere confiar en aplicaciones de seguridad crackeadas y tiene un dispositivo rooteado lleno de "crackers y patchers", es su lucha y estamos de acuerdo con eso — sobre gustos no hay nada escrito.
+		<br/><br/><hr/><br/>
+
+		<b class="strokeYellow" id="anchor_prolicense">Licencia de la versión PRO: ¿Puedo reutilizar mi SSE comprado o necesito comprarlo de nuevo?</b>
+		<br/><br/>
+		 <b>A) Versión de Google Play:</b> La licencia es vitalicia y se puede usar para un número ilimitado de dispositivos - ya que la compra está vinculada a su cuenta de Google (Google Play). Funcionará en un número ilimitado de dispositivos (siempre que haya iniciado sesión con la cuenta que utilizó para la compra). La aplicación debería activarse automáticamente en el primer inicio; si no, vaya a <b>Otras Utilidades → Actualizar a Versión Pro</b> y toque el botón <b>Actualizar a Versión Pro</b>. Debería aparecer un mensaje de advertencia (algo así como "ya posee este artículo") y la aplicación se activará. También puede activar un número ilimitado de versiones de escritorio (<a href="https://paranoiaworks.mobi/pc_pro_versions.html">más</a>) en todos los dispositivos que posea.<br/><br/>
+		 <b>B) Versión "F" (la compilación original de la versión distribuida fuera de Google Play Store y activada con una clave de activación):</b> Similar a la versión de Play Store — puede usarla en todos los dispositivos que posea (Android + escritorio).<br/><br/> En caso de que experimente algún problema con el proceso de activación, no dude en contactarnos.
+		<br/><br/><hr/><br/>
+
+		<b class="strokeYellow">El Limpiador de Portapapeles no funciona — ¿Por qué?</b>
+		<br/><br/>
+		Este problema se aborda <a href="otherutils_help.html#anchor_clipboardCleaner">aquí</a>.
+		<br/><br/><hr/><br/>
+
+		<b class="strokeYellow">¿Cómo cargar mi teléfono? ¿Cómo ejecutar aplicaciones? ¿Qué debo hacer si mi teléfono se ha caído al inodoro? etc.</b>
+		<br/><br/>
+		 Por favor, use DuckDuckGo, Google (u otro motor de búsqueda) para este tipo de preguntas. No somos ni un servicio ni un centro de formación para Android y para aplicaciones de otros desarrolladores, ni el fabricante de su teléfono.
+		<br/><br/>
+
+	<h2 id="anchor_fe">Específico del Cifrador de Archivos</h2>
+		<b class="strokeYellow" id="anchor_fe_visiblefiles">Mis archivo(s) todavía están visibles después de un cifrado. ¿La aplicación no funciona o qué estoy haciendo mal?</b>
+		<br/><br/>
+		El Cifrador de Archivos SSE funciona como un archivador (se crea un nuevo archivo .enc). Puede eliminar/borrar el/los archivo(s) original(es) después de que se complete el proceso de cifrado o se puede hacer automáticamente: <i><b>Ajustes: Cifrador de Archivos → Borrar Fuente Después del Cifrado</b></i>
+		<br/><br/><hr/><br/>
+
+		<b class="strokeYellow" id="anchor_thumbnails">Mis imágenes/videos (u otros documentos) han sido cifrados/eliminados, pero todavía puedo ver miniaturas en mi aplicación de visor de imágenes/galería. ¿Qué debo hacer al respecto?</b>
+		<br/><br/>
+		 Hay varias aplicaciones de galería / visor de imágenes disponibles, por lo que este problema no tiene una solución universal. Cuando se elimina un archivo de imagen, su software de galería todavía tiene su propia copia "reducida" (miniatura) y la actualización de este estado depende del software de la galería. Las miniaturas pueden almacenarse (en caché) dentro del espacio de datos del software de la galería (por lo que ninguna otra aplicación tiene permiso para acceder a los datos). Un <b>problema similar puede ocurrir con otros documentos</b> si la aplicación de destino mantiene, por ejemplo, copias de AutoGuardado de sus documentos.
+		<br/><br/>
+
+		<span id="externalSD">
+			<hr/><br/>
+			<b class="strokeYellow" id="anchor_fe_kitkat">Android 4.4 y superior: La tarjeta SD externa (o unidad USB) es de solo lectura (o no es visible). Mensaje: EACCESS (Permiso denegado).</b>
+			<br/><br/>
+			Android 4.4+ no permite el acceso directo de escritura a la tarjeta SD externa a ninguna aplicación excepto a las aplicaciones preinstaladas (preinstaladas por el fabricante del dispositivo o de la imagen del sistema). La única solución en Android 4.4 es rootear su dispositivo y cambiar los permisos, <b>en Android 5+ use</b> <a href="fileenc_help.html#anchor_saf">SAF</a>.
+			<br/><br/>
+			<img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;" alt="Botón SAF"/><br/>
+			<br/>
+			<span id="SAF01">
+				<br/>
+				<ul><li>botón <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png" alt="Botón SAF A"/> o <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png" alt="Botón SAF B"/></li></ul>
+			</span>
+			<br/>
+			Use Google para más información - busque algo como: <code><b><font color="blue">android 4.4 tarjeta externa solo lectura</font></b></code>
+			<br/><br/>
+			<b>☯ Alternativamente ☯</b><br/>
+			Use (cree en caso de que no exista) el siguiente directorio (en su tarjeta SD externa):<br/>
+			<code><b><font color="blue">Android/data/</font><br/><font color="red">com.paranoiaworks.unicus.android.sse</font></b></code><br/>
+			o
+			<br/>
+			<code><b><font color="blue">Android/media/</font><br/><font color="red">com.paranoiaworks.unicus.android.sse</font></b></code><br/><br/>
+			Estas carpetas pertenecen a la aplicación y la aplicación debería tener permisos de escritura en estas carpetas.</br>
+			<i>Nota: Si desinstala la aplicación, el contenido de estas carpetas será eliminado automáticamente (haga una copia de seguridad antes si es necesario).</i>
+			<br/><br/>
+		</span>
+
+	<h2 id="anchor_te">Específico del Cifrador de Texto</h2>
+		<b class="strokeYellow" id="anchor_te_algdet">El texto se descifra incluso cuando cambio el algoritmo en los ajustes de la aplicación. ¿Cómo es posible?</b>
+		<br/><br/>
+		Puede establecer un algoritmo de <b>CIFRADO</b> (el algoritmo de descifrado se detecta automáticamente - la información sobre el algoritmo utilizado forma parte del formato de datos de la aplicación).
+		<br/><br/><hr/><br/>
+
+		<b class="strokeYellow" id="anchor_te_salt">La aplicación produce una salida completamente diferente (usando la misma entrada) cada vez que toco el botón de cifrar. ¿Cómo es posible?</b>
+		<br/><br/>
+		Dos palabras para DuckDuckGo, Google (u otro motor de búsqueda):<br/> <code class="font120"><b><font color="blue">sal criptográfica</font></b></code>
+		<br/><br/>
+
+	<div id="toMainMenu" class="gradient">
+		<span class="floatLeft"><a href="/sse/">&lt;&lt; Menú Principal SSE</a></span>
+		<div class="textToRight" style="margin-top: 0.0em; margin-bottom: -0.7em;" id='signHere'></div>
+	</div>
+	<script language="JavaScript">
+		setSignElement('signHere', 'paranoiaworks', 'protonmail.com');
+		formatPage();
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), -10);
+			}
+		};
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+				document.getElementById("A10M01").style.display = 'none';
+				document.getElementById("A10M02").style.display = 'none';
+				document.getElementById("externalSD").style.display = 'none';
+			}
+			else {
+				document.getElementById("A10M03").style.display = 'none';
+			}
+		}catch(err){
+			document.getElementById("A10M03").style.display = 'none';
+		}
+	</script>
+</body>
+</html>

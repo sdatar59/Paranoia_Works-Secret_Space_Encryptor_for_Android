@@ -1,0 +1,280 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+	<title>Secret Space Encryptor para Android - Cifrador de Archivos</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad" id="anchor_main">
+		Cifrador de Archivos
+		<div class="smallFont">(Toque una letra o desplácese hacia abajo para más temas)</div>
+	</h1>
+
+	<div class="screenShot">
+		<img src="../../img/fileencryptor_SSB.png" usemap="#ScreenShotMap" id="img_ID" style="width:400px; max-width: 100%;" alt="Cifrado de Archivos Android"/>
+	</div>
+
+	<map name="ScreenShotMap" id="map_ID">
+		<area shape='rect' coords='224,13,333,126' href="#anchor_a"/>
+		<area shape='rect' coords='586,29,695,142' href="#anchor_b"/>
+		<area shape='rect' coords='586,214,695,327' href="#anchor_c"/>
+		<area shape='rect' coords='586,475,695,588' href="#anchor_d"/>
+		<area shape='rect' coords='441,820,550,933' href="#anchor_e"/>
+		<area shape='rect' coords='186,820,299,933' href="#anchor_f"/>
+		<area shape='rect' coords='52,820,165,933' href="#anchor_g"/>
+		<area shape='rect' coords='304,622,413,735' href="#anchor_h"/>
+		<area shape='rect' coords='163,622,272,735' href="#anchor_i"/>
+	</map>
+
+	<div class="anchor" id="other_menu">
+		<h2>Otros Temas</h2>
+		<ul class="menu">
+			<li><a href="#quick_start" class="large">Inicio Rápido</a></li>
+			<li><a href="#anchor_multiSelect" class="large">Procesamiento por Lotes</a></li>
+			<li><a href="#anchor_more" class="large">Más...</a></li>
+			<li id="SAF01"><a href="#anchor_saf" class="large">Modo SAF (Android 5+)</a></li>
+			<li><a href="sse_faq.html#anchor_fe" class="large">FAQ</a></li>
+			<hr/>
+			<div><span class="outer25"><span class="iconRelatedSettings"/></span>&nbsp;<a href="settings_help.html#anchor_fe" class="large">Ajustes Relacionados</a></div>
+			<div class="delimiterThin">&nbsp;</div>
+			<div><span class="outer25"><span class="iconVideoTutorial"/></span>&nbsp;<a href="http://www.paranoiaworks.mobi/rd/005.htm" class="large">Video Tutorial</a></div>
+		</ul>
+	</div>
+
+	<div class="anchor" id="quick_start">
+		<h2>Inicio Rápido</h2>
+		<b>Cifrado</b>
+		<ul>
+			<li>Seleccione un archivo o carpeta (toque un icono de archivo/carpeta).</li>
+			<li>Toque el botón Cifrar (esquina inferior derecha).</li>
+			<li>Establezca una contraseña.</li>
+			<li>Se creará un nuevo "archivo .enc".</li>
+			(Nota: Puede eliminar/<a href="javascript:scrollToElement('anchor_more')">borrar</a> el/los archivo(s) original(es) después del cifrado o se puede hacer automáticamente: <i><b>Ajustes: Cifrador de Archivos → Borrar Fuente Después del Cifrado</b></i>)
+		</ul>
+		<br/>
+		<b>Descifrado</b>
+		<ul>
+			<li>Seleccione un archivo cifrado (toque un archivo).</li>
+			<li>Toque el botón Descifrar (esquina inferior derecha).</li>
+			<li>Introduzca la contraseña correcta.</li>
+			<li>El archivo seleccionado será descifrado.</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_a">
+		<h2>A - Unidades y Directorios Disponibles</h2>
+		<ul>
+			<li>Directorios de Inicio/Predeterminados definidos por el usuario, volúmenes disponibles y accesos directos a directorios de la aplicación<span id="SAF02"> + un selector de directorios (usando el selector de directorios SAF</a>).</li>
+			<li>Directorios Personalizados - <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/favbutton.png" alt="Botón Favoritos"/><br/>
+				<ul>
+					<li>
+						Los directorios de salida de archivos Cifrados/Descifrados se pueden establecer aquí (si está habilitado en <i><b>Ajustes: Cifrador de Archivos → Destino de Archivos Cifrados/Descifrados</b></i>)<br/><br/>
+						<img src="../../img/fileencryptor_customdirs.png" style="width:260px; max-width: 100%;" alt="Directorios Personalizados"/><br/>
+					</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_b">
+		<h2>B - Parámetros del Volumen Actual</h2>
+		<ul>
+			<li>espacio disponible / tamaño del volumen</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_c">
+		<h2>C - Archivo/Carpeta Seleccionado</h2>
+		<ul>
+			<li>Clic largo para seleccionar <b><i>carpeta</i></b></li>
+			<li>Clic corto para seleccionar <b><i>archivo</i></b></li>
+			<li>o toque un icono de archivo/carpeta</li>
+			<li><b>El archivo o carpeta seleccionado puede ser:</b>
+				<ul>
+					<li><i><b>Cifrado o Descifrado</b></i> (según el estado del archivo seleccionado) por el <a href="javascript:scrollToElement('anchor_e')">botón Cifrar/Descifrar (E)</a>;</li>
+					<li><i><b>Renombrado, Abierto, Eliminado, o <a href="javascript:scrollToElement('anchor_more')">Borrado</a></b></i> usando el "Botón de Menú" (abajo, segundo desde la derecha);</li>
+					<li><i><b>Nota:</b></i> El clic largo en un <b>archivo</b> lleva al mismo comportamiento que usar el Botón de Menú en el archivo/carpeta seleccionado.</li>
+				</ul>
+			</li>
+			<li><a href="#anchor_multiSelect">Selección Múltiple de Archivos</a></li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_d">
+		<h2>D - Archivo Cifrado</h2>
+		<ul>
+			<li>Los archivos cifrados se pueden reconocer por las extensiones <i><b>.enc</b></i>, fondos púrpuras e iconos de “candado”.</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_e">
+		<h2>E - Botón Cifrar/Descifrar</h2>
+		<ul>
+			<li>Cifrar o descifrar (según el elemento seleccionado) archivos o carpetas.</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_f">
+		<h2>F - Compresión ON/OFF</h2>
+		<ul>
+			<li>Activar/desactivar la compresión de datos.</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_g">
+		<h2>G - Directo al Menú Principal</h2>
+		<ul>
+			<li>Ir directamente al <i><b>Menú Principal</b></i> de la aplicación</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_h">
+		<h2>H - Botón Más</h2>
+		<ul>
+			<li>El archivo/carpeta seleccionado puede ser <i><b>Renombrado, Eliminado, <a href="javascript:scrollToElement('anchor_more')">Borrado</a> o Abierto (archivo).</b></i></li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_i">
+		<h2>I - Establecer Contraseña de Sesión</h2>
+		<ul>
+			<li>Establecer contraseña de sesión ("maestra").</li>
+			<li>No se establece una contraseña para entrar en la aplicación, sino para la sesión de cifrado/descifrado actual. Puede tener un número ilimitado de contraseñas para cualquier propósito.</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_multiSelect">
+		<h2>Selección Múltiple de Archivos</h2>
+		<ul>
+			<li>Selección múltiple de archivos (procesamiento por lotes) - <b>(característica de la versión PRO)</b></li>
+			<li>Esto se puede activar/desactivar en los ajustes de la aplicación; <b>Ajustes → Cifrador de Archivos: Selección Múltiple de Archivos</b></li>
+		</ul>
+		<br/>
+		<img src="../../img/fileencryptor_multiselect.png" style="width:325px; max-width: 100%;" alt="Selección Múltiple"/>
+	</div>
+
+	<div class="anchor" id="anchor_more">
+		<h2>Más...</h2>
+		<ul>
+
+			<li>El proceso de cifrado/descifrado puede ser interrumpido por el "Botón Atrás".</li>
+			<li>
+				<b>Borrado:</b></br>
+				<ul>
+				<li>Los datos se sobrescriben físicamente antes de eliminarlos (no se pueden recuperar).</li>
+				<li><b>advertencia:</b> Debido a cachés, mecanismos de reasignación y nivelación de desgaste en sistemas modernos y en los niveles de hardware/controlador, existe una desproporción entre el "estado del sistema de archivos informado" (informado a la aplicación) y el "estado de memoria real/físico". Existe la posibilidad de que a veces en algunos dispositivos (dependiendo del sistema/controlador de memoria flash) la función de borrado no funcione al 100%. No hay forma de estar absolutamente seguro, ya que la aplicación siempre funciona solo con una imagen "virtual" de un medio físico.</li>
+				</ul>
+			</li>
+			<li>
+				<b>Iconos</b><br/>
+				<div class="delimiter">&nbsp;</div>
+				<table class="color">
+					<tr>
+						<td><img width="35px" height="31px" src="../../img/icons/directory.png" alt="Icono Carpeta"/></td>
+						<td>Carpeta</td>
+					</tr>
+					<tr>
+						<td><img width="35px" height="31px" src="../../img/icons/directory_readonly.png" alt="Icono Carpeta Solo Lectura"/></td>
+						<td>Carpeta de Solo Lectura</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file.png" alt="Icono Archivo"/></td>
+						<td>
+							Archivo
+							<br/>(más tipos: imagen, video, ...)
+						</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file_readonly.png" alt="Icono Archivo Solo Lectura"/></td>
+						<td>
+							Archivo de Solo Lectura
+							<br/>(más tipos: imagen, video, ...)
+						</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file_enc.png" alt="Icono Archivo Cifrado"/></td>
+						<td>Archivo Cifrado</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file_enc_readonly.png" alt="Icono Archivo Cifrado Solo Lectura"/></td>
+						<td>Archivo Cifrado de Solo Lectura</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/back_file.png" alt="Icono Volver"/></td>
+						<td>Volver a la Carpeta Padre</td>
+					</tr>
+				</table>
+				<div class="delimiter">&nbsp;</div>
+			</li>
+			<li><b>Contraseña Incorrecta</b>
+				<ul>
+					<li>No hay forma de descifrar ningún archivo sin una contraseña correcta.</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_saf">
+		<h2>Modo SAF (Android 5+)</h2>
+			<b>¿Dónde?</b><br/><br/>
+			<img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;" alt="Botón SAF"/><br/>
+			<span id="SAF03">
+				<br/>
+				<ul><li>botón <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png" alt="Botón SAF A"/> o <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png" alt="Botón SAF B"/></li></ul>
+			</span>
+			<br/>
+			O se puede usar solo para operaciones de salida (si las carpetas de destino personalizadas están activadas en los ajustes de la aplicación - <i><b>Ajustes: Cifrador de Archivos → Destino de Archivos Cifrados/Descifrados</b></i>).<br/>
+			Si establece el/los destino(s) en <b>"Preguntar"</b>, se mostrará el siguiente diálogo para todas las tareas de cifrado/descifrado:<br/><br/>
+			<img src="../../img/saf_dest.png" style="width:300px; max-width: 100%;" alt="Destino SAF"/><br/>
+			<br/><br/>
+
+			<b>Contexto</b><br/>
+			<span>En Android 4.4 (KitKat), Google repentinamente cortó el permiso de escritura en almacenamiento externo/removible a todas las aplicaciones de terceros (no preinstaladas). Gracias a esta decisión, muchas aplicaciones quedaron inutilizadas y algunas se volvieron completamente inútiles. La presión sobre Google llevó a una solución de compromiso que se integró en Android 5. Las aplicaciones pueden recuperar el permiso de escritura en almacenamiento externo usando una nueva API junto con SAF (Storage Access Framework). Sin embargo, en general, las <span class="strokeYellow">tarjetas SD externas suelen ser mucho menos confiables</span> (especialmente algunas combinaciones de dispositivos/tarjetas SD) que una memoria interna.</span></span><br/>
+			<br/>
+			<b>Primer Inicio</b><br/>
+			<span>
+				<ul>
+					<li>Aparecerá el selector de directorios. Necesita seleccionar el directorio (o volumen) con el que desea trabajar.</li>
+					<li>Toque el <b>Botón Más</b> (esquina superior derecha) y elija <b>Mostrar tarjeta SD</b>.</li>
+					<li>Toque el <b>Botón de Menú</b> (esquina superior izquierda) y elija el almacenamiento que desea usar.</li>
+					<li>Toque <b>SELECCIONAR</b> (abajo).</li>
+				</ul>
+			</span>
+			<br/>
+			<b>Limitaciones</b><br/>
+			<span>
+				Hay algunas limitaciones en el modo SAF que debe conocer. <ul>
+					<li>La API SAF ofrece un rendimiento inferior (de hecho, mucho, mucho inferior) que el modo de acceso directo estándar a archivos (<span class="strokeYellow">especialmente con directorios que contienen muchos archivos/subdirectorios</span>).</li>
+					<li>Los directorios de Inicio/Personalizados no se pueden establecer en SAF; sin embargo, la última URI SAF seleccionada se guarda automáticamente: <b>Botón Inicio → Ir al Último Dir SAF Seleccionado</b>.</li>
+					<li>La función de <a href="javascript:scrollToElement('anchor_more')">borrado</a> no funciona. Si la opción “Borrar después del Cifrado” está marcada en los ajustes de la aplicación, el/los archivo(s) solo se eliminarán. Si usa "Seleccionar Destino (SAF)" junto con archivos fuente de solo lectura, el/los archivo(s) no se eliminarán en absoluto.</li>
+					<li>La función “Abrir Archivo” funcionará solo si la aplicación de destino es capaz de decodificar la URI SAF.</li>
+				</ul>
+			</span>
+	</div>
+
+	<div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; Menú Principal SSE</a></div>
+	<div id="reserveSpace"></div>
+	<script language="JavaScript">
+		formatPage();
+		imageMapResize(document.getElementById("map_ID"));
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), 0);
+			}
+		};
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+				document.getElementById("anchor_saf").style.display = 'none';
+			}
+		}catch(err){}
+	</script>
+
+</body>
+</html>
