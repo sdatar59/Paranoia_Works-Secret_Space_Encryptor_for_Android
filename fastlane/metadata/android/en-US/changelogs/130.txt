@@ -1,0 +1,3 @@
+- Added localizations for Spanish, German, and Japanese (thanks to AI);
+
+more: https://paranoiaworks.mobi/sse/ssechangelog.htm
