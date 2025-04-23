@@ -1,0 +1,206 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>Secret Space Encryptor pour Android - Chiffreur de Texte</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad" id="anchor_main">
+		Chiffreur de Texte
+		<div class="smallFont">(Touchez une lettre ou faites défiler vers le bas pour plus de sujets)</div>
+	</h1>
+	
+	<div class="screenShot">
+		<img src="../../img/messageencryptor_SSB.png" usemap="#ScreenShotMap" style="width:400px; max-width: 100%;" alt="Message, Chiffrement Texte Android"/>
+	</div>
+	
+	<map name="ScreenShotMap" id="map_ID">
+		<area shape='rect' coords='205,154,314,267' href="#anchor_a"/>
+		<area shape='rect' coords='205,488,314,600' href="#anchor_b"/>
+		<area shape='rect' coords='585,193,694,306' href="#anchor_c"/>
+		<area shape='rect' coords='585,345,694,458' href="#anchor_d"/>
+		<area shape='rect' coords='585,559,694,672' href="#anchor_e"/>
+		<area shape='rect' coords='526,762,635,875' href="#anchor_f"/>
+		<area shape='rect' coords='205,762,314,875' href="#anchor_g"/>
+		<area shape='rect' coords='340,154,449,267' href="#anchor_h"/>
+	</map>
+	
+	<div class="anchor" id="other_menu">
+		<h2>Autres Sujets</h2>
+		<ul class="menu">
+			<li><a href="#quick_start" class="large">Démarrage Rapide</a></li>
+			<li><a href="#steganography" class="large">Stéganographie</a></li>
+			<li><a href="#session_password" class="large">Mot de Passe de Session</a></li>
+			<li><a href="#forgotten_password" class="large">Mot de Passe Oublié</a></li>
+			<li><a href="#pasteboard" class="large">Presse-papiers Système</a></li>
+			<li><a href="sse_faq.html#anchor_te" class="large">FAQ</a></li>
+			<hr/>
+			<div><span class="outer25"><span class="iconRelatedSettings"/></span>&nbsp;<a href="settings_help.html#anchor_te" class="large">Paramètres Associés</a></div>
+			<div class="delimiterThin">&nbsp;</div>
+			<div><span class="outer25"><span class="iconVideoTutorial"/></span>&nbsp;<a href="http://www.paranoiaworks.mobi/rd/006.htm" class="large">Tutoriel Vidéo</a></div>
+			<hr/>
+			<div><span class="outer25"><span class="iconOnline"/></span>&nbsp;<a href="https://pteo.paranoiaworks.mobi/" class="large">Version en Ligne (AES côté client)</a></div>
+		</ul>	
+	</div>
+	
+	<div class="anchor" id="quick_start">
+		<h2>Démarrage Rapide</h2>
+		<ul>
+		<b>Chiffrement</b>
+		<ul>
+			<li>Définissez un <a href="javascript:scrollToElement('session_password')">mot de passe</a> pour la session en cours.</li>
+			<li>Écrivez ou collez du texte dans la zone "<a href="javascript:scrollToElement('anchor_c')">Texte Non Chiffré</a>" (Section <b>C</b> dans l'<a href="javascript:scrollToElement('anchor_main')">image</a>).</li>
+			<li>Appuyez sur le bouton Chiffrer.</li>
+			<li>Le texte chiffré apparaîtra dans la zone "<a href="javascript:scrollToElement('anchor_e')">Texte Chiffré</a>" (Section <b>E</b> dans l'<a href="javascript:scrollToElement('anchor_main')">image</a>).</li>
+			<li>Copiez le texte chiffré dans le <a href="javascript:scrollToElement('pasteboard')">presse-papiers</a> système et utilisez-le où vous voulez, ou enregistrez-le dans la base de données de l'application pour une utilisation ultérieure (bouton <b>F</b>).</li>
+		</ul>
+		<br/>
+		<b>Déchiffrement</b>
+		<ul>
+			<li>Définissez un <a href="javascript:scrollToElement('session_password')">mot de passe</a> pour la session en cours.</li>
+			<li>Écrivez ou collez du texte chiffré dans la zone "<a href="javascript:scrollToElement('anchor_e')">Texte Chiffré</a>" (Section <b>E</b> dans l'<a href="javascript:scrollToElement('anchor_main')">image</a>).</li>
+			<li>Appuyez sur le Bouton Déchiffrer. (<i>Note : L'<b>algorithme de déchiffrement</b> est détecté automatiquement.</i>)</li>
+			<li>Le texte déchiffré apparaîtra dans la zone "<a href="javascript:scrollToElement('anchor_c')">Texte Non Chiffré</a>" (Section <b>C</b> dans l'<a href="javascript:scrollToElement('anchor_main')">image</a>).</li>
+			<li>Copiez le texte non chiffré dans le <a href="javascript:scrollToElement('pasteboard')">presse-papiers</a> système et utilisez-le où vous voulez.</li>
+		</ul>
+		</ul>	
+	</div>
+	
+	<div class="anchor" id="steganography">
+		<h2>Stéganographie</h2>
+		<ul>
+			<li>Une fonctionnalité stéganographique est incluse (dissimulation de texte dans une image - JPG). Un algorithme stéganographique <b>(algorithme F5)</b> est utilisé en combinaison avec l'algorithme de chiffrement symétrique choisi pour créer le stéganogramme final (image JPEG).</li>
+			<li><font color="red"><b>NOTE IMPORTANTE :</b> <i>Certaines applications de communication (comme WhatsApp, Viber, Messenger, etc.) peuvent redimensionner ou recompresser les images pour réduire la bande passante. Les données dissimulées sont corrompues pendant ce processus (les JPG utilisent une compression avec perte).</i> => <i>Veuillez tester tous vos flux de travail et cas d'utilisation prévus pour vérifier le processus.</i></font></li>
+		</ul>
+		<br/>
+		<ul>
+			<b>Créer un Stéganogramme</b>
+			<ul>
+				<li>Définissez un <a href="javascript:scrollToElement('session_password')">mot de passe</a> pour la session en cours.</li>
+				<li>Écrivez ou collez le texte que vous voulez chiffrer (et dissimuler) dans la zone "<a href="javascript:scrollToElement('anchor_c')">Texte Non Chiffré</a>" (Section <b>C</b> dans l'<a href="javascript:scrollToElement('anchor_main')">image</a>).</li>
+				<li>Appuyez sur le bouton "Plus..." (coin inférieur droit - <b>F</b>).</li>
+				<li>Choisissez "Chiffrer et Créer Stéganogramme".</li>
+				<li>Sélectionnez une image porteuse (JPG, PNG, BMP).</li>
+				<li>Appuyez sur le bouton "Continuer".</li>
+				<li>Le stéganogramme sera créé et enregistré (veuillez patienter, cela peut prendre un certain temps).</li>
+			</ul>
+			<br/>
+			<b>Déchiffrer depuis un Stéganogramme</b>
+			<ul>
+				<li>Définissez un <a href="javascript:scrollToElement('session_password')">mot de passe</a> pour la session en cours.</li>
+				<li>Appuyez sur le bouton "Plus..." (coin inférieur droit - <b>F</b>).</li>
+				<li>Choisissez "Déchiffrer depuis Stéganogramme".</li>
+				<li>Sélectionnez un stéganogramme.</li>
+				<li>Le texte déchiffré apparaîtra dans la zone "<a href="javascript:scrollToElement('anchor_c')">Texte Non Chiffré</a>" (Section <b>C</b> dans l'<a href="javascript:scrollToElement('anchor_main')">image</a>).</li>
+				<li>Copiez le texte non chiffré dans le <a href="javascript:scrollToElement('pasteboard')">presse-papiers</a> système et utilisez-le où vous voulez.</li>
+			</ul>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="session_password">
+		<h2>Mot de Passe de Session</h2>
+		<ul>
+			<li>L'application Chiffreur de Texte ne fonctionne pas comme une "Application Coffre-fort" standard. Un mot de passe n'est pas requis pour entrer dans l'application mais est défini pour la session de chiffrement/déchiffrement en cours. Vous pouvez utiliser un nombre illimité de mots de passe à des fins différentes (notes, emails, communication avec les personnes A, B, C, etc.).</li>
+		</ul>
+	</div>
+	
+	 <div class="anchor" id="forgotten_password">
+		<h2>Mot de Passe Oublié</h2>
+		<ul>
+			<li>Il n'y a pas de méthode "porte dérobée" pour déchiffrer le texte sans le mot de passe correct. Si vous oubliez votre mot de passe, les données sont irrécupérables.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="pasteboard">
+		<h2>Presse-papiers Système</h2>
+		<ul>
+			<li>Certains autres systèmes utilisent le nom "<b>pasteboard</b>".</li>
+			<li>Pour plus d'informations, recherchez en ligne des termes comme : <i><b>android utiliser copier coller</b></i></li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_a">
+		<h2>A - Importer/Exporter Texte Non Chiffré</h2>
+		<ul>
+			<li>Diverses options pour importer/exporter du <b>texte non chiffré</b> vers/depuis l'application.</li>
+			<li>Copier/Coller vers/depuis le presse-papiers système, Enregistrer/Charger des fichiers, Envoyer à l'App, etc.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_b">
+		<h2>B - Chiffrer/Déchiffrer Texte</h2>
+		<ul>
+			<li><i><b>Chiffrer</b></i> le texte de la zone "<a href="javascript:scrollToElement('anchor_c')">Texte Non Chiffré</a>" et placer le résultat dans la zone "<a href="javascript:scrollToElement('anchor_e')">Texte Chiffré</a>".</li>
+			<li><i><b>Déchiffrer</b></i> le texte chiffré de la zone "<a href="javascript:scrollToElement('anchor_e')">Texte Chiffré</a>" et placer le résultat dans la zone "<a href="javascript:scrollToElement('anchor_c')">Texte Non Chiffré</a>".</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_c">
+		<h2>C - Zone Texte Non Chiffré</h2>
+		<ul>
+			<li>Placez ici le texte que vous voulez chiffrer.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_d">
+		<h2>D - Bouton Définir Mot de Passe</h2>
+		<ul>
+			<li>Définir un <a href="javascript:scrollToElement('session_password')">mot de passe de session</a>.</li>
+			<li>La couleur de ce bouton indique la force actuelle du mot de passe (rouge = faible, jaune = moyen, vert = fort).</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_e">
+		<h2>E - Zone Texte Chiffré</h2>
+		<ul>
+			<li>Placez ici le texte que vous voulez déchiffrer.</li>
+			<li>Le texte dans cette zone devient <span style="color: red;">rouge</span> lorsqu'un des champs de texte (non chiffré/chiffré) est modifié, indiquant que les données dans l'autre champ ne correspondent pas à la valeur actuelle.</li>
+			<li>Le texte dans cette zone devient <span style="color: blue;">bleu</span> lorsque le texte nouvellement chiffré "n'a pas été utilisé" (copié, enregistré, etc.).</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_f">
+		<h2>F - Bouton Plus d'Options</h2>
+		<ul>
+			<li><b>Charger Texte depuis BDD ou depuis Fichier : </b>Charger des données précédemment enregistrées depuis la base de données de l'application (ou depuis un fichier).</li>
+			<li><b>Enregistrer Texte dans BDD ou dans Fichier : </b>Enregistrer des données de la zone "<a href="javascript:scrollToElement('anchor_e')">Texte Chiffré</a>" dans la base de données de l'application (ou dans un fichier) pour une utilisation ultérieure.</li>
+			<li><b>Supprimer Texte de BDD ou Supprimer Fichier : </b>Supprimer les données sélectionnées de la base de données de l'application (ou supprimer un fichier).</li>
+			<li>+ <b><a href="#steganography" class="large">Fonctionnalités stéganographiques</a></b></li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_g">
+		<h2>G - Importer/Exporter Texte Chiffré</h2>
+		<ul>
+			<li>Diverses options pour importer/exporter du <b>texte chiffré</b> vers/depuis l'application.</li>
+			<li>Copier/Coller vers/depuis le presse-papiers système, Enregistrer/Charger des fichiers, Envoyer à l'App, etc.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_h">
+		<h2>H - Effacer les Zones de Texte</h2>
+		<ul>
+			<li>Effacer les zones de texte.</li>
+		</ul>
+	</div>
+	
+	<div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; Menu Principal SSE</a></div>
+	<div id="reserveSpace"></div>
+	<script language="JavaScript">
+		formatPage();
+		imageMapResize(document.getElementById("map_ID"));
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), 0);
+			}
+		};
+	</script>
+
+</body>
+</html>

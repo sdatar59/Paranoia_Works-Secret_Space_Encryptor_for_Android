@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+</head>
+<body>
+	<b>Mode SAF</b><br/>
+	<span style="font-size: 80%;">Ce dossier est en lecture seule en mode d'accès direct. Pour obtenir un accès complet à ce dossier, essayez d'utiliser le mode <b>SAF</b>.</span><br/>
+	<br/>
+	<h2>Où ?</h2>
+	<img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;"/><br/>
+	<span id="SAF01">
+		<br/>
+		<ul><li>Bouton <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> ou <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/></li></ul>
+	</span>
+	<br/>
+	<span style="font-size: 80%;" id="DEST01">
+		Alternativement, il peut être utilisé uniquement pour les opérations de sortie (si les dossiers de destination personnalisés sont activés dans les paramètres de l'application - <i><b>Paramètres : Chiffreur de Fichiers → Destination Fichiers Chiffrés/Déchiffrés</b></i>).<br/>
+		Si vous définissez la(les) destination(s) sur <b>"Demander"</b>, la boîte de dialogue suivante s'affichera pour toutes les tâches de chiffrement/déchiffrement :<br/><br/>
+	</span>
+	<span style="font-size: 80%;" id="DEST02">
+		Alternativement, après avoir appuyé sur le bouton "Chiffrer / Déchiffrer", utilisez l'option suivante :<br/><br/>
+	</span>
+	<img src="../../img/saf_dest.png" style="width:300px; max-width: 100%;"/><br/>
+	<br/><br/>
+	<h2>Notes & Limitations</h2>
+	<span style="font-size: 80%;">
+		<ul>
+			<li>Généralement, les <span class="strokeYellow">cartes SD externes sont généralement beaucoup moins fiables</span> (en particulier certaines combinaisons appareil/carte SD) que la mémoire interne.</li>
+			<li>L'API SAF offre des performances beaucoup plus faibles que le mode d'accès direct aux fichiers standard (<span class="strokeYellow">en particulier avec les dossiers contenant de nombreux fichiers/sous-dossiers</span>).</li>
+			<li>Les dossiers Perso/Personnalisés ne peuvent pas être définis en SAF ; cependant, la dernière URI SAF sélectionnée est automatiquement enregistrée : <b>Bouton Accueil → Aller au Dernier Dossier SAF Sélectionné</b>.</li>
+			<li>La fonction d'effacement ne fonctionne pas. Si l'option « Effacer après Chiffrement » est cochée dans les paramètres, les fichiers seront uniquement supprimés.</li>
+		</ul>
+	</span>
+	<script language="JavaScript">
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+			}
+			if(getValue("FILE_DESTINATIONS") == 22) {
+				document.getElementById("DEST01").style.display = 'none';
+			}
+			else {
+				document.getElementById("DEST02").style.display = 'none';
+			}
+			
+		}catch(err){} 
+	</script>
+
+</body>
+</html>

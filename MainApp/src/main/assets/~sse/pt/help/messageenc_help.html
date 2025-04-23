@@ -1,0 +1,206 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>Secret Space Encryptor para Android - Criptografador de Texto</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad" id="anchor_main">
+		Criptografador de Texto
+		<div class="smallFont">(Toque em uma letra ou role para baixo para mais tópicos)</div>
+	</h1>
+	
+	<div class="screenShot">
+		<img src="../../img/messageencryptor_SSB.png" usemap="#ScreenShotMap" style="width:400px; max-width: 100%;" alt="Mensagem, Criptografia de Texto Android"/>
+	</div>
+	
+	<map name="ScreenShotMap" id="map_ID">
+		<area shape='rect' coords='205,154,314,267' href="#anchor_a"/>
+		<area shape='rect' coords='205,488,314,600' href="#anchor_b"/>
+		<area shape='rect' coords='585,193,694,306' href="#anchor_c"/>
+		<area shape='rect' coords='585,345,694,458' href="#anchor_d"/>
+		<area shape='rect' coords='585,559,694,672' href="#anchor_e"/>
+		<area shape='rect' coords='526,762,635,875' href="#anchor_f"/>
+		<area shape='rect' coords='205,762,314,875' href="#anchor_g"/>
+		<area shape='rect' coords='340,154,449,267' href="#anchor_h"/>
+	</map>
+	
+	<div class="anchor" id="other_menu">
+		<h2>Outros Tópicos</h2>
+		<ul class="menu">
+			<li><a href="#quick_start" class="large">Início Rápido</a></li>
+			<li><a href="#steganography" class="large">Esteganografia</a></li>
+			<li><a href="#session_password" class="large">Senha da Sessão</a></li>
+			<li><a href="#forgotten_password" class="large">Senha Esquecida</a></li>
+			<li><a href="#pasteboard" class="large">Área de Transferência do Sistema</a></li>
+			<li><a href="sse_faq.html#anchor_te" class="large">FAQ</a></li>
+			<hr/>
+			<div><span class="outer25"><span class="iconRelatedSettings"/></span>&nbsp;<a href="settings_help.html#anchor_te" class="large">Configurações Relacionadas</a></div>
+			<div class="delimiterThin">&nbsp;</div>
+			<div><span class="outer25"><span class="iconVideoTutorial"/></span>&nbsp;<a href="http://www.paranoiaworks.mobi/rd/006.htm" class="large">Tutorial em Vídeo</a></div>
+			<hr/>
+			<div><span class="outer25"><span class="iconOnline"/></span>&nbsp;<a href="https://pteo.paranoiaworks.mobi/" class="large">Versão Online (AES do lado do cliente)</a></div>
+		</ul>	
+	</div>
+	
+	<div class="anchor" id="quick_start">
+		<h2>Início Rápido</h2>
+		<ul>
+		<b>Criptografia</b>
+		<ul>
+			<li>Defina uma <a href="javascript:scrollToElement('session_password')">senha</a> para a sessão atual.</li>
+			<li>Escreva ou cole o texto na área "<a href="javascript:scrollToElement('anchor_c')">Texto Não Criptografado</a>" (Seção <b>C</b> na <a href="javascript:scrollToElement('anchor_main')">imagem</a>).</li>
+			<li>Pressione o botão Criptografar.</li>
+			<li>O texto criptografado aparecerá na área "<a href="javascript:scrollToElement('anchor_e')">Texto Criptografado</a>" (Seção <b>E</b> na <a href="javascript:scrollToElement('anchor_main')">imagem</a>).</li>
+			<li>Copie o texto criptografado para a <a href="javascript:scrollToElement('pasteboard')">área de transferência</a> do sistema e use-o onde quiser, ou salve-o no banco de dados do aplicativo para uso posterior (botão <b>F</b>).</li>
+		</ul>
+		<br/>
+		<b>Descriptografia</b>
+		<ul>
+			<li>Defina uma <a href="javascript:scrollToElement('session_password')">senha</a> para a sessão atual.</li>
+			<li>Escreva ou cole o texto criptografado na área "<a href="javascript:scrollToElement('anchor_e')">Texto Criptografado</a>" (Seção <b>E</b> na <a href="javascript:scrollToElement('anchor_main')">imagem</a>).</li>
+			<li>Pressione o Botão Descriptografar. (<i>Nota: O <b>algoritmo de descriptografia</b> é detectado automaticamente.</i>)</li>
+			<li>O texto descriptografado aparecerá na área "<a href="javascript:scrollToElement('anchor_c')">Texto Não Criptografado</a>" (Seção <b>C</b> na <a href="javascript:scrollToElement('anchor_main')">imagem</a>).</li>
+			<li>Copie o texto não criptografado para a <a href="javascript:scrollToElement('pasteboard')">área de transferência</a> do sistema e use-o onde quiser.</li>
+		</ul>
+		</ul>	
+	</div>
+	
+	<div class="anchor" id="steganography">
+		<h2>Esteganografia</h2>
+		<ul>
+			<li>Um recurso esteganográfico está incluído (ocultar texto dentro de uma imagem - JPG). Um algoritmo esteganográfico <b>(algoritmo F5)</b> é usado em combinação com o algoritmo de cifra simétrica escolhido para criar o esteganograma final (imagem JPEG).</li>
+			<li><font color="red"><b>NOTA IMPORTANTE:</b> <i>Alguns aplicativos de comunicação (como WhatsApp, Viber, Messenger, etc.) podem redimensionar ou recomprimir imagens para reduzir a largura de banda. Dados ocultos são corrompidos durante este processo (JPGs usam compressão com perdas).</i> => <i>Por favor, teste todos os seus fluxos de trabalho e casos de uso pretendidos para verificar o processo.</i></font></li>
+		</ul>
+		<br/>
+		<ul>
+			<b>Criar Esteganograma</b>
+			<ul>
+				<li>Defina uma <a href="javascript:scrollToElement('session_password')">senha</a> para a sessão atual.</li>
+				<li>Escreva ou cole o texto que você deseja criptografar (e ocultar) na área "<a href="javascript:scrollToElement('anchor_c')">Texto Não Criptografado</a>" (Seção <b>C</b> na <a href="javascript:scrollToElement('anchor_main')">imagem</a>).</li>
+				<li>Toque no botão "Mais..." (canto inferior direito - <b>F</b>).</li>
+				<li>Escolha "Criptografar e Criar Esteganograma".</li>
+				<li>Selecione uma imagem portadora (JPG, PNG, BMP).</li>
+				<li>Toque no botão "Continuar".</li>
+				<li>O esteganograma será criado e salvo (por favor, seja paciente, isso pode levar algum tempo).</li>
+			</ul>
+			<br/>
+			<b>Descriptografar do Esteganograma</b>
+			<ul>
+				<li>Defina uma <a href="javascript:scrollToElement('session_password')">senha</a> para a sessão atual.</li>
+				<li>Toque no botão "Mais..." (canto inferior direito - <b>F</b>).</li>
+				<li>Escolha "Descriptografar do Esteganograma".</li>
+				<li>Selecione um esteganograma.</li>
+				<li>O texto descriptografado aparecerá na área "<a href="javascript:scrollToElement('anchor_c')">Texto Não Criptografado</a>" (Seção <b>C</b> na <a href="javascript:scrollToElement('anchor_main')">imagem</a>).</li>
+				<li>Copie o texto não criptografado para a <a href="javascript:scrollToElement('pasteboard')">área de transferência</a> do sistema e use-o onde quiser.</li>
+			</ul>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="session_password">
+		<h2>Senha da Sessão</h2>
+		<ul>
+			<li>O aplicativo Criptografador de Texto não funciona como um "Aplicativo Cofre" padrão. Uma senha não é necessária para entrar no aplicativo, mas é definida para a sessão atual de criptografia/descriptografia. Você pode usar um número ilimitado de senhas para diferentes finalidades (notas, e-mails, comunicação com pessoas A, B, C, etc.).</li>
+		</ul>
+	</div>
+	
+	 <div class="anchor" id="forgotten_password">
+		<h2>Senha Esquecida</h2>
+		<ul>
+			<li>Não existe um método “backdoor” para descriptografar texto sem a senha correta. Se você esquecer sua senha, os dados são irrecuperáveis.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="pasteboard">
+		<h2>Área de Transferência do Sistema</h2>
+		<ul>
+			<li>Alguns outros sistemas usam o nome "<b>pasteboard</b>".</li>
+			<li>Para mais informações, pesquise online por termos como: <i><b>android usar copiar colar</b></i></li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_a">
+		<h2>A - Importar/Exportar Texto Não Criptografado</h2>
+		<ul>
+			<li>Várias opções para importar/exportar <b>texto não criptografado</b> para/do aplicativo.</li>
+			<li>Copiar/Colar para/da área de transferência do sistema, Salvar/Carregar arquivos, Enviar para Aplicativo, etc.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_b">
+		<h2>B - Criptografar/Descriptografar Texto</h2>
+		<ul>
+			<li><i><b>Criptografar</b></i> texto da área "<a href="javascript:scrollToElement('anchor_c')">Texto Não Criptografado</a>" e colocar o resultado na área "<a href="javascript:scrollToElement('anchor_e')">Texto Criptografado</a>".</li>
+			<li><i><b>Descriptografar</b></i> texto criptografado da área "<a href="javascript:scrollToElement('anchor_e')">Texto Criptografado</a>" e colocar o resultado na área "<a href="javascript:scrollToElement('anchor_c')">Texto Não Criptografado</a>".</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_c">
+		<h2>C - Área de Texto Não Criptografado</h2>
+		<ul>
+			<li>Coloque o texto que você deseja criptografar aqui.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_d">
+		<h2>D - Botão Definir Senha</h2>
+		<ul>
+			<li>Definir uma <a href="javascript:scrollToElement('session_password')">senha de sessão</a>.</li>
+			<li>A cor deste botão indica a força da senha atual (vermelho = fraca, amarelo = razoável, verde = forte).</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_e">
+		<h2>E - Área de Texto Criptografado</h2>
+		<ul>
+			<li>Coloque o texto que você deseja descriptografar aqui.</li>
+			<li>O texto nesta área fica <span style="color: red;">vermelho</span> quando um dos campos de texto (não criptografado/criptografado) é alterado, indicando que os dados no outro campo não correspondem ao valor atual.</li>
+			<li>O texto nesta área fica <span style="color: blue;">azul</span> quando o texto recém-criptografado "não foi usado" (copiado, salvo, etc.).</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_f">
+		<h2>F - Botão Mais Opções</h2>
+		<ul>
+			<li><b>Carregar Texto do BD ou do Arquivo: </b>Carregar dados salvos anteriormente do banco de dados do aplicativo (ou de um arquivo).</li>
+			<li><b>Salvar Texto no BD ou no Arquivo: </b>Salvar dados da área "<a href="javascript:scrollToElement('anchor_e')">Texto Criptografado</a>" no banco de dados do aplicativo (ou em um arquivo) para uso posterior.</li>
+			<li><b>Excluir Texto do BD ou Excluir Arquivo: </b>Excluir dados selecionados do banco de dados do aplicativo (ou excluir um arquivo).</li>
+			<li>+ <b><a href="#steganography" class="large">Recursos esteganográficos</a></b></li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_g">
+		<h2>G - Importar/Exportar Texto Criptografado</h2>
+		<ul>
+			<li>Várias opções para importar/exportar <b>texto criptografado</b> para/do aplicativo.</li>
+			<li>Copiar/Colar para/da área de transferência do sistema, Salvar/Carregar arquivos, Enviar para Aplicativo, etc.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_h">
+		<h2>H - Apagar Áreas de Texto</h2>
+		<ul>
+			<li>Limpar áreas de texto.</li>
+		</ul>
+	</div>
+	
+	<div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; Menu Principal SSE</a></div>
+	<div id="reserveSpace"></div>
+	<script language="JavaScript">
+		formatPage();
+		imageMapResize(document.getElementById("map_ID"));
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), 0);
+			}
+		};
+	</script>
+
+</body>
+</html>

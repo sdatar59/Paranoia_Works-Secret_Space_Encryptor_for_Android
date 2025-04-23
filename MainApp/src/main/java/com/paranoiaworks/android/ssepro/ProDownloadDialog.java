@@ -18,9 +18,11 @@ import com.paranoiaworks.unicus.android.sse.dao.SettingDataHolder;
 import com.paranoiaworks.unicus.android.sse.utils.Encryptor;
 import com.paranoiaworks.unicus.android.sse.utils.Helpers;
 
+import java.util.Random;
+
 public class ProDownloadDialog extends SecureDialog {
 
-	final String codeString = "PRO_VERSION_DOWNLOAD_CODE";
+	final String codeString = "PRO_VERSION_FULL_CODE";
 	
 	TextView mainText;
 	EditText codeET;
@@ -86,9 +88,11 @@ public class ProDownloadDialog extends SecureDialog {
 		
 		if(code == null)
 		{
-			String input = "0" + Encryptor.getMD5Hash(Encryptor.getRandomBA(16)).substring(0, 6);			
+			Random rand = new Random();
+			int randomNum = 9000000 + rand.nextInt(1000000);
+			String input = String.valueOf(randomNum);
 			try {
-				code = Helpers.byteArrayToHexString(new Encryptor("ProVersionCode-YesItIsOpenSource".toCharArray(), 6).encrypt(input.getBytes(), false));
+				code = Helpers.byteArrayToHexString(new Encryptor("AndroidProCode-YeahItsStillOpenSourceAndWeDontWasteTimeOnNonsense".toCharArray(), 6).encrypt(input.getBytes(), false));
 			} catch (Exception e) {
 				e.printStackTrace();
 			}

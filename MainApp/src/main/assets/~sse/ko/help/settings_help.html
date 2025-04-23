@@ -1,0 +1,103 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>안드로이드용 시크릿 스페이스 인크립터 - 설정</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad" id="anchor_main">
+		설정
+		<div class="smallFont">(글자를 터치하거나 아래로 스크롤하여 더 많은 주제 보기)</div>
+	</h1>
+	
+	<div class="screenShot">
+		<img src="../../img/settings_SSB.png" usemap="#ScreenShotMap" id="img_ID" style="width:400px; max-width: 100%;"/>
+	</div>
+	
+	<map name="ScreenShotMap" id="map_ID">
+		<area shape='rect' coords='598,292,707,405' href="#anchor_a"/>
+		<area shape='rect' coords='351,764,460,877' href="#anchor_b"/>
+	</map>
+	
+	<div class="anchor" id="anchor_a">
+		<h2>A - 사용 가능한 설정</h2>
+		<ul>
+			<li id="anchor_pv"><b class="font120">비밀번호 저장소</b>
+				<ul>
+					<li><b>알고리즘: </b>비밀번호 저장소의 암호화 알고리즘.</li>
+					<li><b>비밀번호 목록 글꼴 크기: </b>비밀번호 목록의 항목 이름 및 비밀번호 텍스트 크기.</li>
+					<li><b>자동 백업 폴더: </b>활성화된 경우, 모든 내용 변경 시 비밀번호 저장소 데이터가 선택한 폴더로 내보내집니다(PWV_AutoBackup.pwv로). 예를 들어 클라우드 저장소에 백업하는 데 사용할 수 있습니다.</li>
+					<li><b>잠금 화면: </b>애플리케이션이 백그라운드로 이동("최소화")될 때 비밀번호 저장소 화면을 잠급니다.</li>
+				</ul>
+			</li>
+			<hr/>
+			<li id="anchor_te"><b class="font120">텍스트 암호기</b>
+				<ul>
+					<li><b>알고리즘: </b>텍스트 암호기의 암호화 알고리즘.</li>
+					<li><b>글꼴 크기: </b>암호화되지 않은/암호화된 텍스트 필드의 텍스트 크기.</li>
+					<li><b>최종 인코딩: </b>출력 텍스트 인코딩. 사용 가능한 옵션: Base64 (PTE 기본값), Base32 (RFC 4648), 숫자만 (0-9).</li>
+					<li><b>공백 추가: </b>인코딩된 텍스트의 N번째 문자마다 공백을 추가합니다.</li>
+					<li><b>정보 메시지 숨기기: </b>덜 중요한 팝업 메시지(예: "메시지가 ...에 복사되었습니다.")를 숨깁니다.</li>
+					<li><b>잠금 화면: </b>애플리케이션이 백그라운드로 이동("최소화")될 때 텍스트 암호기 화면을 잠급니다.</li>
+				</ul>
+			</li>
+			<hr/>
+			<li id="anchor_fe"><b class="font120">파일 암호기</b>
+				<ul>
+					<li><b>알고리즘: </b>파일 암호기의 암호화 알고리즘.</li>
+					<li><b>다중 파일 선택: (PRO 버전 전용)</b> - 다중 파일 선택 모드(일괄 처리)를 활성화/비활성화합니다.</li>
+					<li><b>암호화된 파일 대상: </b><br/>
+						<b>원본과 동일:</b> 출력 파일이 입력 파일과 동일한 디렉터리에 배치됩니다.<br/>
+						<b>미리 정의된 위치:</b> 파일 암호기의 "사용자 지정 디렉터리" 버튼(왼쪽 상단 모서리 - <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/favbutton.png"/> )을 사용하여 위치를 설정합니다(<b>현재 디렉터리를 ...으로 설정 → 암호화된 파일 디렉터리</b>).<br/>
+						<b>질문:</b> 앱이 모든 암호화 프로세스 전에 출력 파일 위치를 묻습니다.<br/>
+					</li>
+					<li><b>복호화된 파일 대상:</b> 위의 "암호화된 파일 대상"과 동일한 옵션입니다.</li>
+					<li><b>암호화 후 원본 완전 삭제: </b>암호화 후 원본 파일을 자동으로 삭제하거나 완전 삭제합니다(현재 위치에서 가능한 경우). SAF 모드에서는 완전 삭제가 불가능합니다(버튼 <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> 또는 <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/> ).</li>
+					<li><b>복호화 후 .enc 파일 삭제: </b>복호화 후 원본 파일(암호화된 .enc 파일)을 자동으로 삭제합니다.</li>
+					<li><b>.enc 파일 바꾸기 경고 표시:</b> 동일한 이름의 .enc 파일이 이미 존재할 때 "계속/취소" 대화 상자를 표시합니다.</li>
+					<li><b>썸네일 크기:</b> 이미지 썸네일 크기를 설정하거나 완전히 비활성화합니다.</li>
+					<li><b>잠금 화면: </b>애플리케이션이 백그라운드로 이동("최소화")될 때 파일 암호기 화면을 잠급니다. 세션 비밀번호가 설정되어 있어야 합니다.</li>
+				</ul>
+			</li>
+			<hr/>
+			<li id="anchor_spec_a"><b class="font120">공통 설정</b>
+				<ul>
+					<li><b>가져오기/내보내기 경로: </b>애플리케이션의 기본 가져오기/내보내기 디렉터리.</li>
+					<li><b>애플리케이션 실행 보호: </b>애플리케이션이 시작될 때마다 인증을 요청합니다. 이 비밀번호는 실행 인증에만 사용되며 암호화 기능이나 잠금 화면 기능에는 영향을 주지 않습니다. 주로 애플리케이션 설정을 보호하기 위한 것입니다. 인증 비밀번호의 파생물(복잡한 KDF 함수의 출력)만 저장됩니다. 그러나 암호화 목적으로 동일한 비밀번호를 사용하는 것은 권장되지 않습니다.</li>
+					<li><b>스크린샷 촬영 방지: </b>창 내용을 안전하게 처리하여 스크린샷에 나타나지 않도록 합니다. 이 옵션은 Android 4.4 이상에서 사용할 수 있습니다. 애플리케이션 다시 시작이 필요합니다.</li>
+					<li><b>유니코드 비밀번호 허용: </b>기본적으로 비밀번호에는 ASCII 문자 32-126만 허용됩니다(호환성을 위해 대부분의 기기/시스템에는 이를 지원하는 키보드가 있음). "유니코드 비밀번호"를 활성화하면 키보드가 지원하는 모든 문자를 사용할 수 있습니다.</li>
+					<li><b>하위 애플리케이션 종료 대화 상자 표시: </b>메인 메뉴로 돌아가는 것을 확인합니다("뒤로" 버튼 사용 시에만 해당, 직접 "메인 메뉴" 버튼은 영향을 받지 않음).</li>
+					<li><b>외부 자동 채우기 허용: </b>외부 애플리케이션(예: 비밀번호 관리자)이 SSE 내부의 텍스트 필드를 채우도록 허용합니다. 이 옵션은 Android 8.0 이상에서 사용할 수 있습니다.</li>
+					<li><b>종료 시 클립보드 지우기: </b>종료 버튼을 사용하여 애플리케이션을 종료할 때 시스템 클립보드 클리너를 자동으로 시작합니다. "뒤로" 버튼을 통한 종료는 이 기능을 트리거하지 않습니다.</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_b">
+		<h2>B - 변경 사항 저장</h2>
+		<ul>
+			<li>변경 사항을 저장하고 메인 메뉴로 돌아갑니다.</li>
+		</ul>
+	</div>
+		
+	<div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; SSE 메인 메뉴</a></div>
+	<div id="reserveSpace"></div>
+	<script language="JavaScript">
+		formatPage();
+		imageMapResize(document.getElementById("map_ID"));
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), 0);
+			}
+		};
+	</script>
+	
+</body>
+</html>

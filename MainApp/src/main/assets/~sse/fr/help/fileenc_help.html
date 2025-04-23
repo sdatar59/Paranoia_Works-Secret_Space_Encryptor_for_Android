@@ -1,0 +1,279 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>Secret Space Encryptor pour Android - Chiffreur de Fichiers</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad" id="anchor_main">
+		Chiffreur de Fichiers
+		<div class="smallFont">(Touchez une lettre ou faites défiler vers le bas pour plus de sujets)</div>
+	</h1>
+	
+	<div class="screenShot">
+		<img src="../../img/fileencryptor_SSB.png" usemap="#ScreenShotMap" id="img_ID" style="width:400px; max-width: 100%;" alt="Chiffrement Fichier Android"/>
+	</div>
+	
+	<map name="ScreenShotMap" id="map_ID">
+		<area shape='rect' coords='224,13,333,126' href="#anchor_a"/>
+		<area shape='rect' coords='586,29,695,142' href="#anchor_b"/>
+		<area shape='rect' coords='586,214,695,327' href="#anchor_c"/>
+		<area shape='rect' coords='586,475,695,588' href="#anchor_d"/>
+		<area shape='rect' coords='441,820,550,933' href="#anchor_e"/>
+		<area shape='rect' coords='186,820,299,933' href="#anchor_f"/>
+		<area shape='rect' coords='52,820,165,933' href="#anchor_g"/>
+		<area shape='rect' coords='304,622,413,735' href="#anchor_h"/>	
+		<area shape='rect' coords='163,622,272,735' href="#anchor_i"/>	
+	</map>
+	
+	<div class="anchor" id="other_menu">
+		<h2>Autres Sujets</h2>
+		<ul class="menu">
+			<li><a href="#quick_start" class="large">Démarrage Rapide</a></li>
+			<li><a href="#anchor_multiSelect" class="large">Traitement par Lot</a></li>
+			<li><a href="#anchor_more" class="large">Plus...</a></li>
+			<li id="SAF01"><a href="#anchor_saf" class="large">Mode SAF (Android 5+)</a></li>
+			<li><a href="sse_faq.html#anchor_fe" class="large">FAQ</a></li>
+			<hr/>
+			<div><span class="outer25"><span class="iconRelatedSettings"/></span>&nbsp;<a href="settings_help.html#anchor_fe" class="large">Paramètres Associés</a></div>
+			<div class="delimiterThin">&nbsp;</div>
+			<div><span class="outer25"><span class="iconVideoTutorial"/></span>&nbsp;<a href="http://www.paranoiaworks.mobi/rd/005.htm" class="large">Tutoriel Vidéo</a></div>
+		</ul>	
+	</div>
+	
+	<div class="anchor" id="quick_start">
+		<h2>Démarrage Rapide</h2>
+		<b>Chiffrement</b>
+		<ul>
+			<li>Sélectionnez un fichier ou un dossier (touchez l'icône d'un fichier/dossier).</li>
+			<li>Appuyez sur le bouton Chiffrer (coin inférieur droit).</li>
+			<li>Définissez un mot de passe.</li>
+			<li>Un nouveau "fichier .enc" sera créé.</li>
+			(Note : Vous pouvez supprimer/<a href="javascript:scrollToElement('anchor_more')">effacer</a> le(s) fichier(s) original(aux) après le chiffrement, ou cela peut être fait automatiquement : <i><b>Paramètres : Chiffreur de Fichiers → Effacer Source Après Chiffrement</b></i>)
+		</ul>
+		<br/>
+		<b>Déchiffrement</b>
+		<ul>
+			<li>Sélectionnez un fichier chiffré (touchez l'icône d'un fichier).</li>
+			<li>Appuyez sur le bouton Déchiffrer (coin inférieur droit).</li>
+			<li>Entrez le mot de passe correct.</li>
+			<li>Le fichier sélectionné sera déchiffré.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_a">
+		<h2>A - Lecteurs et Dossiers Disponibles</h2>
+		<ul>
+			<li>Dossiers Personnels/Par défaut définis par l'utilisateur, volumes disponibles et raccourcis vers les dossiers de l'application<span id="SAF02"> + un sélecteur de dossier (utilisant le sélecteur de dossier SAF</a>).</li>
+			<li>Dossiers Personnalisés - <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/favbutton.png"/><br/>
+				<ul>
+					<li>
+						Les dossiers de sortie des fichiers chiffrés/déchiffrés peuvent être définis ici (si activé dans <i><b>Paramètres : Chiffreur de Fichiers → Destination des Fichiers Chiffrés/Déchiffrés</b></i>)<br/><br/>
+						<img src="../../img/fileencryptor_customdirs.png" style="width:260px; max-width: 100%;"/><br/>
+					</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_b">
+		<h2>B - Paramètres du Volume Actuel</h2>
+		<ul>
+			<li>Espace disponible / Taille du volume</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_c">
+		<h2>C - Fichier/Dossier Sélectionné</h2>
+		<ul>
+			<li>Appui long pour sélectionner un <b><i>dossier</i></b></li>
+			<li>Appui court pour sélectionner un <b><i>fichier</i></b></li>
+			<li>Ou touchez une icône de fichier/dossier</li>
+			<li><b>Le fichier ou dossier sélectionné peut être :</b>
+				<ul>
+					<li><i><b>Chiffré ou Déchiffré</b></i> (selon l'état du fichier sélectionné) en utilisant le bouton <a href="javascript:scrollToElement('anchor_e')">Chiffrer/Déchiffrer (E)</a> ;</li>
+					<li><i><b>Renommé, Ouvert, Supprimé ou <a href="javascript:scrollToElement('anchor_more')">Effacé</a></b></i> en utilisant le bouton "Plus..." (en bas, deuxième depuis la droite) ;</li>
+					<li><i><b>Note :</b></i> Un appui long sur un <b>fichier</b> effectue la même action que l'utilisation du bouton "Plus..." sur le fichier/dossier sélectionné.</li>
+				</ul>
+			</li>
+			<li><a href="#anchor_multiSelect">Sélection Multiple de Fichiers</a></li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_d">
+		<h2>D - Fichier Chiffré</h2>
+		<ul>
+			<li>Les fichiers chiffrés peuvent être reconnus par l'extension <i><b>.enc</b></i>, le fond violet et l'icône de « cadenas ».</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_e">
+		<h2>E - Bouton Chiffrer/Déchiffrer</h2>
+		<ul>
+			<li>Chiffrer ou déchiffrer des fichiers ou des dossiers (selon l'élément sélectionné).</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_f">
+		<h2>F - Compression ON/OFF</h2>
+		<ul>
+			<li>Activer/désactiver la compression des données.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_g">
+		<h2>G - Aller au Menu Principal</h2>
+		<ul>
+			<li>Aller directement au <i><b>Menu Principal</b></i> de l'application.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_h">
+		<h2>H - Bouton Plus</h2>
+		<ul>
+			<li>Le fichier/dossier sélectionné peut être <i><b>Renommé, Supprimé, <a href="javascript:scrollToElement('anchor_more')">Effacé</a> ou Ouvert (fichier uniquement).</b></i></li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_i">
+		<h2>I - Définir le Mot de Passe de Session</h2>
+		<ul>
+			<li>Définir un mot de passe de session ("maître").</li>
+			<li>Un mot de passe n'est pas requis pour entrer dans l'application mais est défini pour la session de chiffrement/déchiffrement en cours. Vous pouvez utiliser un nombre illimité de mots de passe à des fins différentes.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_multiSelect">
+		<h2>Sélection Multiple de Fichiers</h2>
+		<ul>
+			<li>Sélection multiple de fichiers (traitement par lot) - <b>(fonctionnalité de la version PRO)</b></li>
+			<li>Peut être activée/désactivée dans les paramètres de l'application : <b>Paramètres → Chiffreur de Fichiers : Sélection Multiple de Fichiers</b></li>
+		</ul>
+		<br/>
+		<img src="../../img/fileencryptor_multiselect.png" style="width:325px; max-width: 100%;"/>
+	</div>
+	
+	<div class="anchor" id="anchor_more">
+		<h2>Plus...</h2>
+		<ul>
+			<li>Le processus de chiffrement/déchiffrement peut être interrompu à l'aide du bouton "Retour".</li>
+			<li>
+				<b>Effacement :</b><br/>
+				<ul>
+				<li>Les données sont physiquement écrasées avant la suppression (ne peuvent pas être récupérées).</li>
+				<li><b>Avertissement :</b> En raison de la mise en cache, des mécanismes de réallocation et de l'usure dans les systèmes modernes et au niveau matériel/pilote, il peut y avoir un écart entre l'"état signalé du système de fichiers" (rapporté à l'application) et l'"état réel/physique de la mémoire". Il est possible que sur certains appareils (en fonction du système/pilote de mémoire flash), la fonction d'effacement ne fonctionne pas efficacement à 100 %. Il n'y a aucun moyen d'en être absolument sûr, car l'application travaille toujours avec une image "virtuelle" du support physique.</li>
+				</ul>
+			</li>
+			<li>
+				<b>Icônes</b><br/>
+				<div class="delimiter">&nbsp;</div>
+				<table class="color">
+					<tr>
+						<td><img width="35px" height="31px" src="../../img/icons/directory.png"/></td>
+						<td>Dossier</td>
+					</tr>
+					<tr>
+						<td><img width="35px" height="31px" src="../../img/icons/directory_readonly.png"/></td>
+						<td>Dossier en Lecture Seule</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file.png"/></td>
+						<td>
+							Fichier
+							<br/>(plus de types : image, vidéo, etc.)
+						</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file_readonly.png"/></td>
+						<td>
+							Fichier en Lecture Seule
+							<br/>(plus de types : image, vidéo, etc.)
+						</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file_enc.png"/></td>
+						<td>Fichier Chiffré</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file_enc_readonly.png"/></td>
+						<td>Fichier Chiffré en Lecture Seule</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/back_file.png"/></td>
+						<td>Retour au Dossier Parent</td>
+					</tr>
+				</table>
+				<div class="delimiter">&nbsp;</div>
+			</li>
+			<li><b>Mot de Passe Incorrect</b>
+				<ul>
+					<li>Il n'y a aucun moyen de déchiffrer un fichier sans le mot de passe correct.</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_saf">
+		<h2>Mode SAF (Android 5+)</h2>	
+			<b>Où ?</b><br/><br/>
+			<img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;"/><br/>
+			<span id="SAF03">
+				<br/>
+				<ul><li>Bouton <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> ou <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/></li></ul>
+			</span>
+			<br/>
+			Ou il peut être utilisé uniquement pour les opérations de sortie (si les dossiers de destination personnalisés sont activés dans les paramètres de l'application - <i><b>Paramètres : Chiffreur de Fichiers → Destination des Fichiers Chiffrés/Déchiffrés</b></i>).<br/>
+			Si vous définissez la(les) destination(s) sur <b>"Demander"</b>, la boîte de dialogue suivante s'affichera pour toutes les tâches de chiffrement/déchiffrement :<br/><br/>
+			<img src="../../img/saf_dest.png" style="width:300px; max-width: 100%;"/><br/>
+			<br/><br/>
+			
+			<b>Contexte</b><br/>
+			<span>Sous Android 4.4 (KitKat), Google a restreint l'écriture sur le stockage externe/amovible pour les applications tierces (non préinstallées). Cette décision a paralysé de nombreuses applications, rendant certaines inutiles. La pression sur Google a conduit à une solution de compromis intégrée à Android 5. Les applications peuvent retrouver l'autorisation d'écriture sur le stockage externe en utilisant une nouvelle API avec le SAF (Storage Access Framework). Cependant, en général, les <span class="strokeYellow">cartes SD externes sont généralement beaucoup moins fiables</span> (en particulier certaines combinaisons appareil/carte SD) que la mémoire interne.</span><br/>
+			<br/>
+			<b>Premier Démarrage</b><br/>
+			<span>
+				<ul>
+					<li>Un sélecteur de dossier apparaîtra. Vous devez sélectionner le dossier (ou le volume) avec lequel vous souhaitez travailler.</li>
+					<li>Appuyez sur le <b>bouton Plus</b> (coin supérieur droit) et choisissez <b>Afficher la carte SD</b>.</li>
+					<li>Appuyez sur le <b>bouton Menu</b> (coin supérieur gauche) et choisissez le stockage que vous souhaitez utiliser.</li>
+					<li>Appuyez sur <b>SÉLECTIONNER</b> (en bas).</li>
+				</ul>
+			</span>
+			<br/>
+			<b>Limitations</b><br/>
+			<span>
+				Il existe certaines limitations en mode SAF dont vous devez être conscient : <ul>
+					<li>L'API SAF offre des performances inférieures (souvent beaucoup plus basses) que le mode d'accès direct aux fichiers standard (<span class="strokeYellow">en particulier avec les dossiers contenant de nombreux fichiers/sous-dossiers</span>).</li>
+					<li>Les dossiers Personnels/Personnalisés ne peuvent pas être définis en SAF ; cependant, la dernière URI SAF sélectionnée est automatiquement enregistrée : <b>Bouton Accueil → Aller au Dernier Dossier SAF Sélectionné</b>.</li>
+					<li>La fonction <a href="javascript:scrollToElement('anchor_more')">effacer</a> ne fonctionne pas. Si l'option "Effacer après Chiffrement" est cochée dans les paramètres, les fichiers seront uniquement supprimés. Si vous utilisez "Sélectionner la Destination (SAF)" avec des fichiers sources en lecture seule, les fichiers ne seront pas du tout supprimés.</li>
+					<li>La fonction "Ouvrir le Fichier" ne fonctionnera que si l'application de destination peut décoder l'URI SAF.</li>
+				</ul>
+			</span>
+	</div>
+	
+	<div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; Menu Principal SSE</a></div>
+	<div id="reserveSpace"></div>
+	<script language="JavaScript">
+		formatPage();
+		imageMapResize(document.getElementById("map_ID"));
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), 0);
+			}
+		};
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+				document.getElementById("anchor_saf").style.display = 'none';
+			}
+		}catch(err){} 
+	</script>
+	
+</body>
+</html>

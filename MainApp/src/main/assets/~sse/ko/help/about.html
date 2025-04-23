@@ -1,0 +1,85 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>안드로이드용 시크릿 스페이스 인크립터 - 비밀번호 관리자, 파일 암호화, 텍스트(메시지, 메모 등) 암호화</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/android_asset/img/sse_favicon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad">
+		<div class="normalLabelCenter">시크릿 스페이스 인크립터</div>
+		<div id="versionText" class="textToCenter smallerFont">(...)</div>
+	</h1>
+	<b>파일 암호화, 텍스트 암호화, 비밀번호 관리자 애플리케이션이 올인원 솔루션으로 통합되었습니다.</b>
+	<br/><br/>
+	<b>중요 소개 참고 사항:</b><br/><i>이 애플리케이션은 다양한 옵션을 제공하며 <b>숙련된 사용자</b>를 대상으로 합니다. 모든 데이터는 사용자의 비밀번호에서 파생된 키를 사용하여 실제로 <b>암호화</b>(수학적으로 변경)됩니다. 비밀번호를 잊어버리면 저희 이메일로 어떤 메시지를 보내더라도 데이터를 복구할 수 없습니다. 올바른 비밀번호가 유일한 방법입니다. 또한, 누군가 또는 무언가가 당신의 삶을 관리하고 대신 결정을 내리는 것을 선호한다면, <b>이 애플리케이션은 당신에게 적합하지 않습니다</b>.</i>
+	<br/><br/>	
+	<ul>	
+		<li><b>비밀번호 저장소: </b>마스터 비밀번호로 보호되는 하나의 안전한 장소에 모든 비밀번호, PIN, 메모를 저장하고 관리합니다. 가져오기/내보내기 기능을 사용할 수 있습니다 (압축되고 완전히 암호화된 .pwv 파일 형식 또는 암호화되지 않고 편집 가능한 .xml 파일 형식).</li>
+		<li><b>텍스트 암호기: </b>메시지, 메모 및 기타 텍스트를 원치 않는 독자로부터 안전하게 보호합니다. 내부 데이터베이스를 사용하거나 즐겨 사용하는 애플리케이션으로/에서 간단히 복사/붙여넣기 하십시오. 현재 암호화/복호화 세션에 대해 비밀번호가 설정되며, 어떤 목적(메모, 이메일, 소셜 네트워킹, A, B, C 등과의 통신)으로든 무제한의 비밀번호를 가질 수 있습니다.</li>
+		<li><b>파일 암호기: </b>개인 및 기밀 파일 또는 전체 폴더를 안전하게 암호화합니다.</li>
+		<li><b>알고리즘: </b>모든 것은 강력한 암호화 알고리즘을 사용하여 암호화됩니다: AES (Rijndael) 256비트, RC6 256비트, Serpent 256비트, Blowfish 448비트, Twofish 256비트, GOST 256비트 + <b>Threefish 1024비트, SHACAL-2 512비트 및 Paranoia C4 2048비트 (S.S.E. Pro 버전용)</b> 암호화를 사용할 수 있습니다.</li>
+		<li><b>스테가노그래피: </b>텍스트 암호기에는 스테가노그래피 기능(이미지 내에 텍스트 숨기기 - JPG)이 포함되어 있습니다. 스테가노그래피 알고리즘(F5 알고리즘)은 최종 스테가노그램(JPEG 이미지)을 만들기 위해 선택한 대칭 암호 알고리즘과 함께 사용됩니다.</li>
+		<li>
+			<b>자세한 형식 사양:</b>
+			<ul>
+				<li><a href="pwv_specifications.html">비밀번호 저장소</a></li>
+				<li><a href="te_specifications.html">텍스트 암호기</a></li>
+				<li><a href="fe_specifications.html">파일 암호기</a></li>
+			</ul>
+		</li>
+		<li><b>기타 유틸리티: </b>비밀번호 생성기, 클립보드 클리너, 알고리즘 벤치마크 등</li>
+		<li id="noAds">최소한의 권한. 광고 없음.</li>
+		<li>암호화 엔진은 Bouncy Castle Crypto Library (Java) 및 Crypto++ (C++)를 기반으로 합니다.</li>
+		<li><b>텍스트 암호기</b> 및 <b>파일 암호기</b>의 크로스 플랫폼 데스크톱 버전 <b class="strokeYellow">(Windows, Linux, Mac OS X 등)</b>은 애플리케이션 홈페이지(<a href="https://paranoiaworks.mobi/download" >다운로드 섹션</a>)에서 사용할 수 있습니다.</li>
+		<li><b>Paranoia Text Encryption for <span class="strokeYellow">iOS (iPhone/iPad/iPod)</span></b>는 <a href="https://paranoiaworks.mobi/pte" target="_blank">P.T.E. for iOS</a>에서 사용할 수 있습니다.</li>
+		<li><b><span class="strokeYellow">웹 기반</span> 텍스트 암호기</b> (클라이언트 측 AES)는 다음에서 사용할 수 있습니다: <a href="https://pteo.paranoiaworks.mobi">https://pteo.paranoiaworks.mobi</a></li>
+		<li>이 소프트웨어는 오픈 소스입니다.</li>
+	</ul>
+	<br/>
+	<b id="copyrightText">&#169; Paranoia Works</b><br/>
+	<br/>
+	<a href="license.html">라이선스 정보 읽기</a><br/>
+	<br/>
+	<div>개선에 대한 피드백, 제안 또는 기술적인 문제 보고를 환영합니다. 이메일을 통해 문의해 주십시오:</div>
+	<div id='signHere'></div>
+	<div>애플리케이션 홈페이지 (최신 도움말, 소스 코드 등):<br/>
+	<a href="https://paranoiaworks.mobi/sse">https://paranoiaworks.mobi/sse</a></div>
+	
+	<br/>
+	<ul id="rate" class="menu"><li><a href="https://play.google.com/store/apps/details?id=com.paranoiaworks.unicus.android.sse"><b>마음에 드신다면 평가해 주세요.</b></a><b><span style="color:#0044EE;"> (Google Play)</span></b></li></ul>
+	<div class="anchor" id="anchor_b">
+		<h2>특별 감사</h2>
+		<ul>
+			<li><b>Victor Khokhlov</b>: 러시아어 및 우크라이나어 현지화 + 기타 기여</li>
+		</ul>
+	</div>
+	<br/>
+	
+	<div class="delimiter">&nbsp;</div>
+	<div class="gradient">&nbsp;</div>
+	<div id="toMainMenu" class="gradient"><a href="/sse">&lt;&lt; SSE 메인 메뉴로 돌아가기</a></div>
+	<div id="reserveSpace"><br/><a href="license.html">라이선스</a></div>
+	<script language="JavaScript">formatPage();</script>
+	<script language="JavaScript">
+		try {if(getValue("SHOW_REVIEW_ABOUT") == 0) document.getElementById("rate").style.display = 'none';}catch(err){} 
+		try {
+			document.getElementById("versionText").innerHTML = "(버전 " + getValue("APP_VERSION_NAME") + ")";
+			document.getElementById("copyrightText").innerHTML = "&#169; Paranoia Works " + getValue("APP_YEAR");
+		}catch(err){}
+		try {
+			if(getValue("CN_VERSION") == 1)
+			{
+				document.getElementById("noAds").style.display = 'none';
+				var str = document.getElementById("versionText").innerHTML;
+				document.getElementById("versionText").innerHTML = str.replace(")", " CN)");
+			}
+		}catch(err){}
+	</script>
+	<script language="JavaScript">setSignElementDouble('signHere', '또는', 'paranoiaworks.mobile', 'gmail.com', 'paranoiaworks', 'protonmail.com');</script>
+</body>
+</html>

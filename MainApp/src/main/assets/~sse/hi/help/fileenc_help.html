@@ -1,0 +1,279 @@
+﻿<!doctype html>
+<html lang="hi">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+	<title>एंड्रॉइड के लिए सीक्रेट स्पेस एन्क्रिप्टर - फ़ाइल एन्क्रिप्टर</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad" id="anchor_main">
+		फ़ाइल एन्क्रिप्टर
+		<div class="smallFont">(अधिक विषयों के लिए एक अक्षर को स्पर्श करें या नीचे स्क्रॉल करें)</div>
+	</h1>
+
+	<div class="screenShot">
+		<img src="../../img/fileencryptor_SSB.png" usemap="#ScreenShotMap" id="img_ID" style="width:400px; max-width: 100%;" alt="फ़ाइल एन्क्रिप्शन एंड्रॉइड"/>
+	</div>
+
+	<map name="ScreenShotMap" id="map_ID">
+		<area shape='rect' coords='224,13,333,126' href="#anchor_a"/>
+		<area shape='rect' coords='586,29,695,142' href="#anchor_b"/>
+		<area shape='rect' coords='586,214,695,327' href="#anchor_c"/>
+		<area shape='rect' coords='586,475,695,588' href="#anchor_d"/>
+		<area shape='rect' coords='441,820,550,933' href="#anchor_e"/>
+		<area shape='rect' coords='186,820,299,933' href="#anchor_f"/>
+		<area shape='rect' coords='52,820,165,933' href="#anchor_g"/>
+		<area shape='rect' coords='304,622,413,735' href="#anchor_h"/>
+		<area shape='rect' coords='163,622,272,735' href="#anchor_i"/>
+	</map>
+
+	<div class="anchor" id="other_menu">
+		<h2>अन्य विषय</h2>
+		<ul class="menu">
+			<li><a href="#quick_start" class="large">त्वरित आरंभ</a></li>
+			<li><a href="#anchor_multiSelect" class="large">बैच प्रोसेसिंग</a></li>
+			<li><a href="#anchor_more" class="large">और...</a></li>
+			<li id="SAF01"><a href="#anchor_saf" class="large">SAF मोड (एंड्रॉइड 5+)</a></li>
+			<li><a href="sse_faq.html#anchor_fe" class="large">FAQ</a></li>
+			<hr/>
+			<div><span class="outer25"><span class="iconRelatedSettings"/></span>&nbsp;<a href="settings_help.html#anchor_fe" class="large">संबंधित सेटिंग्स</a></div>
+			<div class="delimiterThin">&nbsp;</div>
+			<div><span class="outer25"><span class="iconVideoTutorial"/></span>&nbsp;<a href="http://www.paranoiaworks.mobi/rd/005.htm" class="large">वीडियो ट्यूटोरियल</a></div>
+		</ul>
+	</div>
+
+	<div class="anchor" id="quick_start">
+		<h2>त्वरित आरंभ</h2>
+		<b>एन्क्रिप्शन</b>
+		<ul>
+			<li>एक फ़ाइल या फ़ोल्डर चुनें (फ़ाइल/फ़ोल्डर आइकन को स्पर्श करें)।</li>
+			<li>एन्क्रिप्ट बटन (नीचे-दाएँ कोने) पर टैप करें।</li>
+			<li>एक पासवर्ड सेट करें।</li>
+			<li>एक नई ".enc फ़ाइल" बनाई जाएगी।</li>
+			(ध्यान दें: आप एन्क्रिप्शन के बाद मूल फ़ाइल(लों) को हटा/<a href="javascript:scrollToElement('anchor_more')">वाइप</a> कर सकते हैं, या यह स्वचालित रूप से किया जा सकता है: <i><b>सेटिंग्स: फ़ाइल एन्क्रिप्टर → एन्क्रिप्शन के बाद स्रोत वाइप करें</b></i>)
+		</ul>
+		<br/>
+		<b>डिक्रिप्शन</b>
+		<ul>
+			<li>एक एन्क्रिप्टेड फ़ाइल चुनें (फ़ाइल आइकन को स्पर्श करें)।</li>
+			<li>डिक्रिप्ट बटन (नीचे-दाएँ कोने) पर टैप करें।</li>
+			<li>सही पासवर्ड दर्ज करें।</li>
+			<li>चयनित फ़ाइल डिक्रिप्ट हो जाएगी।</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_a">
+		<h2>A - उपलब्ध ड्राइव और डायरेक्टरी</h2>
+		<ul>
+			<li>उपयोगकर्ता-परिभाषित होम/डिफ़ॉल्ट डायरेक्टरी, उपलब्ध वॉल्यूम, और एप्लिकेशन डायरेक्टरी के शॉर्टकट<span id="SAF02"> + एक डायरेक्टरी चयनकर्ता (SAF डायरेक्टरी पिकर का उपयोग करके)।</li>
+			<li>कस्टम डायरेक्टरी - <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/favbutton.png"/><br/>
+				<ul>
+					<li>
+						एन्क्रिप्टेड/डिक्रिप्टेड फ़ाइल आउटपुट डायरेक्टरी यहाँ सेट की जा सकती हैं (यदि <i><b>सेटिंग्स: फ़ाइल एन्क्रिप्टर → एन्क्रिप्टेड/डिक्रिप्टेड फ़ाइलें गंतव्य</b></i> में सक्षम किया गया हो)<br/><br/>
+						<img src="../../img/fileencryptor_customdirs.png" style="width:260px; max-width: 100%;"/><br/>
+					</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_b">
+		<h2>B - वर्तमान वॉल्यूम पैरामीटर्स</h2>
+		<ul>
+			<li>उपलब्ध स्थान / वॉल्यूम आकार</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_c">
+		<h2>C - चयनित फ़ाइल/फ़ोल्डर</h2>
+		<ul>
+			<li><b><i>फ़ोल्डर</i></b> चुनने के लिए लंबा-क्लिक करें</li>
+			<li><b><i>फ़ाइल</i></b> चुनने के लिए छोटा-क्लिक करें</li>
+			<li>या फ़ाइल/फ़ोल्डर आइकन को स्पर्श करें</li>
+			<li><b>चयनित फ़ाइल या फ़ोल्डर हो सकता है:</b>
+				<ul>
+					<li><i><b>एन्क्रिप्टेड या डिक्रिप्टेड</b></i> (चयनित फ़ाइल की स्थिति के आधार पर) <a href="javascript:scrollToElement('anchor_e')">एन्क्रिप्ट/डिक्रिप्ट बटन (E)</a> का उपयोग करके;</li>
+					<li><i><b>नाम बदला गया, खोला गया, हटाया गया, या <a href="javascript:scrollToElement('anchor_more')">वाइप किया गया</a></b></i> "More..." बटन (नीचे, दाएँ से दूसरा) का उपयोग करके;</li>
+					<li><i><b>ध्यान दें:</b></i> <b>फ़ाइल</b> पर लंबा-क्लिक करना चयनित फ़ाइल/फ़ोल्डर पर "More..." बटन का उपयोग करने के समान कार्य करता है।</li>
+				</ul>
+			</li>
+			<li><a href="#anchor_multiSelect">एकाधिक फ़ाइल चयन</a></li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_d">
+		<h2>D - एन्क्रिप्टेड फ़ाइल</h2>
+		<ul>
+			<li>एन्क्रिप्टेड फ़ाइलों को <i><b>.enc</b></i> एक्सटेंशन, बैंगनी पृष्ठभूमि और "लॉक" आइकन द्वारा पहचाना जा सकता है।</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_e">
+		<h2>E - एन्क्रिप्ट/डिक्रिप्ट बटन</h2>
+		<ul>
+			<li>फ़ाइलें या फ़ोल्डर एन्क्रिप्ट या डिक्रिप्ट करें (चयनित आइटम के आधार पर)।</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_f">
+		<h2>F - संपीड़न चालू/बंद</h2>
+		<ul>
+			<li>डेटा संपीड़न को सक्रिय/निष्क्रिय करें।</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_g">
+		<h2>G - मुख्य मेनू पर जाएँ</h2>
+		<ul>
+			<li>सीधे एप्लिकेशन के <i><b>मुख्य मेनू</b></i> पर जाएँ।</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_h">
+		<h2>H - More बटन</h2>
+		<ul>
+			<li>चयनित फ़ाइल/फ़ोल्डर का <i><b>नाम बदला जा सकता है, हटाया जा सकता है, <a href="javascript:scrollToElement('anchor_more')">वाइप किया जा सकता है</a>, या खोला जा सकता है (केवल फ़ाइल)।</b></i></li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_i">
+		<h2>I - सत्र पासवर्ड सेट करें</h2>
+		<ul>
+			<li>एक सत्र ("मास्टर") पासवर्ड सेट करें।</li>
+			<li>एप्लिकेशन में प्रवेश करने के लिए पासवर्ड की आवश्यकता नहीं है, लेकिन वर्तमान एन्क्रिप्शन/डिक्रिप्शन सत्र के लिए सेट किया गया है। आप विभिन्न उद्देश्यों के लिए असीमित संख्या में पासवर्ड का उपयोग कर सकते हैं।</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_multiSelect">
+		<h2>एकाधिक फ़ाइल चयन</h2>
+		<ul>
+			<li>एकाधिक फ़ाइल चयन (बैच प्रोसेसिंग) - <b>(प्रो संस्करण सुविधा)</b></li>
+			<li>इसे एप्लिकेशन सेटिंग्स में सक्रिय/निष्क्रिय किया जा सकता है: <b>सेटिंग्स → फ़ाइल एन्क्रिप्टर: एकाधिक फ़ाइल चयन</b></li>
+		</ul>
+		<br/>
+		<img src="../../img/fileencryptor_multiselect.png" style="width:325px; max-width: 100%;"/>
+	</div>
+
+	<div class="anchor" id="anchor_more">
+		<h2>और...</h2>
+		<ul>
+			<li>एन्क्रिप्शन/डिक्रिप्शन प्रक्रिया को "बैक" बटन का उपयोग करके बाधित किया जा सकता है।</li>
+			<li>
+				<b>वाइपिंग:</b><br/>
+				<ul>
+				<li>डेटा को हटाने से पहले भौतिक रूप से अधिलेखित कर दिया जाता है (पुनर्प्राप्त नहीं किया जा सकता)।</li>
+				<li><b>चेतावनी:</b> आधुनिक सिस्टम और हार्डवेयर/ड्राइवर स्तरों में कैशिंग, पुन: आवंटन तंत्र, और वियर-लेवलिंग के कारण, "रिपोर्ट की गई फ़ाइल सिस्टम स्थिति" (ऐप को रिपोर्ट की गई) और "वास्तविक/भौतिक मेमोरी स्थिति" के बीच विसंगति हो सकती है। संभावना है कि कुछ उपकरणों पर (सिस्टम/फ्लैश मेमोरी ड्राइवर के आधार पर), वाइप सुविधा 100% प्रभावी ढंग से काम नहीं करेगी। पूरी तरह से निश्चित होने का कोई तरीका नहीं है, क्योंकि ऐप हमेशा भौतिक मीडिया की "वर्चुअल" छवि के साथ काम करता है।</li>
+				</ul>
+			</li>
+			<li>
+				<b>आइकन</b><br/>
+				<div class="delimiter">&nbsp;</div>
+				<table class="color">
+					<tr>
+						<td><img width="35px" height="31px" src="../../img/icons/directory.png"/></td>
+						<td>फ़ोल्डर</td>
+					</tr>
+					<tr>
+						<td><img width="35px" height="31px" src="../../img/icons/directory_readonly.png"/></td>
+						<td>केवल-पढ़ने के लिए फ़ोल्डर</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file.png"/></td>
+						<td>
+							फ़ाइल
+							<br/>(अधिक प्रकार: छवि, वीडियो, आदि)
+						</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file_readonly.png"/></td>
+						<td>
+							केवल-पढ़ने के लिए फ़ाइल
+							<br/>(अधिक प्रकार: छवि, वीडियो, आदि)
+						</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file_enc.png"/></td>
+						<td>एन्क्रिप्टेड फ़ाइल</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file_enc_readonly.png"/></td>
+						<td>केवल-पढ़ने के लिए एन्क्रिप्टेड फ़ाइल</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/back_file.png"/></td>
+						<td>पैरेंट फ़ोल्डर पर वापस जाएँ</td>
+					</tr>
+				</table>
+				<div class="delimiter">&nbsp;</div>
+			</li>
+			<li><b>गलत पासवर्ड</b>
+				<ul>
+					<li>सही पासवर्ड के बिना किसी भी फ़ाइल को डिक्रिप्ट करने का कोई तरीका नहीं है।</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_saf">
+		<h2>SAF मोड (एंड्रॉइड 5+)</h2>
+			<b>कहाँ?</b><br/><br/>
+			<img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;"/><br/>
+			<span id="SAF03">
+				<br/>
+				<ul><li>बटन <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> या <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/></li></ul>
+			</span>
+			<br/>
+			या इसका उपयोग केवल आउटपुट ऑपरेशनों के लिए किया जा सकता है (यदि एप्लिकेशन सेटिंग्स में कस्टम गंतव्य फ़ोल्डर सक्रिय किए गए हैं - <i><b>सेटिंग्स: फ़ाइल एन्क्रिप्टर → एन्क्रिप्टेड/डिक्रिप्टेड फ़ाइलें गंतव्य</b></i>)।<br/>
+			यदि आप गंतव्य(यों) को <b>"पूछें"</b> पर सेट करते हैं, तो सभी एन्क्रिप्शन/डिक्रिप्शन कार्यों के लिए निम्नलिखित संवाद प्रदर्शित होगा:<br/><br/>
+			<img src="../../img/saf_dest.png" style="width:300px; max-width: 100%;"/><br/>
+			<br/><br/>
+
+			<b>पृष्ठभूमि</b><br/>
+			<span>एंड्रॉइड 4.4 (किटकैट) में, Google ने बाहरी/हटाने योग्य स्टोरेज पर लिखने से तीसरे पक्ष (गैर-पूर्व-स्थापित) अनुप्रयोगों को प्रतिबंधित कर दिया। इस निर्णय ने कई अनुप्रयोगों को पंगु बना दिया, कुछ को बेकार बना दिया। Google पर दबाव ने एंड्रॉइड 5 में एकीकृत एक समझौता समाधान का नेतृत्व किया। एप्लिकेशन SAF (स्टोरेज एक्सेस फ्रेमवर्क) के साथ एक नए API का उपयोग करके बाहरी स्टोरेज पर लिखने की अनुमति पुनः प्राप्त कर सकते हैं। हालांकि, सामान्य तौर पर, <span class="strokeYellow">बाहरी एसडी कार्ड आमतौर पर बहुत कम विश्वसनीय होते हैं</span> (विशेष रूप से कुछ डिवाइस/एसडी कार्ड संयोजन) आंतरिक मेमोरी की तुलना में।</span><br/>
+			<br/>
+			<b>पहला प्रारंभ</b><br/>
+			<span>
+				<ul>
+					<li>एक डायरेक्टरी पिकर दिखाई देगा। आपको उस डायरेक्टरी (या वॉल्यूम) का चयन करने की आवश्यकता है जिसके साथ आप काम करना चाहते हैं।</li>
+					<li><b>More बटन</b> (ऊपर-दाएँ कोने) पर टैप करें और <b>एसडी कार्ड दिखाएँ</b> चुनें।</li>
+					<li><b>मेनू बटन</b> (ऊपर-बाएँ कोने) पर टैप करें और उस स्टोरेज का चयन करें जिसका आप उपयोग करना चाहते हैं।</li>
+					<li><b>चुनें</b> (नीचे) पर टैप करें।</li>
+				</ul>
+			</span>
+			<br/>
+			<b>सीमाएँ</b><br/>
+			<span>
+				SAF मोड में कुछ सीमाएँ हैं जिनके बारे में आपको पता होना चाहिए: <ul>
+					<li>SAF API मानक प्रत्यक्ष फ़ाइल एक्सेस मोड की तुलना में कम प्रदर्शन (अक्सर बहुत कम) प्रदान करता है (<span class="strokeYellow">विशेष रूप से कई फ़ाइलों/उप-डायरेक्टरियों वाली डायरेक्टरी के साथ</span>)।</li>
+					<li>होम/कस्टम डायरेक्टरी SAF में सेट नहीं की जा सकतीं; हालाँकि, अंतिम-चुना गया SAF URI स्वचालित रूप से सहेजा जाता है: <b>होम बटन → अंतिम चुने गए SAF डायरेक्टरी पर जाएँ</b>।</li>
+					<li><a href="javascript:scrollToElement('anchor_more')">वाइप</a> सुविधा काम नहीं करती है। यदि सेटिंग्स में "एन्क्रिप्शन के बाद वाइप करें" विकल्प चेक किया गया है, तो फ़ाइलें केवल हटा दी जाएँगी। यदि आप केवल-पढ़ने के लिए स्रोत फ़ाइलों के साथ "गंतव्य चुनें (SAF)" का उपयोग करते हैं, तो फ़ाइलें बिल्कुल भी नहीं हटाई जाएँगी।</li>
+					<li>"फ़ाइल खोलें" फ़ंक्शन केवल तभी काम करेगा जब गंतव्य एप्लिकेशन SAF URI को डिकोड कर सके।</li>
+				</ul>
+			</span>
+	</div>
+
+	<div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; SSE मुख्य मेनू</a></div>
+	<div id="reserveSpace"></div>
+	<script language="JavaScript">
+		formatPage();
+		imageMapResize(document.getElementById("map_ID"));
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), 0);
+			}
+		};
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+				document.getElementById("anchor_saf").style.display = 'none';
+			}
+		}catch(err){}
+	</script>
+
+</body>
+</html>

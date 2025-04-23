@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="hi">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+</head>
+<body>
+	<b>SAF मोड</b><br/>
+	<span style="font-size: 80%;">यह डायरेक्टरी प्रत्यक्ष एक्सेस मोड में केवल-पढ़ने के लिए है। इस फ़ोल्डर तक पूर्ण पहुँच प्राप्त करने के लिए, <b>SAF</b> मोड का उपयोग करने का प्रयास करें।</span><br/>
+	<br/>
+	<h2>कहाँ?</h2>
+	<img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;"/><br/>
+	<span id="SAF01">
+		<br/>
+		<ul><li>बटन <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> या <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/></li></ul>
+	</span>
+	<br/>
+	<span style="font-size: 80%;" id="DEST01">
+		वैकल्पिक रूप से, इसका उपयोग केवल आउटपुट ऑपरेशनों के लिए किया जा सकता है (यदि एप्लिकेशन सेटिंग्स में कस्टम गंतव्य फ़ोल्डर सक्रिय किए गए हैं - <i><b>सेटिंग्स: फ़ाइल एन्क्रिप्टर → एन्क्रिप्टेड/डिक्रिप्टेड फ़ाइलें गंतव्य</b></i>)।<br/>
+		यदि आप गंतव्य(यों) को <b>"पूछें"</b> पर सेट करते हैं, तो सभी एन्क्रिप्शन/डिक्रिप्शन कार्यों के लिए निम्नलिखित संवाद प्रदर्शित होगा:<br/><br/>
+	</span>
+	<span style="font-size: 80%;" id="DEST02">
+		वैकल्पिक रूप से, "एन्क्रिप्ट / डिक्रिप्ट करें" बटन दबाने के बाद, निम्नलिखित विकल्प का उपयोग करें:<br/><br/>
+	</span>
+	<img src="../../img/saf_dest.png" style="width:300px; max-width: 100%;"/><br/>
+	<br/><br/>
+	<h2>नोट्स और सीमाएँ</h2>
+	<span style="font-size: 80%;">
+		<ul>
+			<li>सामान्य तौर पर, <span class="strokeYellow">बाहरी एसडी कार्ड आमतौर पर आंतरिक मेमोरी की तुलना में बहुत कम विश्वसनीय होते हैं</span> (विशेष रूप से कुछ डिवाइस/एसडी कार्ड संयोजन)।</li>
+			<li>SAF API मानक प्रत्यक्ष फ़ाइल एक्सेस मोड की तुलना में बहुत कम प्रदर्शन प्रदान करता है (<span class="strokeYellow">विशेष रूप से कई फ़ाइलों/उप-डायरेक्टरियों वाली डायरेक्टरी के साथ</span>)।</li>
+			<li>होम/कस्टम डायरेक्टरी SAF में सेट नहीं की जा सकतीं; हालाँकि, अंतिम-चुना गया SAF URI स्वचालित रूप से सहेजा जाता है: <b>होम बटन → अंतिम चुने गए SAF डायरेक्टरी पर जाएँ</b>।</li>
+			<li>वाइप सुविधा काम नहीं करती है। यदि सेटिंग्स में "एन्क्रिप्शन के बाद वाइप करें" विकल्प चेक किया गया है, तो फ़ाइलें केवल हटा दी जाएँगी।</li>
+		</ul>
+	</span>
+	<script language="JavaScript">
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+			}
+			if(getValue("FILE_DESTINATIONS") == 22) {
+				document.getElementById("DEST01").style.display = 'none';
+			}
+			else {
+				document.getElementById("DEST02").style.display = 'none';
+			}
+
+		}catch(err){}
+	</script>
+
+</body>
+</html>

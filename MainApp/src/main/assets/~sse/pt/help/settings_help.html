@@ -1,0 +1,103 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>Secret Space Encryptor para Android - Configurações</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad" id="anchor_main">
+		Configurações
+		<div class="smallFont">(Toque em uma letra ou role para baixo para mais tópicos)</div>
+	</h1>
+	
+	<div class="screenShot">
+		<img src="../../img/settings_SSB.png" usemap="#ScreenShotMap" id="img_ID" style="width:400px; max-width: 100%;"/>
+	</div>
+	
+	<map name="ScreenShotMap" id="map_ID">
+		<area shape='rect' coords='598,292,707,405' href="#anchor_a"/>
+		<area shape='rect' coords='351,764,460,877' href="#anchor_b"/>
+	</map>
+	
+	<div class="anchor" id="anchor_a">
+		<h2>A - Configurações Disponíveis</h2>
+		<ul>
+			<li id="anchor_pv"><b class="font120">Cofre de Senhas</b>
+				<ul>
+					<li><b>Algoritmo: </b>Algoritmo de criptografia para o Cofre de Senhas.</li>
+					<li><b>Tamanho da Fonte da Lista de Senhas: </b>Tamanho do texto para nomes de itens e senhas na lista de senhas.</li>
+					<li><b>Pasta de Backup Automático: </b>Se ativado, os dados do Cofre de Senhas são exportados (como PWV_AutoBackup.pwv) para a pasta escolhida a cada mudança de conteúdo. Pode ser usado para fazer backup no armazenamento em nuvem, por exemplo.</li>
+					<li><b>Tela de Bloqueio: </b>Bloquear a tela do Cofre de Senhas quando o aplicativo vai para segundo plano (é "minimizado").</li>
+				</ul>
+			</li>
+			<hr/>
+			<li id="anchor_te"><b class="font120">Criptografador de Texto</b>
+				<ul>
+					<li><b>Algoritmo: </b>Algoritmo de criptografia para o Criptografador de Texto.</li>
+					<li><b>Tamanho da Fonte: </b>Tamanho do texto nos campos de texto não criptografado/criptografado.</li>
+					<li><b>Codificação Final: </b>Codificação do texto de saída. Opções disponíveis: Base64 (padrão PTE), Base32 (RFC 4648), Apenas Números (0-9).</li>
+					<li><b>Adicionar Espaço: </b>Adicionar um espaço após cada N-ésimo caractere em textos codificados.</li>
+					<li><b>Ocultar Mensagens de Informação: </b>Ocultar mensagens pop-up menos importantes (por exemplo, "mensagem foi copiada para...").</li>
+					<li><b>Tela de Bloqueio: </b>Bloquear a tela do Criptografador de Texto quando o aplicativo vai para segundo plano (é "minimizado").</li>
+				</ul>
+			</li>
+			<hr/>
+			<li id="anchor_fe"><b class="font120">Criptografador de Arquivos</b>
+				<ul>
+					<li><b>Algoritmo: </b>Algoritmo de criptografia para o Criptografador de Arquivos.</li>
+					<li><b>Seleção Múltipla de Arquivos: (somente versão PRO)</b> - Ativar/desativar o modo de seleção múltipla de arquivos (processamento em lote).</li>
+					<li><b>Destino dos Arquivos Criptografados: </b><br/>
+						<b>Mesmo que a Fonte:</b> Arquivos de saída são colocados no mesmo diretório que os arquivos de entrada.<br/>
+						<b>Localização Predefinida:</b> Use o botão "Diretórios Personalizados" (canto superior esquerdo - <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/favbutton.png"/> ) no Criptografador de Arquivos para definir a localização (<b>Definir Dir. Atual como... → Diretório de Arquivos Criptografados</b>).<br/>
+						<b>Perguntar:</b> O aplicativo perguntará pela localização do arquivo de saída antes de cada processo de criptografia.<br/>
+					</li>
+					<li><b>Destino dos Arquivos Descriptografados:</b> Mesmas opções que "Destino dos Arquivos Criptografados" acima.</li>
+					<li><b>Limpar Fonte Após Criptografia: </b>Excluir ou limpar (se possível na localização atual) arquivos de origem automaticamente após a criptografia. A limpeza não é possível no modo SAF (botão <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> ou <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/> ).</li>
+					<li><b>Excluir Arquivo .enc Após Descriptografia: </b>Excluir o arquivo de origem (arquivo .enc criptografado) automaticamente após a descriptografia.</li>
+					<li><b>Mostrar Aviso de Substituição de Arquivo(s) .enc:</b> Mostrar um diálogo "continuar/cancelar" quando arquivo(s) .enc com o mesmo nome já existirem.</li>
+					<li><b>Tamanho da Miniatura:</b> Definir o tamanho das miniaturas de imagem ou desativá-las completamente.</li>
+					<li><b>Tela de Bloqueio: </b>Bloquear a tela do Criptografador de Arquivos quando o aplicativo vai para segundo plano (é "minimizado"); requer que a senha da sessão seja definida.</li>
+				</ul>
+			</li>
+			<hr/>
+			<li id="anchor_spec_a"><b class="font120">Configurações Comuns</b>
+				<ul>
+					<li><b>Caminho de Importação/Exportação: </b>O diretório padrão de importação/exportação do aplicativo.</li>
+					<li><b>Proteção de Lançamento do Aplicativo: </b>Pedir autenticação toda vez que o aplicativo iniciar. Esta senha é usada apenas para autenticação de lançamento e não afeta os recursos de criptografia ou de tela de bloqueio. Destina-se principalmente a proteger as configurações do aplicativo. Apenas um derivado (saída de funções KDF complexas) da senha de autenticação é armazenado; no entanto, não é recomendado usar a mesma senha para fins de criptografia.</li>
+					<li><b>Impedir Capturas de Tela: </b>Tratar o conteúdo da janela como seguro, impedindo que apareça em capturas de tela. Esta opção está disponível no Android 4.4 ou posterior. É necessário reiniciar o aplicativo.</li>
+					<li><b>Permitir Senhas Unicode: </b>Por padrão, apenas caracteres ASCII 32-126 são permitidos para senhas (por compatibilidade, pois a maioria dos dispositivos/sistemas tem teclados que os suportam). Se você ativar "Senhas Unicode", poderá usar qualquer caractere que seu teclado suporte.</li>
+					<li><b>Mostrar Diálogo de Saída dos Subaplicativos: </b>Confirmar o retorno ao menu principal (apenas ao usar o botão "Voltar"; botões diretos do "Menu Principal" não são afetados).</li>
+					<li><b>Permitir Preenchimento Automático Externo: </b>Permitir que aplicativos externos (como gerenciadores de senhas) preencham campos de texto dentro do SSE. Esta opção está disponível no Android 8.0 ou posterior.</li>
+					<li><b>Limpar Área de Transferência ao Sair: </b>Ao sair do aplicativo usando o botão Sair, iniciar automaticamente o limpador da área de transferência do sistema. Sair através do botão "Voltar" não aciona esta função.</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_b">
+		<h2>B - Salvar Alterações</h2>
+		<ul>
+			<li>Salvar alterações e retornar ao menu principal.</li>
+		</ul>
+	</div>
+		
+	<div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; Menu Principal SSE</a></div>
+	<div id="reserveSpace"></div>
+	<script language="JavaScript">
+		formatPage();
+		imageMapResize(document.getElementById("map_ID"));
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), 0);
+			}
+		};
+	</script>
+	
+</body>
+</html>

@@ -1,0 +1,170 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>S.S.E. - Foire Aux Questions</title>
+    <script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="icon" type="image/png" href="/sse/img/sse_icon.png"/>
+	<link rel="apple-touch-icon" href="/_common/img/sse_logo192.png" />
+</head>
+<body>
+	<h1 id="anchor_main">FAQ - Secret Space Encryptor</h1>		
+		<b class="strokeYellow" id="anchor_migration">Comment puis-je migrer mes données vers un nouvel appareil ?</b>
+		<br/><br/>		
+		<b>Coffre-fort de mots de passe :</b><br/>	
+		- Le Coffre-fort de mots de passe dispose d'une fonction d'export/import (vous pouvez choisir entre un format de fichier .pwv compressé et entièrement chiffré et un format .xml non chiffré et modifiable).<br/>
+		- Pour Android 5.0 et supérieur, les fonctionnalités de sauvegarde/restauration standard (fournies par le système) peuvent également être utilisées.<br/>
+		<br/>	
+		Transfert Manuel :<br/>
+		<a href="javascript:swapContent('pvmtMoreExpander', 'pvmtMoreContent')" id="pvmtMoreExpander">Afficher plus ...</a>
+		<span id="pvmtMoreContent" style="display: none;">
+		1. Exportez le coffre-fort vers un fichier .pwv en utilisant le bouton "Plus..." dans l'<a href="passwordvault_help.html">application Coffre-fort de mots de passe</a>. Il apparaîtra dans le dossier d'Import/Export de l'application.<br/>
+		(Défaut : <span id="A10M01"><b><code class="breakBlue">[Stockage Interne]/SSE/</code></b> ou </span><b><code class="breakBlue">[Stockage Interne]/Android/media/com.paranoiaworks.unicus.android.sse/</code></b> - <span id="A10M03">l'emplacement peut dépendre</span> des versions du système/de l'application).<br/>
+		2. Copiez le fichier dans le dossier d'Import/Export de votre nouvel appareil.<br/>	
+		3. Importez le fichier : Démarrez <b><i>Coffre-fort de mots de passe</i></b> → annulez la <b><i>boîte de dialogue de mot de passe</i></b> → appuyez sur <b><i>Aidez-moi à entrer !</i></b> → choisissez <b><i>Importer le Coffre-fort</i></b> → sélectionnez le fichier que vous souhaitez importer dans la liste (les noms dans la liste correspondent aux noms de fichiers dans le dossier d'Import/Export—si vous ne trouvez pas votre fichier .pwv, il n'est pas situé dans le bon dossier).</span>
+		<br/><br/>
+		<b>Chiffreur de Texte + Fichiers :</b><br/>
+		Ces applications fonctionnent avec des fichiers, vous pouvez donc les sauvegarder/transférer comme n'importe quel autre fichier. Les dossiers par défaut du Chiffreur de Texte sont <span id="A10M02"><b><code class="breakBlue">[Stockage Interne]/SSE/Texts/</code></b> ou </span><b><code class="breakBlue">[Stockage Interne]/Android/media/com.paranoiaworks.unicus.android.sse/Texts/</code></b> et <b><code class="breakBlue">../Steganograms/</code></b>. Le Chiffreur de Fichiers, par défaut, enregistre une nouvelle archive dans le même dossier où se trouve le fichier original (non chiffré). La destination peut être modifiée dans <b><i>Paramètres → Chiffreur de Fichiers : Destination des Fichiers Chiffrés</i></b>.
+		<br/><br/>
+		<font color="red"><b>NOTES IMPORTANTES :</b>
+		<div class="delimiterThin">&nbsp;</div>
+		<b>1) </b><i>Vous pouvez vérifier/modifier le dossier d'Import/Export actuel dans les paramètres de l'application <b>(Paramètres → Paramètres Communs : Chemin d'Import/Export)</b>.</i><br/>
+		<div class="delimiterThin">&nbsp;</div>
+		<b>2) Les dossiers <code class="breakBlue">../Android/<table style="display: inline-table; vertical-align: text-bottom;"><tr><td style="font-size: 83%;">(data)</td></tr><tr><td>media</td></tr></table>/com.paranoiaworks.unicus.android.sse</code></b><i> seront automatiquement supprimés (une fonctionnalité système) lors de la désinstallation de l'application <b>(faites une sauvegarde au préalable, si nécessaire)</b>.</font></i>
+		
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_forgottenpassword">J'ai oublié mon mot de passe. Pouvez-vous m'aider ?</b>
+		<br/><br/>		
+		Non, il n'y a pas de porte dérobée. C'est le but de l'application. Toutes les données sont chiffrées (mathématiquement altérées) en utilisant le mot de passe. Sans le mot de passe, vous ne pouvez pas inverser le processus et reconstituer les données originales. Nous ne pouvons pas vous aider. Personne ne le peut. Le mot de passe correct est la seule solution.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_fingerprints">Pourquoi l'application n'utilise-t-elle pas les empreintes digitales pour le chiffrement des fichiers/textes et l'accès au Coffre-fort de mots de passe ?</b>
+		<br/><br/>		
+		Toutes les données sont entièrement chiffrées (mathématiquement altérées), et il doit y avoir une correspondance exacte de la clé de chiffrement pour effectuer le déchiffrement. Sans une clé correcte à 100%, vous ne pouvez pas inverser le processus et reconstituer les données originales. Les empreintes digitales sont généralement utilisées pour l'authentification—les originaux sont stockés quelque part et comparés lors de l'authentification, mais les données elles-mêmes sont seulement cachées derrière ce processus, pas chiffrées par l'empreinte digitale. Il n'existe aucun moyen fiable d'utiliser directement les empreintes digitales pour le chiffrement (c'est-à-dire générer une clé de chiffrement robuste à partir d'empreintes digitales)—seules quelques expériences peu fiables existent. De plus, <b>les empreintes digitales ne sont pas secrètes et ne peuvent pas être changées</b>. Si quelqu'un obtient une copie de vos empreintes digitales (ce qui est relativement facile pour quelqu'un de déterminé, puisque vous laissez votre "mot de passe" sur tout ce que vous touchez), toutes vos données (passées, présentes, futures) pourraient lui devenir accessibles. S.S.E. n'utilisera <b>JAMAIS</b> les données biométriques (directement ou indirectement) à des fins de CHIFFREMENT.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_otherapps">Pourquoi ne puis-je pas utiliser d'autres applications qui fonctionnent avec les mêmes chiffrements (par exemple, AES) pour déchiffrer les fichiers/textes créés par SSE ?</b>
+		<br/><br/>		
+		 Cela implique plus que l'algorithme de chiffrement. De nombreux autres composants sont impliqués : mode de chiffrement (CBC, CFB, PCBC, OFB, CRT, CWC, EAX, etc.), traitement du mot de passe (KDF - Fonction de Dérivation de Clé), vérifications d'intégrité, type d'archive de fichier, compression, etc. Les spécifications détaillées du format peuvent être trouvées <a href="javascript:gotoRootAndRoll('formats_specifications.html', 'anchor_main')">ici</a>.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_invalid_password">Je ne peux pas déchiffrer mes données. L'application indique "Mot de passe invalide ou données corrompues", mais je suis sûr à 100% que mon mot de passe est correct.</b>
+		<br/><br/>		
+		<b>A) Probabilité—plus de 99,9% :</b> Votre mot de passe est vraiment invalide. Évitez les fautes de frappe lors de la définition/saisie de votre mot de passe et souvenez-vous du mot de passe correct pour chaque donnée. Les erreurs de frappe sont faciles à faire sur un clavier logiciel. Si vous rencontrez une situation de "mot de passe incorrect", vérifiez les lettres manquantes/échangées/doublées, les lettres remplacées par des touches voisines ou les touches voisines supplémentaires ajoutées. Essayez des combinaisons de touches près de votre touche prévue (une par une). Cela peut être laborieux, mais il est possible de récupérer des données s'il n'y a qu'une seule erreur de caractère. De nombreux utilisateurs ont réussi à récupérer des données de cette manière. De nombreux "utilisateurs sûrs à 100%" ont également fini par se souvenir du mot de passe correct (s'ils ont essayé, bien sûr—ceux qui croient ne jamais faire d'erreurs préfèrent souvent abandonner plutôt que de reconsidérer leur mot de passe).<br/><br/>
+		<b>B) Probabilité—faible :</b> Une défaillance matérielle pourrait en être la cause. L'application vérifie (déchiffre) toutes les données (Coffre-fort de mots de passe et Chiffreur de Texte) et l'en-tête des fichiers .enc après le chiffrement pour détecter les erreurs de calcul ou de mémoire. La plupart des erreurs matérielles (qui sont malheureusement inévitables) sont causées par des défaillances de stockage. <font color="red"><b>Les cartes SD sont généralement beaucoup moins fiables (en particulier certaines combinaisons appareil/carte SD) que la mémoire interne</b></font> (la mémoire interne peut aussi tomber en panne, mais la probabilité est plus faible avec des appareils décents). Android est une plateforme ouverte, et de nombreux appareils peu fiables existent. Si vous tenez à vos données, évitez-les. Assurez-vous également de <b>toujours démonter en toute sécurité les cartes SD</b> (et autres stockages externes) avant de les retirer.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_piracy">L'application peut être facilement "crackée" (c'est-à-dire, obtenir les fonctionnalités de la version PRO) par divers "patchers" automatiques. Où sont les chiffrements forts ?</b>
+		<br/><br/>		
+		 Les "chiffrements forts" et toutes les capacités de chiffrement de l'application n'ont absolument rien à voir avec la protection anti-piratage de la version PRO. Il n'y a pas (et il n'y aura pas) de protection anti-piratage spéciale dans cette application car c'est généralement inefficace et contre-productif pour ce type d'application. Les applications de sécurité doivent être dignes de confiance, et leurs attributs les plus forts sont d'être <b>open source</b>, d'avoir des builds non obfusqués, d'être entièrement hors ligne si possible, etc. Tout cela entre en conflit avec les protections anti-piratage typiques mais rend l'application beaucoup plus fiable. Ne confondez pas les forces avec les faiblesses. Ce n'est pas principalement un projet "lucratif" (il se serait terminé avant de commencer). Si quelqu'un veut se fier à des applications de sécurité crackées et a un appareil rooté plein de "crackers et patchers", c'est son choix—tous les goûts sont dans la nature.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_prolicense">Licence Version PRO : Puis-je réutiliser ma licence SSE achetée, ou dois-je l'acheter à nouveau ?</b>
+		<br/><br/>
+
+		<b>A) Version Google Play :</b> Cette version ne peut plus être mise à niveau vers PRO en raison de modifications des politiques de monétisation du Google Play Store, spécifiquement concernant la publication des numéros de téléphone et adresses, que nous trouvons inacceptables. Pour activer la mise à niveau, veuillez installer la <b>version "F"</b>, qui est totalement indépendante du Google Play Store et de ses services.<br/><br/>
+
+		La version "F" peut être téléchargée depuis les sources suivantes :<br/>
+		1) <b><a href="https://paranoiaworks.mobi/download/">Page du Développeur</a></b><br/>
+		2) <b><a href="https://f-droid.org/en/packages/com.paranoiaworks.unicus.android.sse/">F-Droid</a></b><br/><br/>
+
+		<b>Notes :</b><br/>
+		‣ Installez la version "F" directement, sans désinstaller la version originale de Google Play — cela préservera toutes vos données et paramètres.<br/>
+		‣ Si vous migrez de la version PRO Google Play vers un nouvel appareil, la version "F" peut être activée en utilisant le code disponible sous  
+		<b>Autres Utilitaires → Activer les Versions PRO Bureau (PC)</b> sur votre ancien appareil (assurez-vous de sauvegarder ce code pour une utilisation future).<br/><br/>
+
+		<b>B) Version "F" (distribuée hors Google Play, activée avec une clé) :</b>  
+		La licence est à vie et peut être utilisée sur un nombre illimité de vos propres appareils (Android + bureau).
+		<br/><br/><hr/><br/>
+
+		
+		<b class="strokeYellow">Le Nettoyeur de Presse-papiers ne fonctionne pas — Pourquoi ?</b>
+		<br/><br/>		
+		Ce problème est traité <a href="otherutils_help.html#anchor_clipboardCleaner">ici</a>.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow">Comment charger mon téléphone ? Comment lancer des applications ? Que dois-je faire si mon téléphone est tombé dans les toilettes ? etc.</b>
+		<br/><br/>		
+		 Veuillez utiliser DuckDuckGo, Google ou un autre moteur de recherche pour ces types de questions. Nous ne sommes ni un centre de service/formation pour Android et les applications tierces, ni le fabricant de votre téléphone.
+		<br/><br/>
+	
+	<h2 id="anchor_fe">Spécifique au Chiffreur de Fichiers</h2>
+		<b class="strokeYellow" id="anchor_fe_visiblefiles">Mes fichiers sont toujours visibles après le chiffrement. L'application ne fonctionne-t-elle pas, ou fais-je quelque chose de mal ?</b>
+		<br/><br/>
+		Le Chiffreur de Fichiers SSE fonctionne comme un archiveur (un nouveau fichier .enc est créé). Vous pouvez supprimer/effacer le(s) fichier(s) original(aux) une fois le processus de chiffrement terminé, ou cela peut être fait automatiquement via : <i><b>Paramètres : Chiffreur de Fichiers → Effacer Source Après Chiffrement</b></i>.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_thumbnails">Mes images/vidéos (ou autres documents) ont été chiffrées/supprimées, mais je peux toujours voir les miniatures dans mon application de visualisation d'images/galerie. Que dois-je faire ?</b>
+		<br/><br/>		
+		 Il existe de nombreuses applications de galerie/visualisation d'images, il n'y a donc pas de solution universelle. Lorsqu'un fichier image est supprimé, votre logiciel de galerie peut toujours conserver sa propre copie "réduite" (miniature). La mise à jour de cet état dépend du logiciel de galerie lui-même. Les miniatures peuvent être stockées (mises en cache) dans l'espace de données privé du logiciel de galerie, inaccessible aux autres applications. Un <b>problème similaire peut survenir avec d'autres documents</b> si l'application correspondante conserve des copies AutoSave, par exemple.
+		<br/><br/>
+		
+		<span id="externalSD">
+			<hr/><br/>		
+			<b class="strokeYellow" id="anchor_fe_kitkat">Android 4.4 et supérieur : La carte SD externe (ou clé USB) est en lecture seule (ou non visible). Message : EACCES (Permission refusée).</b>
+			<br/><br/>
+			Android 4.4+ restreint l'accès direct en écriture aux cartes SD externes pour toutes les applications, sauf celles préinstallées par le fabricant de l'appareil ou de l'image système. La seule solution sous Android 4.4 est de rooter votre appareil et de modifier les permissions. <b>Sous Android 5+, utilisez</b> <a href="fileenc_help.html#anchor_saf">le Mode SAF</a>.
+			<br/><br/>
+			<img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;"/>
+			<br/>
+			<span id="SAF01">
+				<br/>
+				<ul><li>Bouton <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> ou <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/></li></ul>
+			</span>
+			<br/>
+			Utilisez Google pour plus d'infos - recherchez quelque chose comme : <code><b><font color="blue">android 4.4 carte externe lecture seule</font></b></code>		
+			<br/><br/>
+			<b>☯ Alternativement ☯</b><br/>
+			Utilisez (ou créez s'il n'existe pas) le dossier suivant sur votre carte SD externe :<br/>
+			<code><b><font color="blue">Android/data/</font><br/><font color="red">com.paranoiaworks.unicus.android.sse</font></b></code><br/>
+			ou
+			<br/>
+			<code><b><font color="blue">Android/media/</font><br/><font color="red">com.paranoiaworks.unicus.android.sse</font></b></code><br/><br/>
+			Ces dossiers appartiennent à l'application, et elle devrait avoir les permissions d'écriture à l'intérieur.<br/>
+			<i>Note : Si vous désinstallez l'application, le contenu de ces dossiers sera automatiquement supprimé (faites une sauvegarde au préalable si nécessaire).</i>
+			<br/><br/>
+		</span>
+		
+	<h2 id="anchor_te">Spécifique au Chiffreur de Texte</h2>
+		<b class="strokeYellow" id="anchor_te_algdet">Le texte se déchiffre même lorsque je change l'algorithme dans les paramètres de l'application. Comment est-ce possible ?</b>
+		<br/><br/>
+		Vous définissez l'algorithme de <b>CHIFFREMENT</b> dans les paramètres. L'algorithme de déchiffrement est détecté automatiquement, car l'information sur l'algorithme utilisé fait partie du format de données de l'application.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_te_salt">L'application produit une sortie complètement différente (en utilisant la même entrée) chaque fois que j'appuie sur le bouton chiffrer. Comment est-ce possible ?</b>
+		<br/><br/>
+		Deux mots pour DuckDuckGo, Google ou un autre moteur de recherche :<br/> <code class="font120"><b><font color="blue">sel cryptographique</font></b></code>
+		<br/><br/>
+		
+	<div id="toMainMenu" class="gradient">
+		<span class="floatLeft"><a href="/sse/">&lt;&lt; Menu Principal SSE</a></span>
+		<div class="textToRight" style="margin-top: 0.0em; margin-bottom: -0.7em;" id='signHere'></div>		
+	</div>
+	<script language="JavaScript">
+		setSignElement('signHere', 'paranoiaworks', 'protonmail.com');
+		formatPage();
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), -10);
+			}
+		};
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+				document.getElementById("A10M01").style.display = 'none';
+				document.getElementById("A10M02").style.display = 'none';
+				document.getElementById("externalSD").style.display = 'none';
+			}
+			else {
+				document.getElementById("A10M03").style.display = 'none';
+			}
+		}catch(err){
+			document.getElementById("A10M03").style.display = 'none';
+		} 
+	</script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>S.S.E. - Perguntas Frequentes</title>
+    <script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="icon" type="image/png" href="/sse/img/sse_icon.png"/>
+	<link rel="apple-touch-icon" href="/_common/img/sse_logo192.png" />
+</head>
+<body>
+	<h1 id="anchor_main">FAQ - Secret Space Encryptor</h1>		
+		<b class="strokeYellow" id="anchor_migration">Como posso migrar meus dados para um novo dispositivo?</b>
+		<br/><br/>		
+		<b>Cofre de Senhas:</b><br/>	
+		- O Cofre de Senhas possui uma função de exportação/importação (você pode escolher entre um formato de arquivo .pwv comprimido e totalmente criptografado e um formato .xml não criptografado e editável).<br/>
+		- Para Android 5.0 e superior, os recursos padrão (fornecidos pelo sistema) de backup/restauração também podem ser usados.<br/>
+		<br/>	
+		Transferência Manual:<br/>
+		<a href="javascript:swapContent('pvmtMoreExpander', 'pvmtMoreContent')" id="pvmtMoreExpander">Mostrar mais ...</a>
+		<span id="pvmtMoreContent" style="display: none;">
+		1. Exporte o cofre para um arquivo .pwv usando o botão "Mais..." no aplicativo <a href="passwordvault_help.html">Cofre de Senhas</a>. Ele aparecerá no diretório de Importação/Exportação do aplicativo.<br/>
+		(Padrão: <span id="A10M01"><b><code class="breakBlue">[Armazenamento Interno]/SSE/</code></b> ou </span><b><code class="breakBlue">[Armazenamento Interno]/Android/media/com.paranoiaworks.unicus.android.sse/</code></b> - <span id="A10M03">a localização pode depender</span> das versões do sistema/aplicativo).<br/>
+		2. Copie o arquivo para o diretório de Importação/Exportação em seu novo dispositivo.<br/>	
+		3. Importe o arquivo: Inicie o <b><i>Cofre de Senhas</i></b> → cancele o <b><i>diálogo de senha</i></b> → toque em <b><i>Ajude-me a entrar!</i></b> → escolha <b><i>Importar Cofre</i></b> → selecione o arquivo que deseja importar da lista (os nomes na lista correspondem aos nomes dos arquivos no diretório de Importação/Exportação—se você não conseguir encontrar seu arquivo .pwv, ele não está localizado no diretório correto).</span>
+		<br/><br/>
+		<b>Criptografador de Texto + Arquivos:</b><br/>
+		Esses aplicativos trabalham com arquivos, então você pode fazer backup/transferi-los como qualquer outro arquivo. Os diretórios padrão do Criptografador de Texto são <span id="A10M02"><b><code class="breakBlue">[Armazenamento Interno]/SSE/Texts/</code></b> ou </span><b><code class="breakBlue">[Armazenamento Interno]/Android/media/com.paranoiaworks.unicus.android.sse/Texts/</code></b> e <b><code class="breakBlue">../Steganograms/</code></b>. O Criptografador de Arquivos, por padrão, salva um novo arquivo no mesmo diretório onde o arquivo original (não criptografado) está localizado. O destino pode ser alterado em <b><i>Configurações → Criptografador de Arquivos: Destino dos Arquivos Criptografados</i></b>. <br/><br/>
+		<font color="red"><b>NOTAS IMPORTANTES:</b>
+		<div class="delimiterThin">&nbsp;</div>
+		<b>1) </b><i>Você pode verificar/alterar o diretório atual de Importação/Exportação nas configurações do aplicativo <b>(Configurações → Configurações Comuns: Caminho de Importação/Exportação)</b>.</i><br/>
+		<div class="delimiterThin">&nbsp;</div>
+		<b>2) <code class="breakBlue">../Android/<table style="display: inline-table; vertical-align: text-bottom;"><tr><td style="font-size: 83%;">(data)</td></tr><tr><td>media</td></tr></table>/com.paranoiaworks.unicus.android.sse</code></b><i> os diretórios serão excluídos automaticamente (um recurso do sistema) quando o aplicativo for desinstalado <b>(faça um backup antes, se necessário)</b>.</font></i>
+		
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_forgottenpassword">Esqueci minha senha. Você pode me ajudar?</b>
+		<br/><br/>		
+		Não, não existe backdoor. Esse é o propósito do aplicativo. Todos os dados são criptografados (matematicamente alterados) usando a senha. Sem a senha, você não pode reverter o processo e reconstruir os dados originais. Não podemos ajudá-lo. Ninguém pode. A senha correta é a única maneira.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_fingerprints">Por que o aplicativo não usa impressões digitais para criptografia de arquivos/texto e acesso ao Cofre de Senhas?</b>
+		<br/><br/>		
+		Todos os dados são totalmente criptografados (matematicamente alterados), e deve haver uma correspondência exata da chave de criptografia para realizar a descriptografia. Sem uma chave 100% correta, você não pode reverter o processo e reconstruir os dados originais. Impressões digitais são normalmente usadas para autenticação—os originais são armazenados em algum lugar e comparados durante a autenticação, mas os dados em si são apenas ocultados por trás desse processo, não criptografados pela impressão digital. Não existe uma maneira confiável de usar impressões digitais diretamente para criptografia (ou seja, gerar uma chave de criptografia robusta a partir de impressões digitais)—existem apenas alguns experimentos não confiáveis. Além disso, <b>impressões digitais não são secretas e não podem ser alteradas</b>. Se alguém obtiver uma cópia de suas impressões digitais (o que é relativamente fácil para alguém determinado, já que você deixa sua "senha" em tudo que toca), todos os seus dados (passados, presentes, futuros) podem se tornar acessíveis a essa pessoa. O S.S.E. <b>NUNCA</b> usará dados biométricos (direta ou indiretamente) para fins de CRIPTOGRAFIA.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_otherapps">Por que não consigo usar outros aplicativos que trabalham com as mesmas cifras (por exemplo, AES) para descriptografar arquivos/textos criados pelo SSE?</b>
+		<br/><br/>		
+		 Envolve mais do que apenas o algoritmo de criptografia. Muitos outros componentes estão envolvidos: modo de criptografia (CBC, CFB, PCBC, OFB, CRT, CWC, EAX, etc.), processamento de senha (KDF - Função de Derivação de Chave), verificações de integridade, tipo de arquivo de arquivo, compressão, etc. Especificações detalhadas do formato podem ser encontradas <a href="javascript:gotoRootAndRoll('formats_specifications.html', 'anchor_main')">aqui</a>.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_invalid_password">Não consigo descriptografar meus dados. O aplicativo diz "Senha inválida ou dados corrompidos," mas tenho 100% de certeza que minha senha está correta.</b>
+		<br/><br/>		
+		<b>A) Probabilidade—mais de 99,9%:</b> Sua senha realmente está inválida. Evite erros de digitação ao definir/inserir sua senha e lembre-se da senha correta para cada dado. Erros de digitação são fáceis de cometer em um teclado de software. Se você encontrar uma situação de "senha incorreta", verifique se há letras ausentes/trocadas/duplicadas, letras substituídas por teclas vizinhas ou teclas vizinhas extras adicionadas. Tente combinações de teclas perto da sua tecla pretendida (uma por uma). Isso pode ser trabalhoso, mas é possível recuperar dados se houver apenas um erro de caractere. Muitos usuários recuperaram dados com sucesso dessa forma. Muitos "usuários 100% certos" também acabaram lembrando a senha correta (se tentaram, claro—aqueles que acreditam que nunca cometem erros muitas vezes preferem desistir em vez de reconsiderar sua senha).<br/><br/>
+		<b>B) Probabilidade—baixa:</b> Uma falha de hardware pode ser a causa. O aplicativo verifica (descriptografa) todos os dados (Cofre de Senhas e Criptografador de Texto) e o cabeçalho dos arquivos .enc após a criptografia para detectar erros de cálculo ou memória. A maioria dos erros de hardware (que infelizmente são inevitáveis) são causados por falhas de armazenamento. <font color="red"><b>Cartões SD são geralmente muito menos confiáveis (especialmente certas combinações de dispositivo/cartão SD) do que a memória interna</b></font> (a memória interna também pode falhar, mas a probabilidade é menor com dispositivos decentes). O Android é uma plataforma aberta, e existem muitos dispositivos não confiáveis. Se você valoriza seus dados, evite-os. Além disso, certifique-se de <b>sempre desmontar com segurança os cartões SD</b> (e outros armazenamentos externos) antes de removê-los.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_piracy">O aplicativo pode ser facilmente "crackeado" (ou seja, obter recursos da versão PRO) por vários "patchers" automáticos. Onde estão as cifras fortes?</b>
+		<br/><br/>		
+		 As "cifras fortes" e todas as capacidades de criptografia do aplicativo não têm absolutamente nada a ver com a proteção antipirataria da versão PRO. Não há (e não haverá) nenhuma proteção antipirataria especial neste aplicativo porque geralmente é ineficaz e contraproducente para este tipo de aplicativo. Aplicativos de segurança devem ser confiáveis, e seus atributos mais fortes são ser de <b>código aberto</b>, ter compilações não ofuscadas, ser totalmente offline, se possível, etc. Tudo isso entra em conflito com as proteções antipirataria típicas, mas torna o aplicativo muito mais confiável. Não confunda pontos fortes com fraquezas. Este não é principalmente um projeto para "ganhar dinheiro" (teria terminado antes de começar). Se alguém quer confiar em aplicativos de segurança crackeados e tem um dispositivo rooteado cheio de "crackers e patchers," a escolha é deles—gosto não se discute.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_prolicense">Licença da Versão PRO: Posso reutilizar minha licença SSE comprada ou preciso comprá-la novamente?</b>
+		<br/><br/>
+
+		<b>A) Versão Google Play:</b> Esta versão não pode mais ser atualizada para PRO devido a mudanças nas políticas de monetização da Google Play Store, especificamente em relação à publicação de números de telefone e endereços, que consideramos inaceitáveis. Para ativar a atualização, instale a <b>versão "F"</b>, que é completamente independente da Google Play Store e seus serviços.<br/><br/>
+
+		A versão "F" pode ser baixada das seguintes fontes:<br/>
+		1) <b><a href="https://paranoiaworks.mobi/download/">Página do Desenvolvedor</a></b><br/>
+		2) <b><a href="https://f-droid.org/en/packages/com.paranoiaworks.unicus.android.sse/">F-Droid</a></b><br/><br/>
+
+		<b>Notas:</b><br/>
+		‣ Instale a versão "F" diretamente, sem desinstalar a versão original do Google Play — isso preservará todos os seus dados e configurações.<br/>
+		‣ Se você está migrando da versão PRO do Google Play para um novo dispositivo, a versão "F" pode ser ativada usando o código disponível em 
+		<b>Outros Utilitários → Ativar Versões PRO Desktop (PC)</b> no seu dispositivo antigo (certifique-se de salvar este código para uso futuro).<br/><br/>
+
+		<b>B) Versão "F" (distribuída fora do Google Play, ativada com uma chave):</b>  
+		A licença é vitalícia e pode ser usada em um número ilimitado de seus próprios dispositivos (Android + desktop).
+		<br/><br/><hr/><br/>
+
+		
+		<b class="strokeYellow">O Limpador de Área de Transferência não funciona — Por quê?</b>
+		<br/><br/>		
+		Este problema é abordado <a href="otherutils_help.html#anchor_clipboardCleaner">aqui</a>.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow">Como carrego meu telefone? Como executo aplicativos? O que devo fazer se meu telefone caiu no vaso sanitário? etc.</b>
+		<br/><br/>		
+		 Por favor, use DuckDuckGo, Google ou outro mecanismo de busca para esses tipos de perguntas. Não somos um centro de serviço/treinamento para Android e aplicativos de terceiros, nem o fabricante do seu telefone.
+		<br/><br/>
+	
+	<h2 id="anchor_fe">Específico do Criptografador de Arquivos</h2>
+		<b class="strokeYellow" id="anchor_fe_visiblefiles">Meus arquivos ainda estão visíveis após a criptografia. O aplicativo não funciona, ou estou fazendo algo errado?</b>
+		<br/><br/>
+		O Criptografador de Arquivos SSE funciona como um arquivador (um novo arquivo .enc é criado). Você pode excluir/limpar o(s) arquivo(s) original(is) após a conclusão do processo de criptografia, ou isso pode ser feito automaticamente via: <i><b>Configurações: Criptografador de Arquivos → Limpar Fonte Após Criptografia</b></i>.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_thumbnails">Minhas imagens/vídeos (ou outros documentos) foram criptografados/excluídos, mas ainda consigo ver miniaturas no meu aplicativo visualizador de imagens/galeria. O que devo fazer?</b>
+		<br/><br/>		
+		 Existem muitos aplicativos de galeria/visualizador de imagens, então não há uma solução universal. Quando um arquivo de imagem é excluído, seu software de galeria ainda pode reter sua própria cópia "reduzida" (miniatura). A atualização desse status depende do próprio software da galeria. As miniaturas podem ser armazenadas (em cache) no espaço de dados privados do software da galeria, inacessível a outros aplicativos. Um <b>problema semelhante pode ocorrer com outros documentos</b> se o aplicativo correspondente mantiver cópias de AutoSalvar, por exemplo.
+		<br/><br/>
+		
+		<span id="externalSD">
+			<hr/><br/>		
+			<b class="strokeYellow" id="anchor_fe_kitkat">Android 4.4 e superior: Cartão SD externo (ou unidade USB) é somente leitura (ou não visível). Mensagem: EACCES (Permissão negada).</b>
+			<br/><br/>
+			O Android 4.4+ restringe o acesso direto de escrita a cartões SD externos para todos os aplicativos, exceto aqueles pré-instalados pelo fabricante do dispositivo ou imagem do sistema. A única solução no Android 4.4 é fazer root no seu dispositivo e alterar as permissões. <b>No Android 5+, use</b> <a href="fileenc_help.html#anchor_saf">Modo SAF</a>.
+			<br/><br/>
+			<img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;"/>
+			<br/>
+			<span id="SAF01">
+				<br/>
+				<ul><li>Botão <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> ou <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/></li></ul>
+			</span>
+			<br/>
+			Use o Google para mais informações - procure por algo como: <code><b><font color="blue">android 4.4 cartão externo somente leitura</font></b></code>		
+			<br/><br/>
+			<b>☯ Alternativamente ☯</b><br/>
+			Use (ou crie se não existir) o seguinte diretório em seu cartão SD externo:<br/>
+			<code><b><font color="blue">Android/data/</font><br/><font color="red">com.paranoiaworks.unicus.android.sse</font></b></code><br/>
+			ou
+			<br/>
+			<code><b><font color="blue">Android/media/</font><br/><font color="red">com.paranoiaworks.unicus.android.sse</font></b></code><br/><br/>
+			Essas pastas pertencem ao aplicativo, e ele deve ter permissões de escrita dentro delas.<br/>
+			<i>Nota: Se você desinstalar o aplicativo, o conteúdo dessas pastas será excluído automaticamente (faça um backup antes, se necessário).</i>
+			<br/><br/>
+		</span>
+		
+	<h2 id="anchor_te">Específico do Criptografador de Texto</h2>
+		<b class="strokeYellow" id="anchor_te_algdet">O texto descriptografa mesmo quando eu mudo o algoritmo nas configurações do aplicativo. Como isso é possível?</b>
+		<br/><br/>
+		Você define o algoritmo de <b>CRIPTOGRAFIA</b> nas configurações. O algoritmo de descriptografia é detectado automaticamente, pois as informações sobre o algoritmo usado fazem parte do formato de dados do aplicativo.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_te_salt">O aplicativo produz uma saída completamente diferente (usando a mesma entrada) sempre que eu toco no botão criptografar. Como isso é possível?</b>
+		<br/><br/>
+		Duas palavras para DuckDuckGo, Google ou outro mecanismo de busca:<br/> <code class="font120"><b><font color="blue">sal criptográfico</font></b></code>
+		<br/><br/>
+		
+	<div id="toMainMenu" class="gradient">
+		<span class="floatLeft"><a href="/sse/">&lt;&lt; Menu Principal SSE</a></span>
+		<div class="textToRight" style="margin-top: 0.0em; margin-bottom: -0.7em;" id='signHere'></div>		
+	</div>
+	<script language="JavaScript">
+		setSignElement('signHere', 'paranoiaworks', 'protonmail.com');
+		formatPage();
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), -10);
+			}
+		};
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+				document.getElementById("A10M01").style.display = 'none';
+				document.getElementById("A10M02").style.display = 'none';
+				document.getElementById("externalSD").style.display = 'none';
+			}
+			else {
+				document.getElementById("A10M03").style.display = 'none';
+			}
+		}catch(err){
+			document.getElementById("A10M03").style.display = 'none';
+		} 
+	</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>Secret Space Encryptor pour Android - Gestionnaire de Mots de Passe, Chiffrement de Fichiers, Chiffrement de Textes (Messages, Notes, etc.)</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/android_asset/img/sse_favicon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad">
+		<div class="normalLabelCenter">Secret Space Encryptor</div>
+		<div id="versionText" class="textToCenter smallerFont">(...)</div>
+	</h1>
+	<b>Applications de Chiffrement de Fichiers, Chiffrement de Textes et Gestionnaire de Mots de Passe intégrées dans une solution tout-en-un.</b>
+	<br/><br/>
+	<b>Note d'Introduction Importante :</b><br/><i>Cette application offre de nombreuses options et est destinée aux <b>utilisateurs expérimentés</b>. Toutes les données sont véritablement <b>chiffrées</b> (mathématiquement altérées) en utilisant des clés dérivées de votre mot de passe. Si vous oubliez le mot de passe, vos données sont perdues, quels que soient les messages envoyés à notre email. Le mot de passe correct est la seule solution. De plus, si vous préférez que quelqu'un ou quelque chose gère votre vie et prenne des décisions pour vous, alors <b>cette application n'est pas pour vous</b>.</i>
+	<br/><br/>	
+	<ul>	
+		<li><b>Coffre-fort de mots de passe : </b>Stockez et gérez tous les mots de passe, PINs et notes en un seul endroit sécurisé protégé par un mot de passe maître. La fonction Import/Export est disponible (format de fichier .pwv compressé et entièrement chiffré ou format de fichier .xml non chiffré et modifiable).</li>
+		<li><b>Chiffreur de Texte : </b>Gardez vos messages, notes et tout autre texte à l'abri des lecteurs indésirables. Utilisez la base de données interne ou simplement copiez/collez vers/depuis vos applications préférées. Un mot de passe est défini pour la session de chiffrement/déchiffrement en cours, et vous pouvez avoir un nombre illimité de mots de passe pour n'importe quel usage (notes, emails, réseaux sociaux, communication avec les personnes A, B, C, etc.).</li>
+		<li><b>Chiffreur de Fichiers : </b>Chiffrez en toute sécurité vos fichiers privés et confidentiels ou des dossiers entiers.</li>
+		<li><b>Algorithmes : </b>Tout est chiffré à l'aide d'algorithmes de chiffrement forts : AES (Rijndael) 256 bits, RC6 256 bits, Serpent 256 bits, Blowfish 448 bits, Twofish 256 bits, GOST 256 bits + les chiffrements <b>Threefish 1024 bits, SHACAL-2 512 bits et Paranoia C4 2048 bits (pour la Version S.S.E. Pro)</b> sont disponibles.</li>
+		<li><b>Stéganographie : </b>Le Chiffreur de Texte contient une fonctionnalité stéganographique (dissimulation de texte dans une image - JPG). Un algorithme stéganographique (algorithme F5) est utilisé en combinaison avec l'algorithme de chiffrement symétrique choisi pour créer le stéganogramme final (image JPEG).</li>
+		<li>
+			<b>Spécifications détaillées des formats :</b>
+			<ul>
+				<li><a href="pwv_specifications.html">Coffre-fort de mots de passe</a></li>
+				<li><a href="te_specifications.html">Chiffreur de Texte</a></li>
+				<li><a href="fe_specifications.html">Chiffreur de Fichiers</a></li>
+			</ul>
+		</li>
+		<li><b>Autres Utilitaires : </b>Générateur de Mots de Passe, Nettoyeur de Presse-papiers, Benchmark d'Algorithmes, etc.</li>
+		<li id="noAds">Permissions minimales. Pas de publicités.</li>
+		<li>Le moteur de chiffrement est basé sur la Bibliothèque Crypto Bouncy Castle (Java) et Crypto++ (C++).</li>
+		<li>Des versions de bureau multiplateformes <b class="strokeYellow">(Windows, Linux, Mac OS X, etc.)</b> du <b>Chiffreur de Texte</b> et du <b>Chiffreur de Fichiers</b> sont disponibles sur la page d'accueil de l'application (<a href="https://paranoiaworks.mobi/download" >section téléchargement</a>).</li>
+		<li><b>Paranoia Text Encryption pour <span class="strokeYellow">iOS (iPhone/iPad/iPod)</span></b> est disponible sur <a href="https://paranoiaworks.mobi/pte" target="_blank">P.T.E. pour iOS</a>.</li>
+		<li><b>Un Chiffreur de Texte <span class="strokeYellow">basé sur le web</span></b> (AES côté client) est disponible à : <a href="https://pteo.paranoiaworks.mobi">https://pteo.paranoiaworks.mobi</a></li>
+		<li>Ce logiciel est open source.</li>
+	</ul>
+	<br/>
+	<b id="copyrightText">&#169; Paranoia Works</b><br/>
+	<br/>
+	<a href="license.html">Lire les Informations de Licence</a><br/>
+	<br/>
+	<div>Nous apprécierions tout retour, suggestion d'amélioration ou signalement de problèmes techniques. Vous êtes invités à nous contacter par email :</div>
+	<div id='signHere'></div>
+	<div>Page d'Accueil de l'Application (aide à jour, codes sources, etc.) :<br/>
+	<a href="https://paranoiaworks.mobi/sse">https://paranoiaworks.mobi/sse</a></div>
+	
+	<br/>
+	<ul id="rate" class="menu"><li><a href="https://play.google.com/store/apps/details?id=com.paranoiaworks.unicus.android.sse"><b>Si vous l'aimez, vous pouvez L'ÉVALUER.</b></a><b><span style="color:#0044EE;"> (Google Play)</span></b></li></ul>
+	<div class="anchor" id="anchor_b">
+		<h2>Remerciements Spéciaux</h2>
+		<ul>
+			<li><b>Victor Khokhlov</b> : Localisation russe et ukrainienne + autres contributions</li>
+		</ul>
+	</div>
+	<br/>
+	
+	<div class="delimiter">&nbsp;</div>
+	<div class="gradient">&nbsp;</div>
+	<div id="toMainMenu" class="gradient"><a href="/sse">&lt;&lt; Retour au menu principal SSE</a></div>
+	<div id="reserveSpace"><br/><a href="license.html">Licence</a></div>
+	<script language="JavaScript">formatPage();</script>
+	<script language="JavaScript">
+		try {if(getValue("SHOW_REVIEW_ABOUT") == 0) document.getElementById("rate").style.display = 'none';}catch(err){} 
+		try {
+			document.getElementById("versionText").innerHTML = "(version " + getValue("APP_VERSION_NAME") + ")";
+			document.getElementById("copyrightText").innerHTML = "&#169; Paranoia Works " + getValue("APP_YEAR");
+		}catch(err){}
+		try {
+			if(getValue("CN_VERSION") == 1)
+			{
+				document.getElementById("noAds").style.display = 'none';
+				var str = document.getElementById("versionText").innerHTML;
+				document.getElementById("versionText").innerHTML = str.replace(")", " CN)");
+			}
+		}catch(err){}
+	</script>
+	<script language="JavaScript">setSignElementDouble('signHere', 'ou', 'paranoiaworks.mobile', 'gmail.com', 'paranoiaworks', 'protonmail.com');</script>
+</body>
+</html>

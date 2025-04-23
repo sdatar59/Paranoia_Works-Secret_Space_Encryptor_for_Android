@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+</head>
+<body>
+
+<b>Contexte</b><br/>
+<span style="font-size: 80%;">Sous Android 4.4 (KitKat), Google a restreint l'écriture sur le stockage externe/amovible pour les applications tierces (non préinstallées). Cette décision a paralysé de nombreuses applications, rendant certaines inutiles. La pression sur Google a conduit à une solution de compromis intégrée à Android 5. Les applications peuvent retrouver l'autorisation d'écriture sur le stockage externe en utilisant une nouvelle API avec le SAF (Storage Access Framework). Cependant, en général, les <span class="strokeYellow">cartes SD externes sont toujours beaucoup moins fiables</span> (en particulier certaines combinaisons appareil/carte SD) que la mémoire interne.</span><br/>
+<br/>
+<b>Premier Démarrage</b><br/>
+<span style="font-size: 80%;">
+	<ul>
+		<li>Un sélecteur de dossier apparaîtra. Vous devez sélectionner le dossier (ou le volume) avec lequel vous souhaitez travailler.</li>
+		<li>Appuyez sur le <b>bouton Plus</b> (coin supérieur droit) et choisissez <b>Afficher la carte SD</b>.</li>
+		<li>Appuyez sur le <b>bouton Menu</b> (coin supérieur gauche) et choisissez le stockage que vous souhaitez utiliser.</li>
+		<li>Appuyez sur <b>SÉLECTIONNER</b> (en bas).</li>
+	</ul>
+</span>
+<br/>
+<b>Limitations</b><br/>
+<span style="font-size: 80%;">
+	Il existe certaines limitations en mode SAF dont vous devez être conscient : <ul>
+		<li>L'API SAF offre des performances beaucoup plus faibles que le mode d'accès direct aux fichiers standard (<span class="strokeYellow">en particulier avec les dossiers contenant de nombreux fichiers/sous-dossiers</span>).</li>
+		<li>Les dossiers Perso/Personnalisés ne peuvent pas être définis en SAF ; cependant, la dernière URI SAF sélectionnée est automatiquement enregistrée : <b>Bouton Accueil → Aller au Dernier Dossier SAF Sélectionné</b>.</li>
+		<li>La fonction d'effacement ne fonctionne pas. Si l'option « Effacer après Chiffrement » est cochée dans les paramètres, les fichiers seront uniquement supprimés.</li>
+		<li>La fonction « Ouvrir le Fichier » ne fonctionnera que si l'application de destination peut décoder l'URI SAF.</li>
+	</ul>
+</span>
+
+</body>
+</html>

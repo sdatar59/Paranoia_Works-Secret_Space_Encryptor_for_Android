@@ -1,0 +1,279 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>안드로이드용 시크릿 스페이스 인크립터 - 파일 암호기</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad" id="anchor_main">
+		파일 암호기
+		<div class="smallFont">(글자를 터치하거나 아래로 스크롤하여 더 많은 주제 보기)</div>
+	</h1>
+	
+	<div class="screenShot">
+		<img src="../../img/fileencryptor_SSB.png" usemap="#ScreenShotMap" id="img_ID" style="width:400px; max-width: 100%;" alt="파일 암호화 안드로이드"/>
+	</div>
+	
+	<map name="ScreenShotMap" id="map_ID">
+		<area shape='rect' coords='224,13,333,126' href="#anchor_a"/>
+		<area shape='rect' coords='586,29,695,142' href="#anchor_b"/>
+		<area shape='rect' coords='586,214,695,327' href="#anchor_c"/>
+		<area shape='rect' coords='586,475,695,588' href="#anchor_d"/>
+		<area shape='rect' coords='441,820,550,933' href="#anchor_e"/>
+		<area shape='rect' coords='186,820,299,933' href="#anchor_f"/>
+		<area shape='rect' coords='52,820,165,933' href="#anchor_g"/>
+		<area shape='rect' coords='304,622,413,735' href="#anchor_h"/>	
+		<area shape='rect' coords='163,622,272,735' href="#anchor_i"/>	
+	</map>
+	
+	<div class="anchor" id="other_menu">
+		<h2>기타 주제</h2>
+		<ul class="menu">
+			<li><a href="#quick_start" class="large">빠른 시작</a></li>
+			<li><a href="#anchor_multiSelect" class="large">일괄 처리</a></li>
+			<li><a href="#anchor_more" class="large">더보기...</a></li>
+			<li id="SAF01"><a href="#anchor_saf" class="large">SAF 모드 (Android 5+)</a></li>
+			<li><a href="sse_faq.html#anchor_fe" class="large">FAQ</a></li>
+			<hr/>
+			<div><span class="outer25"><span class="iconRelatedSettings"/></span>&nbsp;<a href="settings_help.html#anchor_fe" class="large">관련 설정</a></div>
+			<div class="delimiterThin">&nbsp;</div>
+			<div><span class="outer25"><span class="iconVideoTutorial"/></span>&nbsp;<a href="http://www.paranoiaworks.mobi/rd/005.htm" class="large">비디오 튜토리얼</a></div>
+		</ul>	
+	</div>
+	
+	<div class="anchor" id="quick_start">
+		<h2>빠른 시작</h2>
+		<b>암호화</b>
+		<ul>
+			<li>파일 또는 폴더를 선택합니다 (파일/폴더 아이콘 터치).</li>
+			<li>암호화 버튼을 탭합니다 (오른쪽 하단 모서리).</li>
+			<li>비밀번호를 설정합니다.</li>
+			<li>새로운 ".enc 파일"이 생성됩니다.</li>
+			(참고: 암호화 후 원본 파일을 삭제/<a href="javascript:scrollToElement('anchor_more')">완전 삭제</a>할 수 있으며, <i><b>설정: 파일 암호기 → 암호화 후 원본 완전 삭제</b></i>에서 자동으로 수행되도록 설정할 수도 있습니다.)
+		</ul>
+		<br/>
+		<b>복호화</b>
+		<ul>
+			<li>암호화된 파일을 선택합니다 (파일 아이콘 터치).</li>
+			<li>복호화 버튼을 탭합니다 (오른쪽 하단 모서리).</li>
+			<li>올바른 비밀번호를 입력합니다.</li>
+			<li>선택한 파일이 복호화됩니다.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_a">
+		<h2>A - 사용 가능한 드라이브 및 디렉터리</h2>
+		<ul>
+			<li>사용자 정의 홈/기본 디렉터리, 사용 가능한 볼륨 및 애플리케이션 디렉터리 바로 가기<span id="SAF02"> + 디렉터리 선택기 (SAF 디렉터리 선택기 사용).</li>
+			<li>사용자 지정 디렉터리 - <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/favbutton.png"/><br/>
+				<ul>
+					<li>
+						암호화/복호화된 파일 출력 디렉터리는 여기에서 설정할 수 있습니다 (<i><b>설정: 파일 암호기 → 암호화/복호화된 파일 대상</b></i>에서 활성화된 경우)<br/><br/>
+						<img src="../../img/fileencryptor_customdirs.png" style="width:260px; max-width: 100%;"/><br/>
+					</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_b">
+		<h2>B - 현재 볼륨 매개변수</h2>
+		<ul>
+			<li>사용 가능한 공간 / 볼륨 크기</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_c">
+		<h2>C - 선택된 파일/폴더</h2>
+		<ul>
+			<li>길게 클릭하여 <b><i>폴더</i></b> 선택</li>
+			<li>짧게 클릭하여 <b><i>파일</i></b> 선택</li>
+			<li>또는 파일/폴더 아이콘 터치</li>
+			<li><b>선택한 파일 또는 폴더는 다음 작업을 수행할 수 있습니다:</b>
+				<ul>
+					<li><a href="javascript:scrollToElement('anchor_e')">암호화/복호화 버튼 (E)</a>을 사용하여 <i><b>암호화 또는 복호화</b></i> (선택한 파일 상태에 따라 다름)</li>
+					<li>"더보기..." 버튼(하단, 오른쪽에서 두 번째)을 사용하여 <i><b>이름 바꾸기, 열기, 삭제 또는 <a href="javascript:scrollToElement('anchor_more')">완전 삭제</a></b></i></li>
+					<li><i><b>참고:</b></i> <b>파일</b>을 길게 클릭하면 선택한 파일/폴더에서 "더보기..." 버튼을 사용하는 것과 동일한 작업이 수행됩니다.</li>
+				</ul>
+			</li>
+			<li><a href="#anchor_multiSelect">다중 파일 선택</a></li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_d">
+		<h2>D - 암호화된 파일</h2>
+		<ul>
+			<li>암호화된 파일은 <i><b>.enc</b></i> 확장자, 보라색 배경 및 "잠금" 아이콘으로 식별할 수 있습니다.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_e">
+		<h2>E - 암호화/복호화 버튼</h2>
+		<ul>
+			<li>파일 또는 폴더를 암호화 또는 복호화합니다 (선택한 항목에 따라 다름).</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_f">
+		<h2>F - 압축 켜기/끄기</h2>
+		<ul>
+			<li>데이터 압축을 활성화/비활성화합니다.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_g">
+		<h2>G - 메인 메뉴로 이동</h2>
+		<ul>
+			<li>애플리케이션의 <i><b>메인 메뉴</b></i>로 직접 이동합니다.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_h">
+		<h2>H - 더보기 버튼</h2>
+		<ul>
+			<li>선택한 파일/폴더의 <i><b>이름을 바꾸거나, 삭제하거나, <a href="javascript:scrollToElement('anchor_more')">완전 삭제</a>하거나, 열 수 있습니다(파일만 해당).</b></i></li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_i">
+		<h2>I - 세션 비밀번호 설정</h2>
+		<ul>
+			<li>세션("마스터") 비밀번호를 설정합니다.</li>
+			<li>애플리케이션에 들어갈 때 비밀번호가 필요하지 않지만 현재 암호화/복호화 세션에 대해 설정됩니다. 다른 목적으로 무제한의 비밀번호를 사용할 수 있습니다.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_multiSelect">
+		<h2>다중 파일 선택</h2>
+		<ul>
+			<li>다중 파일 선택 (일괄 처리) - <b>(PRO 버전 기능)</b></li>
+			<li>이 기능은 애플리케이션 설정에서 활성화/비활성화할 수 있습니다: <b>설정 → 파일 암호기: 다중 파일 선택</b></li>
+		</ul>
+		<br/>
+		<img src="../../img/fileencryptor_multiselect.png" style="width:325px; max-width: 100%;"/>
+	</div>
+	
+	<div class="anchor" id="anchor_more">
+		<h2>더보기...</h2>
+		<ul>
+			<li>암호화/복호화 프로세스는 "뒤로" 버튼을 사용하여 중단할 수 있습니다.</li>
+			<li>
+				<b>완전 삭제:</b><br/>
+				<ul>
+				<li>데이터는 삭제 전에 물리적으로 덮어쓰여집니다 (복구할 수 없음).</li>
+				<li><b>경고:</b> 최신 시스템 및 하드웨어/드라이버 수준의 캐싱, 재할당 메커니즘 및 웨어 레벨링으로 인해 "보고된 파일 시스템 상태"(앱에 보고됨)와 "실제/물리적 메모리 상태" 간에 불일치가 있을 수 있습니다. 일부 기기(시스템/플래시 메모리 드라이버에 따라 다름)에서는 완전 삭제 기능이 100% 효과적으로 작동하지 않을 가능성이 있습니다. 앱은 항상 물리적 미디어의 "가상" 이미지로 작동하므로 절대적으로 확신할 수 있는 방법은 없습니다.</li>
+				</ul>
+			</li>
+			<li>
+				<b>아이콘</b><br/>
+				<div class="delimiter">&nbsp;</div>
+				<table class="color">
+					<tr>
+						<td><img width="35px" height="31px" src="../../img/icons/directory.png"/></td>
+						<td>폴더</td>
+					</tr>
+					<tr>
+						<td><img width="35px" height="31px" src="../../img/icons/directory_readonly.png"/></td>
+						<td>읽기 전용 폴더</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file.png"/></td>
+						<td>
+							파일
+							<br/>(더 많은 유형: 이미지, 비디오 등)
+						</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file_readonly.png"/></td>
+						<td>
+							읽기 전용 파일
+							<br/>(더 많은 유형: 이미지, 비디오 등)
+						</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file_enc.png"/></td>
+						<td>암호화된 파일</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file_enc_readonly.png"/></td>
+						<td>읽기 전용 암호화된 파일</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/back_file.png"/></td>
+						<td>상위 폴더로 돌아가기</td>
+					</tr>
+				</table>
+				<div class="delimiter">&nbsp;</div>
+			</li>
+			<li><b>잘못된 비밀번호</b>
+				<ul>
+					<li>올바른 비밀번호 없이는 어떤 파일도 복호화할 수 없습니다.</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_saf">
+		<h2>SAF 모드 (Android 5+)</h2>	
+			<b>어디에 있나요?</b><br/><br/>
+			<img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;"/><br/>
+			<span id="SAF03">
+				<br/>
+				<ul><li>버튼 <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> 또는 <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/></li></ul>
+			</span>
+			<br/>
+			또는 출력 작업에만 사용할 수 있습니다 (애플리케이션 설정에서 사용자 지정 대상 폴더가 활성화된 경우 - <i><b>설정: 파일 암호기 → 암호화/복호화된 파일 대상</b></i>).<br/>
+			대상을 <b>"질문"</b>으로 설정하면 모든 암호화/복호화 작업에 대해 다음 대화 상자가 표시됩니다:<br/><br/>
+			<img src="../../img/saf_dest.png" style="width:300px; max-width: 100%;"/><br/>
+			<br/><br/>
+			
+			<b>배경</b><br/>
+			<span>Android 4.4 (KitKat)에서 Google은 타사(사전 설치되지 않은) 애플리케이션이 외부/이동식 저장소에 쓰는 것을 제한했습니다. 이 결정은 많은 애플리케이션을 마비시켰고 일부는 쓸모없게 만들었습니다. Google에 대한 압력으로 Android 5에 통합된 타협 솔루션이 도입되었습니다. 애플리케이션은 SAF(Storage Access Framework)가 포함된 새로운 API를 사용하여 외부 저장소에 대한 쓰기 권한을 다시 얻을 수 있습니다. 그러나 일반적으로 <span class="strokeYellow">외부 SD 카드는 내부 메모리보다 훨씬 신뢰성이 떨어집니다</span> (특히 특정 기기/SD 카드 조합).</span><br/>
+			<br/>
+			<b>첫 시작</b><br/>
+			<span>
+				<ul>
+					<li>디렉터리 선택기가 나타납니다. 작업할 디렉터리(또는 볼륨)를 선택해야 합니다.</li>
+					<li><b>더보기 버튼</b>(오른쪽 상단 모서리)을 탭하고 <b>SD 카드 표시</b>를 선택합니다.</li>
+					<li><b>메뉴 버튼</b>(왼쪽 상단 모서리)을 탭하고 사용할 저장소를 선택합니다.</li>
+					<li><b>선택</b>(하단)을 탭합니다.</li>
+				</ul>
+			</span>
+			<br/>
+			<b>제한 사항</b><br/>
+			<span>
+				SAF 모드에는 알아야 할 몇 가지 제한 사항이 있습니다: <ul>
+					<li>SAF API는 표준 직접 파일 액세스 모드보다 성능이 낮습니다(종종 훨씬 낮음) (<span class="strokeYellow">특히 많은 파일/하위 디렉터리가 포함된 디렉터리의 경우</span>).</li>
+					<li>홈/사용자 지정 디렉터리는 SAF에서 설정할 수 없습니다. 그러나 마지막으로 선택한 SAF URI는 자동으로 저장됩니다: <b>홈 버튼 → 마지막으로 선택한 SAF 디렉터리로 이동</b>.</li>
+					<li><a href="javascript:scrollToElement('anchor_more')">완전 삭제</a> 기능이 작동하지 않습니다. 설정에서 "암호화 후 완전 삭제" 옵션이 선택된 경우 파일은 삭제만 됩니다. 읽기 전용 원본 파일과 함께 "대상 선택(SAF)"을 사용하면 파일이 전혀 삭제되지 않습니다.</li>
+					<li>"파일 열기" 기능은 대상 애플리케이션이 SAF URI를 디코딩할 수 있는 경우에만 작동합니다.</li>
+				</ul>
+			</span>
+	</div>
+	
+	<div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; SSE 메인 메뉴</a></div>
+	<div id="reserveSpace"></div>
+	<script language="JavaScript">
+		formatPage();
+		imageMapResize(document.getElementById("map_ID"));
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), 0);
+			}
+		};
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+				document.getElementById("anchor_saf").style.display = 'none';
+			}
+		}catch(err){} 
+	</script>
+	
+</body>
+</html>

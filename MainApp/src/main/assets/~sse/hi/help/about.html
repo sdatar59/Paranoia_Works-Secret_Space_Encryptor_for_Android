@@ -1,0 +1,85 @@
+﻿<!doctype html>
+<html lang="hi">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+	<title>एंड्रॉइड के लिए सीक्रेट स्पेस एन्क्रिप्टर - पासवर्ड मैनेजर, फ़ाइल एन्क्रिप्शन, टेक्स्ट (संदेश, नोट्स, आदि) एन्क्रिप्शन</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/android_asset/img/sse_favicon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad">
+		<div class="normalLabelCenter">सीक्रेट स्पेस एन्क्रिप्टर</div>
+		<div id="versionText" class="textToCenter smallerFont">(...)</div>
+	</h1>
+	<b>फ़ाइल एन्क्रिप्शन, टेक्स्ट एन्क्रिप्शन, और पासवर्ड मैनेजर एप्लिकेशन एक ऑल-इन-वन समाधान में एकीकृत।</b>
+	<br/><br/>
+	<b>महत्वपूर्ण परिचयात्मक नोट:</b><br/><i>यह एप्लिकेशन कई विकल्प प्रदान करता है और <b>अनुभवी उपयोगकर्ताओं</b> के लिए है। सभी डेटा वास्तव में आपके पासवर्ड से प्राप्त कुंजियों का उपयोग करके <b>एन्क्रिप्टेड</b> (गणितीय रूप से परिवर्तित) होता है। यदि आप पासवर्ड भूल जाते हैं, तो आपका डेटा खो जाता है, भले ही हमारे ईमेल पर कोई संदेश भेजा गया हो। सही पासवर्ड ही एकमात्र तरीका है। साथ ही, यदि आप पसंद करते हैं कि कोई व्यक्ति या कुछ आपके जीवन का प्रबंधन करे और आपके लिए निर्णय ले, तो <b>यह एप्लिकेशन आपके लिए नहीं है</b>।</i>
+	<br/><br/>
+	<ul>
+		<li><b>पासवर्ड वॉल्ट: </b>सभी पासवर्ड, पिन और नोट्स को एक मास्टर पासवर्ड द्वारा सुरक्षित एक सुरक्षित स्थान पर संग्रहीत और प्रबंधित करें। आयात/निर्यात फ़ंक्शन उपलब्ध है (संपीड़ित, पूरी तरह से एन्क्रिप्टेड .pwv फ़ाइल प्रारूप या अनएन्क्रिप्टेड, संपादन योग्य .xml फ़ाइल प्रारूप)।</li>
+		<li><b>टेक्स्ट एन्क्रिप्टर: </b>अपने संदेशों, नोट्स और किसी भी अन्य टेक्स्ट को अवांछित पाठकों से सुरक्षित रखें। आंतरिक डेटाबेस का उपयोग करें या बस अपने पसंदीदा अनुप्रयोगों से/में कॉपी/पेस्ट करें। वर्तमान एन्क्रिप्शन/डिक्रिप्शन सत्र के लिए एक पासवर्ड सेट किया गया है, और आपके पास किसी भी उद्देश्य (नोट्स, ईमेल, सोशल नेटवर्किंग, व्यक्तियों ए, बी, सी, आदि के साथ संचार) के लिए असीमित संख्या में पासवर्ड हो सकते हैं।</li>
+		<li><b>फ़ाइल एन्क्रिप्टर: </b>अपनी निजी और गोपनीय फ़ाइलों या संपूर्ण फ़ोल्डरों को सुरक्षित रूप से एन्क्रिप्ट करें।</li>
+		<li><b>एल्गोरिथम: </b>सब कुछ मजबूत एन्क्रिप्शन एल्गोरिदम का उपयोग करके एन्क्रिप्ट किया गया है: AES (Rijndael) 256bit, RC6 256bit, Serpent 256bit, Blowfish 448bit, Twofish 256bit, GOST 256bit + <b>Threefish 1024bit, SHACAL-2 512bit, और Paranoia C4 2048bit (S.S.E. प्रो संस्करण के लिए)</b> सिफर उपलब्ध हैं।</li>
+		<li><b>स्टेग्नोग्राफ़ी: </b>टेक्स्ट एन्क्रिप्टर में एक स्टेग्नोग्राफ़िक सुविधा (एक छवि - JPG के भीतर टेक्स्ट छुपाना) शामिल है। अंतिम स्टेग्नोग्राम (JPEG छवि) बनाने के लिए चयनित सममित सिफर एल्गोरिथम के संयोजन में एक स्टेग्नोग्राफ़िक एल्गोरिथम (F5 एल्गोरिथम) का उपयोग किया जाता है।</li>
+		<li>
+			<b>विस्तृत प्रारूप विनिर्देश:</b>
+			<ul>
+				<li><a href="pwv_specifications.html">पासवर्ड वॉल्ट</a></li>
+				<li><a href="te_specifications.html">टेक्स्ट एन्क्रिप्टर</a></li>
+				<li><a href="fe_specifications.html">फ़ाइल एन्क्रिप्टर</a></li>
+			</ul>
+		</li>
+		<li><b>अन्य उपयोगिताएँ: </b>पासवर्ड जनरेटर, क्लिपबोर्ड क्लीनर, एल्गोरिथम बेंचमार्क, आदि।</li>
+		<li id="noAds">न्यूनतम अनुमतियाँ। कोई विज्ञापन नहीं।</li>
+		<li>एन्क्रिप्शन इंजन बाउंसी कैसल क्रिप्टो लाइब्रेरी (जावा) और क्रिप्टो++ (C++) पर आधारित है।</li>
+		<li><b>टेक्स्ट एन्क्रिप्टर</b> और <b>फ़ाइल एन्क्रिप्टर</b> के क्रॉस-प्लेटफ़ॉर्म डेस्कटॉप संस्करण <b class="strokeYellow">(विंडोज, लिनक्स, मैक ओएस एक्स, आदि)</b> एप्लिकेशन होम पेज (<a href="https://paranoiaworks.mobi/download">डाउनलोड अनुभाग</a>) से उपलब्ध हैं।</li>
+		<li><b><span class="strokeYellow">iOS (iPhone/iPad/iPod)</span> के लिए पैरानोइया टेक्स्ट एन्क्रिप्शन</b> <a href="https://paranoiaworks.mobi/pte" target="_blank">P.T.E. for iOS</a> पर उपलब्ध है।</li>
+		<li><b>एक <span class="strokeYellow">वेब-आधारित</span> टेक्स्ट एन्क्रिप्टर</b> (क्लाइंट-साइड एईएस) यहां उपलब्ध है: <a href="https://pteo.paranoiaworks.mobi">https://pteo.paranoiaworks.mobi</a></li>
+		<li>यह सॉफ्टवेयर ओपन सोर्स है।</li>
+	</ul>
+	<br/>
+	<b id="copyrightText">&#169; Paranoia Works</b><br/>
+	<br/>
+	<a href="license.html">लाइसेंस जानकारी पढ़ें</a><br/>
+	<br/>
+	<div>हम किसी भी प्रतिक्रिया, सुधार के लिए सुझाव, या तकनीकी समस्याओं की रिपोर्ट की सराहना करेंगे। आपका ईमेल के माध्यम से हमसे संपर्क करने का स्वागत है:</div>
+	<div id='signHere'></div>
+	<div>एप्लिकेशन होम पेज (अप-टू-डेट सहायता, स्रोत कोड, आदि):<br/>
+	<a href="https://paranoiaworks.mobi/sse">https://paranoiaworks.mobi/sse</a></div>
+
+	<br/>
+	<ul id="rate" class="menu"><li><a href="https://play.google.com/store/apps/details?id=com.paranoiaworks.unicus.android.sse"><b>यदि आपको यह पसंद है, तो आप इसे रेट कर सकते हैं।</b></a><b><span style="color:#0044EE;"> (Google Play)</span></b></li></ul>
+	<div class="anchor" id="anchor_b">
+		<h2>विशेष धन्यवाद</h2>
+		<ul>
+			<li><b>विक्टर खोखलोव</b>: रूसी और यूक्रेनी स्थानीयकरण + अन्य योगदान</li>
+		</ul>
+	</div>
+	<br/>
+
+	<div class="delimiter">&nbsp;</div>
+	<div class="gradient">&nbsp;</div>
+	<div id="toMainMenu" class="gradient"><a href="/sse">&lt;&lt; SSE मुख्य मेनू पर वापस जाएँ</a></div>
+	<div id="reserveSpace"><br/><a href="license.html">लाइसेंस</a></div>
+	<script language="JavaScript">formatPage();</script>
+	<script language="JavaScript">
+		try {if(getValue("SHOW_REVIEW_ABOUT") == 0) document.getElementById("rate").style.display = 'none';}catch(err){}
+		try {
+			document.getElementById("versionText").innerHTML = "(संस्करण " + getValue("APP_VERSION_NAME") + ")";
+			document.getElementById("copyrightText").innerHTML = "&#169; Paranoia Works " + getValue("APP_YEAR");
+		}catch(err){}
+		try {
+			if(getValue("CN_VERSION") == 1)
+			{
+				document.getElementById("noAds").style.display = 'none';
+				var str = document.getElementById("versionText").innerHTML;
+				document.getElementById("versionText").innerHTML = str.replace(")", " CN)");
+			}
+		}catch(err){}
+	</script>
+	<script language="JavaScript">setSignElementDouble('signHere', 'या', 'paranoiaworks.mobile', 'gmail.com', 'paranoiaworks', 'protonmail.com');</script>
+</body>
+</html>

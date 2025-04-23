@@ -1,0 +1,103 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>Secret Space Encryptor pour Android - Paramètres</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad" id="anchor_main">
+		Paramètres
+		<div class="smallFont">(Touchez une lettre ou faites défiler vers le bas pour plus de sujets)</div>
+	</h1>
+	
+	<div class="screenShot">
+		<img src="../../img/settings_SSB.png" usemap="#ScreenShotMap" id="img_ID" style="width:400px; max-width: 100%;"/>
+	</div>
+	
+	<map name="ScreenShotMap" id="map_ID">
+		<area shape='rect' coords='598,292,707,405' href="#anchor_a"/>
+		<area shape='rect' coords='351,764,460,877' href="#anchor_b"/>
+	</map>
+	
+	<div class="anchor" id="anchor_a">
+		<h2>A - Paramètres Disponibles</h2>
+		<ul>
+			<li id="anchor_pv"><b class="font120">Coffre-fort de mots de passe</b>
+				<ul>
+					<li><b>Algorithme : </b>Algorithme de chiffrement pour le Coffre-fort de mots de passe.</li>
+					<li><b>Taille de Police Liste Mots de Passe : </b>Taille du texte pour les noms d'éléments et les mots de passe dans la liste de mots de passe.</li>
+					<li><b>Dossier Sauvegarde Auto : </b>Si activé, les données du Coffre-fort de mots de passe sont exportées (sous PWV_AutoBackup.pwv) dans le dossier choisi à chaque modification de contenu. Peut être utilisé pour sauvegarder vers un stockage cloud, par exemple.</li>
+					<li><b>Écran de Verrouillage : </b>Verrouiller l'écran du Coffre-fort de mots de passe lorsque l'application passe en arrière-plan (est "minimisée").</li>
+				</ul>
+			</li>
+			<hr/>
+			<li id="anchor_te"><b class="font120">Chiffreur de Texte</b>
+				<ul>
+					<li><b>Algorithme : </b>Algorithme de chiffrement pour le Chiffreur de Texte.</li>
+					<li><b>Taille de Police : </b>Taille du texte dans les champs de texte non chiffré/chiffré.</li>
+					<li><b>Encodage Final : </b>Encodage du texte de sortie. Options disponibles : Base64 (PTE par défaut), Base32 (RFC 4648), Chiffres Uniquement (0-9).</li>
+					<li><b>Ajouter Espace : </b>Ajouter un espace après chaque N-ième caractère dans les textes encodés.</li>
+					<li><b>Masquer Messages d'Info : </b>Masquer les messages pop-up moins importants (par exemple, "message copié vers...").</li>
+					<li><b>Écran de Verrouillage : </b>Verrouiller l'écran du Chiffreur de Texte lorsque l'application passe en arrière-plan (est "minimisée").</li>
+				</ul>
+			</li>
+			<hr/>
+			<li id="anchor_fe"><b class="font120">Chiffreur de Fichiers</b>
+				<ul>
+					<li><b>Algorithme : </b>Algorithme de chiffrement pour le Chiffreur de Fichiers.</li>
+					<li><b>Sélection Multiple de Fichiers : (version PRO uniquement)</b> - Activer/désactiver le mode de sélection multiple de fichiers (traitement par lot).</li>
+					<li><b>Destination Fichiers Chiffrés : </b><br/>
+						<b>Identique à la Source :</b> Les fichiers de sortie sont placés dans le même dossier que les fichiers d'entrée.<br/>
+						<b>Emplacement Prédéfini :</b> Utilisez le bouton "Dossiers Personnalisés" (coin supérieur gauche - <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/favbutton.png"/> ) dans le Chiffreur de Fichiers pour définir l'emplacement (<b>Définir Dossier Actuel comme... → Dossier Fichiers Chiffrés</b>).<br/>
+						<b>Demander :</b> L'application demandera l'emplacement du fichier de sortie avant chaque processus de chiffrement.<br/>
+					</li>
+					<li><b>Destination Fichiers Déchiffrés :</b> Mêmes options que "Destination Fichiers Chiffrés" ci-dessus.</li>
+					<li><b>Effacer Source Après Chiffrement : </b>Supprimer ou effacer (si possible à l'emplacement actuel) les fichiers sources automatiquement après le chiffrement. L'effacement n'est pas possible en mode SAF (bouton <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> ou <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/> ).</li>
+					<li><b>Supprimer Fichier .enc Après Déchiffrement : </b>Supprimer le fichier source (fichier .enc chiffré) automatiquement après le déchiffrement.</li>
+					<li><b>Afficher Avertissement Remplacement Fichier(s) .enc :</b> Afficher une boîte de dialogue "continuer/annuler" lorsque des fichiers .enc portant le même nom existent déjà.</li>
+					<li><b>Taille Miniatures :</b> Définir la taille des miniatures d'image ou les désactiver entièrement.</li>
+					<li><b>Écran de Verrouillage : </b>Verrouiller l'écran du Chiffreur de Fichiers lorsque l'application passe en arrière-plan (est "minimisée") ; nécessite que le mot de passe de session soit défini.</li>
+				</ul>
+			</li>
+			<hr/>
+			<li id="anchor_spec_a"><b class="font120">Paramètres Communs</b>
+				<ul>
+					<li><b>Chemin Import/Export : </b>Le dossier d'import/export par défaut de l'application.</li>
+					<li><b>Protection Lancement Application : </b>Demander une authentification à chaque démarrage de l'application. Ce mot de passe est utilisé uniquement pour l'authentification au lancement et n'affecte pas les fonctionnalités de chiffrement ou les fonctions d'écran de verrouillage. Il est principalement destiné à protéger les paramètres de l'application. Seul un dérivé (sortie de fonctions KDF complexes) du mot de passe d'authentification est stocké ; cependant, il n'est pas recommandé d'utiliser le même mot de passe à des fins de chiffrement.</li>
+					<li><b>Empêcher Captures d'Écran : </b>Traiter le contenu de la fenêtre comme sécurisé, empêchant son apparition dans les captures d'écran. Cette option est disponible sur Android 4.4 ou version ultérieure. Un redémarrage de l'application est requis.</li>
+					<li><b>Autoriser Mots de Passe Unicode : </b>Par défaut, seuls les caractères ASCII 32-126 sont autorisés pour les mots de passe (par compatibilité, car la plupart des appareils/systèmes ont des claviers les prenant en charge). Si vous activez "Mots de Passe Unicode", vous pouvez utiliser n'importe quel caractère pris en charge par votre clavier.</li>
+					<li><b>Afficher Dialogue Sortie Sous-Applications : </b>Confirmer le retour au menu principal (uniquement lors de l'utilisation du bouton "Retour" ; les boutons directs "Menu Principal" ne sont pas affectés).</li>
+					<li><b>Autoriser Remplissage Auto Externe : </b>Autoriser les applications externes (comme les gestionnaires de mots de passe) à remplir les champs de texte à l'intérieur de SSE. Cette option est disponible sur Android 8.0 ou version ultérieure.</li>
+					<li><b>Nettoyer Presse-papiers à la Sortie : </b>En quittant l'application via le bouton Quitter, démarrer automatiquement le nettoyeur de presse-papiers système. Quitter via le bouton "Retour" ne déclenche pas cette fonction.</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_b">
+		<h2>B - Enregistrer les Modifications</h2>
+		<ul>
+			<li>Enregistrer les modifications et retourner au menu principal.</li>
+		</ul>
+	</div>
+		
+	<div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; Menu Principal SSE</a></div>
+	<div id="reserveSpace"></div>
+	<script language="JavaScript">
+		formatPage();
+		imageMapResize(document.getElementById("map_ID"));
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), 0);
+			}
+		};
+	</script>
+	
+</body>
+</html>

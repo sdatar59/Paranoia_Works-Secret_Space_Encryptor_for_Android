@@ -1,0 +1,206 @@
+﻿<!doctype html>
+<html lang="hi">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+	<title>एंड्रॉइड के लिए सीक्रेट स्पेस एन्क्रिप्टर - टेक्स्ट एन्क्रिप्टर</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad" id="anchor_main">
+		टेक्स्ट एन्क्रिप्टर
+		<div class="smallFont">(अधिक विषयों के लिए एक अक्षर को स्पर्श करें या नीचे स्क्रॉल करें)</div>
+	</h1>
+
+	<div class="screenShot">
+		<img src="../../img/messageencryptor_SSB.png" usemap="#ScreenShotMap" style="width:400px; max-width: 100%;" alt="संदेश, टेक्स्ट एन्क्रिप्शन एंड्रॉइड"/>
+	</div>
+
+	<map name="ScreenShotMap" id="map_ID">
+		<area shape='rect' coords='205,154,314,267' href="#anchor_a"/>
+		<area shape='rect' coords='205,488,314,600' href="#anchor_b"/>
+		<area shape='rect' coords='585,193,694,306' href="#anchor_c"/>
+		<area shape='rect' coords='585,345,694,458' href="#anchor_d"/>
+		<area shape='rect' coords='585,559,694,672' href="#anchor_e"/>
+		<area shape='rect' coords='526,762,635,875' href="#anchor_f"/>
+		<area shape='rect' coords='205,762,314,875' href="#anchor_g"/>
+		<area shape='rect' coords='340,154,449,267' href="#anchor_h"/>
+	</map>
+
+	<div class="anchor" id="other_menu">
+		<h2>अन्य विषय</h2>
+		<ul class="menu">
+			<li><a href="#quick_start" class="large">त्वरित आरंभ</a></li>
+			<li><a href="#steganography" class="large">स्टेग्नोग्राफ़ी</a></li>
+			<li><a href="#session_password" class="large">सत्र पासवर्ड</a></li>
+			<li><a href="#forgotten_password" class="large">भूला हुआ पासवर्ड</a></li>
+			<li><a href="#pasteboard" class="large">सिस्टम क्लिपबोर्ड</a></li>
+			<li><a href="sse_faq.html#anchor_te" class="large">FAQ</a></li>
+			<hr/>
+			<div><span class="outer25"><span class="iconRelatedSettings"/></span>&nbsp;<a href="settings_help.html#anchor_te" class="large">संबंधित सेटिंग्स</a></div>
+			<div class="delimiterThin">&nbsp;</div>
+			<div><span class="outer25"><span class="iconVideoTutorial"/></span>&nbsp;<a href="http://www.paranoiaworks.mobi/rd/006.htm" class="large">वीडियो ट्यूटोरियल</a></div>
+			<hr/>
+			<div><span class="outer25"><span class="iconOnline"/></span>&nbsp;<a href="https://pteo.paranoiaworks.mobi/" class="large">ऑनलाइन संस्करण (क्लाइंट-साइड AES)</a></div>
+		</ul>
+	</div>
+
+	<div class="anchor" id="quick_start">
+		<h2>त्वरित आरंभ</h2>
+		<ul>
+		<b>एन्क्रिप्शन</b>
+		<ul>
+			<li>वर्तमान सत्र के लिए एक <a href="javascript:scrollToElement('session_password')">पासवर्ड</a> सेट करें।</li>
+			<li>"<a href="javascript:scrollToElement('anchor_c')">अनएन्क्रिप्टेड टेक्स्ट</a>" क्षेत्र (चित्र में अनुभाग <b>C</b>) में टेक्स्ट लिखें या पेस्ट करें।</li>
+			<li>एन्क्रिप्ट बटन दबाएँ।</li>
+			<li>एन्क्रिप्टेड टेक्स्ट "<a href="javascript:scrollToElement('anchor_e')">एन्क्रिप्टेड टेक्स्ट</a>" क्षेत्र (चित्र में अनुभाग <b>E</b>) में दिखाई देगा।</li>
+			<li>एन्क्रिप्टेड टेक्स्ट को सिस्टम <a href="javascript:scrollToElement('pasteboard')">क्लिपबोर्ड</a> पर कॉपी करें और जहाँ चाहें उपयोग करें, या बाद में उपयोग के लिए ऐप डेटाबेस में सहेजें (<b>F</b> बटन)।</li>
+		</ul>
+		<br/>
+		<b>डिक्रिप्शन</b>
+		<ul>
+			<li>वर्तमान सत्र के लिए एक <a href="javascript:scrollToElement('session_password')">पासवर्ड</a> सेट करें।</li>
+			<li>"<a href="javascript:scrollToElement('anchor_e')">एन्क्रिप्टेड टेक्स्ट</a>" क्षेत्र (चित्र में अनुभाग <b>E</b>) में एन्क्रिप्टेड टेक्स्ट लिखें या पेस्ट करें।</li>
+			<li>डिक्रिप्ट बटन दबाएँ। (<i>ध्यान दें: <b>डिक्रिप्शन एल्गोरिथम</b> स्वचालित रूप से पता लगाया जाता है।</i>)</li>
+			<li>डिक्रिप्टेड टेक्स्ट "<a href="javascript:scrollToElement('anchor_c')">अनएन्क्रिप्टेड टेक्स्ट</a>" क्षेत्र (चित्र में अनुभाग <b>C</b>) में दिखाई देगा।</li>
+			<li>अनएन्क्रिप्टेड टेक्स्ट को सिस्टम <a href="javascript:scrollToElement('pasteboard')">क्लिपबोर्ड</a> पर कॉपी करें और जहाँ चाहें उपयोग करें।</li>
+		</ul>
+		</ul>
+	</div>
+
+	<div class="anchor" id="steganography">
+		<h2>स्टेग्नोग्राफ़ी</h2>
+		<ul>
+			<li>एक स्टेग्नोग्राफ़िक सुविधा शामिल है (एक छवि - JPG के भीतर टेक्स्ट छुपाना)। अंतिम स्टेग्नोग्राम (JPEG छवि) बनाने के लिए चयनित सममित सिफर एल्गोरिथम के संयोजन में एक स्टेग्नोग्राफ़िक एल्गोरिथम <b>(F5 एल्गोरिथम)</b> का उपयोग किया जाता है।</li>
+			<li><font color="red"><b>महत्वपूर्ण नोट:</b> <i>कुछ संचार एप्लिकेशन (जैसे व्हाट्सएप, वाइबर, मैसेंजर, आदि) बैंडविड्थ कम करने के लिए छवियों का आकार बदल सकते हैं या उन्हें फिर से संपीड़ित कर सकते हैं। इस प्रक्रिया के दौरान छुपा हुआ डेटा दूषित हो जाता है (JPG लॉससी कम्प्रेशन का उपयोग करते हैं)।</i> => <i>कृपया प्रक्रिया को सत्यापित करने के लिए अपने सभी इच्छित वर्कफ़्लो और उपयोग मामलों का परीक्षण करें।</i></font></li>
+		</ul>
+		<br/>
+		<ul>
+			<b>स्टेग्नोग्राम बनाएँ</b>
+			<ul>
+				<li>वर्तमान सत्र के लिए एक <a href="javascript:scrollToElement('session_password')">पासवर्ड</a> सेट करें।</li>
+				<li>आप जिस टेक्स्ट को एन्क्रिप्ट (और छुपाना) चाहते हैं, उसे "<a href="javascript:scrollToElement('anchor_c')">अनएन्क्रिप्टेड टेक्स्ट</a>" क्षेत्र (चित्र में अनुभाग <b>C</b>) में लिखें या पेस्ट करें।</li>
+				<li>"More..." बटन (नीचे-दाएँ कोने - <b>F</b>) पर टैप करें।</li>
+				<li>"एन्क्रिप्ट करें और स्टेग्नोग्राम बनाएँ" चुनें।</li>
+				<li>एक वाहक छवि (JPG, PNG, BMP) चुनें।</li>
+				<li>"जारी रखें" बटन पर टैप करें।</li>
+				<li>स्टेग्नोग्राम बनाया और सहेजा जाएगा (कृपया धैर्य रखें, इसमें कुछ समय लग सकता है)।</li>
+			</ul>
+			<br/>
+			<b>स्टेग्नोग्राम से डिक्रिप्ट करें</b>
+			<ul>
+				<li>वर्तमान सत्र के लिए एक <a href="javascript:scrollToElement('session_password')">पासवर्ड</a> सेट करें।</li>
+				<li>"More..." बटन (नीचे-दाएँ कोने - <b>F</b>) पर टैप करें।</li>
+				<li>"स्टेग्नोग्राम से डिक्रिप्ट करें" चुनें।</li>
+				<li>एक स्टेग्नोग्राम चुनें।</li>
+				<li>डिक्रिप्टेड टेक्स्ट "<a href="javascript:scrollToElement('anchor_c')">अनएन्क्रिप्टेड टेक्स्ट</a>" क्षेत्र (चित्र में अनुभाग <b>C</b>) में दिखाई देगा।</li>
+				<li>अनएन्क्रिप्टेड टेक्स्ट को सिस्टम <a href="javascript:scrollToElement('pasteboard')">क्लिपबोर्ड</a> पर कॉपी करें और जहाँ चाहें उपयोग करें।</li>
+			</ul>
+		</ul>
+	</div>
+
+	<div class="anchor" id="session_password">
+		<h2>सत्र पासवर्ड</h2>
+		<ul>
+			<li>टेक्स्ट एन्क्रिप्टर ऐप एक मानक "वॉल्ट एप्लिकेशन" की तरह कार्य नहीं करता है। एप्लिकेशन में प्रवेश करने के लिए पासवर्ड की आवश्यकता नहीं है, लेकिन वर्तमान एन्क्रिप्शन/डिक्रिप्शन सत्र के लिए सेट किया गया है। आप विभिन्न उद्देश्यों (नोट्स, ईमेल, व्यक्तियों ए, बी, सी, आदि के साथ संचार) के लिए असीमित संख्या में पासवर्ड का उपयोग कर सकते हैं।</li>
+		</ul>
+	</div>
+
+	 <div class="anchor" id="forgotten_password">
+		<h2>भूला हुआ पासवर्ड</h2>
+		<ul>
+			<li>सही पासवर्ड के बिना टेक्स्ट को डिक्रिप्ट करने का कोई "बैकडोर" तरीका नहीं है। यदि आप अपना पासवर्ड भूल जाते हैं, तो डेटा अप्राप्य है।</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="pasteboard">
+		<h2>सिस्टम क्लिपबोर्ड</h2>
+		<ul>
+			<li>कुछ अन्य सिस्टम "<b>पेस्टबोर्ड</b>" नाम का उपयोग करते हैं।</li>
+			<li>अधिक जानकारी के लिए, ऑनलाइन शब्दों की खोज करें जैसे: <i><b>एंड्रॉइड कॉपी पेस्ट का उपयोग करना</b></i></li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_a">
+		<h2>A - अनएन्क्रिप्टेड टेक्स्ट आयात/निर्यात करें</h2>
+		<ul>
+			<li>एप्लिकेशन से/में <b>अनएन्क्रिप्टेड टेक्स्ट</b> आयात/निर्यात करने के विभिन्न विकल्प।</li>
+			<li>सिस्टम क्लिपबोर्ड से/में कॉपी/पेस्ट करें, फ़ाइलें सहेजें/लोड करें, ऐप को भेजें, आदि।</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_b">
+		<h2>B - टेक्स्ट एन्क्रिप्ट/डिक्रिप्ट करें</h2>
+		<ul>
+			<li>"<a href="javascript:scrollToElement('anchor_c')">अनएन्क्रिप्टेड टेक्स्ट</a>" क्षेत्र से टेक्स्ट <i><b>एन्क्रिप्ट करें</b></i> और परिणाम को "<a href="javascript:scrollToElement('anchor_e')">एन्क्रिप्टेड टेक्स्ट</a>" क्षेत्र में रखें।</li>
+			<li>"<a href="javascript:scrollToElement('anchor_e')">एन्क्रिप्टेड टेक्स्ट</a>" क्षेत्र से एन्क्रिप्टेड टेक्स्ट <i><b>डिक्रिप्ट करें</b></i> और परिणाम को "<a href="javascript:scrollToElement('anchor_c')">अनएन्क्रिप्टेड टेक्स्ट</a>" क्षेत्र में रखें।</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_c">
+		<h2>C - अनएन्क्रिप्टेड टेक्स्ट क्षेत्र</h2>
+		<ul>
+			<li>आप जिस टेक्स्ट को एन्क्रिप्ट करना चाहते हैं उसे यहाँ रखें।</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_d">
+		<h2>D - पासवर्ड सेट करें बटन</h2>
+		<ul>
+			<li>एक <a href="javascript:scrollToElement('session_password')">सत्र पासवर्ड</a> सेट करें।</li>
+			<li>इस बटन का रंग वर्तमान पासवर्ड की ताकत को इंगित करता है (लाल = कमजोर, पीला = उचित, हरा = मजबूत)।</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_e">
+		<h2>E - एन्क्रिप्टेड टेक्स्ट क्षेत्र</h2>
+		<ul>
+			<li>आप जिस टेक्स्ट को डिक्रिप्ट करना चाहते हैं उसे यहाँ रखें।</li>
+			<li>जब टेक्स्ट फ़ील्ड्स (अनएन्क्रिप्टेड/एन्क्रिप्टेड) में से कोई एक बदल दिया जाता है, तो इस क्षेत्र का टेक्स्ट <span style="color: red;">लाल</span> हो जाता है, यह दर्शाता है कि दूसरे फ़ील्ड का डेटा वर्तमान मान से मेल नहीं खाता है।</li>
+			<li>जब नया एन्क्रिप्टेड टेक्स्ट "उपयोग नहीं किया गया" (कॉपी, सहेजा, आदि) होता है, तो इस क्षेत्र का टेक्स्ट <span style="color: blue;">नीला</span> हो जाता है।</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_f">
+		<h2>F - More विकल्प बटन</h2>
+		<ul>
+			<li><b>DB से या फ़ाइल से टेक्स्ट लोड करें: </b>एप्लिकेशन डेटाबेस (या किसी फ़ाइल से) से पहले सहेजे गए डेटा को लोड करें।</li>
+			<li><b>DB में या फ़ाइल में टेक्स्ट सहेजें: </b>"<a href="javascript:scrollToElement('anchor_e')">एन्क्रिप्टेड टेक्स्ट</a>" क्षेत्र से डेटा को एप्लिकेशन डेटाबेस (या किसी फ़ाइल में) में बाद में उपयोग के लिए सहेजें।</li>
+			<li><b>DB से टेक्स्ट हटाएँ या फ़ाइल हटाएँ: </b>चयनित डेटा को एप्लिकेशन डेटाबेस से हटाएँ (या फ़ाइल हटाएँ)।</li>
+			<li>+ <b><a href="#steganography" class="large">स्टेग्नोग्राफ़िक सुविधाएँ</a></b></li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_g">
+		<h2>G - एन्क्रिप्टेड टेक्स्ट आयात/निर्यात करें</h2>
+		<ul>
+			<li>एप्लिकेशन से/में <b>एन्क्रिप्टेड टेक्स्ट</b> आयात/निर्यात करने के विभिन्न विकल्प।</li>
+			<li>सिस्टम क्लिपबोर्ड से/में कॉपी/पेस्ट करें, फ़ाइलें सहेजें/लोड करें, ऐप को भेजें, आदि।</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_h">
+		<h2>H - टेक्स्ट क्षेत्र मिटाएँ</h2>
+		<ul>
+			<li>टेक्स्ट क्षेत्रों को साफ़ करें।</li>
+		</ul>
+	</div>
+
+	<div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; SSE मुख्य मेनू</a></div>
+	<div id="reserveSpace"></div>
+	<script language="JavaScript">
+		formatPage();
+		imageMapResize(document.getElementById("map_ID"));
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), 0);
+			}
+		};
+	</script>
+
+</body>
+</html>
