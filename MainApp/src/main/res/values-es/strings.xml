@@ -151,7 +151,7 @@
 
 	<string name="main_passwordVaultButton">Bóveda de Contraseñas</string>
 	<string name="main_messageEncButton">Cifrador de Texto</string>
-	<string name="main_fileEncButton">Cifrador de Archivos/Directorios</string>
+	<string name="main_fileEncButton">Cifrador de Archivos</string>
 	<string name="main_otherUtils">Otras Utilidades</string>
 	<string name="main_settingsButton">Ajustes</string>
 	<string name="main_helpButton">Ayuda</string>

@@ -151,7 +151,7 @@
 
 	<string name="main_passwordVaultButton">Cofre de Senhas</string>
 	<string name="main_messageEncButton">Criptografador de Texto</string>
-	<string name="main_fileEncButton">Criptografador de Arquivos/Pastas</string>
+	<string name="main_fileEncButton">Criptografador de Arquivos</string>
 	<string name="main_otherUtils">Outros Utilitários</string>
 	<string name="main_settingsButton">Configurações</string>
 	<string name="main_helpButton">Ajuda</string>
