@@ -28,7 +28,7 @@
     <string name="nnfp_create_folder_error">Échec de la création du dossier</string>
     <string name="nnfp_name">Nom</string>
     <string name="nnfp_go_back">Retour</string>
-    <string name="nnfp_select_something_first">Veuillez d'abord sélectionner quelque chose</string>
+    <string name="nnfp_select_something_first">Veuillez d\'abord sélectionner quelque chose</string>
 
     <plurals name="nnfp_select_dir">
         <item quantity="one">Sélectionner le dossier</item>
