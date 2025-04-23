@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+</head>
+<body>
+	<b>Mode SAF</b><br/>
+	<span style="font-size: 80%;">Direktori ini hanya baca dalam mode akses langsung. Untuk mendapatkan akses penuh ke folder ini, coba gunakan mode <b>SAF</b>.</span><br/>
+	<br/>
+	<h2>Di mana?</h2>
+	<img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;"/><br/>
+	<span id="SAF01">
+		<br/>
+		<ul><li>Tombol <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> atau <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/></li></ul>
+	</span>
+	<br/>
+	<span style="font-size: 80%;" id="DEST01">
+		Alternatifnya, dapat digunakan hanya untuk operasi keluaran (jika folder tujuan kustom diaktifkan di pengaturan aplikasi - <i><b>Pengaturan: Enkriptor Berkas → Tujuan Berkas Terenkripsi/Terdekripsi</b></i>).<br/>
+		Jika Anda mengatur tujuan ke <b>"Tanya"</b>, dialog berikut akan ditampilkan untuk semua tugas enkripsi/dekripsi:<br/><br/>
+	</span>
+	<span style="font-size: 80%;" id="DEST02">
+		Alternatifnya, setelah menekan tombol "Enkripsi / Dekripsi", gunakan opsi berikut:<br/><br/>
+	</span>
+	<img src="../../img/saf_dest.png" style="width:300px; max-width: 100%;"/><br/>
+	<br/><br/>
+	<h2>Catatan & Batasan</h2>
+	<span style="font-size: 80%;">
+		<ul>
+			<li>Secara umum, <span class="strokeYellow">kartu SD eksternal biasanya jauh kurang andal</span> (terutama kombinasi perangkat/kartu SD tertentu) daripada memori internal.</li>
+			<li>API SAF memberikan kinerja yang jauh lebih rendah daripada mode akses berkas langsung standar (<span class="strokeYellow">terutama dengan direktori yang berisi banyak berkas/subdirektori</span>).</li>
+			<li>Direktori Beranda/Kustom tidak dapat diatur di SAF; namun, URI SAF terakhir yang dipilih secara otomatis disimpan: <b>Tombol Beranda → Buka Dir SAF Terakhir Dipilih</b>.</li>
+			<li>Fitur hapus permanen tidak berfungsi. Jika opsi "Hapus Permanen setelah Enkripsi" dicentang di pengaturan, berkas hanya akan dihapus.</li>
+		</ul>
+	</span>
+	<script language="JavaScript">
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+			}
+			if(getValue("FILE_DESTINATIONS") == 22) {
+				document.getElementById("DEST01").style.display = 'none';
+			}
+			else {
+				document.getElementById("DEST02").style.display = 'none';
+			}
+			
+		}catch(err){} 
+	</script>
+
+</body>
+</html>

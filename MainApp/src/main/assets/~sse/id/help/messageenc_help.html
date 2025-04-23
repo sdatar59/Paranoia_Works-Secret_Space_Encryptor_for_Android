@@ -1,0 +1,205 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>Secret Space Encryptor untuk Android - Enkriptor Teks</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad" id="anchor_main">
+		Enkriptor Teks
+		<div class="smallFont">(Sentuh huruf atau gulir ke bawah untuk topik lainnya)</div>
+	</h1>
+	
+	<div class="screenShot">
+		<img src="../../img/messageencryptor_SSB.png" usemap="#ScreenShotMap" style="width:400px; max-width: 100%;" alt="Pesan, Enkripsi Teks Android"/>
+	</div>
+	
+	<map name="ScreenShotMap" id="map_ID">
+		<area shape='rect' coords='205,154,314,267' href="#anchor_a"/>
+		<area shape='rect' coords='205,488,314,600' href="#anchor_b"/>
+		<area shape='rect' coords='585,193,694,306' href="#anchor_c"/>
+		<area shape='rect' coords='585,345,694,458' href="#anchor_d"/>
+		<area shape='rect' coords='585,559,694,672' href="#anchor_e"/>
+		<area shape='rect' coords='526,762,635,875' href="#anchor_f"/>
+		<area shape='rect' coords='205,762,314,875' href="#anchor_g"/>
+		<area shape='rect' coords='340,154,449,267' href="#anchor_h"/>
+	</map>
+	
+	<div class="anchor" id="other_menu">
+		<h2>Topik Lainnya</h2>
+		<ul class="menu">
+			<li><a href="#quick_start" class="large">Mulai Cepat</a></li>
+			<li><a href="#steganography" class="large">Steganografi</a></li>
+			<li><a href="#session_password" class="large">Kata Sandi Sesi</a></li>
+			<li><a href="#forgotten_password" class="large">Lupa Kata Sandi</a></li>
+			<li><a href="#pasteboard" class="large">Papan Klip Sistem</a></li>
+			<li><a href="sse_faq.html#anchor_te" class="large">FAQ</a></li>
+			<hr/>
+			<div><span class="outer25"><span class="iconRelatedSettings"/></span>&nbsp;<a href="settings_help.html#anchor_te" class="large">Pengaturan Terkait</a></div>
+			<div class="delimiterThin">&nbsp;</div>
+			<div><span class="outer25"><span class="iconVideoTutorial"/></span>&nbsp;<a href="http://www.paranoiaworks.mobi/rd/006.htm" class="large">Tutorial Video</a></div>
+			<hr/>
+			<div><span class="outer25"><span class="iconOnline"/></span>&nbsp;<a href="https://pteo.paranoiaworks.mobi/" class="large">Versi Online (AES sisi klien)</a></div>
+		</ul>	
+	</div>
+	
+	<div class="anchor" id="quick_start">
+		<h2>Mulai Cepat</h2>
+		<ul>
+		<b>Enkripsi</b>
+		<ul>
+			<li>Atur <a href="javascript:scrollToElement('session_password')">kata sandi</a> untuk sesi saat ini.</li>
+			<li>Tulis atau tempel teks ke area "<a href="javascript:scrollToElement('anchor_c')">Teks Tidak Terenkripsi</a>" (Bagian <b>C</b> pada <a href="javascript:scrollToElement('anchor_main')">gambar</a>).</li>
+			<li>Tekan tombol Enkripsi.</li>
+			<li>Teks terenkripsi akan muncul di area "<a href="javascript:scrollToElement('anchor_e')">Teks Terenkripsi</a>" (Bagian <b>E</b> pada <a href="javascript:scrollToElement('anchor_main')">gambar</a>).</li>
+			<li>Salin teks terenkripsi ke <a href="javascript:scrollToElement('pasteboard')">papan klip</a> sistem dan gunakan di mana pun Anda mau, atau simpan ke basis data aplikasi untuk digunakan nanti (tombol <b>F</b>).</li>
+		</ul>
+		<br/>
+		<b>Dekripsi</b>
+		<ul>
+			<li>Atur <a href="javascript:scrollToElement('session_password')">kata sandi</a> untuk sesi saat ini.</li>
+			<li>Tulis atau tempel teks terenkripsi ke area "<a href="javascript:scrollToElement('anchor_e')">Teks Terenkripsi</a>" (Bagian <b>E</b> pada <a href="javascript:scrollToElement('anchor_main')">gambar</a>).</li>
+			<li>Tekan Tombol Dekripsi. (<i>Catatan: <b>Algoritma dekripsi</b> terdeteksi secara otomatis.</i>)</li>
+			<li>Teks terdekripsi akan muncul di area "<a href="javascript:scrollToElement('anchor_c')">Teks Tidak Terenkripsi</a>" (Bagian <b>C</b> pada <a href="javascript:scrollToElement('anchor_main')">gambar</a>).</li>
+			<li>Salin teks tidak terenkripsi ke <a href="javascript:scrollToElement('pasteboard')">papan klip</a> sistem dan gunakan di mana pun Anda mau.</li>
+		</ul>
+		</ul>	
+	</div>
+	
+	<div class="anchor" id="steganography">
+		<h2>Steganografi</h2>
+		<ul>
+			<li>Fitur steganografi disertakan (menyembunyikan teks di dalam gambar - JPG). Sebuah algoritma steganografi <b>(algoritma F5)</b> digunakan dalam kombinasi dengan algoritma cipher simetris yang dipilih untuk membuat steganogram akhir (gambar JPEG).</li>
+			<li><font color="red"><b>CATATAN PENTING:</b> <i>Beberapa aplikasi komunikasi (seperti WhatsApp, Viber, Messenger, dll.) dapat mengubah ukuran atau mengompres ulang gambar untuk mengurangi bandwidth. Data tersembunyi rusak selama proses ini (JPG menggunakan kompresi lossy).</i> => <i>Silakan uji semua alur kerja dan kasus penggunaan yang Anda inginkan untuk memverifikasi prosesnya.</i></font></li>
+		</ul>
+		<br/>
+		<ul>
+			<b>Buat Steganogram</b>
+			<ul>
+				<li>Atur <a href="javascript:scrollToElement('session_password')">kata sandi</a> untuk sesi saat ini.</li>
+				<li>Tulis atau tempel teks yang ingin Anda enkripsi (dan sembunyikan) ke area "<a href="javascript:scrollToElement('anchor_c')">Teks Tidak Terenkripsi</a>" (Bagian <b>C</b> pada <a href="javascript:scrollToElement('anchor_main')">gambar</a>).</li>
+				<li>Ketuk tombol "Lainnya..." (sudut kanan bawah - <b>F</b>).</li>
+				<li>Pilih "Enkripsi dan Buat Steganogram".</li>
+				<li>Pilih gambar pembawa (JPG, PNG, BMP).</li>
+				<li>Ketuk tombol "Lanjutkan".</li>
+				<li>Steganogram akan dibuat dan disimpan (harap bersabar, ini bisa memakan waktu).</li>
+			</ul>
+			<br/>
+			<b>Dekripsi dari Steganogram</b>
+			<ul>
+				<li>Atur <a href="javascript:scrollToElement('session_password')">kata sandi</a> untuk sesi saat ini.</li>
+				<li>Ketuk tombol "Lainnya..." (sudut kanan bawah - <b>F</b>).</li>
+				<li>Pilih "Dekripsi dari Steganogram".</li>
+				<li>Pilih steganogram.</li>
+				<li>Teks terdekripsi akan muncul di area "<a href="javascript:scrollToElement('anchor_c')">Teks Tidak Terenkripsi</a>" (Bagian <b>C</b> pada <a href="javascript:scrollToElement('anchor_main')">gambar</a>).</li>
+				<li>Salin teks tidak terenkripsi ke <a href="javascript:scrollToElement('pasteboard')">papan klip</a> sistem dan gunakan di mana pun Anda mau.</li>
+			</ul>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="session_password">
+		<h2>Kata Sandi Sesi</h2>
+		<ul>
+			<li>Aplikasi Enkriptor Teks tidak berfungsi seperti "Aplikasi Gudang" standar. Kata sandi tidak diperlukan untuk masuk ke aplikasi tetapi diatur untuk sesi enkripsi/dekripsi saat ini. Anda dapat menggunakan jumlah kata sandi tak terbatas untuk tujuan yang berbeda (catatan, email, komunikasi dengan orang A, B, C, dll.).</li>
+		</ul>
+	</div>
+	
+	 <div class="anchor" id="forgotten_password">
+		<h2>Lupa Kata Sandi</h2>
+		<ul>
+			<li>Tidak ada metode "pintu belakang" untuk mendekripsi teks tanpa kata sandi yang benar. Jika Anda lupa kata sandi Anda, data tidak dapat dipulihkan.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="pasteboard">
+		<h2>Papan Klip Sistem</h2>
+		<ul>
+			<li>Beberapa sistem lain menggunakan nama "<b>pasteboard</b>".</li>
+			<li>Untuk informasi lebih lanjut, cari online untuk istilah seperti: <i><b>android menggunakan salin tempel</b></i></li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_a">
+		<h2>A - Impor/Ekspor Teks Tidak Terenkripsi</h2>
+		<ul>
+			<li>Berbagai opsi untuk mengimpor/mengekspor <b>teks tidak terenkripsi</b> ke/dari aplikasi.</li>
+			<li>Salin/Tempel ke/dari papan klip sistem, Simpan/Muat berkas, Kirim ke Aplikasi, dll.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_b">
+		<h2>B - Enkripsi/Dekripsi Teks</h2>
+		<ul>
+			<li><i><b>Enkripsi</b></i> teks dari area "<a href="javascript:scrollToElement('anchor_c')">Teks Tidak Terenkripsi</a>" dan tempatkan hasilnya ke area "<a href="javascript:scrollToElement('anchor_e')">Teks Terenkripsi</a>".</li>
+			<li><i><b>Dekripsi</b></i> teks terenkripsi dari area "<a href="javascript:scrollToElement('anchor_e')">Teks Terenkripsi</a>" dan tempatkan hasilnya ke area "<a href="javascript:scrollToElement('anchor_c')">Teks Tidak Terenkripsi</a>".</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_c">
+		<h2>C - Area Teks Tidak Terenkripsi</h2>
+		<ul>
+			<li>Tempatkan teks yang ingin Anda enkripsi di sini.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_d">
+		<h2>D - Tombol Atur Kata Sandi</h2>
+		<ul>
+			<li>Atur <a href="javascript:scrollToElement('session_password')">kata sandi sesi</a>.</li>
+			<li>Warna tombol ini menunjukkan kekuatan kata sandi saat ini (merah = lemah, kuning = cukup, hijau = kuat).</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_e">
+		<h2>E - Area Teks Terenkripsi</h2>
+		<ul>
+			<li>Tempatkan teks yang ingin Anda dekripsi di sini.</li>
+			<li>Teks di area ini berubah menjadi <span style="color: red;">merah</span> ketika salah satu bidang teks (tidak terenkripsi/terenkripsi) diubah, menunjukkan bahwa data di bidang lain tidak sesuai dengan nilai saat ini.</li>
+			<li>Teks di area ini berubah menjadi <span style="color: blue;">biru</span> ketika teks yang baru dienkripsi "belum digunakan" (disalin, disimpan, dll.).</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_f">
+		<h2>F - Tombol Opsi Lainnya</h2>
+		<ul>
+			<li><b>Muat Teks dari DB atau dari Berkas: </b>Muat data yang disimpan sebelumnya dari basis data aplikasi (atau dari berkas).</li>
+			<li><b>Simpan Teks ke DB atau ke Berkas: </b>Simpan data dari area "<a href="javascript:scrollToElement('anchor_e')">Teks Terenkripsi</a>" ke basis data aplikasi (atau ke berkas) untuk digunakan nanti.</li>
+			<li><b>Hapus Teks dari DB atau Hapus Berkas: </b>Hapus data yang dipilih dari basis data aplikasi (atau hapus berkas).</li>
+			<li>+ <b><a href="#steganography" class="large">Fitur steganografi</a></b></li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_g">
+		<h2>G - Impor/Ekspor Teks Terenkripsi</h2>
+		<ul>
+			<li>Berbagai opsi untuk mengimpor/mengekspor <b>teks terenkripsi</b> ke/dari aplikasi.</li>
+			<li>Salin/Tempel ke/dari papan klip sistem, Simpan/Muat berkas, Kirim ke Aplikasi, dll.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_h">
+		<h2>H - Hapus Area Teks</h2>
+		<ul>
+			<li>Bersihkan area teks.</li>
+		</ul>
+	</div>
+	
+	<div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; Menu Utama SSE</a></div>
+	<div id="reserveSpace"></div>
+	<script language="JavaScript">
+		formatPage();
+		imageMapResize(document.getElementById("map_ID"));
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), 0); }
+		};
+	</script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>S.S.E. - Pertanyaan yang Sering Diajukan</title>
+    <script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="icon" type="image/png" href="/sse/img/sse_icon.png"/>
+	<link rel="apple-touch-icon" href="/_common/img/sse_logo192.png" />
+</head>
+<body>
+	<h1 id="anchor_main">FAQ - Secret Space Encryptor</h1>		
+		<b class="strokeYellow" id="anchor_migration">Bagaimana cara memigrasikan data saya ke perangkat baru?</b>
+		<br/><br/>		
+		<b>Gudang Kata Sandi:</b><br/>	
+		- Gudang Kata Sandi memiliki fungsi ekspor/impor (Anda dapat memilih antara format berkas .pwv terkompresi, terenkripsi penuh, dan format .xml tidak terenkripsi, yang dapat diedit).<br/>
+		- Untuk Android 5.0 dan yang lebih tinggi, fitur cadangan/pemulihan standar (disediakan sistem) juga dapat digunakan.<br/>
+		<br/>	
+		Transfer Manual:<br/>
+		<a href="javascript:swapContent('pvmtMoreExpander', 'pvmtMoreContent')" id="pvmtMoreExpander">Tampilkan lebih banyak ...</a>
+		<span id="pvmtMoreContent" style="display: none;">
+		1. Ekspor gudang ke berkas .pwv menggunakan tombol "Lainnya..." di <a href="passwordvault_help.html">aplikasi Gudang Kata Sandi</a>. Itu akan muncul di direktori Impor/Ekspor aplikasi.<br/>
+		(Default: <span id="A10M01"><b><code class="breakBlue">[Penyimpanan Internal]/SSE/</code></b> atau </span><b><code class="breakBlue">[Penyimpanan Internal]/Android/media/com.paranoiaworks.unicus.android.sse/</code></b> - <span id="A10M03">lokasi dapat bergantung</span> pada versi sistem/aplikasi).<br/>
+		2. Salin berkas ke direktori Impor/Ekspor di perangkat baru Anda.<br/>	
+		3. Impor berkas: Mulai <b><i>Gudang Kata Sandi</i></b> → batalkan <b><i>dialog kata sandi</i></b> → ketuk <b><i>Bantu saya masuk!</i></b> → pilih <b><i>Impor Gudang</i></b> → pilih berkas yang ingin Anda impor dari daftar (nama dalam daftar sesuai dengan nama berkas di direktori Impor/Ekspor—jika Anda tidak dapat menemukan berkas .pwv Anda, itu tidak terletak di direktori yang benar).</span>
+		<br/><br/>
+		<b>Enkriptor Teks + Berkas:</b><br/>
+		Aplikasi ini bekerja dengan berkas, sehingga Anda dapat mencadangkan/mentransfernya seperti berkas lainnya. Direktori default Enkriptor Teks adalah <span id="A10M02"><b><code class="breakBlue">[Penyimpanan Internal]/SSE/Texts/</code></b> atau </span><b><code class="breakBlue">[Penyimpanan Internal]/Android/media/com.paranoiaworks.unicus.android.sse/Texts/</code></b> dan <b><code class="breakBlue">../Steganograms/</code></b>. Enkriptor Berkas, secara default, menyimpan arsip baru ke dalam direktori yang sama tempat berkas asli (tidak terenkripsi) berada. Tujuan dapat diubah di <b><i>Pengaturan → Enkriptor Berkas: Tujuan Berkas Terenkripsi</i></b>. <br/><br/>
+		<font color="red"><b>CATATAN PENTING:</b>
+		<div class="delimiterThin">&nbsp;</div>
+		<b>1) </b><i>Anda dapat memeriksa/mengubah direktori Impor/Ekspor saat ini di pengaturan aplikasi <b>(Pengaturan → Pengaturan Umum: Jalur Impor/Ekspor)</b>.</i><br/>
+		<div class="delimiterThin">&nbsp;</div>
+		<b>2) <code class="breakBlue">../Android/<table style="display: inline-table; vertical-align: text-bottom;"><tr><td style="font-size: 83%;">(data)</td></tr><tr><td>media</td></tr></table>/com.paranoiaworks.unicus.android.sse</code></b><i> direktori akan secara otomatis dihapus (fitur sistem) ketika aplikasi dicopot pemasangannya <b>(buat cadangan terlebih dahulu, jika diperlukan)</b>.</font></i>
+		
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_forgottenpassword">Saya lupa kata sandi saya. Bisakah Anda membantu saya?</b>
+		<br/><br/>		
+		Tidak, tidak ada pintu belakang. Itulah tujuan aplikasi ini. Semua data dienkripsi (diubah secara matematis) menggunakan kata sandi. Tanpa kata sandi, Anda tidak dapat membalikkan proses dan merekonstruksi data asli. Kami tidak dapat membantu Anda. Tidak ada yang bisa. Kata sandi yang benar adalah satu-satunya cara. <br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_fingerprints">Mengapa aplikasi tidak menggunakan sidik jari untuk enkripsi berkas/teks dan akses Gudang Kata Sandi?</b>
+		<br/><br/>		
+		Semua data dienkripsi sepenuhnya (diubah secara matematis), dan harus ada kecocokan kunci enkripsi yang tepat untuk melakukan dekripsi. Tanpa kunci yang 100% benar, Anda tidak dapat membalikkan proses dan merekonstruksi data asli. Sidik jari biasanya digunakan untuk autentikasi—asli disimpan di suatu tempat dan dibandingkan selama autentikasi, tetapi data itu sendiri hanya disembunyikan di balik proses ini, tidak dienkripsi oleh sidik jari. Tidak ada cara yang andal untuk menggunakan sidik jari secara langsung untuk enkripsi (yaitu, menghasilkan kunci enkripsi yang kuat dari sidik jari)—hanya ada beberapa percobaan yang tidak dapat diandalkan. Terlebih lagi, <b>sidik jari tidak rahasia dan tidak dapat diubah</b>. Jika seseorang mendapatkan salinan sidik jari Anda (yang relatif mudah bagi seseorang yang bertekad, karena Anda meninggalkan "kata sandi" Anda pada semua yang Anda sentuh), semua data Anda (dulu, sekarang, masa depan) dapat diakses oleh mereka. S.S.E. <b>TIDAK AKAN PERNAH</b> menggunakan data biometrik (secara langsung atau tidak langsung) untuk tujuan ENKRIPSI. <br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_otherapps">Mengapa saya tidak bisa menggunakan aplikasi lain yang bekerja dengan cipher yang sama (mis., AES) untuk mendekripsi berkas/teks yang dibuat oleh SSE?</b>
+		<br/><br/>		
+		 Ini melibatkan lebih dari sekadar algoritma enkripsi. Banyak komponen lain yang terlibat: mode enkripsi (CBC, CFB, PCBC, OFB, CRT, CWC, EAX, dll.), pemrosesan kata sandi (KDF - Fungsi Derivasi Kunci), pemeriksaan integritas, jenis arsip berkas, kompresi, dll. Spesifikasi format terperinci dapat ditemukan <a href="javascript:gotoRootAndRoll('formats_specifications.html', 'anchor_main')">di sini</a>. <br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_invalid_password">Saya tidak dapat mendekripsi data saya. Aplikasi mengatakan "Kata sandi tidak valid atau data rusak," tetapi saya 100% yakin kata sandi saya benar.</b>
+		<br/><br/>		
+		<b>A) Probabilitas—lebih dari 99.9%:</b> Kata sandi Anda benar-benar tidak valid. Hindari kesalahan ketik saat mengatur/memasukkan kata sandi Anda dan ingat kata sandi yang benar untuk setiap bagian data. Kesalahan pengetikan mudah terjadi pada keyboard perangkat lunak. Jika Anda mengalami situasi "kata sandi salah", periksa huruf yang hilang/tertukar/ganda, huruf yang diganti dengan tombol tetangga, atau tombol tetangga tambahan yang ditambahkan. Coba kombinasi tombol di dekat tombol yang Anda maksud (satu per satu). Ini bisa melelahkan, tetapi mungkin untuk memulihkan data jika hanya ada satu kesalahan karakter. Banyak pengguna telah berhasil memulihkan data dengan cara ini. Banyak "pengguna yang 100% yakin" juga akhirnya mengingat kata sandi yang benar (jika mereka mencoba, tentu saja—mereka yang percaya bahwa mereka tidak pernah membuat kesalahan seringkali lebih memilih menyerah daripada mempertimbangkan kembali kata sandi mereka).<br/><br/>
+		<b>B) Probabilitas—rendah:</b> Kegagalan perangkat keras bisa menjadi penyebabnya. Aplikasi memverifikasi (mendekripsi) semua data (Gudang Kata Sandi dan Enkriptor Teks) dan header berkas .enc setelah enkripsi untuk mendeteksi kesalahan perhitungan atau memori. Sebagian besar kesalahan perangkat keras (yang sayangnya tidak dapat dicegah) disebabkan oleh kegagalan penyimpanan. <font color="red"><b>Kartu SD biasanya jauh kurang andal (terutama kombinasi perangkat/kartu SD tertentu) daripada memori internal</b></font> (memori internal juga dapat gagal, tetapi probabilitasnya lebih rendah pada perangkat yang layak). Android adalah platform terbuka, dan banyak perangkat yang tidak dapat diandalkan ada. Jika Anda menghargai data Anda, hindari mereka. Juga, pastikan untuk <b>selalu melepas kartu SD dengan aman</b> (dan penyimpanan eksternal lainnya) sebelum melepasnya. <br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_piracy">Aplikasi dapat dengan mudah "diretas" (artinya, mendapatkan fitur versi PRO) oleh berbagai "patcher" otomatis. Di mana cipher yang kuat?</b>
+		<br/><br/>		
+		 "Cipher kuat" dan semua kemampuan enkripsi aplikasi sama sekali tidak ada hubungannya dengan perlindungan anti-pembajakan versi PRO. Tidak ada (dan tidak akan ada) perlindungan anti-pembajakan khusus dalam aplikasi ini karena umumnya tidak efektif dan kontraproduktif untuk jenis aplikasi ini. Aplikasi keamanan harus dapat dipercaya, dan atribut terkuatnya adalah <b>sumber terbuka</b>, memiliki build yang tidak diobfuskasi, sepenuhnya offline jika memungkinkan, dll. Semua ini bertentangan dengan perlindungan anti-pembajakan tipikal tetapi membuat aplikasi jauh lebih andal. Jangan salah mengartikan kekuatan sebagai kelemahan. Ini bukan proyek "mencari uang" utama (itu akan berakhir sebelum dimulai). Jika seseorang ingin mengandalkan aplikasi keamanan yang diretas dan memiliki perangkat yang di-root penuh dengan "cracker dan patcher," itu pilihan mereka—selera tidak bisa diperdebatkan. <br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_prolicense">Lisensi Versi PRO: Bisakah saya menggunakan kembali lisensi SSE yang saya beli, atau apakah saya perlu membelinya lagi?</b>
+		<br/><br/>
+
+		<b>A) Versi Google Play:</b> Versi ini tidak dapat lagi ditingkatkan ke PRO karena perubahan kebijakan monetisasi Google Play Store, khususnya mengenai publikasi nomor telepon dan alamat, yang kami anggap tidak dapat diterima. Untuk mengaktifkan peningkatan, silakan instal <b>versi flavor "F"</b>, yang sepenuhnya independen dari Google Play Store dan layanannya.<br/><br/>
+
+		Versi flavor "F" dapat diunduh dari sumber berikut:<br/>
+		1) <b><a href="https://paranoiaworks.mobi/download/">Halaman Pengembang</a></b><br/>
+		2) <b><a href="https://f-droid.org/en/packages/com.paranoiaworks.unicus.android.sse/">F-Droid</a></b><br/><br/>
+
+		<b>Catatan:</b><br/>
+		‣ Instal versi flavor "F" secara langsung, tanpa mencopot pemasangan versi Google Play asli — ini akan mempertahankan semua data dan pengaturan Anda.<br/>
+		‣ Jika Anda bermigrasi dari versi PRO Google Play ke perangkat baru, versi flavor "F" dapat diaktifkan menggunakan kode yang tersedia di bawah  
+		<b>Utilitas Lain → Aktifkan Versi Desktop (PC) PRO</b> di perangkat lama Anda (pastikan untuk menyimpan kode ini untuk penggunaan di masa mendatang).<br/><br/>
+
+		<b>B) Versi Flavor "F" (didistribusikan di luar Google Play, diaktifkan dengan kunci):</b>  
+		Lisensinya seumur hidup dan dapat digunakan pada jumlah tak terbatas perangkat Anda sendiri (Android + desktop). <br/><br/><hr/><br/>
+
+		
+		<b class="strokeYellow">Pembersih Papan Klip tidak berfungsi — Mengapa?</b>
+		<br/><br/>		
+		Masalah ini dibahas <a href="otherutils_help.html#anchor_clipboardCleaner">di sini</a>.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow">Bagaimana cara mengisi daya ponsel saya? Bagaimana cara menjalankan aplikasi? Apa yang harus saya lakukan jika ponsel saya jatuh ke toilet? dll.</b>
+		<br/><br/>		
+		 Silakan gunakan DuckDuckGo, Google, atau mesin pencari lain untuk jenis pertanyaan ini. Kami bukan pusat layanan/pelatihan untuk Android dan aplikasi pihak ketiga, juga bukan produsen ponsel Anda. <br/><br/>
+	
+	<h2 id="anchor_fe">Spesifik Enkriptor Berkas</h2>
+		<b class="strokeYellow" id="anchor_fe_visiblefiles">Berkas saya masih terlihat setelah enkripsi. Apakah aplikasi tidak berfungsi, atau saya melakukan sesuatu yang salah?</b>
+		<br/><br/>
+		Enkriptor Berkas SSE berfungsi seperti pengarsip (berkas .enc baru dibuat). Anda dapat menghapus/menghapus permanen berkas asli setelah proses enkripsi selesai, atau ini dapat dilakukan secara otomatis melalui: <i><b>Pengaturan: Enkriptor Berkas → Hapus Permanen Sumber Setelah Enkripsi</b></i>. <br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_thumbnails">Gambar/video saya (atau dokumen lain) telah dienkripsi/dihapus, tetapi saya masih dapat melihat thumbnail di aplikasi penampil gambar/galeri saya. Apa yang harus saya lakukan?</b>
+		<br/><br/>		
+		 Ada banyak aplikasi galeri/penampil gambar, jadi tidak ada solusi universal. Ketika berkas gambar dihapus, perangkat lunak galeri Anda mungkin masih menyimpan salinan "menyusut" sendiri (thumbnail). Memperbarui status ini tergantung pada perangkat lunak galeri itu sendiri. Thumbnail dapat disimpan (di-cache) di dalam ruang data pribadi perangkat lunak galeri, tidak dapat diakses oleh aplikasi lain. <b>Masalah serupa dapat terjadi dengan dokumen lain</b> jika aplikasi yang sesuai menyimpan salinan AutoSave, misalnya. <br/><br/>
+		
+		<span id="externalSD">
+			<hr/><br/>		
+			<b class="strokeYellow" id="anchor_fe_kitkat">Android 4.4 dan yang lebih tinggi: Kartu SD eksternal (atau drive USB) hanya baca (atau tidak terlihat). Pesan: EACCES (Izin ditolak).</b>
+			<br/><br/>
+			Android 4.4+ membatasi akses tulis langsung ke kartu SD eksternal untuk semua aplikasi kecuali yang diinstal sebelumnya oleh produsen perangkat atau gambar sistem. Satu-satunya solusi di Android 4.4 adalah me-root perangkat Anda dan mengubah izin. <b>Di Android 5+, gunakan</b> <a href="fileenc_help.html#anchor_saf">Mode SAF</a>.
+			<br/><br/>
+			<img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;"/>
+			<br/>
+			<span id="SAF01">
+				<br/>
+				<ul><li>Tombol <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> atau <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/></li></ul>
+			</span>
+			<br/>
+			Gunakan Google untuk info lebih lanjut - cari sesuatu seperti: <code><b><font color="blue">android 4.4 kartu eksternal hanya baca</font></b></code>		
+			<br/><br/>
+			<b>☯ Alternatifnya ☯</b><br/>
+			Gunakan (atau buat jika tidak ada) direktori berikut di kartu SD eksternal Anda:<br/>
+			<code><b><font color="blue">Android/data/</font><br/><font color="red">com.paranoiaworks.unicus.android.sse</font></b></code><br/>
+			atau
+			<br/>
+			<code><b><font color="blue">Android/media/</font><br/><font color="red">com.paranoiaworks.unicus.android.sse</font></b></code><br/><br/>
+			Folder ini milik aplikasi, dan seharusnya memiliki izin tulis di dalamnya.<br/>
+			<i>Catatan: Jika Anda mencopot pemasangan aplikasi, konten folder ini akan dihapus secara otomatis (buat cadangan terlebih dahulu jika diperlukan).</i>
+			<br/><br/>
+		</span>
+		
+	<h2 id="anchor_te">Spesifik Enkriptor Teks</h2>
+		<b class="strokeYellow" id="anchor_te_algdet">Teks terdekripsi bahkan ketika saya mengubah algoritma di pengaturan aplikasi. Bagaimana itu mungkin?</b>
+		<br/><br/>
+		Anda mengatur algoritma <b>ENKRIPSI</b> di pengaturan. Algoritma dekripsi terdeteksi secara otomatis, karena informasi tentang algoritma yang digunakan adalah bagian dari format data aplikasi. <br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_te_salt">Aplikasi menghasilkan output yang sama sekali berbeda (menggunakan input yang sama) setiap kali saya mengetuk tombol enkripsi. Bagaimana itu mungkin?</b>
+		<br/><br/>
+		Dua kata untuk DuckDuckGo, Google, atau mesin pencari lain:<br/> <code class="font120"><b><font color="blue">cryptographic salt</font></b></code>
+		<br/><br/>
+		
+	<div id="toMainMenu" class="gradient">
+		<span class="floatLeft"><a href="/sse/">&lt;&lt; Menu Utama SSE</a></span>
+		<div class="textToRight" style="margin-top: 0.0em; margin-bottom: -0.7em;" id='signHere'></div>		
+	</div>
+	<script language="JavaScript">
+		setSignElement('signHere', 'paranoiaworks', 'protonmail.com');
+		formatPage();
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), -10);
+			}
+		};
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+				document.getElementById("A10M01").style.display = 'none';
+				document.getElementById("A10M02").style.display = 'none';
+				document.getElementById("externalSD").style.display = 'none';
+			}
+			else {
+				document.getElementById("A10M03").style.display = 'none'; }
+		}catch(err){
+			document.getElementById("A10M03").style.display = 'none';
+		} 
+	</script>
+</body>
+</html>

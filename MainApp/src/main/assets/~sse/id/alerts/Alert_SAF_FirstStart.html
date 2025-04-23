@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+</head>
+<body>
+
+<b>Latar Belakang</b><br/>
+<span style="font-size: 80%;">Di Android 4.4 (KitKat), Google membatasi aplikasi pihak ketiga (yang tidak diinstal sebelumnya) untuk menulis ke penyimpanan eksternal/yang dapat dilepas. Keputusan ini melumpuhkan banyak aplikasi, membuat beberapa tidak berguna. Tekanan pada Google menyebabkan solusi kompromi yang terintegrasi ke dalam Android 5. Aplikasi dapat memperoleh kembali izin tulis ke penyimpanan eksternal menggunakan API baru dengan SAF (Storage Access Framework). Namun, secara umum, <span class="strokeYellow">kartu SD eksternal selalu jauh kurang andal</span> (terutama kombinasi perangkat/kartu SD tertentu) daripada memori internal.</span><br/>
+<br/>
+<b>Mulai Pertama</b><br/>
+<span style="font-size: 80%;">
+	<ul>
+		<li>Pemilih direktori akan muncul. Anda perlu memilih direktori (atau volume) yang ingin Anda gunakan.</li>
+		<li>Ketuk tombol <b>Lainnya</b> (sudut kanan atas) dan pilih <b>Tampilkan kartu SD</b>.</li>
+		<li>Ketuk tombol <b>Menu</b> (sudut kiri atas) dan pilih penyimpanan yang ingin Anda gunakan.</li>
+		<li>Ketuk <b>PILIH</b> (bawah).</li>
+	</ul>
+</span>
+<br/>
+<b>Batasan</b><br/>
+<span style="font-size: 80%;">
+	Ada beberapa batasan dalam mode SAF yang harus Anda ketahui: <ul>
+		<li>API SAF memberikan kinerja yang jauh lebih rendah daripada mode akses berkas langsung standar (<span class="strokeYellow">terutama dengan direktori yang berisi banyak berkas/subdirektori</span>).</li>
+		<li>Direktori Beranda/Kustom tidak dapat diatur di SAF; namun, URI SAF terakhir yang dipilih secara otomatis disimpan: <b>Tombol Beranda → Buka Dir SAF Terakhir Dipilih</b>.</li>
+		<li>Fitur hapus permanen tidak berfungsi. Jika opsi "Hapus Permanen setelah Enkripsi" dicentang di pengaturan, berkas hanya akan dihapus.</li>
+		<li>Fungsi "Buka Berkas" hanya akan berfungsi jika aplikasi tujuan dapat mendekode URI SAF.</li>
+	</ul>
+</span>
+
+</body>
+</html>

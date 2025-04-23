@@ -1,0 +1,85 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>Secret Space Encryptor untuk Android - Manajer Kata Sandi, Enkripsi Berkas, Enkripsi Teks (Pesan, Catatan, dll.)</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/android_asset/img/sse_favicon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad">
+		<div class="normalLabelCenter">Secret Space Encryptor</div>
+		<div id="versionText" class="textToCenter smallerFont">(...)</div>
+	</h1>
+	<b>Aplikasi Enkripsi Berkas, Enkripsi Teks, dan Gudang Kata Sandi dalam satu solusi terpadu.</b>
+	<br/><br/>
+	<b>Catatan Pengantar Penting:</b><br/><i>Aplikasi ini menyediakan banyak opsi dan ditujukan untuk <b>pengguna berpengalaman</b>. Semua data benar-benar <b>dienkripsi</b> (diubah secara matematis) menggunakan kunci yang diturunkan dari kata sandi Anda. Jika Anda lupa kata sandi, data Anda hilang, tanpa pengecualian — tidak ada email yang dapat memulihkannya. Kata sandi yang benar adalah satu-satunya cara. Jika Anda lebih suka seseorang atau sesuatu mengelola hidup Anda dan mengambil keputusan untuk Anda, maka <b>aplikasi ini bukan untuk Anda</b>.</i>
+	<br/><br/>	
+	<ul>	
+		<li><b>Gudang Kata Sandi: </b>Simpan dan kelola semua kata sandi, PIN, dan catatan Anda dalam satu tempat aman yang dilindungi oleh kata sandi utama. Fungsi Impor/Ekspor tersedia (format file .pwv terkompresi dan terenkripsi penuh atau format .xml yang tidak terenkripsi dan dapat diedit).</li>
+		<li><b>Enkriptor Teks: </b>Amankan pesan, catatan, dan teks lainnya dari pembaca yang tidak diinginkan. Gunakan basis data internal atau salin/tembel dari/ke aplikasi favorit Anda. Kata sandi ditentukan untuk sesi enkripsi/dekripsi saat ini, dan Anda dapat memiliki jumlah kata sandi tak terbatas untuk berbagai keperluan (catatan, email, media sosial, komunikasi dengan orang A, B, C, dll.).</li>
+		<li><b>Enkriptor Berkas: </b>Enkripsi file pribadi dan rahasia Anda atau seluruh folder dengan aman.</li>
+		<li><b>Algoritma: </b>Semua dienkripsi menggunakan algoritma enkripsi yang kuat: AES (Rijndael) 256bit, RC6 256bit, Serpent 256bit, Blowfish 448bit, Twofish 256bit, GOST 256bit + <b>Threefish 1024bit, SHACAL-2 512bit, dan Paranoia C4 2048bit (untuk versi S.S.E. Pro)</b>.</li>
+		<li><b>Steganografi: </b>Enkriptor Teks memiliki fitur steganografi (menyembunyikan teks dalam gambar - JPG). Algoritma steganografi (algoritma F5) digunakan bersama algoritma simetris pilihan untuk membuat steganogram akhir (gambar JPEG).</li>
+		<li>
+			<b>Spesifikasi format terperinci:</b>
+			<ul>
+				<li><a href="pwv_specifications.html">Gudang Kata Sandi</a></li>
+				<li><a href="te_specifications.html">Enkriptor Teks</a></li>
+				<li><a href="fe_specifications.html">Enkriptor Berkas</a></li>
+			</ul>
+		</li>
+		<li><b>Utilitas Lain: </b>Pembuat Kata Sandi, Pembersih Papan Klip, Pengukur Performa Algoritma, dll.</li>
+		<li id="noAds">Izin minimal. Tanpa iklan.</li>
+		<li>Mesin enkripsi menggunakan Bouncy Castle Crypto Library (Java) dan Crypto++ (C++).</li>
+		<li>Versi desktop lintas platform <b class="strokeYellow">(Windows, Linux, Mac OS X, dll.)</b> dari <b>Enkriptor Teks</b> dan <b>Enkriptor Berkas</b> tersedia di halaman utama aplikasi (<a href="https://paranoiaworks.mobi/download" >bagian unduhan</a>).</li>
+		<li><b>Paranoia Text Encryption untuk <span class="strokeYellow">iOS (iPhone/iPad/iPod)</span></b> tersedia di <a href="https://paranoiaworks.mobi/pte" target="_blank">P.T.E. untuk iOS</a>.</li>
+		<li><b>Enkriptor Teks <span class="strokeYellow">berbasis web</span></b> (AES sisi klien) tersedia di: <a href="https://pteo.paranoiaworks.mobi">https://pteo.paranoiaworks.mobi</a></li>
+		<li>Perangkat lunak ini adalah open source.</li>
+	</ul>
+	<br/>
+	<b id="copyrightText">&#169; Paranoia Works</b><br/>
+	<br/>
+	<a href="license.html">Baca Informasi Lisensi</a><br/>
+	<br/>
+	<div>Kami menghargai umpan balik, saran peningkatan, atau laporan masalah teknis. Anda dapat menghubungi kami melalui email:</div>
+	<div id='signHere'></div>
+	<div>Halaman Utama Aplikasi (bantuan terbaru, kode sumber, dll.):<br/>
+	<a href="https://paranoiaworks.mobi/sse">https://paranoiaworks.mobi/sse</a></div>
+	
+	<br/>
+	<ul id="rate" class="menu"><li><a href="https://play.google.com/store/apps/details?id=com.paranoiaworks.unicus.android.sse"><b>Jika Anda menyukainya, silakan BERIKAN PENILAIAN.</b></a><b><span style="color:#0044EE;"> (Google Play)</span></b></li></ul>
+	<div class="anchor" id="anchor_b">
+		<h2>Ucapan Terima Kasih Khusus</h2>
+		<ul>
+			<li><b>Victor Khokhlov</b>: Lokalisasi Rusia dan Ukraina + kontribusi lainnya</li>
+		</ul>
+	</div>
+	<br/>
+	
+	<div class="delimiter">&nbsp;</div>
+	<div class="gradient">&nbsp;</div>
+	<div id="toMainMenu" class="gradient"><a href="/sse">&lt;&lt; Kembali ke menu utama SSE</a></div>
+	<div id="reserveSpace"><br/><a href="license.html">Lisensi</a></div>
+	<script language="JavaScript">formatPage();</script>
+	<script language="JavaScript">
+		try {if(getValue("SHOW_REVIEW_ABOUT") == 0) document.getElementById("rate").style.display = 'none';}catch(err){} 
+		try {
+			document.getElementById("versionText").innerHTML = "(versi " + getValue("APP_VERSION_NAME") + ")";
+			document.getElementById("copyrightText").innerHTML = "&#169; Paranoia Works " + getValue("APP_YEAR");
+		}catch(err){}
+		try {
+			if(getValue("CN_VERSION") == 1)
+			{
+				document.getElementById("noAds").style.display = 'none';
+				var str = document.getElementById("versionText").innerHTML;
+				document.getElementById("versionText").innerHTML = str.replace(")", " CN)");
+			}
+		}catch(err){}
+	</script>
+	<script language="JavaScript">setSignElementDouble('signHere', 'or', 'paranoiaworks.mobile', 'gmail.com', 'paranoiaworks', 'protonmail.com');</script>
+</body>
+</html>

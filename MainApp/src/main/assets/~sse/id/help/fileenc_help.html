@@ -1,0 +1,278 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>Secret Space Encryptor untuk Android - Enkriptor Berkas</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad" id="anchor_main">
+		Enkriptor Berkas
+		<div class="smallFont">(Sentuh huruf atau gulir ke bawah untuk topik lainnya)</div>
+	</h1>
+	
+	<div class="screenShot">
+		<img src="../../img/fileencryptor_SSB.png" usemap="#ScreenShotMap" id="img_ID" style="width:400px; max-width: 100%;" alt="Enkripsi Berkas Android"/>
+	</div>
+	
+	<map name="ScreenShotMap" id="map_ID">
+		<area shape='rect' coords='224,13,333,126' href="#anchor_a"/>
+		<area shape='rect' coords='586,29,695,142' href="#anchor_b"/>
+		<area shape='rect' coords='586,214,695,327' href="#anchor_c"/>
+		<area shape='rect' coords='586,475,695,588' href="#anchor_d"/>
+		<area shape='rect' coords='441,820,550,933' href="#anchor_e"/>
+		<area shape='rect' coords='186,820,299,933' href="#anchor_f"/>
+		<area shape='rect' coords='52,820,165,933' href="#anchor_g"/>
+		<area shape='rect' coords='304,622,413,735' href="#anchor_h"/>	
+		<area shape='rect' coords='163,622,272,735' href="#anchor_i"/>	
+	</map>
+	
+	<div class="anchor" id="other_menu">
+		<h2>Topik Lainnya</h2>
+		<ul class="menu">
+			<li><a href="#quick_start" class="large">Mulai Cepat</a></li>
+			<li><a href="#anchor_multiSelect" class="large">Pemrosesan Batch</a></li>
+			<li><a href="#anchor_more" class="large">Lainnya...</a></li>
+			<li id="SAF01"><a href="#anchor_saf" class="large">Mode SAF (Android 5+)</a></li>
+			<li><a href="sse_faq.html#anchor_fe" class="large">FAQ</a></li>
+			<hr/>
+			<div><span class="outer25"><span class="iconRelatedSettings"/></span>&nbsp;<a href="settings_help.html#anchor_fe" class="large">Pengaturan Terkait</a></div>
+			<div class="delimiterThin">&nbsp;</div>
+			<div><span class="outer25"><span class="iconVideoTutorial"/></span>&nbsp;<a href="http://www.paranoiaworks.mobi/rd/005.htm" class="large">Tutorial Video</a></div>
+		</ul>	
+	</div>
+	
+	<div class="anchor" id="quick_start">
+		<h2>Mulai Cepat</h2>
+		<b>Enkripsi</b>
+		<ul>
+			<li>Pilih berkas atau folder (sentuh ikon berkas/folder).</li>
+			<li>Ketuk tombol Enkripsi (sudut kanan bawah).</li>
+			<li>Atur kata sandi.</li>
+			<li>Sebuah "berkas .enc" baru akan dibuat.</li>
+			(Catatan: Anda dapat menghapus/<a href="javascript:scrollToElement('anchor_more')">menghapus permanen</a> berkas asli setelah enkripsi, atau dapat dilakukan secara otomatis: <i><b>Pengaturan: Enkriptor Berkas → Hapus Permanen Sumber Setelah Enkripsi</b></i>)
+		</ul>
+		<br/>
+		<b>Dekripsi</b>
+		<ul>
+			<li>Pilih berkas terenkripsi (sentuh ikon berkas).</li>
+			<li>Ketuk tombol Dekripsi (sudut kanan bawah).</li>
+			<li>Masukkan kata sandi yang benar.</li>
+			<li>Berkas yang dipilih akan didekripsi.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_a">
+		<h2>A - Drive dan Direktori yang Tersedia</h2>
+		<ul>
+			<li>Direktori Beranda/Default yang ditentukan pengguna, volume yang tersedia, dan pintasan ke direktori aplikasi<span id="SAF02"> + pemilih direktori (menggunakan pemilih direktori SAF</a>).</li>
+			<li>Direktori Kustom - <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/favbutton.png"/><br/>
+				<ul>
+					<li>
+						Direktori keluaran berkas terenkripsi/terdekripsi dapat diatur di sini (jika diaktifkan di <i><b>Pengaturan: Enkriptor Berkas → Tujuan Berkas Terenkripsi/Terdekripsi</b></i>)<br/><br/>
+						<img src="../../img/fileencryptor_customdirs.png" style="width:260px; max-width: 100%;"/><br/>
+					</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_b">
+		<h2>B - Parameter Volume Saat Ini</h2>
+		<ul>
+			<li>Ruang tersedia / Ukuran volume</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_c">
+		<h2>C - Berkas/Folder yang Dipilih</h2>
+		<ul>
+			<li>Klik lama untuk memilih <b><i>folder</i></b></li>
+			<li>Klik singkat untuk memilih <b><i>berkas</i></b></li>
+			<li>Atau sentuh ikon berkas/folder</li>
+			<li><b>Berkas atau folder yang dipilih dapat:</b>
+				<ul>
+					<li><i><b>Dienkripsi atau Didekripsi</b></i> (tergantung pada status berkas yang dipilih) menggunakan <a href="javascript:scrollToElement('anchor_e')">tombol Enkripsi/Dekripsi (E)</a>;</li>
+					<li><i><b>Diganti Nama, Dibuka, Dihapus, atau <a href="javascript:scrollToElement('anchor_more')">Dihapus Permanen</a></b></i> menggunakan tombol "Lainnya..." (bawah, kedua dari kanan);</li>
+					<li><i><b>Catatan:</b></i> Klik lama pada <b>berkas</b> melakukan tindakan yang sama seperti menggunakan tombol "Lainnya..." pada berkas/folder yang dipilih.</li>
+				</ul>
+			</li>
+			<li><a href="#anchor_multiSelect">Pemilihan Beberapa Berkas</a></li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_d">
+		<h2>D - Berkas Terenkripsi</h2>
+		<ul>
+			<li>Berkas terenkripsi dapat dikenali dengan ekstensi <i><b>.enc</b></i>, latar belakang ungu, dan ikon "gembok".</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_e">
+		<h2>E - Tombol Enkripsi/Dekripsi</h2>
+		<ul>
+			<li>Enkripsi atau dekripsi berkas atau folder (tergantung pada item yang dipilih).</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_f">
+		<h2>F - Kompresi AKTIF/MATI</h2>
+		<ul>
+			<li>Aktifkan/nonaktifkan kompresi data.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_g">
+		<h2>G - Buka Menu Utama</h2>
+		<ul>
+			<li>Langsung buka <i><b>Menu Utama</b></i> aplikasi.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_h">
+		<h2>H - Tombol Lainnya</h2>
+		<ul>
+			<li>Berkas/folder yang dipilih dapat <i><b>Diganti Nama, Dihapus, <a href="javascript:scrollToElement('anchor_more')">Dihapus Permanen</a>, atau Dibuka (hanya berkas).</b></i></li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_i">
+		<h2>I - Atur Kata Sandi Sesi</h2>
+		<ul>
+			<li>Atur kata sandi sesi ("master").</li>
+			<li>Kata sandi tidak diperlukan untuk masuk ke aplikasi tetapi diatur untuk sesi enkripsi/dekripsi saat ini. Anda dapat menggunakan jumlah kata sandi tak terbatas untuk tujuan yang berbeda.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_multiSelect">
+		<h2>Pemilihan Beberapa Berkas</h2>
+		<ul>
+			<li>Pemilihan beberapa berkas (pemrosesan batch) - <b>(fitur versi PRO)</b></li>
+			<li>Ini dapat diaktifkan/dinonaktifkan di pengaturan aplikasi: <b>Pengaturan → Enkriptor Berkas: Pemilihan Beberapa Berkas</b></li>
+		</ul>
+		<br/>
+		<img src="../../img/fileencryptor_multiselect.png" style="width:325px; max-width: 100%;"/>
+	</div>
+	
+	<div class="anchor" id="anchor_more">
+		<h2>Lainnya...</h2>
+		<ul>
+			<li>Proses enkripsi/dekripsi dapat diinterupsi menggunakan tombol "Kembali".</li>
+			<li>
+				<b>Penghapusan Permanen:</b><br/>
+				<ul>
+				<li>Data ditimpa secara fisik sebelum dihapus (tidak dapat dipulihkan).</li>
+				<li><b>Peringatan:</b> Karena caching, mekanisme realokasi, dan wear-leveling dalam sistem modern dan level perangkat keras/driver, bisa ada perbedaan antara "status sistem berkas yang dilaporkan" (dilaporkan ke aplikasi) dan "status memori nyata/fisik". Ada kemungkinan bahwa pada beberapa perangkat (tergantung pada sistem/driver memori flash), fitur hapus permanen tidak akan berfungsi 100% efektif. Tidak ada cara untuk benar-benar yakin, karena aplikasi selalu bekerja dengan gambar "virtual" dari media fisik.</li>
+				</ul>
+			</li>
+			<li>
+				<b>Ikon</b><br/>
+				<div class="delimiter">&nbsp;</div>
+				<table class="color">
+					<tr>
+						<td><img width="35px" height="31px" src="../../img/icons/directory.png"/></td>
+						<td>Folder</td>
+					</tr>
+					<tr>
+						<td><img width="35px" height="31px" src="../../img/icons/directory_readonly.png"/></td>
+						<td>Folder Hanya Baca</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file.png"/></td>
+						<td>
+							Berkas
+							<br/>(jenis lainnya: gambar, video, dll.)
+						</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file_readonly.png"/></td>
+						<td>
+							Berkas Hanya Baca
+							<br/>(jenis lainnya: gambar, video, dll.)
+						</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file_enc.png"/></td>
+						<td>Berkas Terenkripsi</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file_enc_readonly.png"/></td>
+						<td>Berkas Terenkripsi Hanya Baca</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/back_file.png"/></td>
+						<td>Kembali ke Folder Induk</td>
+					</tr>
+				</table>
+				<div class="delimiter">&nbsp;</div>
+			</li>
+			<li><b>Kata Sandi Salah</b>
+				<ul>
+					<li>Tidak ada cara untuk mendekripsi berkas apa pun tanpa kata sandi yang benar.</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_saf">
+		<h2>Mode SAF (Android 5+)</h2>	
+			<b>Di mana?</b><br/><br/>
+			<img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;"/><br/>
+			<span id="SAF03">
+				<br/>
+				<ul><li>Tombol <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> atau <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/></li></ul>
+			</span>
+			<br/>
+			Atau dapat digunakan hanya untuk operasi keluaran (jika folder tujuan kustom diaktifkan di pengaturan aplikasi - <i><b>Pengaturan: Enkriptor Berkas → Tujuan Berkas Terenkripsi/Terdekripsi</b></i>).<br/>
+			Jika Anda mengatur tujuan ke <b>"Tanya"</b>, dialog berikut akan ditampilkan untuk semua tugas enkripsi/dekripsi:<br/><br/>
+			<img src="../../img/saf_dest.png" style="width:300px; max-width: 100%;"/><br/>
+			<br/><br/>
+			
+			<b>Latar Belakang</b><br/>
+			<span>Di Android 4.4 (KitKat), Google membatasi aplikasi pihak ketiga (yang tidak diinstal sebelumnya) untuk menulis ke penyimpanan eksternal/yang dapat dilepas. Keputusan ini melumpuhkan banyak aplikasi, membuat beberapa tidak berguna. Tekanan pada Google menyebabkan solusi kompromi yang terintegrasi ke dalam Android 5. Aplikasi dapat memperoleh kembali izin tulis ke penyimpanan eksternal menggunakan API baru dengan SAF (Storage Access Framework). Namun, secara umum, <span class="strokeYellow">kartu SD eksternal biasanya jauh kurang andal</span> (terutama kombinasi perangkat/kartu SD tertentu) daripada memori internal.</span><br/>
+			<br/>
+			<b>Mulai Pertama</b><br/>
+			<span>
+				<ul>
+					<li>Pemilih direktori akan muncul. Anda perlu memilih direktori (atau volume) yang ingin Anda gunakan.</li>
+					<li>Ketuk tombol <b>Lainnya</b> (sudut kanan atas) dan pilih <b>Tampilkan kartu SD</b>.</li>
+					<li>Ketuk tombol <b>Menu</b> (sudut kiri atas) dan pilih penyimpanan yang ingin Anda gunakan.</li>
+					<li>Ketuk <b>PILIH</b> (bawah).</li>
+				</ul>
+			</span>
+			<br/>
+			<b>Batasan</b><br/>
+			<span>
+				Ada beberapa batasan dalam mode SAF yang harus Anda ketahui: <ul>
+					<li>API SAF menawarkan kinerja yang lebih rendah (seringkali jauh lebih rendah) daripada mode akses berkas langsung standar (<span class="strokeYellow">terutama dengan direktori yang berisi banyak berkas/subdirektori</span>).</li>
+					<li>Direktori Beranda/Kustom tidak dapat diatur di SAF; namun, URI SAF terakhir yang dipilih secara otomatis disimpan: <b>Tombol Beranda → Buka Dir SAF Terakhir Dipilih</b>.</li>
+					<li>Fitur <a href="javascript:scrollToElement('anchor_more')">hapus permanen</a> tidak berfungsi. Jika opsi "Hapus Permanen setelah Enkripsi" dicentang di pengaturan, berkas hanya akan dihapus. Jika Anda menggunakan "Pilih Tujuan (SAF)" dengan berkas sumber hanya baca, berkas tidak akan dihapus sama sekali.</li>
+					<li>Fungsi "Buka Berkas" hanya akan berfungsi jika aplikasi tujuan dapat mendekode URI SAF.</li>
+				</ul>
+			</span>
+	</div>
+	
+	<div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; Menu Utama SSE</a></div>
+	<div id="reserveSpace"></div>
+	<script language="JavaScript">
+		formatPage();
+		imageMapResize(document.getElementById("map_ID"));
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), 0); }
+		};
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+				document.getElementById("anchor_saf").style.display = 'none';
+			}
+		}catch(err){} 
+	</script>
+	
+</body>
+</html>

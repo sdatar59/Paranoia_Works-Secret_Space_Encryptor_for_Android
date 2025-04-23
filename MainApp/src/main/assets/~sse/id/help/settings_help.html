@@ -1,0 +1,102 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>Secret Space Encryptor untuk Android - Pengaturan</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad" id="anchor_main">
+		Pengaturan
+		<div class="smallFont">(Sentuh huruf atau gulir ke bawah untuk topik lainnya)</div>
+	</h1>
+	
+	<div class="screenShot">
+		<img src="../../img/settings_SSB.png" usemap="#ScreenShotMap" id="img_ID" style="width:400px; max-width: 100%;"/>
+	</div>
+	
+	<map name="ScreenShotMap" id="map_ID">
+		<area shape='rect' coords='598,292,707,405' href="#anchor_a"/>
+		<area shape='rect' coords='351,764,460,877' href="#anchor_b"/>
+	</map>
+	
+	<div class="anchor" id="anchor_a">
+		<h2>A - Pengaturan yang Tersedia</h2>
+		<ul>
+			<li id="anchor_pv"><b class="font120">Gudang Kata Sandi</b>
+				<ul>
+					<li><b>Algoritma: </b>Algoritma enkripsi untuk Gudang Kata Sandi.</li>
+					<li><b>Ukuran Font Daftar Kata Sandi: </b>Ukuran teks untuk nama item dan kata sandi dalam daftar kata sandi.</li>
+					<li><b>Folder Cadangan Otomatis: </b>Jika diaktifkan, data Gudang Kata Sandi diekspor (sebagai PWV_AutoBackup.pwv) ke folder yang dipilih setiap kali ada perubahan konten. Dapat digunakan untuk mencadangkan ke penyimpanan cloud, misalnya.</li>
+					<li><b>Kunci Layar: </b>Kunci layar Gudang Kata Sandi ketika aplikasi masuk ke latar belakang ("diminimalkan").</li>
+				</ul>
+			</li>
+			<hr/>
+			<li id="anchor_te"><b class="font120">Enkriptor Teks</b>
+				<ul>
+					<li><b>Algoritma: </b>Algoritma enkripsi untuk Enkriptor Teks.</li>
+					<li><b>Ukuran Font: </b>Ukuran teks di bidang teks tidak terenkripsi/terenkripsi.</li>
+					<li><b>Pengkodean Akhir: </b>Pengkodean teks keluaran. Opsi yang tersedia: Base64 (default PTE), Base32 (RFC 4648), Hanya Angka (0-9).</li>
+					<li><b>Tambah Spasi: </b>Tambahkan spasi setelah setiap karakter ke-N dalam teks yang dikodekan.</li>
+					<li><b>Sembunyikan Pesan Info: </b>Sembunyikan pesan pop-up yang kurang penting (mis., "pesan disalin ke...").</li>
+					<li><b>Kunci Layar: </b>Kunci layar Enkriptor Teks ketika aplikasi masuk ke latar belakang ("diminimalkan").</li>
+				</ul>
+			</li>
+			<hr/>
+			<li id="anchor_fe"><b class="font120">Enkriptor Berkas</b>
+				<ul>
+					<li><b>Algoritma: </b>Algoritma enkripsi untuk Enkriptor Berkas.</li>
+					<li><b>Pemilihan Beberapa Berkas: (hanya versi PRO)</b> - Aktifkan/nonaktifkan mode pemilihan beberapa berkas (pemrosesan batch).</li>
+					<li><b>Tujuan Berkas Terenkripsi: </b><br/>
+						<b>Sama seperti Sumber:</b> Berkas keluaran ditempatkan di direktori yang sama dengan berkas masukan.<br/>
+						<b>Lokasi yang Ditentukan:</b> Gunakan tombol "Direktori Kustom" (sudut kiri atas - <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/favbutton.png"/> ) di Enkriptor Berkas untuk mengatur lokasi (<b>Atur Dir Saat Ini sebagai... → Direktori Berkas Terenkripsi</b>).<br/>
+						<b>Tanya:</b> Aplikasi akan menanyakan lokasi berkas keluaran sebelum setiap proses enkripsi.<br/>
+					</li>
+					<li><b>Tujuan Berkas Terdekripsi:</b> Opsi yang sama seperti "Tujuan Berkas Terenkripsi" di atas.</li>
+					<li><b>Hapus Permanen Sumber Setelah Enkripsi: </b>Hapus atau hapus permanen (jika memungkinkan di lokasi saat ini) berkas sumber secara otomatis setelah enkripsi. Penghapusan permanen tidak dimungkinkan dalam mode SAF (tombol <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> atau <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/> ).</li>
+					<li><b>Hapus Berkas .enc Setelah Dekripsi: </b>Hapus berkas sumber (berkas .enc terenkripsi) secara otomatis setelah dekripsi.</li>
+					<li><b>Tampilkan Peringatan Ganti Berkas .enc:</b> Tampilkan dialog "lanjutkan/batal" ketika berkas .enc dengan nama yang sama sudah ada.</li>
+					<li><b>Ukuran Thumbnail:</b> Atur ukuran thumbnail gambar atau nonaktifkan sama sekali.</li>
+					<li><b>Kunci Layar: </b>Kunci layar Enkriptor Berkas ketika aplikasi masuk ke latar belakang ("diminimalkan"); memerlukan kata sandi sesi untuk diatur.</li>
+				</ul>
+			</li>
+			<hr/>
+			<li id="anchor_spec_a"><b class="font120">Pengaturan Umum</b>
+				<ul>
+					<li><b>Jalur Impor/Ekspor: </b>Direktori impor/ekspor default aplikasi.</li>
+					<li><b>Perlindungan Peluncuran Aplikasi: </b>Minta autentikasi setiap kali aplikasi dimulai. Kata sandi ini hanya digunakan untuk autentikasi peluncuran dan tidak mempengaruhi fitur enkripsi atau fitur layar kunci. Ini terutama ditujukan untuk melindungi pengaturan aplikasi. Hanya turunan (output dari fungsi KDF kompleks) dari kata sandi autentikasi yang disimpan; namun, tidak disarankan untuk menggunakan kata sandi yang sama untuk tujuan enkripsi.</li>
+					<li><b>Cegah Pengambilan Screenshot: </b>Perlakukan konten jendela sebagai aman, mencegahnya muncul di tangkapan layar. Opsi ini tersedia di Android 4.4 atau lebih baru. Diperlukan restart aplikasi.</li>
+					<li><b>Izinkan Kata Sandi Unicode: </b>Secara default, hanya karakter ASCII 32-126 yang diizinkan untuk kata sandi (untuk kompatibilitas, karena sebagian besar perangkat/sistem memiliki keyboard yang mendukung ini). Jika Anda mengaktifkan "Kata Sandi Unicode," Anda dapat menggunakan karakter apa pun yang didukung keyboard Anda.</li>
+					<li><b>Tampilkan Dialog Keluar Sub Aplikasi: </b>Konfirmasi kembali ke menu utama (hanya saat menggunakan tombol "Kembali"; tombol "Menu Utama" langsung tidak terpengaruh).</li>
+					<li><b>Izinkan Isi Otomatis Eksternal: </b>Izinkan aplikasi eksternal (seperti pengelola kata sandi) untuk mengisi bidang teks di dalam SSE. Opsi ini tersedia di Android 8.0 atau lebih baru.</li>
+					<li><b>Bersihkan Papan Klip saat Keluar: </b>Saat meninggalkan aplikasi menggunakan tombol Keluar, secara otomatis mulai pembersih papan klip sistem. Keluar melalui tombol "Kembali" tidak memicu fungsi ini.</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_b">
+		<h2>B - Simpan Perubahan</h2>
+		<ul>
+			<li>Simpan perubahan dan kembali ke menu utama.</li>
+		</ul>
+	</div>
+		
+	<div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; Menu Utama SSE</a></div>
+	<div id="reserveSpace"></div>
+	<script language="JavaScript">
+		formatPage();
+		imageMapResize(document.getElementById("map_ID"));
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), 0); }
+		};
+	</script>
+	
+</body>
+</html>
