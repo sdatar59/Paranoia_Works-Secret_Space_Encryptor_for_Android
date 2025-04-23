@@ -1,0 +1,103 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <title>Secret Space Encryptor cho Android - Cài đặt</title>
+    <script language="JavaScript" src="/android_asset/js/help.js"></script>
+    <script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+    <link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+    <h1 class="smallPad" id="anchor_main">
+        Cài đặt
+        <div class="smallFont">(Chạm vào một chữ cái hoặc cuộn xuống để xem thêm chủ đề)</div>
+    </h1>
+
+    <div class="screenShot">
+        <img src="../../img/settings_SSB.png" usemap="#ScreenShotMap" id="img_ID" style="width:400px; max-width: 100%;"/>
+    </div>
+
+    <map name="ScreenShotMap" id="map_ID">
+        <area shape='rect' coords='598,292,707,405' href="#anchor_a"/>
+        <area shape='rect' coords='351,764,460,877' href="#anchor_b"/>
+    </map>
+
+    <div class="anchor" id="anchor_a">
+        <h2>A - Cài đặt Khả dụng</h2>
+        <ul>
+            <li id="anchor_pv"><b class="font120">Kho mật khẩu</b>
+                <ul>
+                    <li><b>Thuật toán: </b>Thuật toán mã hóa cho Kho mật khẩu.</li>
+                    <li><b>Kích thước Phông chữ Danh sách Mật khẩu: </b>Kích thước văn bản cho tên mục và mật khẩu trong danh sách mật khẩu.</li>
+                    <li><b>Thư mục Sao lưu Tự động: </b>Nếu được bật, dữ liệu Kho mật khẩu được xuất (dưới dạng PWV_AutoBackup.pwv) vào thư mục đã chọn mỗi khi nội dung thay đổi. Có thể được sử dụng để sao lưu lên lưu trữ đám mây, ví dụ.</li>
+                    <li><b>Màn hình Khóa: </b>Khóa màn hình Kho mật khẩu khi ứng dụng chạy nền (được "thu nhỏ").</li>
+                </ul>
+            </li>
+            <hr/>
+            <li id="anchor_te"><b class="font120">Trình mã hóa văn bản</b>
+                <ul>
+                    <li><b>Thuật toán: </b>Thuật toán mã hóa cho Trình mã hóa Văn bản.</li>
+                    <li><b>Kích thước Phông chữ: </b>Kích thước văn bản trong các trường văn bản không mã hóa/mã hóa.</li>
+                    <li><b>Mã hóa Cuối cùng: </b>Mã hóa văn bản đầu ra. Các tùy chọn khả dụng: Base64 (mặc định PTE), Base32 (RFC 4648), Chỉ Số (0-9).</li>
+                    <li><b>Thêm Khoảng trắng: </b>Thêm khoảng trắng sau mỗi ký tự thứ N trong văn bản được mã hóa.</li>
+                    <li><b>Ẩn Thông báo Thông tin: </b>Ẩn các thông báo pop-up ít quan trọng hơn (ví dụ: "tin nhắn đã được sao chép vào...").</li>
+                    <li><b>Màn hình Khóa: </b>Khóa màn hình Trình mã hóa Văn bản khi ứng dụng chạy nền (được "thu nhỏ").</li>
+                </ul>
+            </li>
+            <hr/>
+            <li id="anchor_fe"><b class="font120">Trình mã hóa tệp</b>
+                <ul>
+                    <li><b>Thuật toán: </b>Thuật toán mã hóa cho Trình mã hóa Tệp.</li>
+                    <li><b>Chọn Nhiều Tệp: (Chỉ phiên bản PRO)</b> - Kích hoạt/hủy kích hoạt chế độ chọn nhiều tệp (xử lý hàng loạt).</li>
+                    <li><b>Đích Tệp Mã hóa: </b><br/>
+                        <b>Giống như Nguồn:</b> Các tệp đầu ra được đặt trong cùng thư mục với các tệp đầu vào.<br/>
+                        <b>Vị trí Định sẵn:</b> Sử dụng nút "Thư mục Tùy chỉnh" (góc trên cùng bên trái - <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/favbutton.png"/> ) trong Trình mã hóa Tệp để đặt vị trí (<b>Đặt Thư mục Hiện tại làm... → Thư mục Tệp Mã hóa</b>).<br/>
+                        <b>Hỏi:</b> Ứng dụng sẽ hỏi vị trí tệp đầu ra trước mỗi quá trình mã hóa.<br/>
+                    </li>
+                    <li><b>Đích Tệp Giải mã:</b> Các tùy chọn tương tự như "Đích Tệp Mã hóa" ở trên.</li>
+                    <li><b>Xóa sạch Nguồn sau khi Mã hóa: </b>Xóa hoặc xóa sạch (nếu có thể ở vị trí hiện tại) các tệp nguồn tự động sau khi mã hóa. Xóa sạch không thể thực hiện được trong chế độ SAF (nút <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> hoặc <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/> ).</li>
+                    <li><b>Xóa tệp .enc sau khi Giải mã: </b>Xóa tệp nguồn (tệp .enc được mã hóa) tự động sau khi giải mã.</li>
+                    <li><b>Hiển thị Cảnh báo Thay thế (các) Tệp .enc:</b> Hiển thị hộp thoại "tiếp tục/hủy" khi (các) tệp .enc có cùng tên đã tồn tại.</li>
+                    <li><b>Kích thước Hình thu nhỏ:</b> Đặt kích thước của hình thu nhỏ ảnh hoặc tắt chúng hoàn toàn.</li>
+                    <li><b>Màn hình Khóa: </b>Khóa màn hình Trình mã hóa Tệp khi ứng dụng chạy nền (được "thu nhỏ"); yêu cầu đặt mật khẩu phiên.</li>
+                </ul>
+            </li>
+            <hr/>
+            <li id="anchor_spec_a"><b class="font120">Cài đặt Chung</b>
+                <ul>
+                    <li><b>Đường dẫn Nhập/Xuất: </b>Thư mục nhập/xuất mặc định của ứng dụng.</li>
+                    <li><b>Bảo vệ Khởi chạy Ứng dụng: </b>Yêu cầu xác thực mỗi khi ứng dụng khởi động. Mật khẩu này chỉ được sử dụng để xác thực khởi chạy và không ảnh hưởng đến các tính năng mã hóa hoặc tính năng màn hình khóa. Nó chủ yếu nhằm bảo vệ cài đặt ứng dụng. Chỉ một dẫn xuất (đầu ra của các hàm KDF phức tạp) của mật khẩu xác thực được lưu trữ; tuy nhiên, không nên sử dụng cùng một mật khẩu cho mục đích mã hóa.</li>
+                    <li><b>Ngăn Chụp Ảnh màn hình: </b>Coi nội dung cửa sổ là an toàn, ngăn không cho nó xuất hiện trong ảnh chụp màn hình. Tùy chọn này khả dụng trên Android 4.4 trở lên. Cần khởi động lại ứng dụng.</li>
+                    <li><b>Cho phép Mật khẩu Unicode: </b>Theo mặc định, chỉ các ký tự ASCII 32-126 được phép cho mật khẩu (để tương thích, vì hầu hết các thiết bị/hệ thống đều có bàn phím hỗ trợ chúng). Nếu bạn bật "Mật khẩu Unicode", bạn có thể sử dụng bất kỳ ký tự nào mà bàn phím của bạn hỗ trợ.</li>
+                    <li><b>Hiển thị Hộp thoại Thoát Ứng dụng Phụ: </b>Xác nhận quay lại menu chính (chỉ khi sử dụng nút "Quay lại"; các nút "Menu Chính" trực tiếp không bị ảnh hưởng).</li>
+                    <li><b>Cho phép Tự động điền Bên ngoài: </b>Cho phép các ứng dụng bên ngoài (như trình quản lý mật khẩu) điền vào các trường văn bản bên trong SSE. Tùy chọn này khả dụng trên Android 8.0 trở lên.</li>
+                    <li><b>Xóa Clipboard khi Thoát: </b>Khi rời khỏi ứng dụng bằng nút Thoát, tự động khởi động trình dọn dẹp clipboard hệ thống. Thoát qua nút "Quay lại" không kích hoạt chức năng này.</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <div class="anchor" id="anchor_b">
+        <h2>B - Lưu Thay đổi</h2>
+        <ul>
+            <li>Lưu thay đổi và quay lại menu chính.</li>
+        </ul>
+    </div>
+
+    <div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; Menu Chính SSE</a></div>
+    <div id="reserveSpace"></div>
+    <script language="JavaScript">
+        formatPage();
+        imageMapResize(document.getElementById("map_ID"));
+        window.onload = function () {
+            if (location.hash != null && location.hash != "") {
+                scrollToElement(location.hash.substr(1), 0);
+            }
+        };
+    </script>
+
+</body>
+</html>

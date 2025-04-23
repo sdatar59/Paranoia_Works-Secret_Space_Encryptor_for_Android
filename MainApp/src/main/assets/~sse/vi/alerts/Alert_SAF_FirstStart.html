@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+</head>
+<body>
+
+<b>Bối cảnh</b><br/>
+<span style="font-size: 80%;">Trong Android 4.4 (KitKat), Google đã hạn chế các ứng dụng của bên thứ ba (không được cài đặt sẵn) ghi vào bộ nhớ ngoài/tháo rời. Quyết định này đã làm tê liệt nhiều ứng dụng, khiến một số ứng dụng trở nên vô dụng. Áp lực lên Google đã dẫn đến một giải pháp thỏa hiệp được tích hợp vào Android 5. Các ứng dụng có thể lấy lại quyền ghi vào bộ nhớ ngoài bằng cách sử dụng API mới với SAF (Storage Access Framework). Tuy nhiên, nói chung, <span class="strokeYellow">thẻ SD ngoài luôn kém tin cậy hơn nhiều</span> (đặc biệt là một số kết hợp thiết bị/thẻ SD nhất định) so với bộ nhớ trong.</span><br/>
+<br/>
+<b>Khởi động lần đầu</b><br/>
+<span style="font-size: 80%;">
+    <ul>
+        <li>Một trình chọn thư mục sẽ xuất hiện. Bạn cần chọn thư mục (hoặc ổ đĩa) bạn muốn làm việc.</li>
+        <li>Nhấn nút <b>Thêm</b> (góc trên cùng bên phải) và chọn <b>Hiển thị thẻ SD</b>.</li>
+        <li>Nhấn nút <b>Menu</b> (góc trên cùng bên trái) và chọn bộ nhớ bạn muốn sử dụng.</li>
+        <li>Nhấn <b>CHỌN</b> (dưới cùng).</li>
+    </ul>
+</span>
+<br/>
+<b>Hạn chế</b><br/>
+<span style="font-size: 80%;">
+    Có một số hạn chế trong chế độ SAF mà bạn cần biết: <ul>
+        <li>API SAF cung cấp hiệu suất thấp hơn nhiều so với chế độ truy cập tệp trực tiếp tiêu chuẩn (<span class="strokeYellow">đặc biệt với các thư mục chứa nhiều tệp/thư mục con</span>).</li>
+        <li>Thư mục Chính/Tùy chỉnh không thể được đặt trong SAF; tuy nhiên, URI SAF được chọn lần cuối sẽ tự động được lưu: <b>Nút Trang chủ → Đi đến Thư mục SAF Đã chọn Lần cuối</b>.</li>
+        <li>Tính năng xóa sạch không hoạt động. Nếu tùy chọn "Xóa sạch sau khi mã hóa" được chọn trong cài đặt, các tệp sẽ chỉ bị xóa.</li>
+        <li>Chức năng "Mở tệp" sẽ chỉ hoạt động nếu ứng dụng đích có thể giải mã URI SAF.</li>
+    </ul>
+</span>
+
+</body>
+</html>

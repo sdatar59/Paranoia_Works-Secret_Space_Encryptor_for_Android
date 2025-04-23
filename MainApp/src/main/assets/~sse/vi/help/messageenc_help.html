@@ -1,0 +1,206 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <title>Secret Space Encryptor cho Android - Trình mã hóa văn bản</title>
+    <script language="JavaScript" src="/android_asset/js/help.js"></script>
+    <script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+    <link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+    <h1 class="smallPad" id="anchor_main">
+        Trình mã hóa văn bản
+        <div class="smallFont">(Chạm vào một chữ cái hoặc cuộn xuống để xem thêm chủ đề)</div>
+    </h1>
+
+    <div class="screenShot">
+        <img src="../../img/messageencryptor_SSB.png" usemap="#ScreenShotMap" style="width:400px; max-width: 100%;" alt="Tin nhắn, Mã hóa Văn bản Android"/>
+    </div>
+
+    <map name="ScreenShotMap" id="map_ID">
+        <area shape='rect' coords='205,154,314,267' href="#anchor_a"/>
+        <area shape='rect' coords='205,488,314,600' href="#anchor_b"/>
+        <area shape='rect' coords='585,193,694,306' href="#anchor_c"/>
+        <area shape='rect' coords='585,345,694,458' href="#anchor_d"/>
+        <area shape='rect' coords='585,559,694,672' href="#anchor_e"/>
+        <area shape='rect' coords='526,762,635,875' href="#anchor_f"/>
+        <area shape='rect' coords='205,762,314,875' href="#anchor_g"/>
+        <area shape='rect' coords='340,154,449,267' href="#anchor_h"/>
+    </map>
+
+    <div class="anchor" id="other_menu">
+        <h2>Chủ đề khác</h2>
+        <ul class="menu">
+            <li><a href="#quick_start" class="large">Bắt đầu nhanh</a></li>
+            <li><a href="#steganography" class="large">Steganography</a></li>
+            <li><a href="#session_password" class="large">Mật khẩu Phiên</a></li>
+            <li><a href="#forgotten_password" class="large">Quên Mật khẩu</a></li>
+            <li><a href="#pasteboard" class="large">Clipboard Hệ thống</a></li>
+            <li><a href="sse_faq.html#anchor_te" class="large">Câu hỏi thường gặp</a></li>
+            <hr/>
+            <div><span class="outer25"><span class="iconRelatedSettings"/></span>&nbsp;<a href="settings_help.html#anchor_te" class="large">Cài đặt liên quan</a></div>
+            <div class="delimiterThin">&nbsp;</div>
+            <div><span class="outer25"><span class="iconVideoTutorial"/></span>&nbsp;<a href="http://www.paranoiaworks.mobi/rd/006.htm" class="large">Hướng dẫn bằng video</a></div>
+            <hr/>
+            <div><span class="outer25"><span class="iconOnline"/></span>&nbsp;<a href="https://pteo.paranoiaworks.mobi/" class="large">Phiên bản trực tuyến (AES phía máy khách)</a></div>
+        </ul>
+    </div>
+
+    <div class="anchor" id="quick_start">
+        <h2>Bắt đầu nhanh</h2>
+        <ul>
+        <b>Mã hóa</b>
+        <ul>
+            <li>Đặt một <a href="javascript:scrollToElement('session_password')">mật khẩu</a> cho phiên hiện tại.</li>
+            <li>Viết hoặc dán văn bản vào khu vực "<a href="javascript:scrollToElement('anchor_c')">Văn bản không mã hóa</a>" (Phần <b>C</b> trong <a href="javascript:scrollToElement('anchor_main')">ảnh</a>).</li>
+            <li>Nhấn nút Mã hóa.</li>
+            <li>Văn bản được mã hóa sẽ xuất hiện trong khu vực "<a href="javascript:scrollToElement('anchor_e')">Văn bản mã hóa</a>" (Phần <b>E</b> trong <a href="javascript:scrollToElement('anchor_main')">ảnh</a>).</li>
+            <li>Sao chép văn bản được mã hóa vào <a href="javascript:scrollToElement('pasteboard')">clipboard</a> hệ thống và sử dụng ở bất cứ đâu bạn muốn, hoặc lưu vào cơ sở dữ liệu ứng dụng để sử dụng sau (nút <b>F</b>).</li>
+        </ul>
+        <br/>
+        <b>Giải mã</b>
+        <ul>
+            <li>Đặt một <a href="javascript:scrollToElement('session_password')">mật khẩu</a> cho phiên hiện tại.</li>
+            <li>Viết hoặc dán văn bản được mã hóa vào khu vực "<a href="javascript:scrollToElement('anchor_e')">Văn bản mã hóa</a>" (Phần <b>E</b> trong <a href="javascript:scrollToElement('anchor_main')">ảnh</a>).</li>
+            <li>Nhấn nút Giải mã. (<i>Lưu ý: <b>Thuật toán giải mã</b> được phát hiện tự động.</i>)</li>
+            <li>Văn bản được giải mã sẽ xuất hiện trong khu vực "<a href="javascript:scrollToElement('anchor_c')">Văn bản không mã hóa</a>" (Phần <b>C</b> trong <a href="javascript:scrollToElement('anchor_main')">ảnh</a>).</li>
+            <li>Sao chép văn bản không mã hóa vào <a href="javascript:scrollToElement('pasteboard')">clipboard</a> hệ thống và sử dụng ở bất cứ đâu bạn muốn.</li>
+        </ul>
+        </ul>
+    </div>
+
+    <div class="anchor" id="steganography">
+        <h2>Steganography</h2>
+        <ul>
+            <li>Một tính năng steganographic được bao gồm (che giấu văn bản trong một hình ảnh - JPG). Một thuật toán steganographic <b>(thuật toán F5)</b> được sử dụng kết hợp với thuật toán mật mã đối xứng đã chọn để tạo ra steganogram cuối cùng (hình ảnh JPEG).</li>
+            <li><font color="red"><b>LƯU Ý QUAN TRỌNG:</b> <i>Một số ứng dụng liên lạc (như WhatsApp, Viber, Messenger, v.v.) có thể thay đổi kích thước hoặc nén lại hình ảnh để giảm băng thông. Dữ liệu ẩn bị hỏng trong quá trình này (JPG sử dụng nén mất dữ liệu).</i> => <i>Vui lòng kiểm tra tất cả các quy trình làm việc và trường hợp sử dụng dự định của bạn để xác minh quy trình.</i></font></li>
+        </ul>
+        <br/>
+        <ul>
+            <b>Tạo Steganogram</b>
+            <ul>
+                <li>Đặt một <a href="javascript:scrollToElement('session_password')">mật khẩu</a> cho phiên hiện tại.</li>
+                <li>Viết hoặc dán văn bản bạn muốn mã hóa (và che giấu) vào khu vực "<a href="javascript:scrollToElement('anchor_c')">Văn bản không mã hóa</a>" (Phần <b>C</b> trong <a href="javascript:scrollToElement('anchor_main')">ảnh</a>).</li>
+                <li>Nhấn nút "Thêm..." (góc dưới cùng bên phải - <b>F</b>).</li>
+                <li>Chọn "Mã hóa và Tạo Steganogram".</li>
+                <li>Chọn một ảnh mang tin (JPG, PNG, BMP).</li>
+                <li>Nhấn nút "Tiếp tục".</li>
+                <li>Steganogram sẽ được tạo và lưu (vui lòng kiên nhẫn, việc này có thể mất một chút thời gian).</li>
+            </ul>
+            <br/>
+            <b>Giải mã từ Steganogram</b>
+            <ul>
+                <li>Đặt một <a href="javascript:scrollToElement('session_password')">mật khẩu</a> cho phiên hiện tại.</li>
+                <li>Nhấn nút "Thêm..." (góc dưới cùng bên phải - <b>F</b>).</li>
+                <li>Chọn "Giải mã từ Steganogram".</li>
+                <li>Chọn một steganogram.</li>
+                <li>Văn bản được giải mã sẽ xuất hiện trong khu vực "<a href="javascript:scrollToElement('anchor_c')">Văn bản không mã hóa</a>" (Phần <b>C</b> trong <a href="javascript:scrollToElement('anchor_main')">ảnh</a>).</li>
+                <li>Sao chép văn bản không mã hóa vào <a href="javascript:scrollToElement('pasteboard')">clipboard</a> hệ thống và sử dụng ở bất cứ đâu bạn muốn.</li>
+            </ul>
+        </ul>
+    </div>
+
+    <div class="anchor" id="session_password">
+        <h2>Mật khẩu Phiên</h2>
+        <ul>
+            <li>Ứng dụng Trình mã hóa Văn bản không hoạt động giống như một "Ứng dụng Kho" tiêu chuẩn. Không yêu cầu mật khẩu để vào ứng dụng nhưng được đặt cho phiên mã hóa/giải mã hiện tại. Bạn có thể sử dụng số lượng mật khẩu không giới hạn cho các mục đích khác nhau (ghi chú, email, liên lạc với người A, B, C, v.v.).</li>
+        </ul>
+    </div>
+
+     <div class="anchor" id="forgotten_password">
+        <h2>Quên Mật khẩu</h2>
+        <ul>
+            <li>Không có phương pháp "cửa sau" nào để giải mã văn bản mà không có mật khẩu chính xác. Nếu bạn quên mật khẩu, dữ liệu sẽ không thể khôi phục được.</li>
+        </ul>
+    </div>
+
+    <div class="anchor" id="pasteboard">
+        <h2>Clipboard Hệ thống</h2>
+        <ul>
+            <li>Một số hệ thống khác sử dụng tên "<b>pasteboard</b>".</li>
+            <li>Để biết thêm thông tin, tìm kiếm trực tuyến các thuật ngữ như: <i><b>android sử dụng sao chép dán</b></i></li>
+        </ul>
+    </div>
+
+    <div class="anchor" id="anchor_a">
+        <h2>A - Nhập/Xuất Văn bản Không mã hóa</h2>
+        <ul>
+            <li>Nhiều tùy chọn khác nhau để nhập/xuất <b>văn bản không mã hóa</b> đến/từ ứng dụng.</li>
+            <li>Sao chép/Dán đến/từ clipboard hệ thống, Lưu/Tải tệp, Gửi đến Ứng dụng, v.v.</li>
+        </ul>
+    </div>
+
+    <div class="anchor" id="anchor_b">
+        <h2>B - Mã hóa/Giải mã Văn bản</h2>
+        <ul>
+            <li><i><b>Mã hóa</b></i> văn bản từ khu vực "<a href="javascript:scrollToElement('anchor_c')">Văn bản không mã hóa</a>" và đặt kết quả vào khu vực "<a href="javascript:scrollToElement('anchor_e')">Văn bản mã hóa</a>".</li>
+            <li><i><b>Giải mã</b></i> văn bản được mã hóa từ khu vực "<a href="javascript:scrollToElement('anchor_e')">Văn bản mã hóa</a>" và đặt kết quả vào khu vực "<a href="javascript:scrollToElement('anchor_c')">Văn bản không mã hóa</a>".</li>
+        </ul>
+    </div>
+
+    <div class="anchor" id="anchor_c">
+        <h2>C - Khu vực Văn bản Không mã hóa</h2>
+        <ul>
+            <li>Đặt văn bản bạn muốn mã hóa ở đây.</li>
+        </ul>
+    </div>
+
+    <div class="anchor" id="anchor_d">
+        <h2>D - Nút Đặt Mật khẩu</h2>
+        <ul>
+            <li>Đặt một <a href="javascript:scrollToElement('session_password')">mật khẩu phiên</a>.</li>
+            <li>Màu của nút này cho biết độ mạnh của mật khẩu hiện tại (đỏ = yếu, vàng = khá, xanh lá = mạnh).</li>
+        </ul>
+    </div>
+
+    <div class="anchor" id="anchor_e">
+        <h2>E - Khu vực Văn bản Mã hóa</h2>
+        <ul>
+            <li>Đặt văn bản bạn muốn giải mã ở đây.</li>
+            <li>Văn bản trong khu vực này chuyển sang màu <span style="color: red;">đỏ</span> khi một trong các trường văn bản (không mã hóa/mã hóa) bị thay đổi, cho biết dữ liệu trong trường kia không tương ứng với giá trị hiện tại.</li>
+            <li>Văn bản trong khu vực này chuyển sang màu <span style="color: blue;">xanh dương</span> khi văn bản mới được mã hóa "chưa được sử dụng" (sao chép, lưu, v.v.).</li>
+        </ul>
+    </div>
+
+    <div class="anchor" id="anchor_f">
+        <h2>F - Nút Tùy chọn Khác</h2>
+        <ul>
+            <li><b>Tải Văn bản từ DB hoặc từ Tệp: </b>Tải dữ liệu đã lưu trước đó từ cơ sở dữ liệu ứng dụng (hoặc từ một tệp).</li>
+            <li><b>Lưu Văn bản vào DB hoặc vào Tệp: </b>Lưu dữ liệu từ khu vực "<a href="javascript:scrollToElement('anchor_e')">Văn bản mã hóa</a>" vào cơ sở dữ liệu ứng dụng (hoặc vào một tệp) để sử dụng sau.</li>
+            <li><b>Xóa Văn bản khỏi DB hoặc Xóa Tệp: </b>Xóa dữ liệu đã chọn khỏi cơ sở dữ liệu ứng dụng (hoặc xóa một tệp).</li>
+            <li>+ <b><a href="#steganography" class="large">Các tính năng Steganographic</a></b></li>
+        </ul>
+    </div>
+
+    <div class="anchor" id="anchor_g">
+        <h2>G - Nhập/Xuất Văn bản Mã hóa</h2>
+        <ul>
+            <li>Nhiều tùy chọn khác nhau để nhập/xuất <b>văn bản được mã hóa</b> đến/từ ứng dụng.</li>
+            <li>Sao chép/Dán đến/từ clipboard hệ thống, Lưu/Tải tệp, Gửi đến Ứng dụng, v.v.</li>
+        </ul>
+    </div>
+
+    <div class="anchor" id="anchor_h">
+        <h2>H - Xóa Khu vực Văn bản</h2>
+        <ul>
+            <li>Xóa các khu vực văn bản.</li>
+        </ul>
+    </div>
+
+    <div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; Menu Chính SSE</a></div>
+    <div id="reserveSpace"></div>
+    <script language="JavaScript">
+        formatPage();
+        imageMapResize(document.getElementById("map_ID"));
+        window.onload = function () {
+            if (location.hash != null && location.hash != "") {
+                scrollToElement(location.hash.substr(1), 0);
+            }
+        };
+    </script>
+
+</body>
+</html>

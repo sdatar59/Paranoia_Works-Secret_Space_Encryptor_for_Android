@@ -1,0 +1,279 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <title>Secret Space Encryptor cho Android - Trình mã hóa tệp</title>
+    <script language="JavaScript" src="/android_asset/js/help.js"></script>
+    <script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+    <link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+    <h1 class="smallPad" id="anchor_main">
+        Trình mã hóa tệp
+        <div class="smallFont">(Chạm vào một chữ cái hoặc cuộn xuống để xem thêm chủ đề)</div>
+    </h1>
+
+    <div class="screenShot">
+        <img src="../../img/fileencryptor_SSB.png" usemap="#ScreenShotMap" id="img_ID" style="width:400px; max-width: 100%;" alt="Mã hóa tệp Android"/>
+    </div>
+
+    <map name="ScreenShotMap" id="map_ID">
+        <area shape='rect' coords='224,13,333,126' href="#anchor_a"/>
+        <area shape='rect' coords='586,29,695,142' href="#anchor_b"/>
+        <area shape='rect' coords='586,214,695,327' href="#anchor_c"/>
+        <area shape='rect' coords='586,475,695,588' href="#anchor_d"/>
+        <area shape='rect' coords='441,820,550,933' href="#anchor_e"/>
+        <area shape='rect' coords='186,820,299,933' href="#anchor_f"/>
+        <area shape='rect' coords='52,820,165,933' href="#anchor_g"/>
+        <area shape='rect' coords='304,622,413,735' href="#anchor_h"/>
+        <area shape='rect' coords='163,622,272,735' href="#anchor_i"/>
+    </map>
+
+    <div class="anchor" id="other_menu">
+        <h2>Chủ đề khác</h2>
+        <ul class="menu">
+            <li><a href="#quick_start" class="large">Bắt đầu nhanh</a></li>
+            <li><a href="#anchor_multiSelect" class="large">Xử lý hàng loạt</a></li>
+            <li><a href="#anchor_more" class="large">Thêm...</a></li>
+            <li id="SAF01"><a href="#anchor_saf" class="large">Chế độ SAF (Android 5+)</a></li>
+            <li><a href="sse_faq.html#anchor_fe" class="large">Câu hỏi thường gặp</a></li>
+            <hr/>
+            <div><span class="outer25"><span class="iconRelatedSettings"/></span>&nbsp;<a href="settings_help.html#anchor_fe" class="large">Cài đặt liên quan</a></div>
+            <div class="delimiterThin">&nbsp;</div>
+            <div><span class="outer25"><span class="iconVideoTutorial"/></span>&nbsp;<a href="http://www.paranoiaworks.mobi/rd/005.htm" class="large">Hướng dẫn bằng video</a></div>
+        </ul>
+    </div>
+
+    <div class="anchor" id="quick_start">
+        <h2>Bắt đầu nhanh</h2>
+        <b>Mã hóa</b>
+        <ul>
+            <li>Chọn một tệp hoặc thư mục (chạm vào biểu tượng tệp/thư mục).</li>
+            <li>Nhấn nút Mã hóa (góc dưới cùng bên phải).</li>
+            <li>Đặt mật khẩu.</li>
+            <li>Một "tệp .enc" mới sẽ được tạo.</li>
+            (Lưu ý: Bạn có thể xóa/<a href="javascript:scrollToElement('anchor_more')">xóa sạch</a> (các) tệp gốc sau khi mã hóa, hoặc có thể thực hiện tự động: <i><b>Cài đặt: Trình mã hóa tệp → Xóa sạch nguồn sau khi mã hóa</b></i>)
+        </ul>
+        <br/>
+        <b>Giải mã</b>
+        <ul>
+            <li>Chọn một tệp đã mã hóa (chạm vào biểu tượng tệp).</li>
+            <li>Nhấn nút Giải mã (góc dưới cùng bên phải).</li>
+            <li>Nhập mật khẩu chính xác.</li>
+            <li>Tệp đã chọn sẽ được giải mã.</li>
+        </ul>
+    </div>
+
+    <div class="anchor" id="anchor_a">
+        <h2>A - Ổ đĩa và Thư mục Khả dụng</h2>
+        <ul>
+            <li>Thư mục chính/mặc định do người dùng xác định, các ổ đĩa khả dụng và các lối tắt đến thư mục ứng dụng<span id="SAF02"> + một trình chọn thư mục (sử dụng trình chọn thư mục SAF).</li>
+            <li>Thư mục tùy chỉnh - <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/favbutton.png"/><br/>
+                <ul>
+                    <li>
+                        Thư mục đầu ra của tệp được mã hóa/giải mã có thể được đặt ở đây (nếu được kích hoạt trong <i><b>Cài đặt: Trình mã hóa tệp → Đích tệp được mã hóa/giải mã</b></i>)<br/><br/>
+                        <img src="../../img/fileencryptor_customdirs.png" style="width:260px; max-width: 100%;"/><br/>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <div class="anchor" id="anchor_b">
+        <h2>B - Thông số Ổ đĩa Hiện tại</h2>
+        <ul>
+            <li>Dung lượng trống / Kích thước ổ đĩa</li>
+        </ul>
+    </div>
+
+    <div class="anchor" id="anchor_c">
+        <h2>C - Tệp/Thư mục Đã chọn</h2>
+        <ul>
+            <li>Nhấn giữ để chọn một <b><i>thư mục</i></b></li>
+            <li>Nhấn nhanh để chọn một <b><i>tệp</i></b></li>
+            <li>Hoặc chạm vào biểu tượng tệp/thư mục</li>
+            <li><b>Tệp hoặc thư mục đã chọn có thể được:</b>
+                <ul>
+                    <li><i><b>Mã hóa hoặc Giải mã</b></i> (tùy thuộc vào trạng thái của tệp đã chọn) bằng nút <a href="javascript:scrollToElement('anchor_e')">Mã hóa/Giải mã (E)</a>;</li>
+                    <li><i><b>Đổi tên, Mở, Xóa hoặc <a href="javascript:scrollToElement('anchor_more')">Xóa sạch</a></b></i> bằng nút "Thêm..." (dưới cùng, thứ hai từ phải sang);</li>
+                    <li><i><b>Lưu ý:</b></i> Nhấn giữ vào một <b>tệp</b> thực hiện hành động tương tự như sử dụng nút "Thêm..." trên tệp/thư mục đã chọn.</li>
+                </ul>
+            </li>
+            <li><a href="#anchor_multiSelect">Chọn nhiều tệp</a></li>
+        </ul>
+    </div>
+
+    <div class="anchor" id="anchor_d">
+        <h2>D - Tệp được mã hóa</h2>
+        <ul>
+            <li>Các tệp được mã hóa có thể được nhận dạng bằng phần mở rộng <i><b>.enc</b></i>, nền màu tím và biểu tượng "khóa".</li>
+        </ul>
+    </div>
+
+    <div class="anchor" id="anchor_e">
+        <h2>E - Nút Mã hóa/Giải mã</h2>
+        <ul>
+            <li>Mã hóa hoặc giải mã tệp hoặc thư mục (tùy thuộc vào mục đã chọn).</li>
+        </ul>
+    </div>
+
+    <div class="anchor" id="anchor_f">
+        <h2>F - Nén BẬT/TẮT</h2>
+        <ul>
+            <li>Kích hoạt/hủy kích hoạt nén dữ liệu.</li>
+        </ul>
+    </div>
+
+    <div class="anchor" id="anchor_g">
+        <h2>G - Đi đến Menu Chính</h2>
+        <ul>
+            <li>Đi trực tiếp đến <i><b>Menu Chính</b></i> của ứng dụng.</li>
+        </ul>
+    </div>
+
+    <div class="anchor" id="anchor_h">
+        <h2>H - Nút Thêm</h2>
+        <ul>
+            <li>Tệp/thư mục đã chọn có thể được <i><b>Đổi tên, Xóa, <a href="javascript:scrollToElement('anchor_more')">Xóa sạch</a>, hoặc Mở (chỉ tệp).</b></i></li>
+        </ul>
+    </div>
+
+    <div class="anchor" id="anchor_i">
+        <h2>I - Đặt Mật khẩu Phiên</h2>
+        <ul>
+            <li>Đặt mật khẩu phiên ("chính").</li>
+            <li>Không yêu cầu mật khẩu để vào ứng dụng nhưng được đặt cho phiên mã hóa/giải mã hiện tại. Bạn có thể sử dụng số lượng mật khẩu không giới hạn cho các mục đích khác nhau.</li>
+        </ul>
+    </div>
+
+    <div class="anchor" id="anchor_multiSelect">
+        <h2>Chọn nhiều tệp</h2>
+        <ul>
+            <li>Chọn nhiều tệp (xử lý hàng loạt) - <b>(tính năng phiên bản PRO)</b></li>
+            <li>Có thể kích hoạt/hủy kích hoạt trong cài đặt ứng dụng: <b>Cài đặt → Trình mã hóa tệp: Chọn nhiều tệp</b></li>
+        </ul>
+        <br/>
+        <img src="../../img/fileencryptor_multiselect.png" style="width:325px; max-width: 100%;"/>
+    </div>
+
+    <div class="anchor" id="anchor_more">
+        <h2>Thêm...</h2>
+        <ul>
+            <li>Quá trình mã hóa/giải mã có thể bị gián đoạn bằng nút "Quay lại".</li>
+            <li>
+                <b>Xóa sạch:</b><br/>
+                <ul>
+                <li>Dữ liệu bị ghi đè vật lý trước khi xóa (không thể khôi phục).</li>
+                <li><b>Cảnh báo:</b> Do cơ chế bộ nhớ đệm, phân bổ lại và cân bằng hao mòn trong các hệ thống hiện đại và cấp độ phần cứng/trình điều khiển, có thể có sự khác biệt giữa "trạng thái hệ thống tệp được báo cáo" (báo cáo cho ứng dụng) và "trạng thái bộ nhớ thực/vật lý". Có khả năng trên một số thiết bị (tùy thuộc vào trình điều khiển hệ thống/bộ nhớ flash), tính năng xóa sạch sẽ không hoạt động hiệu quả 100%. Không có cách nào để chắc chắn tuyệt đối, vì ứng dụng luôn hoạt động với hình ảnh "ảo" của phương tiện vật lý.</li>
+                </ul>
+            </li>
+            <li>
+                <b>Biểu tượng</b><br/>
+                <div class="delimiter">&nbsp;</div>
+                <table class="color">
+                    <tr>
+                        <td><img width="35px" height="31px" src="../../img/icons/directory.png"/></td>
+                        <td>Thư mục</td>
+                    </tr>
+                    <tr>
+                        <td><img width="35px" height="31px" src="../../img/icons/directory_readonly.png"/></td>
+                        <td>Thư mục Chỉ đọc</td>
+                    </tr>
+                    <tr>
+                        <td><img width="32px" height="32px" src="../../img/icons/file.png"/></td>
+                        <td>
+                            Tệp
+                            <br/>(thêm loại: ảnh, video, v.v.)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><img width="32px" height="32px" src="../../img/icons/file_readonly.png"/></td>
+                        <td>
+                            Tệp Chỉ đọc
+                            <br/>(thêm loại: ảnh, video, v.v.)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><img width="32px" height="32px" src="../../img/icons/file_enc.png"/></td>
+                        <td>Tệp được mã hóa</td>
+                    </tr>
+                    <tr>
+                        <td><img width="32px" height="32px" src="../../img/icons/file_enc_readonly.png"/></td>
+                        <td>Tệp được mã hóa Chỉ đọc</td>
+                    </tr>
+                    <tr>
+                        <td><img width="32px" height="32px" src="../../img/icons/back_file.png"/></td>
+                        <td>Quay lại Thư mục mẹ</td>
+                    </tr>
+                </table>
+                <div class="delimiter">&nbsp;</div>
+            </li>
+            <li><b>Mật khẩu không chính xác</b>
+                <ul>
+                    <li>Không có cách nào để giải mã bất kỳ tệp nào mà không có mật khẩu chính xác.</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <div class="anchor" id="anchor_saf">
+        <h2>Chế độ SAF (Android 5+)</h2>
+            <b>Ở đâu?</b><br/><br/>
+            <img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;"/><br/>
+            <span id="SAF03">
+                <br/>
+                <ul><li>Nút <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> hoặc <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/></li></ul>
+            </span>
+            <br/>
+            Hoặc nó có thể được sử dụng chỉ cho các hoạt động đầu ra (nếu các thư mục đích tùy chỉnh được kích hoạt trong cài đặt ứng dụng - <i><b>Cài đặt: Trình mã hóa tệp → Đích tệp được mã hóa/giải mã</b></i>).<br/>
+            Nếu bạn đặt (các) đích thành <b>"Hỏi"</b>, hộp thoại sau sẽ được hiển thị cho tất cả các tác vụ mã hóa/giải mã:<br/><br/>
+            <img src="../../img/saf_dest.png" style="width:300px; max-width: 100%;"/><br/>
+            <br/><br/>
+
+            <b>Bối cảnh</b><br/>
+            <span>Trong Android 4.4 (KitKat), Google đã hạn chế các ứng dụng của bên thứ ba (không được cài đặt sẵn) ghi vào bộ nhớ ngoài/tháo rời. Quyết định này đã làm tê liệt nhiều ứng dụng, khiến một số ứng dụng trở nên vô dụng. Áp lực lên Google đã dẫn đến một giải pháp thỏa hiệp được tích hợp vào Android 5. Các ứng dụng có thể lấy lại quyền ghi vào bộ nhớ ngoài bằng cách sử dụng API mới với SAF (Storage Access Framework). Tuy nhiên, nói chung, <span class="strokeYellow">thẻ SD ngoài thường kém tin cậy hơn nhiều</span> (đặc biệt là một số kết hợp thiết bị/thẻ SD nhất định) so với bộ nhớ trong.</span><br/>
+            <br/>
+            <b>Khởi động lần đầu</b><br/>
+            <span>
+                <ul>
+                    <li>Một trình chọn thư mục sẽ xuất hiện. Bạn cần chọn thư mục (hoặc ổ đĩa) bạn muốn làm việc.</li>
+                    <li>Nhấn nút <b>Thêm</b> (góc trên cùng bên phải) và chọn <b>Hiển thị thẻ SD</b>.</li>
+                    <li>Nhấn nút <b>Menu</b> (góc trên cùng bên trái) và chọn bộ nhớ bạn muốn sử dụng.</li>
+                    <li>Nhấn <b>CHỌN</b> (dưới cùng).</li>
+                </ul>
+            </span>
+            <br/>
+            <b>Hạn chế</b><br/>
+            <span>
+                Có một số hạn chế trong chế độ SAF mà bạn cần biết: <ul>
+                    <li>API SAF cung cấp hiệu suất thấp hơn (thường thấp hơn nhiều) so với chế độ truy cập tệp trực tiếp tiêu chuẩn (<span class="strokeYellow">đặc biệt với các thư mục chứa nhiều tệp/thư mục con</span>).</li>
+                    <li>Thư mục Chính/Tùy chỉnh không thể được đặt trong SAF; tuy nhiên, URI SAF được chọn lần cuối sẽ tự động được lưu: <b>Nút Trang chủ → Đi đến Thư mục SAF Đã chọn Lần cuối</b>.</li>
+                    <li>Tính năng <a href="javascript:scrollToElement('anchor_more')">xóa sạch</a> không hoạt động. Nếu tùy chọn "Xóa sạch sau khi mã hóa" được chọn trong cài đặt, các tệp sẽ chỉ bị xóa. Nếu bạn sử dụng "Chọn Đích (SAF)" với các tệp nguồn chỉ đọc, các tệp sẽ không bị xóa hoàn toàn.</li>
+                    <li>Chức năng "Mở tệp" sẽ chỉ hoạt động nếu ứng dụng đích có thể giải mã URI SAF.</li>
+                </ul>
+            </span>
+    </div>
+
+    <div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; Menu Chính SSE</a></div>
+    <div id="reserveSpace"></div>
+    <script language="JavaScript">
+        formatPage();
+        imageMapResize(document.getElementById("map_ID"));
+        window.onload = function () {
+            if (location.hash != null && location.hash != "") {
+                scrollToElement(location.hash.substr(1), 0);
+            }
+        };
+        try {
+            if(getValue("API_VERSION") > 29) {
+                document.getElementById("SAF01").style.display = 'none';
+                document.getElementById("anchor_saf").style.display = 'none';
+            }
+        }catch(err){}
+    </script>
+
+</body>
+</html>

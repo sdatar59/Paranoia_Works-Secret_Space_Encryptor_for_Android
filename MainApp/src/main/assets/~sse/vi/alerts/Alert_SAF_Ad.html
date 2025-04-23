@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <script language="JavaScript" src="/android_asset/js/help.js"></script>
+    <link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+</head>
+<body>
+    <b>Chế độ SAF</b><br/>
+    <span style="font-size: 80%;">Thư mục này chỉ đọc ở chế độ truy cập trực tiếp. Để có toàn quyền truy cập vào thư mục này, hãy thử sử dụng chế độ <b>SAF</b>.</span><br/>
+    <br/>
+    <h2>Ở đâu?</h2>
+    <img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;"/><br/>
+    <span id="SAF01">
+        <br/>
+        <ul><li>Nút <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> hoặc <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/></li></ul>
+    </span>
+    <br/>
+    <span style="font-size: 80%;" id="DEST01">
+        Hoặc, nó có thể được sử dụng chỉ cho các hoạt động đầu ra (nếu các thư mục đích tùy chỉnh được kích hoạt trong cài đặt ứng dụng - <i><b>Cài đặt: Trình mã hóa tệp → Đích Tệp Mã hóa/Giải mã</b></i>).<br/>
+        Nếu bạn đặt (các) đích thành <b>"Hỏi"</b>, hộp thoại sau sẽ được hiển thị cho tất cả các tác vụ mã hóa/giải mã:<br/><br/>
+    </span>
+    <span style="font-size: 80%;" id="DEST02">
+        Hoặc, sau khi nhấn nút "Mã hóa / Giải mã", hãy sử dụng tùy chọn sau:<br/><br/>
+    </span>
+    <img src="../../img/saf_dest.png" style="width:300px; max-width: 100%;"/><br/>
+    <br/><br/>
+    <h2>Ghi chú & Hạn chế</h2>
+    <span style="font-size: 80%;">
+        <ul>
+            <li>Nói chung, <span class="strokeYellow">thẻ SD ngoài thường kém tin cậy hơn nhiều</span> (đặc biệt là một số kết hợp thiết bị/thẻ SD nhất định) so với bộ nhớ trong.</li>
+            <li>API SAF cung cấp hiệu suất thấp hơn nhiều so với chế độ truy cập tệp trực tiếp tiêu chuẩn (<span class="strokeYellow">đặc biệt với các thư mục chứa nhiều tệp/thư mục con</span>).</li>
+            <li>Thư mục Chính/Tùy chỉnh không thể được đặt trong SAF; tuy nhiên, URI SAF được chọn lần cuối sẽ tự động được lưu: <b>Nút Trang chủ → Đi đến Thư mục SAF Đã chọn Lần cuối</b>.</li>
+            <li>Tính năng xóa sạch không hoạt động. Nếu tùy chọn "Xóa sạch sau khi mã hóa" được chọn trong cài đặt, các tệp sẽ chỉ bị xóa.</li>
+        </ul>
+    </span>
+    <script language="JavaScript">
+        try {
+            if(getValue("API_VERSION") > 29) {
+                document.getElementById("SAF01").style.display = 'none';
+            }
+            if(getValue("FILE_DESTINATIONS") == 22) {
+                document.getElementById("DEST01").style.display = 'none';
+            }
+            else {
+                document.getElementById("DEST02").style.display = 'none';
+            }
+
+        }catch(err){}
+    </script>
+
+</body>
+</html>
