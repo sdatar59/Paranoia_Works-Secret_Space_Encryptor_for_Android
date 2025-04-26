@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="310">
+   <g class="layer">
+      <title>Paranoia Text Encryption - Format Specifications</title>
+      <line y2="111.63501" y1="140.49145" x2="467.20528" x1="304.38265" stroke-miterlimit="10" stroke-dasharray="5,3" stroke="#999999" id="svg_1" fill="none" />
+      <line y2="253.26006" y1="183.52106" x2="14.29574" x1="14.64773" stroke-linejoin="null" stroke-linecap="null" stroke-dasharray="5,5" stroke="#999999" id="svg_34" fill="none" />
+      <line y2="252.51018" y1="182.77118" x2="303.99999" x1="304.35198" stroke-linejoin="null" stroke-linecap="null" stroke-dasharray="5,5" stroke="#999999" id="svg_33" fill="none" />
+      <line y2="110" y1="141" x2="267" x1="237" stroke-miterlimit="10" stroke-dasharray="5,3" stroke="#999999" id="svg_4" fill="none" />
+      <line y2="141" y1="57" x2="87" x1="69" stroke-miterlimit="10" stroke-dasharray="5,3" stroke="#999999" id="svg_5" fill="none" />
+      <line y2="141" y1="57" x2="237" x1="255" stroke-miterlimit="10" stroke-dasharray="5,3" stroke="#999999" id="svg_6" fill="none" />
+      <rect y="15" x="69" width="186" stroke-width="2" stroke-miterlimit="10" stroke="#000000" id="svg_7" height="42" fill="#dcdcdc" />
+      <text y="-1.0278" x="-1.67967" transform="matrix(1, 0, 0, 1, 87.813, 43.0278)" id="svg_8" font-weight="bold" font-size="18" font-family="Sans-serif" fill="black">Plain Text (UTF-8)</text>
+      <polyline points="162,119.5510025024414 178.30299377441406,102.05000305175781 169.8260040283203,102.05000305175781 169.8260040283203,80.76499938964844 154.1739959716797,80.76499938964844 154.1739959716797,102.05000305175781 145.69700622558594,102.05000305175781 162,119.5510025024414 " id="svg_9" />
+      <rect y="141" x="87" width="150" stroke-width="2" stroke-miterlimit="10" stroke="#000000" id="svg_10" height="42" fill="#FFFFFF" />
+      <rect y="141" x="15" width="72" stroke-width="2" stroke-miterlimit="10" stroke="#000000" id="svg_11" height="42" fill="#FFFFFF" />
+      <rect y="141" x="237" width="67" stroke-width="2" stroke-miterlimit="10" stroke="#000000" id="svg_12" height="42" fill="#FFFFFF" />
+      <text y="0.17999" x="-0.63923" transform="matrix(1, 0, 0, 1, 96.5059, 167.82)" id="svg_13" font-weight="bold" font-size="18" font-family="Sans-serif" fill="black">Encrypted Data</text>
+      <text y="0" x="-1.292" transform="matrix(1, 0, 0, 1, 117.292, 71.7979)" id="svg_14" font-weight="normal" font-size="12" font-family="Sans-serif" fill="black">compression (*A)</text>
+      <text y="0" x="-1.166" transform="matrix(1, 0, 0, 1, 123.966, 132.27)" id="svg_15" font-size="12" font-family="Sans-serif" fill="black">encryption (*B)</text>
+      <text y="-0.21195" x="-0.36322" transform="matrix(0.915, 0, 0, 1, 21.1567, 167.82)" id="svg_16" font-weight="bold" font-size="17" font-family="Sans-serif" fill="black">Salt (*C)</text>
+      <text y="0" x="2.14551" transform="matrix(0.915, 0, 0, 1, 248.258, 159.696)" id="svg_17" font-weight="bold" font-size="14" font-family="Sans-serif" fill="black">Config</text>
+      <text y="0" x="2.32642" transform="matrix(0.915, 0, 0, 1, 260.185, 176.989)" id="svg_18" font-weight="bold" font-size="14" font-family="Sans-serif" fill="black">2B</text>
+      <text y="0" x="-2.38701" transform="matrix(1, 0, 0, 1, 126.775, 198.562)" id="svg_19" font-size="12" font-family="Sans-serif" fill="black">BASE64 (*D)</text>
+      <polyline points="159.18799114227295,245.08999633789062 175.490984916687,227.58900451660156 167.01399517059326,227.58900451660156 167.01399517059326,206.3040008544922 151.36198711395264,206.3040008544922 151.36198711395264,227.58900451660156 142.8849973678589,227.58900451660156 159.18799114227295,245.08999633789062 " id="svg_20" />
+      <rect y="253" x="14.76148" width="288.85302" stroke-width="2" stroke-miterlimit="10" stroke="#000000" id="svg_21" height="42" fill="#dcdcdc" />
+      <text y="0.17999" x="-4.00701" transform="matrix(1, 0, 0, 1, 115.045, 279.82)" id="svg_22" font-weight="bold" font-size="18" font-family="Sans-serif" fill="black">Result Text</text>
+      <rect y="76" x="366.77888" width="99.76636" stroke-width="2" stroke-miterlimit="10" stroke="#000000" id="svg_2" height="35" fill="#FFFFFF" />
+      <rect y="76" x="267" width="99.76636" stroke-width="2" stroke-miterlimit="10" stroke="#000000" id="svg_23" height="34" fill="#FFFFFF" />
+      <text y="0" x="0.23493" transform="matrix(1.01006, 0, 0, 1, 270.446, 90.0898)" id="svg_26" font-size="14" font-family="Sans-serif" fill="black">Encrypted (*F)</text>
+      <text y="0" x="98.72594" transform="matrix(0.853216, 0, 0, 1, 286.869, 90.0898)" id="svg_3" font-size="14" font-family="Sans-serif" fill="black">Unencrypted (*E)</text>
+      <rect y="97" x="307.33724" width="59.40589" stroke-width="2" stroke-miterlimit="10" stroke="#000000" id="svg_25" height="14" fill="#FFFFFF" />
+      <rect y="97" x="267" width="40.26613" stroke-width="2" stroke-miterlimit="10" stroke="#000000" id="svg_24" height="14" fill="#FFFFFF" />
+      <rect y="97" x="366.90664" width="19.13904" stroke-width="2" stroke-miterlimit="10" stroke="#000000" id="svg_27" height="14" fill="#FFFFFF" />
+      <rect y="97" x="416.50666" width="25" stroke-width="2" stroke-miterlimit="10" stroke="#000000" id="svg_37" height="13.93088" fill="#FFFFFF" />
+      <rect y="97" x="386.13987" width="30.23193" stroke-width="2" stroke-miterlimit="10" stroke="#000000" id="svg_28" height="14" fill="#FFFFFF" />
+      <rect y="97" x="441.49322" width="25" stroke-width="2" stroke-miterlimit="10" stroke="#000000" id="svg_29" height="13.84642" fill="#FFFFFF" />
+      <text y="17" x="1" transform="matrix(1.01006, 0, 0, 1, 270.446, 90.0898)" id="svg_30" font-size="9" font-family="Sans-serif" fill="black">3b (*G)</text>
+      <text y="17" x="51" transform="matrix(1.01006, 0, 0, 1, 270.446, 90.0898)" id="svg_31" font-size="9" font-family="Sans-serif" fill="black">5b (*H)</text>
+      <text y="17" x="99.41981" transform="matrix(1.01006, 0, 0, 1, 270.446, 90.0898)" id="svg_32" font-size="9" font-family="Sans-serif" fill="black">1b</text>
+      <text y="17" x="124.54208" transform="matrix(1.01006, 0, 0, 1, 270.446, 90.0898)" id="svg_35" font-size="9" font-family="Sans-serif" fill="black">3b</text>
+      <text y="17" x="178" transform="matrix(1.01006, 0, 0, 1, 270.446, 90.0898)" id="svg_36" font-size="9" font-family="Sans-serif" fill="black">2b</text>
+      <text y="17" x="152" transform="matrix(1.01006, 0, 0, 1, 270.446, 90.0898)" id="svg_38" font-size="9" font-family="Sans-serif" fill="black">2b</text>
+   </g>
+</svg>
