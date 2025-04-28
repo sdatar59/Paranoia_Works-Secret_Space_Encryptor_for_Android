@@ -24,7 +24,7 @@ import java.util.ArrayList;
  * Various tools for working with "Special Commands"
  *
  * @author Paranoia Works
- * @version 1.0.2
+ * @version 1.0.3
  */
 
 public class SpecialCommands {
@@ -57,7 +57,7 @@ public class SpecialCommands {
                 if(command.isEmpty()) return;
 
                 try {
-                    if(command.equals("import settings") && StaticApp.VERSION_FLAVOR.startsWith("F"))
+                    if(command.equals("import settings"))
                     {
                         try {
                             File importFile = new File(Helpers.getImportExportPath(sdh) + File.separator + "settings.exp");
