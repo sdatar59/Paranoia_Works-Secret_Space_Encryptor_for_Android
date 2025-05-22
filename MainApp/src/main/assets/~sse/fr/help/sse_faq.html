@@ -49,7 +49,7 @@
 		
 		<b class="strokeYellow" id="anchor_otherapps">Pourquoi ne puis-je pas utiliser d'autres applications qui fonctionnent avec les mêmes chiffrements (par exemple, AES) pour déchiffrer les fichiers/textes créés par SSE ?</b>
 		<br/><br/>		
-		 Cela implique plus que l'algorithme de chiffrement. De nombreux autres composants sont impliqués : mode de chiffrement (CBC, CFB, PCBC, OFB, CRT, CWC, EAX, etc.), traitement du mot de passe (KDF - Fonction de Dérivation de Clé), vérifications d'intégrité, type d'archive de fichier, compression, etc. Les spécifications détaillées du format peuvent être trouvées <a href="javascript:gotoRootAndRoll('formats_specifications.html', 'anchor_main')">ici</a>.
+		 Cela implique plus que l'algorithme de chiffrement. De nombreux autres composants sont impliqués : mode de chiffrement (CBC, CFB, PCBC, OFB, CRT, CWC, EAX, etc.), traitement du mot de passe (KDF - Fonction de Dérivation de Clé), vérifications d'intégrité, type d'archive de fichier, compression, etc. Les spécifications détaillées du format peuvent être trouvées <a href="javascript:gotoRootAndRoll('/android_asset/~sse/en/help/formats_specifications.html', 'anchor_main')">ici</a>.
 		<br/><br/><hr/><br/>
 		
 		<b class="strokeYellow" id="anchor_invalid_password">Je ne peux pas déchiffrer mes données. L'application indique "Mot de passe invalide ou données corrompues", mais je suis sûr à 100% que mon mot de passe est correct.</b>
@@ -144,6 +144,18 @@
 		<br/><br/>
 		Deux mots pour DuckDuckGo, Google ou un autre moteur de recherche :<br/> <code class="font120"><b><font color="blue">sel cryptographique</font></b></code>
 		<br/><br/>
+	
+	<h2 id="anchor_pwv">Spécifique au Coffre-fort de mots de passe</h2>
+		<b class="strokeYellow" id="anchor_pwv_kem">Qu'est-ce qu'une paire de clés KEM et à quoi sert-elle ?</b>
+		<br/><br/>
+		À l'avenir, cette fonction pourrait être intégrée directement au Chiffreur de Fichiers (et éventuellement au Chiffreur de Texte), mais vous pouvez déjà l'utiliser « manuellement » comme un moyen d’échanger des mots de passe en toute sécurité. Elle utilise des techniques standard de cryptographie asymétrique. Vous pouvez en apprendre plus en recherchant <code class="font120"><b><font color="blue">"key encapsulation mechanism"</font></b></code>.
+		<br/><br/>
+		En bref :<br/>
+		1) Générez une paire de clés publique/privée et envoyez la clé publique à l’interlocuteur avec lequel vous souhaitez partager des textes/fichiers chiffrés.<br/>
+		2) L’interlocuteur utilise votre clé pour générer un <b>secret partagé</b>, dont il vous envoie la version encapsulée.<br/>
+		3) Utilisez votre clé privée pour extraire le <b>secret partagé</b> – les deux parties possèdent maintenant un <b>mot de passe échangé de manière sécurisée</b> (secret partagé) que vous pouvez utiliser pour le chiffrement.
+		<br/><br/>
+
 		
 	<div id="toMainMenu" class="gradient">
 		<span class="floatLeft"><a href="/sse/">&lt;&lt; Menu Principal SSE</a></span>

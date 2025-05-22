@@ -46,7 +46,7 @@
 		
 		<b class="strokeYellow" id="anchor_otherapps">SSE에서 만든 파일/텍스트를 복호화하기 위해 동일한 암호(예: AES)를 사용하는 다른 애플리케이션을 사용할 수 없는 이유는 무엇인가요?</b>
 		<br/><br/>		
-		단순히 암호화 알고리즘 이상의 것이 관련되어 있습니다. 암호화 모드(CBC, CFB, PCBC, OFB, CRT, CWC, EAX 등), 비밀번호 처리(KDF - 키 유도 함수), 무결성 검사, 파일 아카이브 유형, 압축 등 많은 다른 구성 요소가 관련됩니다. 자세한 형식 사양은 <a href="javascript:gotoRootAndRoll('formats_specifications.html', 'anchor_main')">여기</a>에서 찾을 수 있습니다. <br/><br/><hr/><br/>
+		단순히 암호화 알고리즘 이상의 것이 관련되어 있습니다. 암호화 모드(CBC, CFB, PCBC, OFB, CRT, CWC, EAX 등), 비밀번호 처리(KDF - 키 유도 함수), 무결성 검사, 파일 아카이브 유형, 압축 등 많은 다른 구성 요소가 관련됩니다. 자세한 형식 사양은 <a href="javascript:gotoRootAndRoll('/android_asset/~sse/en/help/formats_specifications.html', 'anchor_main')">여기</a>에서 찾을 수 있습니다. <br/><br/><hr/><br/>
 		
 		<b class="strokeYellow" id="anchor_invalid_password">데이터를 복호화할 수 없습니다. 애플리케이션에 "잘못된 비밀번호 또는 손상된 데이터"라고 표시되지만 비밀번호가 올바르다고 100% 확신합니다.</b>
 		<br/><br/>		
@@ -130,6 +130,17 @@
 		<b class="strokeYellow" id="anchor_te_salt">암호화 버튼을 탭할 때마다 애플리케이션이 (동일한 입력을 사용하여) 완전히 다른 출력을 생성합니다. 어떻게 가능한가요?</b>
 		<br/><br/>
 		DuckDuckGo, Google 또는 다른 검색 엔진을 위한 두 단어:<br/> <code class="font120"><b><font color="blue">암호학적 솔트</font></b></code>
+		<br/><br/>
+		
+	<h2 id="anchor_pwv">비밀번호 저장소 관련</h2>
+		<b class="strokeYellow" id="anchor_pwv_kem">KEM 키 쌍이란 무엇이며, 어떤 용도로 사용되나요?</b>
+		<br/><br/>
+		앞으로 이 기능은 파일 암호화기(그리고 가능하다면 텍스트 암호화기)와 직접 통합될 수 있지만, 이미 수동으로 안전하게 비밀번호를 교환하는 방법으로 사용할 수 있습니다. 이 기능은 표준 비대칭 암호화 기술을 사용합니다. 자세한 내용은 <code class="font120"><b><font color="blue">"key encapsulation mechanism"</font></b></code>을 검색해보세요.
+		<br/><br/>
+		요약하자면:<br/>
+		1) 공개 키/개인 키 쌍을 생성하고, 암호화된 텍스트/파일을 공유하고자 하는 상대방에게 공개 키를 보냅니다.<br/>
+		2) 상대방은 귀하의 키를 사용하여 <b>공유 비밀</b>을 생성하고, 캡슐화된 버전을 귀하에게 전송합니다.<br/>
+		3) 귀하는 개인 키를 사용하여 <b>공유 비밀</b>을 추출합니다 – 이제 양측 모두 <b>안전하게 교환된 비밀번호</b>(공유 비밀)를 가지고 있으며 이를 암호화에 사용할 수 있습니다.
 		<br/><br/>
 		
 	<div id="toMainMenu" class="gradient">

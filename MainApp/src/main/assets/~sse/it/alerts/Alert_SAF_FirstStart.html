@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="it">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+</head>
+<body>
+
+<b>Contesto</b><br/>
+<span style="font-size: 80%;">In Android 4.4 (KitKat), Google ha limitato le applicazioni di terze parti (non preinstallate) dalla scrittura su memoria esterna/rimovibile. Questa decisione ha paralizzato molte applicazioni, rendendone alcune inutili. La pressione su Google ha portato a una soluzione di compromesso integrata in Android 5. Le applicazioni possono riottenere il permesso di scrittura sulla memoria esterna utilizzando una nuova API con il SAF (Storage Access Framework). Tuttavia, generalmente, <span class="strokeYellow">le schede SD esterne sono sempre molto meno affidabili</span> (specialmente alcune combinazioni dispositivo/scheda SD) rispetto alla memoria interna.</span><br/>
+<br/>
+<b>Primo Avvio</b><br/>
+<span style="font-size: 80%;">
+	<ul>
+		<li>Apparirà un selettore di cartelle. Devi selezionare la cartella (o il volume) con cui vuoi lavorare.</li>
+		<li>Tocca il <b>pulsante Altro</b> (angolo in alto a destra) e scegli <b>Mostra scheda SD</b>.</li>
+		<li>Tocca il <b>pulsante Menu</b> (angolo in alto a sinistra) e scegli la memoria che vuoi usare.</li>
+		<li>Tocca <b>SELEZIONA</b> (in basso).</li>
+	</ul>
+</span>
+<br/>
+<b>Limitazioni</b><br/>
+<span style="font-size: 80%;">
+	Ci sono alcune limitazioni in modalità SAF di cui dovresti essere a conoscenza: <ul>
+		<li>L'API SAF fornisce prestazioni molto inferiori rispetto alla modalità di accesso diretto ai file standard (<span class="strokeYellow">specialmente con cartelle contenenti molti file/sottocartelle</span>).</li>
+		<li>Le cartelle Home/Personalizzate non possono essere impostate in SAF; tuttavia, l'ultimo URI SAF selezionato viene salvato automaticamente: <b>Pulsante Home → Vai all'Ultima Cartella SAF Selezionata</b>.</li>
+		<li>La funzione di cancellazione sicura non funziona. Se l'opzione “Cancella dopo la Cifratura” è selezionata nelle impostazioni, i file verranno solo eliminati.</li>
+		<li>La funzione “Apri File” funzionerà solo se l'applicazione di destinazione può decodificare l'URI SAF.</li>
+	</ul>
+</span>
+
+</body>
+</html>

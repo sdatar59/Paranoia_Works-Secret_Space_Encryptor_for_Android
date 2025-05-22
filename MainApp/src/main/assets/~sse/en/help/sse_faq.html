@@ -49,7 +49,7 @@
 		
 		<b class="strokeYellow" id="anchor_otherapps">Why can't I use other applications that work with the same ciphers (e.g., AES) to decrypt files/texts created by SSE?</b>
 		<br/><br/>		
-		 It involves more than just the encryption algorithm. Many other components are involved: encryption mode (CBC, CFB, PCBC, OFB, CRT, CWC, EAX, etc.), password processing (KDF - Key Derivation Function), integrity checks, file archive type, compression, etc. Detailed format specifications can be found <a href="javascript:gotoRootAndRoll('formats_specifications.html', 'anchor_main')">here</a>.
+		 It involves more than just the encryption algorithm. Many other components are involved: encryption mode (CBC, CFB, PCBC, OFB, CRT, CWC, EAX, etc.), password processing (KDF - Key Derivation Function), integrity checks, file archive type, compression, etc. Detailed format specifications can be found <a href="javascript:gotoRootAndRoll('/android_asset/~sse/en/help/formats_specifications.html', 'anchor_main')">here</a>.
 		<br/><br/><hr/><br/>
 		
 		<b class="strokeYellow" id="anchor_invalid_password">I can't decrypt my data. The application says "Invalid password or corrupted data," but I'm 100% sure my password is correct.</b>
@@ -142,6 +142,17 @@
 		<b class="strokeYellow" id="anchor_te_salt">The application produces a completely different output (using the same input) whenever I tap the encrypt button. How is that possible?</b>
 		<br/><br/>
 		Two words for DuckDuckGo, Google, or another search engine:<br/> <code class="font120"><b><font color="blue">cryptographic salt</font></b></code>
+		<br/><br/>
+		
+	<h2 id="anchor_pwv">Password Vault Specific</h2>
+		<b class="strokeYellow" id="anchor_pwv_kem">What is a KEM Key Pair, and what is it used for?</b>
+		<br/><br/>
+		In the future, this function might be directly integrated with the File Encryptor (and possibly the Text Encryptor), but you can already use it "manually" as a way to securely exchange passwords. It utilizes standard asymmetric cryptography techniques. You can learn more by searching for <code class="font120"><b><font color="blue">"key encapsulation mechanism"</font></b></code>.
+		<br/><br/>
+		In short:<br/>
+		1) Generate a public/private key pair and send the public key to the counterparty with whom you want to share encrypted texts / files.<br/>
+		2) The counterparty uses your key to generate a <b>shared secret</b>, the encapsulated version of which they send to you.<br/>
+		3) Use your private key to extract the <b>shared secret</b> - both parties now have a <b>securely exchanged password</b> (shared secret) which you can use for encryption.
 		<br/><br/>
 		
 	<div id="toMainMenu" class="gradient">

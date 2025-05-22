@@ -50,7 +50,7 @@
 
 		<b class="strokeYellow" id="anchor_otherapps">なぜ同じ暗号を使用する他のアプリケーションを使用できないのですか？ 例えば、ファイル/テキストを復号するためのAESなど？</b>
 		<br/><br/>
-		それは暗号化アルゴリズムだけではありません。他にも多くの要素があります：暗号化モード（CBC、CFB、PCBC、OFB、CRT、CWC、EAX、...）、パスワード処理（KDF - キー派生関数）、整合性チェック、ファイルアーカイブタイプ、圧縮など...詳細なフォーマット仕様は<a href="javascript:gotoRootAndRoll('formats_specifications.html', 'anchor_main')">こちら</a>で確認できます。
+		それは暗号化アルゴリズムだけではありません。他にも多くの要素があります：暗号化モード（CBC、CFB、PCBC、OFB、CRT、CWC、EAX、...）、パスワード処理（KDF - キー派生関数）、整合性チェック、ファイルアーカイブタイプ、圧縮など...詳細なフォーマット仕様は<a href="javascript:gotoRootAndRoll('/android_asset/~sse/en/help/formats_specifications.html', 'anchor_main')">こちら</a>で確認できます。
 		<br/><br/><hr/><br/>
 
 		<b class="strokeYellow" id="anchor_invalid_password">データを復号できません。アプリケーションは「無効なパスワードまたは破損したデータ」と表示しますが、パスワードが正しいことは100%確信しています。</b>
@@ -144,6 +144,17 @@
 		<b class="strokeYellow" id="anchor_te_salt">暗号化ボタンをタップするたびに、アプリケーションは（同じ入力を使用して）完全に異なる出力を生成します。 なぜですか？</b>
 		<br/><br/>
 		DuckDuckGo、Google（または他の検索エンジン）用の2つの単語:<br/> <code class="font120"><b><font color="blue">暗号学的ソルト</font></b></code>
+		<br/><br/>
+		
+	<h2 id="anchor_pwv">パスワード保管庫に関する事項</h2>
+		<b class="strokeYellow" id="anchor_pwv_kem">KEM鍵ペアとは何で、何に使うのですか？</b>
+		<br/><br/>
+		将来的には、この機能はファイル暗号化ツール（おそらくテキスト暗号化ツールとも）と直接統合される可能性がありますが、既に手動で安全にパスワードを交換する手段として使用できます。これは標準的な非対称暗号技術を使用しています。詳しくは<code class="font120"><b><font color="blue">"key encapsulation mechanism"</font></b></code>で検索してください。
+		<br/><br/>
+		要約すると：<br/>
+		1) 公開鍵と秘密鍵のペアを生成し、暗号化されたテキスト/ファイルを共有したい相手に公開鍵を送信します。<br/>
+		2) 相手はあなたの鍵を使用して<b>共有シークレット</b>を生成し、そのカプセル化されたバージョンを送信します。<br/>
+		3) あなたは秘密鍵を使って<b>共有シークレット</b>を復元します — これで両者が<b>安全に交換されたパスワード</b>（共有シークレット）を得て、暗号化に使用できます。
 		<br/><br/>
 
 	<div id="toMainMenu" class="gradient">

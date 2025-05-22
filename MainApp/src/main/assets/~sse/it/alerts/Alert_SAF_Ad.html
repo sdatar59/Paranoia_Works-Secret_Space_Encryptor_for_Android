@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="it">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+</head>
+<body>
+	<b>Modalità SAF</b><br/>
+	<span style="font-size: 80%;">Questa cartella è di sola lettura in modalità di accesso diretto. Per ottenere pieno accesso a questa cartella, prova ad usare la modalità <b>SAF</b>.</span><br/>
+	<br/>
+	<h2>Dove?</h2>
+	<img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;"/><br/>
+	<span id="SAF01">
+		<br/>
+		<ul><li>Pulsante <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> o <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/></li></ul>
+	</span>
+	<br/>
+	<span style="font-size: 80%;" id="DEST01">
+		In alternativa, può essere usata solo per operazioni di output (se le cartelle di destinazione personalizzate sono attivate nelle impostazioni dell'applicazione - <i><b>Impostazioni: Criptatore di File → Destinazione File Cifrati/Decifrati</b></i>).<br/>
+		Se imposti la/le destinazione/i su <b>"Chiedi"</b>, verrà visualizzata la seguente finestra di dialogo per tutte le attività di cifratura/decifratura:<br/><br/>
+	</span>
+	<span style="font-size: 80%;" id="DEST02">
+		In alternativa, dopo aver premuto il pulsante "Cifra / Decifra", usa la seguente opzione:<br/><br/>
+	</span>
+	<img src="../../img/saf_dest.png" style="width:300px; max-width: 100%;"/><br/>
+	<br/><br/>
+	<h2>Note & Limitazioni</h2>
+	<span style="font-size: 80%;">
+		<ul>
+			<li>Generalmente, <span class="strokeYellow">le schede SD esterne sono solitamente molto meno affidabili</span> (specialmente alcune combinazioni dispositivo/scheda SD) rispetto alla memoria interna.</li>
+			<li>L'API SAF fornisce prestazioni molto inferiori rispetto alla modalità di accesso diretto ai file standard (<span class="strokeYellow">specialmente con cartelle contenenti molti file/sottocartelle</span>).</li>
+			<li>Le cartelle Home/Personalizzate non possono essere impostate in SAF; tuttavia, l'ultimo URI SAF selezionato viene salvato automaticamente: <b>Pulsante Home → Vai all'Ultima Cartella SAF Selezionata</b>.</li>
+			<li>La funzione di cancellazione sicura non funziona. Se l'opzione “Cancella dopo la Cifratura” è selezionata nelle impostazioni, i file verranno solo eliminati.</li>
+		</ul>
+	</span>
+	<script language="JavaScript">
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+			}
+			if(getValue("FILE_DESTINATIONS") == 22) {
+				document.getElementById("DEST01").style.display = 'none';
+			}
+			else {
+				document.getElementById("DEST02").style.display = 'none';
+			}
+			
+		}catch(err){} 
+	</script>
+
+</body>
+</html>

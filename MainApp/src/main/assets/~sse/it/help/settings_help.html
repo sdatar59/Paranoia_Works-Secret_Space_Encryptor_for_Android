@@ -1,0 +1,103 @@
+﻿<!doctype html>
+<html lang="it">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>Secret Space Encryptor per Android - Impostazioni</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad" id="anchor_main">
+		Impostazioni
+		<div class="smallFont">(Tocca una lettera o scorri verso il basso per altri argomenti)</div>
+	</h1>
+	
+	<div class="screenShot">
+		<img src="../../img/settings_SSB.png" usemap="#ScreenShotMap" id="img_ID" style="width:400px; max-width: 100%;"/>
+	</div>
+	
+	<map name="ScreenShotMap" id="map_ID">
+		<area shape='rect' coords='598,292,707,405' href="#anchor_a"/>
+		<area shape='rect' coords='351,764,460,877' href="#anchor_b"/>
+	</map>
+	
+	<div class="anchor" id="anchor_a">
+		<h2>A - Impostazioni Disponibili</h2>
+		<ul>
+			<li id="anchor_pv"><b class="font120">Cassaforte Password</b>
+				<ul>
+					<li><b>Algoritmo: </b>Algoritmo di cifratura per la Cassaforte Password.</li>
+					<li><b>Dimensione Carattere Elenco Password: </b>Dimensione del testo per i nomi degli elementi e le password nell'elenco password.</li>
+					<li><b>Cartella Backup Automatico: </b>Se abilitato, i dati della Cassaforte Password vengono esportati (come PWV_AutoBackup.pwv) nella cartella scelta ad ogni modifica del contenuto. Può essere usato per eseguire il backup su cloud storage, per esempio.</li>
+					<li><b>Blocco Schermo: </b>Blocca la schermata della Cassaforte Password quando l'applicazione va in background (viene "minimizzata").</li>
+				</ul>
+			</li>
+			<hr/>
+			<li id="anchor_te"><b class="font120">Criptatore di Testo</b>
+				<ul>
+					<li><b>Algoritmo: </b>Algoritmo di cifratura per il Criptatore di Testo.</li>
+					<li><b>Dimensione Carattere: </b>Dimensione del testo nei campi di testo non cifrato/cifrato.</li>
+					<li><b>Codifica Finale: </b>Codifica del testo di output. Opzioni disponibili: Base64 (predefinito PTE), Base32 (RFC 4648), Solo Numeri (0-9).</li>
+					<li><b>Aggiungi Spazio: </b>Aggiunge uno spazio dopo ogni N-esimo carattere nei testi codificati.</li>
+					<li><b>Nascondi Messaggi Informativi: </b>Nasconde i messaggi pop-up meno importanti (es., "messaggio copiato in...").</li>
+					<li><b>Blocco Schermo: </b>Blocca la schermata del Criptatore di Testo quando l'applicazione va in background (viene "minimizzata").</li>
+				</ul>
+			</li>
+			<hr/>
+			<li id="anchor_fe"><b class="font120">Criptatore di File</b>
+				<ul>
+					<li><b>Algoritmo: </b>Algoritmo di cifratura per il Criptatore di File.</li>
+					<li><b>Selezione Multipla File: (solo versione PRO)</b> - Attiva/disattiva la modalità di selezione multipla dei file (elaborazione batch).</li>
+					<li><b>Destinazione File Cifrati: </b><br/>
+						<b>Come Sorgente:</b> I file di output vengono inseriti nella stessa cartella dei file di input.<br/>
+						<b>Posizione Predefinita:</b> Usa il pulsante "Cartelle Personalizzate" (angolo in alto a sinistra - <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/favbutton.png"/> ) nel Criptatore di File per impostare la posizione (<b>Imposta Cartella Corrente come... → Cartella File Cifrati</b>).<br/>
+						<b>Chiedi:</b> L'app chiederà la posizione del file di output prima di ogni processo di cifratura.<br/>
+					</li>
+					<li><b>Destinazione File Decifrati:</b> Stesse opzioni di "Destinazione File Cifrati" sopra.</li>
+					<li><b>Cancella File Sorgente Dopo Cifratura: </b>Elimina o cancella in modo sicuro (se possibile nella posizione corrente) i file sorgente automaticamente dopo la cifratura. La cancellazione sicura non è possibile in modalità SAF (pulsante <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> o <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/> ).</li>
+					<li><b>Elimina File .enc Dopo Decifratura: </b>Elimina il file sorgente (file .enc cifrato) automaticamente dopo la decifratura.</li>
+					<li><b>Mostra Avviso Sostituzione File .enc:</b> Mostra una finestra di dialogo "continua/annulla" quando esistono già file .enc con lo stesso nome.</li>
+					<li><b>Dimensione Miniatura:</b> Imposta la dimensione delle miniature delle immagini o disabilitale completamente.</li>
+					<li><b>Blocco Schermo: </b>Blocca la schermata del Criptatore di File quando l'applicazione va in background (viene "minimizzata"); richiede che sia impostata la password di sessione.</li>
+				</ul>
+			</li>
+			<hr/>
+			<li id="anchor_spec_a"><b class="font120">Impostazioni Comuni</b>
+				<ul>
+					<li><b>Percorso Import/Export: </b>La cartella di importazione/esportazione predefinita dell'applicazione.</li>
+					<li><b>Protezione Avvio Applicazione: </b>Chiedi l'autenticazione ogni volta che l'applicazione si avvia. Questa password è usata solo per l'autenticazione all'avvio e non influisce sulle funzionalità di crittografia o di blocco schermo. È principalmente intesa a proteggere le impostazioni dell'applicazione. Viene memorizzato solo un derivato (output di funzioni KDF complesse) della password di autenticazione; tuttavia, non è consigliabile utilizzare la stessa password per scopi di crittografia.</li>
+					<li><b>Impedisci Cattura Schermata: </b>Tratta il contenuto della finestra come sicuro, impedendo che appaia nelle catture schermo. Questa opzione è disponibile su Android 4.4 o versioni successive. È richiesto un riavvio dell'applicazione.</li>
+					<li><b>Consenti Password Unicode: </b>Per impostazione predefinita, sono consentiti solo i caratteri ASCII 32-126 per le password (per compatibilità, poiché la maggior parte dei dispositivi/sistemi ha tastiere che li supportano). Se abiliti "Password Unicode", puoi usare qualsiasi carattere supportato dalla tua tastiera.</li>
+					<li><b>Mostra Dialogo Uscita Sotto-Applicazioni: </b>Conferma il ritorno al menu principale (solo quando si usa il pulsante "Indietro"; i pulsanti diretti "Menu Principale" non sono interessati).</li>
+					<li><b>Consenti Riempimento Automatico Esterno: </b>Consenti ad applicazioni esterne (come i gestori di password) di compilare i campi di testo all'interno di SSE. Questa opzione è disponibile su Android 8.0 o versioni successive.</li>
+					<li><b>Pulisci Appunti all'Uscita: </b>Quando si lascia l'applicazione usando il pulsante Esci, avvia automaticamente il pulitore degli appunti di sistema. L'uscita tramite il pulsante "Indietro" non attiva questa funzione.</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_b">
+		<h2>B - Salva Modifiche</h2>
+		<ul>
+			<li>Salva le modifiche e torna al menu principale.</li>
+		</ul>
+	</div>
+		
+	<div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; Menu Principale SSE</a></div>
+	<div id="reserveSpace"></div>
+	<script language="JavaScript">
+		formatPage();
+		imageMapResize(document.getElementById("map_ID"));
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), 0);
+			}
+		};
+	</script>
+	
+</body>
+</html>

@@ -1,0 +1,183 @@
+﻿<!doctype html>
+<html lang="zh-TW">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>S.S.E. - 常見問題</title>
+    <script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="icon" type="image/png" href="/sse/img/sse_icon.png"/>
+	<link rel="apple-touch-icon" href="/_common/img/sse_logo192.png" />
+</head>
+<body>
+	<h1 id="anchor_main">Secret Space Encryptor - 常見問題</h1>		
+		<b class="strokeYellow" id="anchor_migration">如何將我的資料轉移到新的裝置？</b>
+		<br/><br/>		
+		<b>密碼保險箱：</b><br/>	
+		- 密碼保險箱具有匯出/匯入功能（您可以選擇壓縮、完全加密的 .pwv 檔案格式或未加密、可編輯的 .xml 格式）。<br/>
+		- 對於 Android 5.0 及更高版本，也可以使用標準（系統提供）的備份/還原功能。<br/>
+		<br/>	
+		手動轉移：<br/>
+		<a href="javascript:swapContent('pvmtMoreExpander', 'pvmtMoreContent')" id="pvmtMoreExpander">顯示更多...</a>
+		<span id="pvmtMoreContent" style="display: none;">
+		1. 在<a href="passwordvault_help.html">密碼保險箱應用程式</a>中使用「更多...」按鈕將保險箱匯出為 .pwv 檔案。它將出現在應用程式的匯入/匯出目錄中。<br/>
+		（預設：<span id="A10M01"><b><code class="breakBlue">[內部儲存空間]/SSE/</code></b> 或 </span><b><code class="breakBlue">[內部儲存空間]/Android/media/com.paranoiaworks.unicus.android.sse/</code></b> - <span id="A10M03">位置可能因</span>系統/應用程式版本而異）。<br/>
+		2. 將檔案複製到新裝置上的匯入/匯出目錄。<br/>	
+		3. 匯入檔案：啟動<b><i>密碼保險箱</i></b> → 取消<b><i>密碼對話方塊</i></b> → 輕觸<b><i>幫我登入！</i></b> → 選擇<b><i>匯入保險箱</i></b> → 從清單中選擇您要匯入的檔案（清單中的名稱對應於匯入/匯出目錄中的檔案名稱——如果您找不到您的 .pwv 檔案，則表示它不在正確的目錄中）。</span>
+		<br/><br/>
+		<b>文字加密 + 檔案加密：</b><br/>
+		這些應用程式處理檔案，因此您可以像備份/轉移任何其他檔案一樣備份/轉移它們。文字加密器的預設目錄是 <span id="A10M02"><b><code class="breakBlue">[內部儲存空間]/SSE/Texts/</code></b> 或 </span><b><code class="breakBlue">[內部儲存空間]/Android/media/com.paranoiaworks.unicus.android.sse/Texts/</code></b> 和 <b><code class="breakBlue">../Steganograms/</code></b>。檔案加密器預設會將新的封存檔儲存到原始（未加密）檔案所在的相同目錄中。可以在<b><i>設定 → 檔案加密：加密檔案目的路徑</i></b> 中變更目的地。
+		<br/><br/>
+		<font color="red"><b>重要注意事項：</b>
+		<div class="delimiterThin">&nbsp;</div>
+		<b>1) </b><i>您可以在應用程式設定中檢查/變更目前的匯入/匯出目錄<b>（設定 → 通用設定：匯入/匯出路徑）</b>。</i><br/>
+		<div class="delimiterThin">&nbsp;</div>
+		<b>2) <code class="breakBlue">../Android/<table style="display: inline-table; vertical-align: text-bottom;"><tr><td style="font-size: 83%;">(data)</td></tr><tr><td>media</td></tr></table>/com.paranoiaworks.unicus.android.sse</code></b><i> 目錄會在應用程式解除安裝時自動刪除（系統功能）<b>（如有需要，請事先備份）</b>。</font></i>
+		
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_forgottenpassword">我忘記密碼了。可以幫我嗎？</b>
+		<br/><br/>		
+		不，沒有後門。這就是此應用程式的目的。所有資料都使用密碼加密（數學上改變）。沒有密碼，您無法反轉此過程並重建原始資料。我們無法幫助您。沒有人可以。正確的密碼是唯一的方法。
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_fingerprints">為什麼此應用程式不使用指紋進行檔案/文字加密和密碼保險箱存取？</b>
+		<br/><br/>		
+		所有資料都經過完全加密（數學上改變），並且必須有完全相符的加密金鑰才能執行解密。沒有 100% 正確的金鑰，您無法反轉此過程並重建原始資料。指紋通常用於身份驗證——原始指紋儲存在某處並在身份驗證期間進行比較，但資料本身僅隱藏在此過程之後，並非由指紋加密。目前沒有可靠的方法直接使用指紋進行加密（即從指紋產生強固的加密金鑰）——僅存在一些不可靠的實驗。此外，<b>指紋不是秘密，也無法變更</b>。如果有人取得了您的指紋副本（對於有心人士而言相對容易，因為您在接觸過的任何東西上都會留下「密碼」），您所有過去、現在和未來的資料都可能被他們存取。S.S.E. <b>絕不會</b>將生物辨識資料（直接或間接）用於加密目的。
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_otherapps">為什麼我無法使用其他使用相同加密演算法（例如 AES）的應用程式來解密由 SSE 建立的檔案/文字？</b>
+		<br/><br/>		
+		 這不僅僅涉及加密演算法。還涉及許多其他元件：加密模式（CBC、CFB、PCBC、OFB、CRT、CWC、EAX 等）、密碼處理（KDF - 金鑰衍生函數）、完整性檢查、檔案封存類型、壓縮等。詳細的格式規格可以在<a href="javascript:gotoRootAndRoll('/android_asset/~sse/zh-TW/help/formats_specifications.html', 'anchor_main')">這裡</a>找到。
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_invalid_password">我無法解密我的資料。應用程式顯示「密碼無效或檔案已損壞」，但我 100% 確定我的密碼是正確的。</b>
+		<br/><br/>		
+		<b>A) 機率—超過 99.9%：</b> 您的密碼確實無效。在設定/輸入密碼時請避免打字錯誤，並記住每個資料的正確密碼。在軟體鍵盤上很容易發生打字錯誤。如果您遇到「密碼不正確」的情況，請檢查是否有遺漏/調換/重複的字母、字母被相鄰按鍵取代或增加了額外的相鄰按鍵。嘗試您預期按鍵附近的按鍵組合（逐個嘗試）。這可能很費力，但如果只有一個字元錯誤，則有可能復原資料。許多使用者已透過這種方式成功復原資料。許多「100% 確定的使用者」最終也回想起了正確的密碼（當然，前提是他們嘗試過——那些相信自己從不犯錯的人通常寧願放棄也不願重新考慮他們的密碼）。<br/><br/>
+		<b>B) 機率—低：</b> 硬體故障可能是原因。應用程式會在加密後驗證（解密）所有資料（密碼保險箱和文字加密器）和 .enc 檔案的標頭，以偵測計算或記憶體錯誤。大多數硬體錯誤（不幸的是無法預防）是由儲存故障引起的。<font color="red"><b>SD 卡通常比內部記憶體可靠性低得多（尤其是某些裝置/SD 卡組合）</b></font>（內部記憶體也可能發生故障，但在品質較好的裝置上機率較低）。Android 是一個開放平台，存在許多不可靠的裝置。如果您重視您的資料，請避免使用它們。此外，在移除 SD 卡（和其他外部儲存裝置）之前，請務必<b>一律安全地卸載它們</b>。
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_piracy">此應用程式可以輕易地被各種自動「修補程式」「破解」（意即獲得 PRO 版本功能）。那些強大的加密演算法在哪裡？</b>
+		<br/><br/>		
+		 「強大的加密演算法」和應用程式的所有加密功能與 PRO 版本的反盜版保護完全無關。此應用程式中沒有（將來也不會有）任何特殊的反盜版保護，因為對於這種類型的應用程式而言，它通常是無效且適得其反的。安全應用程式必須值得信賴，其最強大的屬性是<b>開放原始碼</b>、擁有非混淆的建置版本、盡可能完全離線等。所有這些都與典型的反盜版保護相衝突，但卻使應用程式更加可靠。請勿將優勢誤認為劣勢。這主要不是一個「賺錢」的專案（否則它在開始之前就已經結束了）。如果有人想依賴破解的安全應用程式，並且擁有一部充滿「破解器和修補程式」的已 root 裝置，那是他們自己的選擇——對品味無法苛求。
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="quantum-proof">此應用程式是否具備量子防護能力？</b>
+		<br/><br/>		
+		 是的，此應用程式僅使用金鑰長度為 256 位元或更長的對稱加密演算法進行資料加密。對稱加密被認為即使對量子電腦也是安全的，因為這些演算法不會被量子攻擊顯著削弱。相比之下，量子電腦對非對稱加密（如 RSA 或 ECC）構成更大的威脅。
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_prolicense">PRO 版本授權：我可以重複使用我購買的 SSE 授權嗎，還是需要再次購買？</b>
+		<br/><br/>
+		<b>A) Google Play 版本：</b> 由於 Google Play 商店營利政策的變更，特別是關於電話號碼和地址的發布，我們認為這是不可接受的，因此此版本無法再升級到 PRO。若要啟用升級，請安裝<b>「F」版本</b>，該版本完全獨立於 Google Play 商店及其服務。<br/><br/>
+
+		「F」版本可從以下來源下載：<br/>
+		1) <b><a href="https://paranoiaworks.mobi/download/">開發者頁面</a></b><br/>
+		2) <b><a href="https://f-droid.org/en/packages/com.paranoiaworks.unicus.android.sse/">F-Droid</a></b><br/><br/>
+
+		<b>注意：</b><br/>
+		‣ 直接安裝「F」版本，無需解除安裝原始的 Google Play 版本 — 這將保留您的所有資料和設定。<br/>
+		‣ 如果您要從 PRO Google Play 版本遷移到新裝置，可以使用舊裝置上<b>工具箱 → 下載 Pro 版</b>下的代碼來啟用「F」版本（請務必儲存此代碼以供將來使用）。<br/><br/>
+
+		<b>B) 「F」版本（在 Google Play 之外發行，使用金鑰啟用）：</b>  
+		授權是終身有效的，可以在您擁有的無限數量的裝置（Android + 電腦版）上使用。
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow">剪貼簿清理器無法運作 — 為什麼？</b>
+		<br/><br/>		
+		此問題已在<a href="otherutils_help.html#anchor_clipboardCleaner">此處</a>說明。
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow">如何為我的手機充電？如何執行應用程式？如果我的手機掉進馬桶該怎麼辦？等等。</b>
+		<br/><br/>		
+		 對於這些類型的問題，請使用 DuckDuckGo、Google 或其他搜尋引擎。我們既不是 Android 和第三方應用程式的服務/培訓中心，也不是您手機的製造商。
+		<br/><br/>
+	
+	<h2 id="anchor_fe">檔案加密器特定問題</h2>
+		<b class="strokeYellow" id="anchor_fe_visiblefiles">我的檔案在加密後仍然可見。是應用程式無法運作，還是我做錯了什麼？</b>
+		<br/><br/>
+		SSE 檔案加密器像封存程式一樣運作（會建立一個新的 .enc 檔案）。您可以在加密過程完成後刪除/抹除原始檔案，或者可以透過以下方式自動完成：<i><b>設定：檔案加密 → 加密後抹除原始檔</b></i>。
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_thumbnails">我的圖片/影片（或其他文件）已被加密/刪除，但我仍然可以在我的圖片檢視器/圖庫應用程式中看到縮圖。我該怎麼辦？</b>
+		<br/><br/>		
+		 有很多圖庫/圖片檢視器應用程式，因此沒有通用的解決方案。當圖片檔案被刪除時，您的圖庫軟體可能仍會保留其自身的「縮小」副本（縮圖）。更新此狀態取決於圖庫軟體本身。縮圖可能儲存（快取）在圖庫軟體的私有資料空間中，其他應用程式無法存取。如果相應的應用程式保留自動儲存副本（例如），則<b>其他文件也可能發生類似問題</b>。
+		<br/><br/>
+		
+		<span id="externalSD">
+			<hr/><br/>		
+			<b class="strokeYellow" id="anchor_fe_kitkat">Android 4.4 及更高版本：外部 SD 卡（或 USB 磁碟機）為唯讀（或不可見）。訊息：EACCES (權限遭拒)。</b>
+			<br/><br/>
+			Android 4.4+ 限制所有應用程式（裝置或系統映像製造商預先安裝的應用程式除外）對外部 SD 卡的直接寫入存取權限。在 Android 4.4 上的唯一解決方案是 root 您的裝置並變更權限。<b>在 Android 5+ 上，請使用</b><a href="fileenc_help.html#anchor_saf">SAF 模式</a>。
+			<br/><br/>
+			<img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;"/>
+			<br/>
+			<span id="SAF01">
+				<br/>
+				<ul><li>按鈕 <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> 或 <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/></li></ul>
+			</span>
+			<br/>
+			使用 Google 獲取更多資訊 - 搜尋類似以下內容：<code><b><font color="blue">android 4.4 external card read only</font></b></code>		
+			<br/><br/>
+			<b>☯ 或者 ☯</b><br/>
+			在您的外部 SD 卡上使用（如果不存在則建立）以下目錄：<br/>
+			<code><b><font color="blue">Android/data/</font><br/><font color="red">com.paranoiaworks.unicus.android.sse</font></b></code><br/>
+			或
+			<br/>
+			<code><b><font color="blue">Android/media/</font><br/><font color="red">com.paranoiaworks.unicus.android.sse</font></b></code><br/><br/>
+			這些資料夾屬於該應用程式，它應該在其中具有寫入權限。<br/>
+			<i>注意：如果您解除安裝該應用程式，這些資料夾的內容將被自動刪除（如果需要，請事先備份）。</i>
+			<br/><br/>
+		</span>
+		
+	<h2 id="anchor_te">文字加密器特定問題</h2>
+		<b class="strokeYellow" id="anchor_te_algdet">即使我在應用程式設定中變更演算法，文字仍然可以解密。這怎麼可能？</b>
+		<br/><br/>
+		您在設定中設定的是<b>加密</b>演算法。解密演算法是自動偵測的，因為有關所用演算法的資訊是應用程式資料格式的一部分。
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_te_salt">每當我輕觸加密按鈕時，應用程式（使用相同的輸入）都會產生完全不同的輸出。這怎麼可能？</b>
+		<br/><br/>
+		請用 DuckDuckGo、Google 或其他搜尋引擎搜尋這兩個詞：<br/> <code class="font120"><b><font color="blue">cryptographic salt</font></b></code> (密碼學鹽)
+		<br/><br/>
+		
+	<h2 id="anchor_pwv">密碼保險箱特定問題</h2>
+		<b class="strokeYellow" id="anchor_pwv_kem">什麼是 KEM 金鑰對，它有什麼用途？</b>
+		<br/><br/>
+		將來，此功能可能會直接整合到檔案加密器（可能還有文字加密器）中，但您已經可以「手動」使用它作為安全交換密碼的方法。它利用標準的非對稱加密技術。您可以透過搜尋 <code class="font120"><b><font color="blue">「金鑰封裝機制」</font></b></code> 來了解更多資訊。
+		<br/><br/>
+		簡而言之：<br/>
+		1) 產生公鑰/私鑰對，並將公鑰 傳送給您想要與其共用加密文字/檔案的另一方。<br/>
+		2) 另一方使用您的金鑰產生一個<b>共享密碼</b>，並將其封裝版本 傳送給您。<br/>
+		3) 使用您的私鑰擷取<b>共享密碼</b>——雙方現在都有一個<b>安全交換的密碼</b>（共享密碼），您可以用於加密。
+		<br/><br/>
+		
+	<div id="toMainMenu" class="gradient">
+		<span class="floatLeft"><a href="/sse/">&lt;&lt; SSE 主選單</a></span>
+		<div class="textToRight" style="margin-top: 0.0em; margin-bottom: -0.7em;" id='signHere'></div>		
+	</div>
+	<script language="JavaScript">
+		setSignElement('signHere', 'paranoiaworks', 'protonmail.com');
+		formatPage();
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), -10);
+			}
+		};
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+				document.getElementById("A10M01").style.display = 'none';
+				document.getElementById("A10M02").style.display = 'none';
+				document.getElementById("externalSD").style.display = 'none';
+			}
+			else {
+				document.getElementById("A10M03").style.display = 'none';
+			}
+		}catch(err){
+			document.getElementById("A10M03").style.display = 'none';
+		} 
+	</script>
+</body>
+</html>

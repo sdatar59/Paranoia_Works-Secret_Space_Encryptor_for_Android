@@ -100,7 +100,7 @@ import ext.com.andraskindler.quickscroll.QuickScroll;
  * Password Vault activity class
  *
  * @author Paranoia Works
- * @version 2.0.4
+ * @version 2.0.5
  */
 public class PasswordVaultActivity extends CryptActivity implements Lockable {
 
@@ -190,6 +190,7 @@ private Button kemPublicKeyCleanButton;
 private Button kemSharedSecretCleanButton;
 private Button kemSharedSecretEncapsulatedCleanButton;
 private Button kemSharedSecretExtractedCleanButton;
+private Button kemHelpButton;
 private Button passwordToClipboardButton;
 private Button accountToClipboardButton;
 private Button urlToClipboardButton;
@@ -198,6 +199,10 @@ private Button switchTopBottomButton;
 private Button openUrlButton;
 private Button passwordToTextEncryptorButton;
 private Button passwordToFileEncryptorButton;
+private Button kemSecretToTextEncryptorButton;
+private Button kemSecretToFileEncryptorButton;
+private Button kemSecretExtractedToTextEncryptorButton;
+private Button kemSecretExtractedToFileEncryptorButton;
 private Button addNewCustomElementButton;
 private TextView kemGenerateNewKeyPairButton;
 private TextView kemGenerateNewSecretButton;
@@ -1189,6 +1194,7 @@ private void initLayoutItemDetail() {
 	convertToExtendedButton = (Button) findViewById(R.id.PWVD_convertToExtendedButton);
 	passwordGeneratorButton = (Button) findViewById(R.id.PWVD_passwordGeneratorButton);
 	nameToClipboardButton = (Button) findViewById(R.id.PWVD_nameToClipboardButton);
+	kemHelpButton = (Button) findViewById(R.id.PWVD_kemHelpButton);
 	kemPrivateKeyToClipboardButton = (Button) findViewById(R.id.PWVD_kemPrivateKeyToClipboardButton);
 	kemPublicKeyToClipboardButton = (Button) findViewById(R.id.PWVD_kemPublicKeyToClipboardButton);
 	kemSharedSecretToClipboardButton = (Button) findViewById(R.id.PWVD_kemSharedSecretToClipboardButton);
@@ -1214,6 +1220,10 @@ private void initLayoutItemDetail() {
 	openUrlButton = (Button) findViewById(R.id.PWVD_openUrlButton);
 	passwordToTextEncryptorButton = (Button) findViewById(R.id.PWVD_passwordToTextEncryptorButton);
 	passwordToFileEncryptorButton = (Button) findViewById(R.id.PWVD_passwordToFileEncryptorButton);
+	kemSecretToTextEncryptorButton = (Button) findViewById(R.id.PWVD_kemSecretToTextEncryptorButton);
+	kemSecretToFileEncryptorButton = (Button) findViewById(R.id.PWVD_kemSecretToFileEncryptorButton);
+	kemSecretExtractedToTextEncryptorButton = (Button) findViewById(R.id.PWVD_kemSecretExtractedToTextEncryptorButton);
+	kemSecretExtractedToFileEncryptorButton = (Button) findViewById(R.id.PWVD_kemSecretExtractedToFileEncryptorButton);
 	noteToClipboardButton = (Button) findViewById(R.id.PWVD_noteToClipboardButton);
 	addNewCustomElementButton = (Button) findViewById(R.id.PWVD_addNewElementButton);
 	kemGenerateNewKeyPairButton = (TextView) findViewById(R.id.PWVD_kemGenerateNewKeyPairButton);
@@ -1368,6 +1378,18 @@ private void initLayoutItemDetail() {
 		}
 	});
 
+	this.kemHelpButton.setOnClickListener(new OnClickListener() {
+		@Override
+		public synchronized void onClick(View v) {
+			if (detectDoubleClick()) return;
+
+			SimpleHTMLDialog simpleHTMLDialog = new SimpleHTMLDialog(v);
+			simpleHTMLDialog.addValue("API_VERSION", Integer.toString(android.os.Build.VERSION.SDK_INT));
+			simpleHTMLDialog.loadURL(getResources().getString(R.string.helpLink_kemDetail));
+			simpleHTMLDialog.show();
+		}
+	});
+
 	this.convertToExtendedButton.setTag("");
 	this.convertToExtendedButton.setOnClickListener(new OnClickListener() {
 		@Override
@@ -1452,11 +1474,7 @@ private void initLayoutItemDetail() {
 				return;
 			}
 
-			Intent intent = new Intent(PasswordVaultActivity.this, MessageEncActivity.class);
-			intent.putExtra(PasswordVaultActivity.PWV_EXTRA_PASSWORD, CharBuffer.wrap(text));
-			intent.putExtra(PasswordVaultActivity.PWV_EXTRA_LOCKSCREEN_KEY, encryptor.getKeyHash());
-			intent.putExtra(PasswordVaultActivity.PWV_EXTRA_LOCKSCREEN_ON, lockOnPause);
-			startActivityForResult(intent, REQUEST_CODE_SEND_PASSWORD);
+			openTextEncryptor(text);
 		}
 	});
 
@@ -1473,11 +1491,75 @@ private void initLayoutItemDetail() {
 				return;
 			}
 
-			Intent intent = new Intent(PasswordVaultActivity.this, FileEncActivity.class);
-			intent.putExtra(PasswordVaultActivity.PWV_EXTRA_PASSWORD, CharBuffer.wrap(text));
-			intent.putExtra(PasswordVaultActivity.PWV_EXTRA_LOCKSCREEN_KEY, encryptor.getKeyHash());
-			intent.putExtra(PasswordVaultActivity.PWV_EXTRA_LOCKSCREEN_ON, lockOnPause);
-			startActivityForResult(intent, REQUEST_CODE_SEND_PASSWORD);
+			openFileEncryptor(text);
+		}
+	});
+
+	this.kemSecretToTextEncryptorButton.setOnClickListener(new OnClickListener() {
+		@Override
+		public synchronized void onClick(View v) {
+			if (detectDoubleClick()) return;
+
+			char[] text = kemSharedSecret.getPassword();
+			text = Helpers.trim(text);
+
+			if (text.length == 0) {
+				ComponentProvider.getImageToastKO(getResources().getString(R.string.common_noTextToCopy), v).show();
+				return;
+			}
+
+			openTextEncryptor(text);
+		}
+	});
+
+	this.kemSecretToFileEncryptorButton.setOnClickListener(new OnClickListener() {
+		@Override
+		public synchronized void onClick(View v) {
+			if (detectDoubleClick()) return;
+
+			char[] text = kemSharedSecret.getPassword();
+			text = Helpers.trim(text);
+
+			if (text.length == 0) {
+				ComponentProvider.getImageToastKO(getResources().getString(R.string.common_noTextToCopy), v).show();
+				return;
+			}
+
+			openFileEncryptor(text);
+		}
+	});
+
+	this.kemSecretExtractedToTextEncryptorButton.setOnClickListener(new OnClickListener() {
+		@Override
+		public synchronized void onClick(View v) {
+			if (detectDoubleClick()) return;
+
+			char[] text = kemSharedSecretExtracted.getPassword();
+			text = Helpers.trim(text);
+
+			if (text.length == 0) {
+				ComponentProvider.getImageToastKO(getResources().getString(R.string.common_noTextToCopy), v).show();
+				return;
+			}
+
+			openTextEncryptor(text);
+		}
+	});
+
+	this.kemSecretExtractedToFileEncryptorButton.setOnClickListener(new OnClickListener() {
+		@Override
+		public synchronized void onClick(View v) {
+			if (detectDoubleClick()) return;
+
+			char[] text = kemSharedSecretExtracted.getPassword();
+			text = Helpers.trim(text);
+
+			if (text.length == 0) {
+				ComponentProvider.getImageToastKO(getResources().getString(R.string.common_noTextToCopy), v).show();
+				return;
+			}
+
+			openFileEncryptor(text);
 		}
 	});
 
@@ -2054,6 +2136,7 @@ private void prepareLayoutItemDetailForShow(boolean extendedItem, boolean kemIte
 		urlContainer.setVisibility(View.GONE);
 		customElementsView.setVisibility(View.GONE);
 		itemColorSpinner.setVisibility(View.GONE);
+		kemHelpButton.setVisibility(View.VISIBLE);
 		kemContainer.setVisibility(View.VISIBLE);
 
 		commentExtendedContainer.addView(commentWrapContainer);
@@ -2067,6 +2150,7 @@ private void prepareLayoutItemDetailForShow(boolean extendedItem, boolean kemIte
 		accountContainer.setVisibility(View.GONE);
 		urlContainer.setVisibility(View.GONE);
 		customElementsView.setVisibility(View.GONE);
+		kemHelpButton.setVisibility(View.GONE);
 		kemContainer.setVisibility(View.GONE);
 
 		customElementsAdapter = new CustomElementsAdapter(this, new ArrayList<StringSentinel[]>(), fontSizeMultiplier);
@@ -2675,6 +2759,22 @@ private synchronized void handleShowHide(Button button, EditText editText, Boole
 		img = getResources().getDrawable(R.drawable.visible_icon_cropped);
 	}
 	button.setCompoundDrawablesWithIntrinsicBounds(img, null, null, null);
+}
+
+private void openTextEncryptor(char[] text) {
+	Intent intent = new Intent(PasswordVaultActivity.this, MessageEncActivity.class);
+	intent.putExtra(PasswordVaultActivity.PWV_EXTRA_PASSWORD, CharBuffer.wrap(text));
+	intent.putExtra(PasswordVaultActivity.PWV_EXTRA_LOCKSCREEN_KEY, encryptor.getKeyHash());
+	intent.putExtra(PasswordVaultActivity.PWV_EXTRA_LOCKSCREEN_ON, lockOnPause);
+	startActivityForResult(intent, REQUEST_CODE_SEND_PASSWORD);
+}
+
+private void openFileEncryptor(char[] text) {
+	Intent intent = new Intent(PasswordVaultActivity.this, FileEncActivity.class);
+	intent.putExtra(PasswordVaultActivity.PWV_EXTRA_PASSWORD, CharBuffer.wrap(text));
+	intent.putExtra(PasswordVaultActivity.PWV_EXTRA_LOCKSCREEN_KEY, encryptor.getKeyHash());
+	intent.putExtra(PasswordVaultActivity.PWV_EXTRA_LOCKSCREEN_ON, lockOnPause);
+	startActivityForResult(intent, REQUEST_CODE_SEND_PASSWORD);
 }
 
 /**

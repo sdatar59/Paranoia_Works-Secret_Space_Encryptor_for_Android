@@ -1,0 +1,206 @@
+﻿<!doctype html>
+<html lang="it">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>Secret Space Encryptor per Android - Criptatore di Testo</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+</head>
+<body>
+	<h1 class="smallPad" id="anchor_main">
+		Criptatore di Testo
+		<div class="smallFont">(Tocca una lettera o scorri verso il basso per altri argomenti)</div>
+	</h1>
+	
+	<div class="screenShot">
+		<img src="../../img/messageencryptor_SSB.png" usemap="#ScreenShotMap" style="width:400px; max-width: 100%;" alt="Messaggio, Cifratura Testo Android"/>
+	</div>
+	
+	<map name="ScreenShotMap" id="map_ID">
+		<area shape='rect' coords='205,154,314,267' href="#anchor_a"/>
+		<area shape='rect' coords='205,488,314,600' href="#anchor_b"/>
+		<area shape='rect' coords='585,193,694,306' href="#anchor_c"/>
+		<area shape='rect' coords='585,345,694,458' href="#anchor_d"/>
+		<area shape='rect' coords='585,559,694,672' href="#anchor_e"/>
+		<area shape='rect' coords='526,762,635,875' href="#anchor_f"/>
+		<area shape='rect' coords='205,762,314,875' href="#anchor_g"/>
+		<area shape='rect' coords='340,154,449,267' href="#anchor_h"/>
+	</map>
+	
+	<div class="anchor" id="other_menu">
+		<h2>Altri Argomenti</h2>
+		<ul class="menu">
+			<li><a href="#quick_start" class="large">Avvio Rapido</a></li>
+			<li><a href="#steganography" class="large">Steganografia</a></li>
+			<li><a href="#session_password" class="large">Password di Sessione</a></li>
+			<li><a href="#forgotten_password" class="large">Password Dimenticata</a></li>
+			<li><a href="#pasteboard" class="large">Appunti di Sistema</a></li>
+			<li><a href="sse_faq.html#anchor_te" class="large">FAQ</a></li>
+			<hr/>
+			<div><span class="outer25"><span class="iconRelatedSettings"/></span>&nbsp;<a href="settings_help.html#anchor_te" class="large">Impostazioni Correlate</a></div>
+			<div class="delimiterThin">&nbsp;</div>
+			<div><span class="outer25"><span class="iconVideoTutorial"/></span>&nbsp;<a href="http://www.paranoiaworks.mobi/rd/006.htm" class="large">Video Tutorial</a></div>
+			<hr/>
+			<div><span class="outer25"><span class="iconOnline"/></span>&nbsp;<a href="https://pteo.paranoiaworks.mobi/" class="large">Versione Online (AES lato client)</a></div>
+		</ul>	
+	</div>
+	
+	<div class="anchor" id="quick_start">
+		<h2>Avvio Rapido</h2>
+		<ul>
+		<b>Cifratura</b>
+		<ul>
+			<li>Imposta una <a href="javascript:scrollToElement('session_password')">password</a> per la sessione corrente.</li>
+			<li>Scrivi o incolla il testo nell'area "<a href="javascript:scrollToElement('anchor_c')">Testo Non Cifrato</a>" (Sezione <b>C</b> nell'<a href="javascript:scrollToElement('anchor_main')">immagine</a>).</li>
+			<li>Premi il pulsante Cifra.</li>
+			<li>Il testo cifrato apparirà nell'area "<a href="javascript:scrollToElement('anchor_e')">Testo Cifrato</a>" (Sezione <b>E</b> nell'<a href="javascript:scrollToElement('anchor_main')">immagine</a>).</li>
+			<li>Copia il testo cifrato negli <a href="javascript:scrollToElement('pasteboard')">appunti</a> di sistema e usalo dove vuoi, oppure salvalo nel database dell'app per un uso successivo (pulsante <b>F</b>).</li>
+		</ul>
+		<br/>
+		<b>Decifratura</b>
+		<ul>
+			<li>Imposta una <a href="javascript:scrollToElement('session_password')">password</a> per la sessione corrente.</li>
+			<li>Scrivi o incolla il testo cifrato nell'area "<a href="javascript:scrollToElement('anchor_e')">Testo Cifrato</a>" (Sezione <b>E</b> nell'<a href="javascript:scrollToElement('anchor_main')">immagine</a>).</li>
+			<li>Premi il Pulsante Decifra. (<i>Nota: L'<b>algoritmo di decifratura</b> viene rilevato automaticamente.</i>)</li>
+			<li>Il testo decifrato apparirà nell'area "<a href="javascript:scrollToElement('anchor_c')">Testo Non Cifrato</a>" (Sezione <b>C</b> nell'<a href="javascript:scrollToElement('anchor_main')">immagine</a>).</li>
+			<li>Copia il testo non cifrato negli <a href="javascript:scrollToElement('pasteboard')">appunti</a> di sistema e usalo dove vuoi.</li>
+		</ul>
+		</ul>	
+	</div>
+	
+	<div class="anchor" id="steganography">
+		<h2>Steganografia</h2>
+		<ul>
+			<li>È inclusa una funzione steganografica (nascondere testo all'interno di un'immagine - JPG). Un algoritmo steganografico <b>(algoritmo F5)</b> viene utilizzato in combinazione con l'algoritmo di cifratura simmetrico scelto per creare lo steganogramma finale (immagine JPEG).</li>
+			<li><font color="red"><b>NOTA IMPORTANTE:</b> <i>Alcune applicazioni di comunicazione (come WhatsApp, Viber, Messenger, ecc.) possono ridimensionare o ricomprimere le immagini per ridurre la larghezza di banda. I dati nascosti vengono corrotti durante questo processo (i JPG usano una compressione con perdita).</i> => <i>Si prega di testare tutti i flussi di lavoro e i casi d'uso previsti per verificare il processo.</i></font></li>
+		</ul>
+		<br/>
+		<ul>
+			<b>Crea Steganogramma</b>
+			<ul>
+				<li>Imposta una <a href="javascript:scrollToElement('session_password')">password</a> per la sessione corrente.</li>
+				<li>Scrivi o incolla il testo che vuoi cifrare (e nascondere) nell'area "<a href="javascript:scrollToElement('anchor_c')">Testo Non Cifrato</a>" (Sezione <b>C</b> nell'<a href="javascript:scrollToElement('anchor_main')">immagine</a>).</li>
+				<li>Tocca il pulsante "Altro..." (angolo in basso a destra - <b>F</b>).</li>
+				<li>Scegli "Cifra e Crea Steganogramma".</li>
+				<li>Seleziona un'immagine vettore (JPG, PNG, BMP).</li>
+				<li>Tocca il pulsante "Continua".</li>
+				<li>Lo steganogramma verrà creato e salvato (sii paziente, questo può richiedere del tempo).</li>
+			</ul>
+			<br/>
+			<b>Decifra da Steganogramma</b>
+			<ul>
+				<li>Imposta una <a href="javascript:scrollToElement('session_password')">password</a> per la sessione corrente.</li>
+				<li>Tocca il pulsante "Altro..." (angolo in basso a destra - <b>F</b>).</li>
+				<li>Scegli "Decifra da Steganogramma".</li>
+				<li>Seleziona uno steganogramma.</li>
+				<li>Il testo decifrato apparirà nell'area "<a href="javascript:scrollToElement('anchor_c')">Testo Non Cifrato</a>" (Sezione <b>C</b> nell'<a href="javascript:scrollToElement('anchor_main')">immagine</a>).</li>
+				<li>Copia il testo non cifrato negli <a href="javascript:scrollToElement('pasteboard')">appunti</a> di sistema e usalo dove vuoi.</li>
+			</ul>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="session_password">
+		<h2>Password di Sessione</h2>
+		<ul>
+			<li>L'app Criptatore di Testo non funziona come una "Applicazione Cassaforte" standard. Una password non è richiesta per entrare nell'applicazione ma è impostata per la sessione di cifratura/decifratura corrente. Puoi usare un numero illimitato di password per scopi diversi (note, email, comunicazione con persone A, B, C, ecc.).</li>
+		</ul>
+	</div>
+	
+	 <div class="anchor" id="forgotten_password">
+		<h2>Password Dimenticata</h2>
+		<ul>
+			<li>Non esiste un metodo "backdoor" per decifrare il testo senza la password corretta. Se dimentichi la password, i dati sono irrecuperabili.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="pasteboard">
+		<h2>Appunti di Sistema</h2>
+		<ul>
+			<li>Alcuni altri sistemi usano il nome "<b>pasteboard</b>".</li>
+			<li>Per maggiori informazioni, cerca online termini come: <i><b>android usare copia incolla</b></i></li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_a">
+		<h2>A - Importa/Esporta Testo Non Cifrato</h2>
+		<ul>
+			<li>Varie opzioni per importare/esportare <b>testo non cifrato</b> da/verso l'applicazione.</li>
+			<li>Copia/Incolla da/verso gli appunti di sistema, Salva/Carica file, Invia ad App, ecc.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_b">
+		<h2>B - Cifra/Decifra Testo</h2>
+		<ul>
+			<li><i><b>Cifra</b></i> il testo dall'area "<a href="javascript:scrollToElement('anchor_c')">Testo Non Cifrato</a>" e inserisci il risultato nell'area "<a href="javascript:scrollToElement('anchor_e')">Testo Cifrato</a>".</li>
+			<li><i><b>Decifra</b></i> il testo cifrato dall'area "<a href="javascript:scrollToElement('anchor_e')">Testo Cifrato</a>" e inserisci il risultato nell'area "<a href="javascript:scrollToElement('anchor_c')">Testo Non Cifrato</a>".</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_c">
+		<h2>C - Area Testo Non Cifrato</h2>
+		<ul>
+			<li>Inserisci qui il testo che vuoi cifrare.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_d">
+		<h2>D - Pulsante Imposta Password</h2>
+		<ul>
+			<li>Imposta una <a href="javascript:scrollToElement('session_password')">password di sessione</a>.</li>
+			<li>Il colore di questo pulsante indica la robustezza della password corrente (rosso = debole, giallo = discreta, verde = forte).</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_e">
+		<h2>E - Area Testo Cifrato</h2>
+		<ul>
+			<li>Inserisci qui il testo che vuoi decifrare.</li>
+			<li>Il testo in quest'area diventa <span style="color: red;">rosso</span> quando uno dei campi di testo (non cifrato/cifrato) viene modificato, indicando che i dati nell'altro campo non corrispondono al valore corrente.</li>
+			<li>Il testo in quest'area diventa <span style="color: blue;">blu</span> quando il testo appena cifrato "non è stato utilizzato" (copiato, salvato, ecc.).</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_f">
+		<h2>F - Pulsante Altre Opzioni</h2>
+		<ul>
+			<li><b>Carica Testo da DB o da File: </b>Carica dati salvati in precedenza dal database dell'applicazione (o da un file).</li>
+			<li><b>Salva Testo su DB o su File: </b>Salva i dati dall'area "<a href="javascript:scrollToElement('anchor_e')">Testo Cifrato</a>" nel database dell'applicazione (o in un file) per un uso successivo.</li>
+			<li><b>Elimina Testo da DB o Elimina File: </b>Elimina i dati selezionati dal database dell'applicazione (o elimina un file).</li>
+			<li>+ <b><a href="#steganography" class="large">Funzionalità steganografiche</a></b></li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_g">
+		<h2>G - Importa/Esporta Testo Cifrato</h2>
+		<ul>
+			<li>Varie opzioni per importare/esportare <b>testo cifrato</b> da/verso l'applicazione.</li>
+			<li>Copia/Incolla da/verso gli appunti di sistema, Salva/Carica file, Invia ad App, ecc.</li>
+		</ul>
+	</div>
+	
+	<div class="anchor" id="anchor_h">
+		<h2>H - Cancella Aree di Testo</h2>
+		<ul>
+			<li>Pulisci le aree di testo.</li>
+		</ul>
+	</div>
+	
+	<div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; Menu Principale SSE</a></div>
+	<div id="reserveSpace"></div>
+	<script language="JavaScript">
+		formatPage();
+		imageMapResize(document.getElementById("map_ID"));
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), 0);
+			}
+		};
+	</script>
+
+</body>
+</html>

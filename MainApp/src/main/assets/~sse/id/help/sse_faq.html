@@ -46,7 +46,7 @@
 		
 		<b class="strokeYellow" id="anchor_otherapps">Mengapa saya tidak bisa menggunakan aplikasi lain yang bekerja dengan cipher yang sama (mis., AES) untuk mendekripsi berkas/teks yang dibuat oleh SSE?</b>
 		<br/><br/>		
-		 Ini melibatkan lebih dari sekadar algoritma enkripsi. Banyak komponen lain yang terlibat: mode enkripsi (CBC, CFB, PCBC, OFB, CRT, CWC, EAX, dll.), pemrosesan kata sandi (KDF - Fungsi Derivasi Kunci), pemeriksaan integritas, jenis arsip berkas, kompresi, dll. Spesifikasi format terperinci dapat ditemukan <a href="javascript:gotoRootAndRoll('formats_specifications.html', 'anchor_main')">di sini</a>. <br/><br/><hr/><br/>
+		 Ini melibatkan lebih dari sekadar algoritma enkripsi. Banyak komponen lain yang terlibat: mode enkripsi (CBC, CFB, PCBC, OFB, CRT, CWC, EAX, dll.), pemrosesan kata sandi (KDF - Fungsi Derivasi Kunci), pemeriksaan integritas, jenis arsip berkas, kompresi, dll. Spesifikasi format terperinci dapat ditemukan <a href="javascript:gotoRootAndRoll('/android_asset/~sse/en/help/formats_specifications.html', 'anchor_main')">di sini</a>. <br/><br/><hr/><br/>
 		
 		<b class="strokeYellow" id="anchor_invalid_password">Saya tidak dapat mendekripsi data saya. Aplikasi mengatakan "Kata sandi tidak valid atau data rusak," tetapi saya 100% yakin kata sandi saya benar.</b>
 		<br/><br/>		
@@ -132,6 +132,17 @@
 		<b class="strokeYellow" id="anchor_te_salt">Aplikasi menghasilkan output yang sama sekali berbeda (menggunakan input yang sama) setiap kali saya mengetuk tombol enkripsi. Bagaimana itu mungkin?</b>
 		<br/><br/>
 		Dua kata untuk DuckDuckGo, Google, atau mesin pencari lain:<br/> <code class="font120"><b><font color="blue">cryptographic salt</font></b></code>
+		<br/><br/>
+		
+	<h2 id="anchor_pwv">Spesifik Gudang Kata Sandi</h2>
+		<b class="strokeYellow" id="anchor_pwv_kem">Apa itu Sepasang Kunci KEM dan untuk apa digunakan?</b>
+		<br/><br/>
+		Di masa depan, fungsi ini mungkin akan langsung terintegrasi dengan Pengenskripsi File (dan mungkin juga Pengenskripsi Teks), namun Anda sudah bisa menggunakannya secara “manual” sebagai cara untuk bertukar kata sandi dengan aman. Ini menggunakan teknik kriptografi asimetris standar. Anda dapat mempelajari lebih lanjut dengan mencari <code class="font120"><b><font color="blue">"key encapsulation mechanism"</font></b></code>.
+		<br/><br/>
+		Singkatnya:<br/>
+		1) Buat sepasang kunci publik/pribadi dan kirimkan kunci publik kepada pihak lain yang ingin Anda ajak berbagi teks/berkas terenkripsi.<br/>
+		2) Pihak tersebut menggunakan kunci Anda untuk menghasilkan <b>rahasia bersama</b>, lalu mengirimkan versi yang terenkripsi kepada Anda.<br/>
+		3) Gunakan kunci pribadi Anda untuk mengekstrak <b>rahasia bersama</b> – kedua pihak kini memiliki <b>kata sandi yang ditukar dengan aman</b> (rahasia bersama) yang dapat digunakan untuk enkripsi.
 		<br/><br/>
 		
 	<div id="toMainMenu" class="gradient">

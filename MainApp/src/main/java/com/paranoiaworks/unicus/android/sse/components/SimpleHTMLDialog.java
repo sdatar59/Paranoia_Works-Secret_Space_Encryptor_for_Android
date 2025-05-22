@@ -29,7 +29,7 @@ import com.paranoiaworks.unicus.android.sse.dao.ActivityMessage;
  * used for application "Quick Help"
  * 
  * @author Paranoia Works
- * @version 1.0.9
+ * @version 1.0.10
  * @related Help.js
  */
 public class SimpleHTMLDialog extends SecureDialog {
@@ -56,8 +56,12 @@ public class SimpleHTMLDialog extends SecureDialog {
 	}
 	
 	public void loadURL(String url)
-	{	
-		webView.loadUrl(url);
+	{
+		if(url.contains("#")) {
+			scrollToToken = url.substring(url.indexOf("#") + 1);
+			webView.loadUrl(url.substring(0, url.indexOf("#")));
+		}
+		else webView.loadUrl(url);
 	}
 	
 	public void addValue(String key, String value)
@@ -166,14 +170,15 @@ public class SimpleHTMLDialog extends SecureDialog {
         	if(newProgress == 100)
         	{
         		webView.requestFocus();
-        		
-                handler.post(new Runnable() {
-                    public void run() {
-                    	if(scrollToToken != null) webView.loadUrl("javascript:scrollToElement('" + scrollToToken + "')");
-                    	//else scrollView.scrollTo(0, 0);
-                    	scrollToToken = null;
-                    }
-                });     		
+
+				handler.postDelayed(new Runnable() {
+					public void run() {
+						if (scrollToToken != null) {
+							webView.loadUrl("javascript:scrollToElement('" + scrollToToken + "')");
+						}
+						scrollToToken = null;
+					}
+				}, 50);
         	}
         	super.onProgressChanged(view, newProgress);
         }

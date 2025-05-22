@@ -50,7 +50,7 @@
 
 		<b class="strokeYellow" id="anchor_otherapps">¿Por qué no puedo usar otra(s) aplicación(es) que funcionan con los mismos cifrados? Por ejemplo, ¿AES para descifrar archivos/textos?</b>
 		<br/><br/>
-		 No se trata solo de un algoritmo de cifrado, hay muchas otras piezas: modo de cifrado (CBC, CFB, PCBC, OFB, CRT, CWC, EAX, ...), procesamiento de contraseñas (KDF - Función de Derivación de Clave), verificación de integridad, tipo de archivo de archivo, compresión, etc... Las especificaciones detalladas del formato se pueden encontrar <a href="javascript:gotoRootAndRoll('formats_specifications.html', 'anchor_main')">aquí</a>.
+		 No se trata solo de un algoritmo de cifrado, hay muchas otras piezas: modo de cifrado (CBC, CFB, PCBC, OFB, CRT, CWC, EAX, ...), procesamiento de contraseñas (KDF - Función de Derivación de Clave), verificación de integridad, tipo de archivo de archivo, compresión, etc... Las especificaciones detalladas del formato se pueden encontrar <a href="javascript:gotoRootAndRoll('/android_asset/~sse/en/help/formats_specifications.html', 'anchor_main')">aquí</a>.
 		<br/><br/><hr/><br/>
 
 		<b class="strokeYellow" id="anchor_invalid_password">No puedo descifrar mis datos, la aplicación dice "Contraseña inválida o datos corruptos", pero estoy 100% seguro de que mi contraseña es correcta.</b>
@@ -144,6 +144,17 @@
 		<b class="strokeYellow" id="anchor_te_salt">La aplicación produce una salida completamente diferente (usando la misma entrada) cada vez que toco el botón de cifrar. ¿Cómo es posible?</b>
 		<br/><br/>
 		Dos palabras para DuckDuckGo, Google (u otro motor de búsqueda):<br/> <code class="font120"><b><font color="blue">sal criptográfica</font></b></code>
+		<br/><br/>
+		
+	<h2 id="anchor_pwv">Específico de la Bóveda de Contraseñas</h2>
+		<b class="strokeYellow" id="anchor_pwv_kem">¿Qué es un par de claves KEM y para qué se utiliza?</b>
+		<br/><br/>
+		En el futuro, esta función podría integrarse directamente con el Cifrador de Archivos (y posiblemente con el Cifrador de Texto), pero ya puedes utilizarla “manualmente” como una forma de intercambiar contraseñas de forma segura. Utiliza técnicas estándar de criptografía asimétrica. Puedes obtener más información buscando <code class="font120"><b><font color="blue">"key encapsulation mechanism"</font></b></code>.
+		<br/><br/>
+		En resumen:<br/>
+		1) Genera un par de claves pública/privada y envía la clave pública a la contraparte con la que deseas compartir textos/archivos cifrados.<br/>
+		2) La contraparte utiliza tu clave para generar un <b>secreto compartido</b>, cuya versión encapsulada te envía.<br/>
+		3) Usa tu clave privada para extraer el <b>secreto compartido</b>: ambas partes ahora tienen una <b>contraseña intercambiada de forma segura</b> (secreto compartido) que puedes utilizar para cifrar.
 		<br/><br/>
 
 	<div id="toMainMenu" class="gradient">

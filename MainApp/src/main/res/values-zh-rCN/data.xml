@@ -12,5 +12,6 @@
 	<string name="helpLink_FileEncryptor">file:///android_asset/~sse/zh-Hans/help/fileenc_help.html</string>
 	<string name="helpLink_OtherUtils">file:///android_asset/~sse/zh-Hans/help/otherutils_help.html</string>
 	<string name="helpLink_Settings">file:///android_asset/~sse/zh-Hans/help/settings_help.html</string>
+	<string name="helpLink_kemDetail">file:///android_asset/~sse/zh-Hans/help/sse_faq.html#anchor_pwv_kem</string>
 
 </resources>

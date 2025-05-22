@@ -48,7 +48,7 @@
 		
 		<b class="strokeYellow" id="anchor_otherapps">Por que não consigo usar outros aplicativos que trabalham com as mesmas cifras (por exemplo, AES) para descriptografar arquivos/textos criados pelo SSE?</b>
 		<br/><br/>		
-		 Envolve mais do que apenas o algoritmo de criptografia. Muitos outros componentes estão envolvidos: modo de criptografia (CBC, CFB, PCBC, OFB, CRT, CWC, EAX, etc.), processamento de senha (KDF - Função de Derivação de Chave), verificações de integridade, tipo de arquivo de arquivo, compressão, etc. Especificações detalhadas do formato podem ser encontradas <a href="javascript:gotoRootAndRoll('formats_specifications.html', 'anchor_main')">aqui</a>.
+		 Envolve mais do que apenas o algoritmo de criptografia. Muitos outros componentes estão envolvidos: modo de criptografia (CBC, CFB, PCBC, OFB, CRT, CWC, EAX, etc.), processamento de senha (KDF - Função de Derivação de Chave), verificações de integridade, tipo de arquivo de arquivo, compressão, etc. Especificações detalhadas do formato podem ser encontradas <a href="javascript:gotoRootAndRoll('/android_asset/~sse/en/help/formats_specifications.html', 'anchor_main')">aqui</a>.
 		<br/><br/><hr/><br/>
 		
 		<b class="strokeYellow" id="anchor_invalid_password">Não consigo descriptografar meus dados. O aplicativo diz "Senha inválida ou dados corrompidos," mas tenho 100% de certeza que minha senha está correta.</b>
@@ -143,6 +143,17 @@
 		Duas palavras para DuckDuckGo, Google ou outro mecanismo de busca:<br/> <code class="font120"><b><font color="blue">sal criptográfico</font></b></code>
 		<br/><br/>
 		
+	<h2 id="anchor_pwv">Específico do Cofre de Senhas</h2>
+		<b class="strokeYellow" id="anchor_pwv_kem">O que é um Par de Chaves KEM e para que serve?</b>
+		<br/><br/>
+		No futuro, essa função pode ser integrada diretamente ao Criptografador de Arquivos (e possivelmente ao Criptografador de Texto), mas você já pode usá-la “manualmente” como uma forma segura de trocar senhas. Ela utiliza técnicas padrão de criptografia assimétrica. Você pode aprender mais procurando por <code class="font120"><b><font color="blue">"key encapsulation mechanism"</font></b></code>.
+		<br/><br/>
+		Resumindo:<br/>
+		1) Gere um par de chaves pública/privada e envie a chave pública à contraparte com quem deseja compartilhar textos/arquivos criptografados.<br/>
+		2) A contraparte usa sua chave para gerar um <b>segredo compartilhado</b>, cuja versão encapsulada é enviada a você.<br/>
+		3) Use sua chave privada para extrair o <b>segredo compartilhado</b> – agora ambas as partes têm uma <b>senha trocada com segurança</b> (segredo compartilhado) que pode ser usada para criptografia.
+		<br/><br/>
+	
 	<div id="toMainMenu" class="gradient">
 		<span class="floatLeft"><a href="/sse/">&lt;&lt; Menu Principal SSE</a></span>
 		<div class="textToRight" style="margin-top: 0.0em; margin-bottom: -0.7em;" id='signHere'></div>		

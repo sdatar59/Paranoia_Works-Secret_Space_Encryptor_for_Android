@@ -1,110 +1,116 @@
 ﻿<!doctype html>
-<html lang="zh-Hans">
+<html lang="zh-CN">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 	
-	<title>常见问题（FAQ） - 秘密空间加密器</title>
+	<title>S.S.E. - 常见问题解答</title>
     <script language="JavaScript" src="/android_asset/js/help.js"></script>
 	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
 	<link rel="icon" type="image/png" href="/sse/img/sse_icon.png"/>
 	<link rel="apple-touch-icon" href="/_common/img/sse_logo192.png" />
 </head>
 <body>
-	<h1 id="anchor_main">常见问题(FAQ) - 秘密空间加密器</h1>		
+	<h1 id="anchor_main">FAQ - 秘密空间加密器</h1>		
 		<b class="strokeYellow" id="anchor_migration">如何将我的数据迁移到新设备？</b>
 		<br/><br/>		
 		<b>密码保险箱：</b><br/>	
-		- 密码保险箱具有导出/导入功能（您可以选择压缩的、完全加密的 .pwv 文件格式或未加密的、可编辑的 .xml 格式）。<br/>
+		- 密码保险箱具有导出/导入功能（您可以选择压缩的、完全加密的 .pwv 文件格式和未加密的、可编辑的 .xml 格式）。<br/>
 		- 对于 Android 5.0 及更高版本，也可以使用标准的（系统提供的）备份/恢复功能。<br/>
 		<br/>	
 		手动传输：<br/>
-		<a href="javascript:swapContent('pvmtMoreExpander', 'pvmtMoreContent')" id="pvmtMoreExpander">显示更多 ...</a>
+		<a href="javascript:swapContent('pvmtMoreExpander', 'pvmtMoreContent')" id="pvmtMoreExpander">显示更多...</a>
 		<span id="pvmtMoreContent" style="display: none;">
-		1. 在<a href="passwordvault_help.html">密码保险箱应用</a>中使用“更多…”按钮将保险箱导出为 .pwv 文件。它将出现在应用程序的导入/导出目录中。<br/>
-		（默认：<span id="A10M01"><b><code class="breakBlue">[内部存储]/SSE/</code></b> 或 </span><b><code class="breakBlue">[内部存储]/Android/media/com.paranoiaworks.unicus.android.sse/</code></b> - <span id="A10M03">位置可能取决于</span>系统/应用程序版本）。<br/>
-		2. 将文件复制到新设备的导入/导出目录。<br/>	
-		3. 导入文件：启动<b><i>密码保险箱</i></b> → 取消<b><i>密码对话框</i></b> → 点击<b><i>帮我进入！</i></b> → 选择<b><i>导入保险箱</i></b> → 从列表中选择要导入的文件（列表中的名称对应于导入/导出目录中的文件名——如果找不到您的 .pwv 文件，则说明它不在正确的目录中）。</span>
+		1. 在<a href="passwordvault_help.html">密码保险箱应用</a>程序中，使用“更多...”按钮将保险箱导出为 .pwv 文件。它将出现在应用程序的导入/导出目录中。<br/>
+		（默认：<span id="A10M01"><b><code class="breakBlue">[内部存储空间]/SSE/</code></b>或</span><b><code class="breakBlue">[内部存储空间]/Android/media/com.paranoiaworks.unicus.android.sse/</code></b> - <span id="A10M03">位置可能因系统/应用程序版本而异</span>）。<br/>
+		2. 将文件复制到新设备上的导入/导出目录。<br/>	
+		3. 导入文件：启动<b><i>密码保险箱</i></b> → 取消<b><i>密码对话框</i></b> → 点击<b><i>帮我登录！</i></b> → 选择<b><i>导入保险箱</i></b> → 从列表中选择要导入的文件（列表中的名称对应于导入/导出目录中的文件名——如果您找不到 .pwv 文件，则说明它不在正确的目录中）。</span>
 		<br/><br/>
 		<b>文本 + 文件加密器：</b><br/>
-		这些应用程序处理文件，因此您可以像备份/传输任何其他文件一样备份/传输它们。文本加密器的默认目录是<span id="A10M02"><b><code class="breakBlue">[内部存储]/SSE/Texts/</code></b> 或 </span><b><code class="breakBlue">[内部存储]/Android/media/com.paranoiaworks.unicus.android.sse/Texts/</code></b> 和 <b><code class="breakBlue">../Steganograms/</code></b>。文件加密器默认将新存档保存到原始（未加密）文件所在的同一目录中。可以在<b><i>设置 → 文件加密器：加密文件目标位置</i></b>中更改目标位置。<br/><br/>
-		<font color="red"><b>重要提示：</b>
-		<div class="delimiterThin">&nbsp;</div>
-		<b>1) </b><i>您可以在应用程序设置中检查/更改当前的导入/导出目录 <b>(设置 → 通用设置：导入/导出路径)</b>。</i><br/>
-		<div class="delimiterThin">&nbsp;</div>
-		<b>2) <code class="breakBlue">../Android/<table style="display: inline-table; vertical-align: text-bottom;"><tr><td style="font-size: 83%;">(data)</td></tr><tr><td>media</td></tr></table>/com.paranoiaworks.unicus.android.sse</code></b><i> 目录将在卸载应用程序时自动删除（系统功能）<b>（如果需要，请提前备份）</b>。</font></i>
-		
-		<br/><br/><hr/><br/>
-		
-		<b class="strokeYellow" id="anchor_forgottenpassword">我忘记了密码。你能帮我吗？</b>
-		<br/><br/>		
-		不，没有后门。这就是这个应用程序的目的。所有数据都使用密码进行加密（数学变换）。没有密码，您无法逆转该过程并重建原始数据。我们帮不了你。没有人能帮上忙。正确的密码是唯一的方法。
-		<br/><br/><hr/><br/>
-		
-		<b class="strokeYellow" id="anchor_fingerprints">为什么应用程序不使用指纹进行文件/文本加密和密码保险箱访问？</b>
-		<br/><br/>		
-		所有数据都经过完全加密（数学变换），并且必须有精确的加密密钥匹配才能执行解密。没有 100% 正确的密钥，您无法逆转该过程并重建原始数据。指纹通常用于身份验证——原始指纹存储在某个地方并在身份验证期间进行比较，但数据本身仅隐藏在此过程之后，并未通过指纹加密。没有可靠的方法可以直接使用指纹进行加密（即，从指纹生成可靠的加密密钥）——只有少数不可靠的实验存在。此外，<b>指纹不是秘密，也不能更改</b>。如果有人获得了您的指纹副本（对于有决心的人来说相对容易，因为您在接触的所有东西上都留下了“密码”），那么您的所有数据（过去、现在、未来）都可能被他们访问。S.S.E. 将<b>永远不会</b>将生物识别数据（直接或间接）用于加密目的。
-		<br/><br/><hr/><br/>
-		
-		<b class="strokeYellow" id="anchor_otherapps">为什么我不能使用其他使用相同加密算法（例如 AES）的应用程序来解密 SSE 创建的文件/文本？</b>
-		<br/><br/>		
-		 这不仅仅涉及加密算法。还涉及许多其他组件：加密模式（CBC、CFB、PCBC、OFB、CRT、CWC、EAX 等）、密码处理（KDF - 密钥派生函数）、完整性检查、文件存档类型、压缩等。详细的格式规范可以在<a href="javascript:gotoRootAndRoll('formats_specifications.html', 'anchor_main')">这里</a>找到。
-		<br/><br/><hr/><br/>
-		
-		<b class="strokeYellow" id="anchor_invalid_password">我无法解密我的数据。应用程序提示“密码无效或数据损坏”，但我 100% 确定我的密码是正确的。</b>
-		<br/><br/>		
-		<b>A) 可能性——超过 99.9%：</b> 您的密码确实无效。设置/输入密码时避免输入错误，并记住每个数据的正确密码。在软件键盘上很容易出现输入错误。如果您遇到“密码不正确”的情况，请检查是否有丢失/交换/重复的字母、被相邻键替换的字母或添加了额外的相邻键。尝试您预期键附近的键组合（逐个尝试）。这可能很费力，但如果只有一个字符错误，则有可能恢复数据。许多用户已经通过这种方式成功恢复了数据。许多“100% 确定的用户”最终也想起了正确的密码（当然，如果他们尝试过的话——那些相信自己从不犯错的人通常宁愿放弃也不愿重新考虑他们的密码）。<br/><br/>
-		<b>B) 可能性——低：</b> 硬件故障可能是原因。应用程序会在加密后验证（解密）所有数据（密码保险箱和文本加密器）和 .enc 文件的标头，以检测计算或内存错误。大多数硬件错误（不幸的是无法避免）是由存储故障引起的。<font color="red"><b>SD 卡通常比内部存储器（尤其是某些设备/SD 卡组合）可靠性低得多</b></font>（内部存储器也可能发生故障，但使用不错的设备时可能性较低）。Android 是一个开放平台，存在许多不可靠的设备。如果您重视您的数据，请避开它们。另外，请务必在移除 SD 卡（和其他外部存储）之前<b>始终安全地卸载它们</b>。<br/><br/><hr/><br/>
-		
-		<b class="strokeYellow" id="anchor_piracy">该应用程序可以很容易地被各种自动“修补程序”“破解”（即获得 PRO 版本功能）。强大的密码在哪里？</b>
-		<br/><br/>		
-		 “强大的密码”和应用程序的所有加密功能与 PRO 版本的反盗版保护绝对无关。此应用程序中没有（也不会有）任何特殊的反盗版保护，因为它通常无效并且对于此类应用程序适得其反。安全应用程序必须值得信赖，其最强大的属性是<b>开源</b>、具有非混淆的构建、尽可能完全离线等。所有这些都与典型的反盗版保护冲突，但使应用程序更加可靠。不要将优点误认为是缺点。这主要不是一个“赚钱”的项目（它会在开始之前就结束了）。如果有人想依赖破解的安全应用程序并且拥有充满“破解器和修补程序”的已 root 设备，那是他们的选择——萝卜青菜，各有所爱。
-		<br/><br/><hr/><br/>
-		
-		<b class="strokeYellow" id="anchor_prolicense">PRO 版本许可证：我可以重复使用我购买的 SSE 许可证，还是需要再次购买？</b>
+		这些应用程序处理文件，因此您可以像备份/传输任何其他文件一样备份/传输它们。文本加密器的默认目录是<span id="A10M02"><b><code class="breakBlue">[内部存储空间]/SSE/Texts/</code></b>或</span><b><code class="breakBlue">[内部存储空间]/Android/media/com.paranoiaworks.unicus.android.sse/Texts/</code></b>和<b><code class="breakBlue">../Steganograms/</code></b>。文件加密器默认情况下会将新存档保存到原始（未加密）文件所在的同一目录中。可以在<b><i>设置 → 文件加密器：加密文件目标路径</i></b>中更改目标位置。
 		<br/><br/>
+		<font color="red"><b>重要说明：</b>
+		<div class="delimiterThin">&nbsp;</div>
+		<b>1) </b><i>您可以在应用程序设置中检查/更改当前的导入/导出目录<b>（设置 → 通用设置：导入/导出路径）</b>。</i><br/>
+		<div class="delimiterThin">&nbsp;</div>
+		<b>2) <code class="breakBlue">../Android/<table style="display: inline-table; vertical-align: text-bottom;"><tr><td style="font-size: 83%;">(data)</td></tr><tr><td>media</td></tr></table>/com.paranoiaworks.unicus.android.sse</code></b><i>目录将在卸载应用程序时自动删除（系统功能）<b>（如果需要，请提前备份）</b>。</font></i>
+		
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_forgottenpassword">我忘记了密码。您能帮我吗？</b>
+		<br/><br/>		
+		不，没有后门。这就是这个应用程序的目的。所有数据都使用密码加密（数学变换）。没有密码，您无法逆转该过程并重建原始数据。我们帮不了您。谁也帮不了。正确的密码是唯一的途径。
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_fingerprints">为什么该应用程序不使用指纹进行文件/文本加密和密码保险箱访问？</b>
+		<br/><br/>		
+		所有数据都经过完全加密（数学变换），并且必须有精确的加密密钥匹配才能执行解密。没有 100% 正确的密钥，您无法逆转该过程并重建原始数据。指纹通常用于身份验证——原始指纹存储在某处并在身份验证期间进行比较，但数据本身仅隐藏在此过程之后，并未通过指纹加密。没有可靠的方法可以直接使用指纹进行加密（即从指纹生成强大的加密密钥）——只有少数不可靠的实验存在。此外，<b>指纹不是秘密，也无法更改</b>。如果有人获得了您的指纹副本（对于有决心的人来说这相对容易，因为您在触摸的任何东西上都会留下“密码”），那么您所有的数据（过去的、现在的、将来的）都可能被他们访问。S.S.E. 将<b>永远不会</b>（直接或间接）将生物识别数据用于加密目的。
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_otherapps">为什么我不能使用其他使用相同加密算法（例如 AES）的应用程序来解密由 SSE 创建的文件/文本？</b>
+		<br/><br/>		
+		这不仅仅涉及加密算法。还涉及许多其他组件：加密模式（CBC、CFB、PCBC、OFB、CRT、CWC、EAX 等）、密码处理（KDF - 密钥派生函数）、完整性检查、文件存档类型、压缩等。详细的格式规范可以在<a href="javascript:gotoRootAndRoll('/android_asset/~sse/zh-Hans/help/formats_specifications.html', 'anchor_main')">此处</a>找到。
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_invalid_password">我无法解密我的数据。应用程序提示“密码无效或文件已损坏”，但我百分百确定我的密码是正确的。</b>
+		<br/><br/>		
+		<b>A) 可能性——超过 99.9%：</b>您的密码确实无效。在设置/输入密码时避免输入错误，并记住每个数据的正确密码。在软件键盘上很容易出现输入错误。如果您遇到“密码不正确”的情况，请检查是否有丢失/交换/重复的字母、被相邻键替换的字母或添加了额外的相邻键。尝试您预期键附近的键组合（逐个尝试）。这可能很费力，但如果只有一个字符错误，则有可能恢复数据。许多用户已通过这种方式成功恢复了数据。许多“百分百确定”的用户最终也记起了正确的密码（当然，前提是他们尝试过——那些认为自己从不犯错的人通常宁愿放弃也不愿重新考虑他们的密码）。<br/><br/>
+		<b>B) 可能性——低：</b>硬件故障可能是原因。应用程序会在加密后验证（解密）所有数据（密码保险箱和文本加密器）和 .enc 文件的标头，以检测计算或内存错误。大多数硬件错误（不幸的是无法预防）是由存储故障引起的。<font color="red"><b>SD 卡通常比内部存储器（内部存储器也可能发生故障，但对于质量尚可的设备而言，概率较低）的可靠性要差得多（尤其是某些设备/SD 卡组合）</b></font>。Android 是一个开放平台，存在许多不可靠的设备。如果您重视您的数据，请避开它们。此外，请务必在移除 SD 卡（和其他外部存储设备）之前<b>始终安全地卸载它们</b>。
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_piracy">各种自动“修补程序”可以轻松“破解”该应用程序（即获得专业版功能）。那么强大的加密算法在哪里呢？</b>
+		<br/><br/>		
+		应用程序的“强加密算法”和所有加密功能与专业版的反盗版保护绝对没有任何关系。此应用程序中没有（将来也不会有）任何特殊的反盗版保护，因为对于此类应用程序而言，这通常是无效且适得其反的。安全应用程序必须值得信赖，其最强大的特性是<b>开源</b>、具有非混淆的构建版本、尽可能完全离线等。所有这些都与典型的反盗版保护相冲突，但会使应用程序更加可靠。不要将优点误认为缺点。这主要不是一个“赚钱”的项目（否则它在开始之前就已经结束了）。如果有人想依赖破解的安全应用程序，并且拥有一个装满了“破解器和修补程序”的已 root 设备，那是他们自己的选择——萝卜青菜，各有所爱。
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="quantum-proof">此应用程序是否具备量子防护能力？</b>
+		<br/><br/>		
+		是的，此应用程序仅使用密钥长度为 256 位或更长的对称加密算法进行数据加密。对称加密被认为即使对于量子计算机也是安全的，因为这些算法不会被量子攻击显著削弱。相比之下，量子计算机对非对称加密（如 RSA 或 ECC）构成更大的威胁。
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_prolicense">专业版许可证：我可以重复使用我购买的 SSE 许可证吗，还是需要重新购买？</b>
+		<br/><br/>
+		<b>A) Google Play 版本：</b>由于 Google Play 商店的盈利政策发生了变化（特别是关于电话号码和地址的发布，我们认为这是不可接受的），此版本已无法升级为专业版。 
+		要启用升级，请安装<b>“F”版本</b>，它完全独立于 Google Play 商店及其服务。<br/><br/>
 
-		<b>A) Google Play 版本：</b> 此版本无法再升级到 PRO，因为 Google Play 商店的货币化政策发生了变化，特别是关于发布电话号码和地址的要求，我们认为这是不可接受的。要启用升级，请安装 <b>“F” 版本</b>，该版本完全独立于 Google Play 商店及其服务。<br/><br/>
-
-		“F” 版本可以从以下来源下载：<br/>
+		“F”版本可从以下来源下载：<br/>
 		1) <b><a href="https://paranoiaworks.mobi/download/">开发者页面</a></b><br/>
 		2) <b><a href="https://f-droid.org/en/packages/com.paranoiaworks.unicus.android.sse/">F-Droid</a></b><br/><br/>
 
-		<b>注意：</b><br/>
-		‣ 直接安装“F”版本，无需卸载原始 Google Play 版本——这将保留您的所有数据和设置。<br/>
-		‣ 如果您要从 PRO Google Play 版本迁移到新设备，“F”版本可以使用您旧设备上<b>其他实用程序 → 激活 PRO 桌面 (PC) 版本</b>下的代码进行激活（请务必保存此代码以备将来使用）。<br/><br/>
+		<b>注意事项：</b><br/>
+		‣ 直接安装“F”版本，无需卸载原有的 Google Play 版本——这样可以保留所有数据和设置。<br/>
+		‣ 如果您从 Google Play 专业版迁移到新设备，可以使用旧设备上 <b>工具箱 → 激活桌面 (PC) 专业版</b> 下提供的代码激活“F”版本（请务必保存此代码以备将来使用）。<br/><br/>
 
-		<b>B) “F” 版本（在 Google Play 之外分发，使用密钥激活）：</b>  
-		许可证是终身的，可以在您自己的无限数量的设备（Android + 桌面）上使用。
-		<br/><br/><hr/><br/>
-
-		
-		<b class="strokeYellow">剪贴板清理器不起作用 — 为什么？</b>
-		<br/><br/>		
-		此问题已在<a href="otherutils_help.html#anchor_clipboardCleaner">此处</a>解决。
+		<b>B) “F”版本（在 Google Play 之外分发，使用密钥激活）：</b> 
+		许可证是终身的，可以在您自己的无限数量的设备（Android + 桌面版）上使用。
 		<br/><br/><hr/><br/>
 		
-		<b class="strokeYellow">如何给我的手机充电？如何运行应用程序？如果我的手机掉进厕所了该怎么办？等等。</b>
+		<b class="strokeYellow">剪贴板清理器无法工作——为什么？</b>
 		<br/><br/>		
-		 对于这些类型的问题，请使用 DuckDuckGo、Google 或其他搜索引擎。我们既不是 Android 和第三方应用程序的服务/培训中心，也不是您手机的制造商。
+		此问题在<a href="otherutils_help.html#anchor_clipboardCleaner">此处</a>得到解决。
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow">如何给手机充电？如何运行应用程序？如果手机掉进厕所了怎么办？等等。</b>
+		<br/><br/>		
+		请使用 DuckDuckGo、Google 或其他搜索引擎查询此类问题。我们既不是 Android 和第三方应用程序的服务/培训中心，也不是您手机的制造商。
 		<br/><br/>
 	
-	<h2 id="anchor_fe">文件加密器特定</h2>
-		<b class="strokeYellow" id="anchor_fe_visiblefiles">我的文件在加密后仍然可见。是应用程序不起作用，还是我做错了什么？</b>
+	<h2 id="anchor_fe">文件加密器特定问题</h2>
+		<b class="strokeYellow" id="anchor_fe_visiblefiles">我的文件在加密后仍然可见。是应用程序无法工作，还是我操作有误？</b>
 		<br/><br/>
-		SSE 文件加密器的工作方式类似于存档程序（创建一个新的 .enc 文件）。您可以在加密过程完成后删除/擦除原始文件，或者可以通过以下方式自动完成：<i><b>设置：文件加密器 → 加密后擦除源文件</b></i>。
+		SSE 文件加密器的工作方式类似于存档器（会创建一个新的 .enc 文件）。您可以在加密过程完成后删除/擦除原始文件，或者通过以下方式自动完成：<i><b>设置：文件加密器 → 加密后擦除源文件</b></i>。
 		<br/><br/><hr/><br/>
 		
-		<b class="strokeYellow" id="anchor_thumbnails">我的图像/视频（或其他文档）已被加密/删除，但我仍然可以在我的图片查看器/图库应用程序中看到缩略图。我该怎么办？</b>
+		<b class="strokeYellow" id="anchor_thumbnails">我的图像/视频（或其他文档）已被加密/删除，但我仍然可以在图片查看器/图库应用程序中看到缩略图。我该怎么办？</b>
 		<br/><br/>		
-		 有许多图库/图片查看器应用程序，因此没有通用的解决方案。删除图片文件时，您的图库软件可能仍会保留其自己的“缩小”副本（缩略图）。更新此状态取决于图库软件本身。缩略图可能存储（缓存）在图库软件的私有数据空间中，其他应用程序无法访问。如果相应的应用程序保留自动保存副本等，<b>其他文档也可能出现类似问题</b>。
+		图库/图片查看器应用程序有很多，因此没有通用的解决方案。删除图片文件后，您的图库软件可能仍会保留其自己的“缩小”副本（缩略图）。更新此状态取决于图库软件本身。缩略图可能存储（缓存）在图库软件的私有数据空间中，其他应用程序无法访问。如果相应的应用程序保留了自动保存副本，则<b>其他文档也可能出现类似问题</b>。
 		<br/><br/>
 		
 		<span id="externalSD">
 			<hr/><br/>		
-			<b class="strokeYellow" id="anchor_fe_kitkat">Android 4.4 及更高版本：外部 SD 卡（或 USB 驱动器）是只读的（或不可见）。消息：EACCES (Permission denied)。</b>
+			<b class="strokeYellow" id="anchor_fe_kitkat">Android 4.4 及更高版本：外置 SD 卡（或 USB 驱动器）为只读（或不可见）。消息：EACCES (权限被拒绝)。</b>
 			<br/><br/>
-			Android 4.4+ 限制了除设备或系统映像制造商预装的应用程序之外的所有应用程序对外部 SD 卡的直接写入访问。Android 4.4 上的唯一解决方案是 root 您的设备并更改权限。<b>在 Android 5+ 上，请使用</b> <a href="fileenc_help.html#anchor_saf">SAF 模式</a>。
+			Android 4.4+ 限制了除设备或系统映像制造商预装的应用程序之外的所有应用程序对外置 SD 卡的直接写入权限。在 Android 4.4 上唯一的解决方案是 root您的设备并更改权限。<b>在 Android 5+ 上，请使用</b><a href="fileenc_help.html#anchor_saf">SAF 模式</a>。
 			<br/><br/>
 			<img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;"/>
 			<br/>
@@ -113,28 +119,39 @@
 				<ul><li>按钮 <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> 或 <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/></li></ul>
 			</span>
 			<br/>
-			使用 Google 获取更多信息 - 搜索类似内容：<code><b><font color="blue">android 4.4 external card read only</font></b></code>		
+			使用 Google 获取更多信息 - 搜索类似以下内容：<code><b><font color="blue">android 4.4 external card read only</font></b></code>		
 			<br/><br/>
 			<b>☯ 或者 ☯</b><br/>
-			在您的外部 SD 卡上使用（如果不存在则创建）以下目录：<br/>
+			使用（如果不存在则创建）外置 SD 卡上的以下目录：<br/>
 			<code><b><font color="blue">Android/data/</font><br/><font color="red">com.paranoiaworks.unicus.android.sse</font></b></code><br/>
 			或
 			<br/>
 			<code><b><font color="blue">Android/media/</font><br/><font color="red">com.paranoiaworks.unicus.android.sse</font></b></code><br/><br/>
-			这些文件夹属于该应用程序，它应该具有在其中写入的权限。<br/>
-			<i>注意：如果卸载该应用程序，这些文件夹的内容将自动删除（如果需要，请提前备份）。</i>
+			这些文件夹属于该应用程序，并且它应该在其中具有写入权限。<br/>
+			<i>注意：如果卸载该应用程序，这些文件夹的内容将被自动删除（如果需要，请提前备份）。</i>
 			<br/><br/>
 		</span>
 		
-	<h2 id="anchor_te">文本加密器特定</h2>
-		<b class="strokeYellow" id="anchor_te_algdet">即使我在应用程序设置中更改了算法，文本也能解密。这怎么可能？</b>
+	<h2 id="anchor_te">文本加密器特定问题</h2>
+		<b class="strokeYellow" id="anchor_te_algdet">即使我在应用程序设置中更改了算法，文本仍然可以解密。这怎么可能？</b>
 		<br/><br/>
 		您在设置中设置的是<b>加密</b>算法。解密算法是自动检测的，因为有关所用算法的信息是应用程序数据格式的一部分。
 		<br/><br/><hr/><br/>
 		
-		<b class="strokeYellow" id="anchor_te_salt">每次我点击加密按钮时，应用程序都会产生完全不同的输出（使用相同的输入）。这怎么可能？</b>
+		<b class="strokeYellow" id="anchor_te_salt">每当我点击加密按钮时，应用程序都会（使用相同的输入）产生完全不同的输出。这怎么可能？</b>
 		<br/><br/>
-		给 DuckDuckGo、Google 或其他搜索引擎两个词：<br/> <code class="font120"><b><font color="blue">cryptographic salt</font></b></code> (加密盐)
+		请用 DuckDuckGo、Google 或其他搜索引擎搜索这两个词：<br/> <code class="font120"><b><font color="blue">cryptographic salt (加密盐)</font></b></code>
+		<br/><br/>
+		
+	<h2 id="anchor_pwv">密码保险箱特定问题</h2>
+		<b class="strokeYellow" id="anchor_pwv_kem">什么是 KEM 密钥对，它有什么用途？</b>
+		<br/><br/>
+		将来，此功能可能会直接集成到文件加密器（也可能是文本加密器）中，但您已经可以“手动”使用它作为安全交换密码的方式。它利用标准的非对称加密技术。您可以通过搜索<code class="font120"><b><font color="blue">“密钥封装机制”</font></b></code>了解更多信息。
+		<br/><br/>
+		简而言之：<br/>
+		1) 生成公钥/私钥对，并将公钥发送给您想与其共享加密文本/文件的对方。<br/>
+		2) 对方使用您的密钥生成一个<b>共享密钥</b>，并将其封装版本发送给您。<br/>
+		3) 使用您的私钥提取<b>共享密钥</b>——现在双方都有了一个<b>安全交换的密码</b>（共享密钥），您可以将其用于加密。
 		<br/><br/>
 		
 	<div id="toMainMenu" class="gradient">

@@ -20,7 +20,7 @@ function gotoAndRoll(url, id)
 function gotoRootAndRoll(file, id)
 {
 	if (runOnAndroid) window.SJSI.gotoURL(file, id);
-	else window.location = "/sse/" + file + "#" + id;
+	else window.location = "/sse/" + (file.includes('/') ? file.substring(file.lastIndexOf('/') + 1) : file) + "#" + id;
 }
 
 function getValue(key)

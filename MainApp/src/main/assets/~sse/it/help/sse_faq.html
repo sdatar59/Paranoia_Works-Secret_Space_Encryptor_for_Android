@@ -1,0 +1,171 @@
+﻿<!doctype html>
+<html lang="it">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>S.S.E. - Domande Frequenti</title>
+    <script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="icon" type="image/png" href="/sse/img/sse_icon.png"/>
+	<link rel="apple-touch-icon" href="/_common/img/sse_logo192.png" />
+</head>
+<body>
+	<h1 id="anchor_main">FAQ - Secret Space Encryptor</h1>		
+		<b class="strokeYellow" id="anchor_migration">Come posso migrare i miei dati su un nuovo dispositivo?</b>
+		<br/><br/>		
+		<b>Cassaforte Password:</b><br/>	
+		- La Cassaforte Password ha una funzione di esportazione/importazione (puoi scegliere tra un formato file .pwv compresso e completamente crittografato e un formato .xml non crittografato e modificabile).<br/>
+		- Per Android 5.0 e versioni successive, possono essere utilizzate anche le funzionalità di backup/ripristino standard (fornite dal sistema).<br/>
+		<br/>	
+		Trasferimento Manuale:<br/>
+		<a href="javascript:swapContent('pvmtMoreExpander', 'pvmtMoreContent')" id="pvmtMoreExpander">Mostra altro ...</a>
+		<span id="pvmtMoreContent" style="display: none;">
+		1. Esporta la cassaforte in un file .pwv utilizzando il pulsante "Altro..." nell'<a href="passwordvault_help.html">applicazione Cassaforte Password</a>. Apparirà nella cartella di Importazione/Esportazione dell'applicazione.<br/>
+		(Predefinita: <span id="A10M01"><b><code class="breakBlue">[Memoria Interna]/SSE/</code></b> o </span><b><code class="breakBlue">[Memoria Interna]/Android/media/com.paranoiaworks.unicus.android.sse/</code></b> - <span id="A10M03">la posizione può dipendere</span> dalle versioni del sistema/applicazione).<br/>
+		2. Copia il file nella cartella di Importazione/Esportazione sul tuo nuovo dispositivo.<br/>	
+		3. Importa il file: Avvia <b><i>Cassaforte Password</i></b> → annulla la <b><i>finestra di dialogo password</i></b> → tocca <b><i>Aiutami ad entrare!</i></b> → scegli <b><i>Importa Cassaforte</i></b> → seleziona il file che vuoi importare dall'elenco (i nomi nell'elenco corrispondono ai nomi dei file nella cartella di Importazione/Esportazione—se non riesci a trovare il tuo file .pwv, non si trova nella cartella corretta).</span>
+		<br/><br/>
+		<b>Criptatore di Testo + Criptatore di File:</b><br/>
+		Queste applicazioni lavorano con i file, quindi puoi eseguirne il backup/trasferimento come qualsiasi altro file. Le cartelle predefinite del Criptatore di Testo sono <span id="A10M02"><b><code class="breakBlue">[Memoria Interna]/SSE/Texts/</code></b> o </span><b><code class="breakBlue">[Memoria Interna]/Android/media/com.paranoiaworks.unicus.android.sse/Texts/</code></b> e <b><code class="breakBlue">../Steganograms/</code></b>. Il Criptatore di File, per impostazione predefinita, salva un nuovo archivio nella stessa cartella in cui si trova il file originale (non crittografato). La destinazione può essere modificata in <b><i>Impostazioni → Criptatore di File: Destinazione File Cifrati</i></b>. <br/><br/>
+		<font color="red"><b>NOTE IMPORTANTI:</b>
+		<div class="delimiterThin">&nbsp;</div>
+		<b>1) </b><i>Puoi controllare/modificare la cartella di Importazione/Esportazione corrente nelle impostazioni dell'applicazione <b>(Impostazioni → Impostazioni Comuni: Percorso Import/Export)</b>.</i><br/>
+		<div class="delimiterThin">&nbsp;</div>
+		<b>2) Le cartelle <code class="breakBlue">../Android/<table style="display: inline-table; vertical-align: text-bottom;"><tr><td style="font-size: 83%;">(data)</td></tr><tr><td>media</td></tr></table>/com.paranoiaworks.unicus.android.sse</code></b><i> verranno eliminate automaticamente (una funzionalità di sistema) quando l'applicazione viene disinstallata <b>(esegui un backup preventivo, se necessario)</b>.</font></i>
+		
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_forgottenpassword">Ho dimenticato la password. Potete aiutarmi?</b>
+		<br/><br/>		
+		No, non esiste una backdoor. Questo è lo scopo dell'applicazione. Tutti i dati sono crittografati (alterati matematicamente) utilizzando la password. Senza la password, non puoi invertire il processo e ricostruire i dati originali. Non possiamo aiutarti. Nessuno può. La password corretta è l'unico modo. <br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_fingerprints">Perché l'applicazione non usa le impronte digitali per la crittografia di file/testo e l'accesso alla Cassaforte Password?</b>
+		<br/><br/>		
+		Tutti i dati sono completamente crittografati (alterati matematicamente) e deve esserci una corrispondenza esatta della chiave di crittografia per eseguire la decrittografia. Senza una chiave corretta al 100%, non puoi invertire il processo e ricostruire i dati originali. Le impronte digitali sono tipicamente utilizzate per l'autenticazione—gli originali sono memorizzati da qualche parte e confrontati durante l'autenticazione, ma i dati stessi sono solo nascosti dietro questo processo, non crittografati dall'impronta digitale. Non esiste un modo affidabile per utilizzare direttamente le impronte digitali per la crittografia (cioè, generare una chiave di crittografia robusta dalle impronte digitali)—esistono solo pochi esperimenti inaffidabili. Inoltre, <b>le impronte digitali non sono segrete e non possono essere cambiate</b>. Se qualcuno ottiene una copia delle tue impronte digitali (il che è relativamente facile per qualcuno determinato, dato che lasci la tua "password" su tutto ciò che tocchi), tutti i tuoi dati (passati, presenti, futuri) potrebbero diventare accessibili a loro. S.S.E. <b>NON</b> utilizzerà <b>MAI</b> dati biometrici (direttamente o indirettamente) per scopi di CRITTOGRAFIA. <br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_otherapps">Perché non posso usare altre applicazioni che lavorano con gli stessi cifrari (ad es., AES) per decifrare file/testi creati da SSE?</b>
+		<br/><br/>		
+		 Coinvolge più del solo algoritmo di crittografia. Molti altri componenti sono coinvolti: modalità di crittografia (CBC, CFB, PCBC, OFB, CRT, CWC, EAX, ecc.), elaborazione della password (KDF - Key Derivation Function), controlli di integrità, tipo di archivio file, compressione, ecc. Le specifiche dettagliate del formato possono essere trovate <a href="javascript:gotoRootAndRoll('/android_asset/~sse/en/help/formats_specifications.html', 'anchor_main')">qui</a>. <br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_invalid_password">Non riesco a decifrare i miei dati. L'applicazione dice "Password non valida o dati corrotti", ma sono sicuro al 100% che la mia password sia corretta.</b>
+		<br/><br/>		
+		<b>A) Probabilità—più del 99,9%:</b> La tua password è davvero non valida. Evita errori di battitura quando imposti/inserisci la password e ricorda la password corretta per ogni dato. Gli errori di battitura sono facili da commettere su una tastiera software. Se incontri una situazione di "password errata", controlla lettere mancanti/scambiate/doppie, lettere sostituite da tasti vicini o tasti vicini extra aggiunti. Prova combinazioni di tasti vicino al tasto previsto (uno per uno). Questo può essere laborioso, ma è possibile recuperare i dati se c'è solo un errore di un singolo carattere. Molti utenti hanno recuperato con successo i dati in questo modo. Molti "utenti sicuri al 100%" hanno anche alla fine ricordato la password corretta (se ci hanno provato, ovviamente—coloro che credono di non commettere mai errori spesso preferiscono arrendersi piuttosto che riconsiderare la loro password).<br/><br/>
+		<b>B) Probabilità—bassa:</b> Un guasto hardware potrebbe essere la causa. L'applicazione verifica (decifra) tutti i dati (Cassaforte Password e Criptatore di Testo) e l'intestazione dei file .enc dopo la crittografia per rilevare errori di calcolo o di memoria. La maggior parte degli errori hardware (che purtroppo sono inevitabili) sono causati da guasti di archiviazione. <font color="red"><b>Le schede SD sono solitamente molto meno affidabili (specialmente alcune combinazioni dispositivo/scheda SD) rispetto alla memoria interna</b></font> (anche la memoria interna può guastarsi, ma la probabilità è inferiore con dispositivi decenti). Android è una piattaforma aperta ed esistono molti dispositivi inaffidabili. Se dai valore ai tuoi dati, evitali. Inoltre, assicurati di <b>smontare sempre in modo sicuro le schede SD</b> (e altre memorie esterne) prima di rimuoverle. <br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_piracy">L'applicazione può essere facilmente "craccata" (cioè, ottenere le funzionalità della versione PRO) da vari "patcher" automatici. Dove sono i cifrari robusti?</b>
+		<br/><br/>		
+		 I "cifrari robusti" e tutte le capacità di crittografia dell'applicazione non hanno assolutamente nulla a che fare con la protezione anti-pirateria della versione PRO. Non c'è (e non ci sarà) alcuna protezione anti-pirateria speciale in questa applicazione perché è generalmente inefficace e controproducente per questo tipo di app. Le applicazioni di sicurezza devono essere affidabili e i loro attributi più forti sono essere <b>open source</b>, avere build non offuscate, essere completamente offline se possibile, ecc. Tutti questi sono in conflitto con le tipiche protezioni anti-pirateria ma rendono l'applicazione molto più affidabile. Non confondere i punti di forza con le debolezze. Questo non è principalmente un progetto "per fare soldi" (sarebbe finito prima di iniziare). Se qualcuno vuole fare affidamento su app di sicurezza craccate e ha un dispositivo rootato pieno di "cracker e patcher", è una sua scelta—non si discute sui gusti. <br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="quantum-proof">Questa applicazione è a prova di computer quantistico?</b>
+		<br/><br/>		
+		 Sì, questa app utilizza solo algoritmi di crittografia simmetrica per la crittografia dei dati con dimensioni della chiave di 256 bit o più. La crittografia simmetrica è considerata sicura anche contro i computer quantistici, poiché questi algoritmi non sono significativamente indeboliti dagli attacchi quantistici. Al contrario, i computer quantistici rappresentano una minaccia maggiore per la crittografia asimmetrica (come RSA o ECC). <br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_prolicense">Licenza Versione PRO: Posso riutilizzare la mia licenza SSE acquistata o devo acquistarla di nuovo?</b>
+		<br/><br/>
+		<b>A) Versione Google Play:</b> Questa versione non può più essere aggiornata a PRO a causa di modifiche nelle politiche di monetizzazione del Google Play Store, in particolare per quanto riguarda la pubblicazione di numeri di telefono e indirizzi, che riteniamo inaccettabili. Per abilitare l'aggiornamento, installa la <b>versione "F"</b>, che è completamente indipendente dal Google Play Store e dai suoi servizi.<br/><br/>
+
+		La versione "F" può essere scaricata dalle seguenti fonti:<br/>
+		1) <b><a href="https://paranoiaworks.mobi/download/">Pagina Sviluppatore</a></b><br/>
+		2) <b><a href="https://f-droid.org/en/packages/com.paranoiaworks.unicus.android.sse/">F-Droid</a></b><br/><br/>
+
+		<b>Note:</b><br/>
+		‣ Installa la versione "F" direttamente, senza disinstallare la versione originale di Google Play — questo preserverà tutti i tuoi dati e impostazioni.<br/>
+		‣ Se stai migrando dalla versione PRO di Google Play a un nuovo dispositivo, la versione "F" può essere attivata utilizzando il codice disponibile sotto <b>Altre Utilità → Attiva Versioni Desktop (PC) PRO</b> sul tuo vecchio dispositivo (assicurati di salvare questo codice per un uso futuro).<br/><br/>
+
+		<b>B) Versione "F" (distribuita al di fuori di Google Play, attivata con una chiave):</b>  
+		La licenza è a vita e può essere utilizzata su un numero illimitato di tuoi dispositivi (Android + desktop). <br/><br/><hr/><br/>
+		
+		<b class="strokeYellow">Il Pulitore Appunti non funziona — Perché?</b>
+		<br/><br/>		
+		Questo problema è affrontato <a href="otherutils_help.html#anchor_clipboardCleaner">qui</a>.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow">Come carico il mio telefono? Come eseguo le applicazioni? Cosa devo fare se il mio telefono è caduto nel water? ecc.</b>
+		<br/><br/>		
+		 Utilizza DuckDuckGo, Google o un altro motore di ricerca per questo tipo di domande. Non siamo né un centro di assistenza/formazione per Android e applicazioni di terze parti, né il produttore del tuo telefono. <br/><br/>
+	
+	<h2 id="anchor_fe">Specifico per Criptatore di File</h2>
+		<b class="strokeYellow" id="anchor_fe_visiblefiles">I miei file sono ancora visibili dopo la crittografia. L'applicazione non funziona o sto facendo qualcosa di sbagliato?</b>
+		<br/><br/>
+		Il Criptatore di File SSE funziona come un archiviatore (viene creato un nuovo file .enc). Puoi eliminare/cancellare in modo sicuro i file originali dopo il completamento del processo di crittografia, oppure questo può essere fatto automaticamente tramite: <i><b>Impostazioni: Criptatore di File → Cancella File Sorgente Dopo Cifratura</b></i>. <br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_thumbnails">Le mie immagini/video (o altri documenti) sono stati crittografati/eliminati, ma vedo ancora le miniature nella mia applicazione visualizzatore di immagini/galleria. Cosa devo fare?</b>
+		<br/><br/>		
+		 Esistono molte applicazioni galleria/visualizzatore di immagini, quindi non esiste una soluzione universale. Quando un file immagine viene eliminato, il software della tua galleria potrebbe ancora conservare la propria copia "ridotta" (miniatura). L'aggiornamento di questo stato dipende dal software della galleria stesso. Le miniature possono essere memorizzate (nella cache) all'interno dello spazio dati privato del software della galleria, inaccessibile ad altre applicazioni. Un <b>problema simile può verificarsi con altri documenti</b> se l'applicazione corrispondente conserva copie di AutoSalvataggio, per esempio. <br/><br/>
+		
+		<span id="externalSD">
+			<hr/><br/>		
+			<b class="strokeYellow" id="anchor_fe_kitkat">Android 4.4 e versioni successive: La scheda SD esterna (o unità USB) è di sola lettura (o non visibile). Messaggio: EACCES (Permesso negato).</b>
+			<br/><br/>
+			Android 4.4+ limita l'accesso diretto in scrittura alle schede SD esterne per tutte le app tranne quelle preinstallate dal produttore del dispositivo o dell'immagine di sistema. L'unica soluzione su Android 4.4 è eseguire il root del dispositivo e modificare i permessi. <b>Su Android 5+, usa</b> <a href="fileenc_help.html#anchor_saf">Modalità SAF</a>.
+			<br/><br/>
+			<img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;"/>
+			<br/>
+			<span id="SAF01">
+				<br/>
+				<ul><li>Pulsante <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> o <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/></li></ul>
+			</span>
+			<br/>
+			Usa Google per maggiori info - cerca qualcosa come: <code><b><font color="blue">android 4.4 scheda esterna sola lettura</font></b></code>		
+			<br/><br/>
+			<b>☯ In alternativa ☯</b><br/>
+			Usa (o crea se non esiste) la seguente cartella sulla tua scheda SD esterna:<br/>
+			<code><b><font color="blue">Android/data/</font><br/><font color="red">com.paranoiaworks.unicus.android.sse</font></b></code><br/>
+			o
+			<br/>
+			<code><b><font color="blue">Android/media/</font><br/><font color="red">com.paranoiaworks.unicus.android.sse</font></b></code><br/><br/>
+			Queste cartelle appartengono all'applicazione e dovrebbe avere i permessi di scrittura al loro interno.<br/>
+			<i>Nota: Se disinstalli l'applicazione, il contenuto di queste cartelle verrà eliminato automaticamente (esegui un backup preventivo se necessario).</i>
+			<br/><br/>
+		</span>
+		
+	<h2 id="anchor_te">Specifico per Criptatore di Testo</h2>
+		<b class="strokeYellow" id="anchor_te_algdet">Il testo si decifra anche quando cambio l'algoritmo nelle impostazioni dell'applicazione. Com'è possibile?</b>
+		<br/><br/>
+		Imposti l'algoritmo di <b>CIFRATURA</b> nelle impostazioni. L'algoritmo di decifratura viene rilevato automaticamente, poiché le informazioni sull'algoritmo utilizzato fanno parte del formato dati dell'applicazione. <br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_te_salt">L'applicazione produce un output completamente diverso (utilizzando lo stesso input) ogni volta che tocco il pulsante cifra. Com'è possibile?</b>
+		<br/><br/>
+		Due parole per DuckDuckGo, Google o un altro motore di ricerca:<br/> <code class="font120"><b><font color="blue">sale crittografico</font></b></code>
+		<br/><br/>
+		
+	<h2 id="anchor_pwv">Specifico per Cassaforte Password</h2>
+		<b class="strokeYellow" id="anchor_pwv_kem">Che cos'è una coppia di chiavi KEM e a cosa serve?</b>
+		<br/><br/>
+		In futuro, questa funzione potrebbe essere integrata direttamente con il Crittografo di File (e possibilmente con il Crittografo di Testo), ma puoi già utilizzarla "manualmente" come metodo sicuro per scambiare password. Utilizza tecniche standard di crittografia asimmetrica. Puoi saperne di più cercando <code class="font120"><b><font color="blue">"key encapsulation mechanism"</font></b></code>.
+		<br/><br/>
+		In breve:<br/>
+		1) Genera una coppia di chiavi pubblica/privata e invia la chiave pubblica alla controparte con cui desideri condividere testi/file crittografati.<br/>
+		2) La controparte utilizza la tua chiave per generare un <b>segreto condiviso</b>, la cui versione incapsulata ti viene inviata.<br/>
+		3) Usa la tua chiave privata per estrarre il <b>segreto condiviso</b> – entrambe le parti ora hanno una <b>password scambiata in modo sicuro</b> (segreto condiviso) da usare per la crittografia.
+		<br/><br/>
+		
+	<div id="toMainMenu" class="gradient">
+		<span class="floatLeft"><a href="/sse/">&lt;&lt; Menu Principale SSE</a></span>
+		<div class="textToRight" style="margin-top: 0.0em; margin-bottom: -0.7em;" id='signHere'></div>		
+	</div>
+	<script language="JavaScript">
+		setSignElement('signHere', 'paranoiaworks', 'protonmail.com');
+		formatPage();
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), -10);
+			}
+		};
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+				document.getElementById("A10M01").style.display = 'none';
+				document.getElementById("A10M02").style.display = 'none';
+				document.getElementById("externalSD").style.display = 'none';
+			}
+			else {
+				document.getElementById("A10M03").style.display = 'none';
+			}
+		}catch(err){
+			document.getElementById("A10M03").style.display = 'none';
+		} 
+	</script>
+</body>
+</html>

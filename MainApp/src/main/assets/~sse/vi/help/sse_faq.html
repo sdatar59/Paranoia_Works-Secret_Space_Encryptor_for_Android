@@ -46,7 +46,7 @@
 
         <b class="strokeYellow" id="anchor_otherapps">Tại sao tôi không thể sử dụng các ứng dụng khác hoạt động với cùng các mật mã (ví dụ: AES) để giải mã các tệp/văn bản được tạo bởi SSE?</b>
         <br/><br/>
-         Nó liên quan đến nhiều thứ hơn chỉ là thuật toán mã hóa. Nhiều thành phần khác có liên quan: chế độ mã hóa (CBC, CFB, PCBC, OFB, CRT, CWC, EAX, v.v.), xử lý mật khẩu (KDF - Hàm dẫn xuất khóa), kiểm tra tính toàn vẹn, loại kho lưu trữ tệp, nén, v.v. Thông số kỹ thuật định dạng chi tiết có thể được tìm thấy <a href="javascript:gotoRootAndRoll('formats_specifications.html', 'anchor_main')">tại đây</a>. <br/><br/><hr/><br/>
+         Nó liên quan đến nhiều thứ hơn chỉ là thuật toán mã hóa. Nhiều thành phần khác có liên quan: chế độ mã hóa (CBC, CFB, PCBC, OFB, CRT, CWC, EAX, v.v.), xử lý mật khẩu (KDF - Hàm dẫn xuất khóa), kiểm tra tính toàn vẹn, loại kho lưu trữ tệp, nén, v.v. Thông số kỹ thuật định dạng chi tiết có thể được tìm thấy <a href="javascript:gotoRootAndRoll('/android_asset/~sse/en/help/formats_specifications.html', 'anchor_main')">tại đây</a>. <br/><br/><hr/><br/>
 
         <b class="strokeYellow" id="anchor_invalid_password">Tôi không thể giải mã dữ liệu của mình. Ứng dụng báo "Mật khẩu không hợp lệ hoặc dữ liệu bị hỏng," nhưng tôi chắc chắn 100% mật khẩu của mình là chính xác.</b>
         <br/><br/>
@@ -132,6 +132,17 @@
         <br/><br/>
         Hai từ cho DuckDuckGo, Google hoặc một công cụ tìm kiếm khác:<br/> <code class="font120"><b><font color="blue">muối mật mã</font></b></code>
         <br/><br/>
+		
+	<h2 id="anchor_pwv">Cụ thể về Két Mật Khẩu</h2>
+		<b class="strokeYellow" id="anchor_pwv_kem">Cặp khóa KEM là gì và được dùng để làm gì?</b>
+		<br/><br/>
+		Trong tương lai, chức năng này có thể sẽ được tích hợp trực tiếp với Trình Mã hóa Tập tin (và có thể cả Trình Mã hóa Văn bản), nhưng bạn đã có thể sử dụng nó “thủ công” như một phương thức để trao đổi mật khẩu an toàn. Nó sử dụng các kỹ thuật mật mã bất đối xứng tiêu chuẩn. Bạn có thể tìm hiểu thêm bằng cách tìm kiếm <code class="font120"><b><font color="blue">"key encapsulation mechanism"</font></b></code>.
+		<br/><br/>
+		Tóm lại:<br/>
+		1) Tạo một cặp khóa công khai/bí mật và gửi khóa công khai cho bên kia mà bạn muốn chia sẻ văn bản/tập tin được mã hóa.<br/>
+		2) Bên kia sử dụng khóa của bạn để tạo ra một <b>bí mật chia sẻ</b>, và gửi cho bạn phiên bản được đóng gói của nó.<br/>
+		3) Sử dụng khóa bí mật của bạn để giải mã <b>bí mật chia sẻ</b> – cả hai bên giờ đây đều có một <b>mật khẩu được trao đổi an toàn</b> (bí mật chia sẻ) có thể sử dụng để mã hóa.
+		<br/><br/>
 
     <div id="toMainMenu" class="gradient">
         <span class="floatLeft"><a href="/sse/">&lt;&lt; Menu Chính SSE</a></span>

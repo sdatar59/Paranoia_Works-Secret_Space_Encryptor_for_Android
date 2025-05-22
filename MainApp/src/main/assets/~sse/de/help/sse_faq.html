@@ -46,7 +46,7 @@
 		
 		<b class="strokeYellow" id="anchor_otherapps">Warum kann ich keine anderen Anwendungen verwenden, die mit denselben Chiffren arbeiten? Zum Beispiel AES zum Entschlüsseln von Dateien/Texten?</b>
 		<br/><br/>		
-		 Es geht nicht nur um einen Verschlüsselungsalgorithmus, es gibt viele andere Teile: Verschlüsselungsmodus (CBC, CFB, PCBC, OFB, CRT, CWC, EAX, ...), Passwortverarbeitung (KDF - Key Derivation Function), Integritätsprüfung, Dateiarchivtyp, Komprimierung usw... Detaillierte Formatspezifikationen finden Sie <a href="javascript:gotoRootAndRoll('formats_specifications.html', 'anchor_main')">hier</a>. <br/><br/><hr/><br/>
+		 Es geht nicht nur um einen Verschlüsselungsalgorithmus, es gibt viele andere Teile: Verschlüsselungsmodus (CBC, CFB, PCBC, OFB, CRT, CWC, EAX, ...), Passwortverarbeitung (KDF - Key Derivation Function), Integritätsprüfung, Dateiarchivtyp, Komprimierung usw... Detaillierte Formatspezifikationen finden Sie <a href="javascript:gotoRootAndRoll('/android_asset/~sse/en/help/formats_specifications.html', 'anchor_main')">hier</a>. <br/><br/><hr/><br/>
 		
 		<b class="strokeYellow" id="anchor_invalid_password">Ich kann meine Daten nicht entschlüsseln, die Anwendung sagt „Ungültiges Passwort oder beschädigte Daten“, aber ich bin 100% sicher, dass mein Passwort korrekt ist.</b>
 		<br/><br/>		
@@ -133,6 +133,17 @@
 		<b class="strokeYellow" id="anchor_te_salt">Die Anwendung erzeugt jedes Mal eine völlig andere Ausgabe (bei gleicher Eingabe), wenn ich auf die Verschlüsseln-Taste tippe. Wie ist das möglich?</b>
 		<br/><br/>
 		Zwei Wörter für DuckDuckGo, Google (oder eine andere Suchmaschine):<br/> <code class="font120"><b><font color="blue">kryptographisches Salt</font></b></code>
+		<br/><br/>
+		
+	<h2 id="anchor_pwv">Passwort-Tresor Spezifisch</h2>
+		<b class="strokeYellow" id="anchor_pwv_kem">Was ist ein KEM-Schlüsselpaar und wofür wird es verwendet?</b>
+		<br/><br/>
+		In Zukunft könnte diese Funktion direkt mit dem Datei-Verschlüsseler (und möglicherweise dem Text-Verschlüsseler) integriert werden, aber Sie können sie bereits jetzt „manuell“ verwenden, um Passwörter sicher auszutauschen. Es werden standardmäßige asymmetrische Kryptografietechniken verwendet. Sie können mehr erfahren, indem Sie nach <code class="font120"><b><font color="blue">"key encapsulation mechanism"</font></b></code> suchen.
+		<br/><br/>
+		Kurz gesagt:<br/>
+		1) Generieren Sie ein öffentliches/privates Schlüsselpaar und senden Sie den öffentlichen Schlüssel an die Gegenpartei, mit der Sie verschlüsselte Texte/Dateien austauschen möchten.<br/>
+		2) Die Gegenpartei verwendet Ihren Schlüssel, um ein <b>gemeinsames Geheimnis</b> zu erzeugen, dessen gekapselte Version sie Ihnen zusendet.<br/>
+		3) Verwenden Sie Ihren privaten Schlüssel, um das <b>gemeinsame Geheimnis</b> zu extrahieren – beide Parteien haben nun ein <b>sicher ausgetauschtes Passwort</b> (gemeinsames Geheimnis), das Sie zur Verschlüsselung verwenden können.
 		<br/><br/>
 		
 	<div id="toMainMenu" class="gradient">

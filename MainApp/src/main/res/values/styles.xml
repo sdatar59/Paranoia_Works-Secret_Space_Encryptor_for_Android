@@ -51,6 +51,10 @@
     <style name="ButtonHelpCropped" parent="Button_C">
         <item name="android:drawableLeft">@drawable/help_icon_cropped</item>
     </style>
+
+    <style name="ButtonHelpCroppedGreen" parent="Button_C">
+        <item name="android:drawableLeft">@drawable/help_icon_green_cropped</item>
+    </style>
     
     <style name="ButtonFullScreenCropped" parent="Button_C">
         <item name="android:drawableLeft">@drawable/go_fullscreen_cropped</item>

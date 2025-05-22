@@ -1,0 +1,185 @@
+﻿<!doctype html>
+<html lang="cs">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>S.S.E. - Často Kladené Otázky</title>
+    <script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="icon" type="image/png" href="/sse/img/sse_icon.png"/>
+	<link rel="apple-touch-icon" href="/_common/img/sse_logo192.png" />
+</head>
+<body>
+	<h1 id="anchor_main">FAQ - Secret Space Encryptor</h1>		
+		<b class="strokeYellow" id="anchor_migration">Jak mohu přenést svá data na nové zařízení?</b>
+		<br/><br/>		
+		<b>Správce Hesel:</b><br/>	
+		- Správce Hesel má funkci exportu/importu (můžete si vybrat mezi komprimovaným, plně šifrovaným formátem souboru .pwv a nešifrovaným, editovatelným formátem .xml).<br/>
+		- Pro Android 5.0 a vyšší lze také použít standardní (systémem poskytované) funkce zálohování/obnovy.<br/>
+		<br/>	
+		Ruční přenos:<br/>
+		<a href="javascript:swapContent('pvmtMoreExpander', 'pvmtMoreContent')" id="pvmtMoreExpander">Zobrazit více ...</a>
+		<span id="pvmtMoreContent" style="display: none;">
+		1. Exportujte trezor do souboru .pwv pomocí tlačítka "Více..." v aplikaci <a href="passwordvault_help.html">Správce Hesel</a>. Soubor se objeví v adresáři Import/Export aplikace.<br/>
+		(Výchozí: <span id="A10M01"><b><code class="breakBlue">[Interní úložiště]/SSE/</code></b> nebo </span><b><code class="breakBlue">[Interní úložiště]/Android/media/com.paranoiaworks.unicus.android.sse/</code></b> - <span id="A10M03">umístění se může lišit</span> v závislosti na verzi systému/aplikace).<br/>
+		2. Zkopírujte soubor do adresáře Import/Export na vašem novém zařízení.<br/>	
+		3. Importujte soubor: Spusťte <b><i>Správce Hesel</i></b> → zrušte <b><i>dialog pro zadání hesla</i></b> → klepněte na <b><i>Pokračovat do správce hesel!</i></b> → vyberte <b><i>Importovat Vault</i></b> → vyberte soubor, který chcete importovat, ze seznamu (názvy v seznamu odpovídají názvům souborů v adresáři Import/Export — pokud nemůžete najít svůj soubor .pwv, nenachází se ve správném adresáři).</span>
+		<br/><br/>
+		<b>Šifrování Textu + Šifrování Souborů:</b><br/>
+		Tyto aplikace pracují se soubory, takže je můžete zálohovat/přenášet jako jakýkoli jiný soubor. Výchozí adresáře Šifrování Textu jsou <span id="A10M02"><b><code class="breakBlue">[Interní úložiště]/SSE/Texts/</code></b> nebo </span><b><code class="breakBlue">[Interní úložiště]/Android/media/com.paranoiaworks.unicus.android.sse/Texts/</code></b> a <b><code class="breakBlue">../Steganograms/</code></b>. Šifrování Souborů ve výchozím nastavení ukládá nový archiv do stejného adresáře, kde se nachází původní (nešifrovaný) soubor. Cíl lze změnit v <b><i>Nastavení → Šifrování Souborů: Cíl Šifrovaných Souborů</i></b>.
+		<br/><br/>
+		<font color="red"><b>DŮLEŽITÉ POZNÁMKY:</b>
+		<div class="delimiterThin">&nbsp;</div>
+		<b>1) </b><i>Aktuální adresář Import/Export můžete zkontrolovat/změnit v nastavení aplikace <b>(Nastavení → Společná Nastavení: Cesta Import/Export)</b>.</i><br/>
+		<div class="delimiterThin">&nbsp;</div>
+		<b>2) Adresáře <code class="breakBlue">../Android/<table style="display: inline-table; vertical-align: text-bottom;"><tr><td style="font-size: 83%;">(data)</td></tr><tr><td>media</td></tr></table>/com.paranoiaworks.unicus.android.sse</code></b><i> budou automaticky smazány (systémová funkce) při odinstalování aplikace <b>(v případě potřeby si předem vytvořte zálohu)</b>.</font></i>
+		
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_forgottenpassword">Zapomněl(a) jsem heslo. Můžete mi pomoci?</b>
+		<br/><br/>		
+		Ne, žádná zadní vrátka neexistují. To je účel aplikace. Všechna data jsou šifrována (matematicky pozměněna) pomocí hesla. Bez hesla nemůžete proces zvrátit a rekonstruovat původní data. Nemůžeme vám pomoci. Nikdo nemůže. Správné heslo je jediný způsob.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_fingerprints">Proč aplikace nepoužívá otisky prstů pro šifrování souborů/textu a přístup do Správce Hesel?</b>
+		<br/><br/>		
+		Všechna data jsou plně šifrována (matematicky pozměněna) a pro provedení dešifrování musí existovat přesná shoda šifrovacího klíče. Bez 100% správného klíče nemůžete proces zvrátit a rekonstruovat původní data. Otisky prstů se obvykle používají k autentizaci – originály jsou někde uloženy a porovnávány během autentizace, ale samotná data jsou za tímto procesem pouze skryta, nikoli šifrována otiskem prstu. Neexistuje spolehlivý způsob, jak přímo použít otisky prstů k šifrování (tj. generování robustního šifrovacího klíče z otisků prstů) – existuje jen několik nespolehlivých experimentů. Navíc, <b>otisky prstů nejsou tajné a nelze je změnit</b>. Pokud někdo získá kopii vašich otisků prstů (což je pro odhodlanou osobu relativně snadné, protože své "heslo" zanecháváte na všem, čeho se dotknete), všechna vaše data (minulá, současná, budoucí) by se pro něj mohla stát přístupnými. S.S.E. <b>NIKDY</b> nepoužije biometrické údaje (přímo ani nepřímo) pro účely ŠIFROVÁNÍ.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_otherapps">Proč nemohu použít jiné aplikace, které pracují se stejnými šiframi (např. AES), k dešifrování souborů/textů vytvořených pomocí SSE?</b>
+		<br/><br/>		
+		 Jde o víc než jen o šifrovací algoritmus. Zapojeno je mnoho dalších komponent: režim šifrování (CBC, CFB, PCBC, OFB, CRT, CWC, EAX atd.), zpracování hesla (KDF - Key Derivation Function), kontroly integrity, typ souborového archivu, komprese atd. Podrobné specifikace formátu naleznete <a href="javascript:gotoRootAndRoll('/android_asset/~sse/en/help/formats_specifications.html', 'anchor_main')">zde</a>.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_invalid_password">Nemohu dešifrovat svá data. Aplikace hlásí "Neplatné heslo nebo poškozená data," ale jsem si 100% jistý(á), že mé heslo je správné.</b>
+		<br/><br/>		
+		<b>A) Pravděpodobnost – více než 99,9 %:</b> Vaše heslo je skutečně neplatné. Vyvarujte se překlepů při nastavování/zadávání hesla a pamatujte si správné heslo pro každou část dat. Překlepy se na softwarové klávesnici dělají snadno. Pokud narazíte na situaci "nesprávné heslo", zkontrolujte chybějící/prohozená/zdvojená písmena, písmena nahrazená sousedními klávesami nebo přidané sousední klávesy navíc. Zkuste kombinace kláves poblíž zamýšlené klávesy (jednu po druhé). Může to být pracné, ale je možné data obnovit, pokud se jedná pouze o chybu jednoho znaku. Mnoho uživatelů takto úspěšně obnovilo data. Mnoho "100% jistých uživatelů" si také nakonec vzpomnělo na správné heslo (pokud se samozřejmě snažili – ti, kteří věří, že nikdy nedělají chyby, se často raději vzdají, než aby své heslo přehodnotili).<br/><br/>
+		<b>B) Pravděpodobnost – nízká:</b> Příčinou může být selhání hardwaru. Aplikace po zašifrování ověřuje (dešifruje) všechna data (Správce Hesel a Šifrování Textu) a hlavičku souborů .enc, aby odhalila chyby ve výpočtech nebo paměti. Většina hardwarových chyb (které jsou bohužel nevyhnutelné) je způsobena selháním úložiště. <font color="red"><b>SD karty jsou obvykle mnohem méně spolehlivé (zejména určité kombinace zařízení/SD karet) než interní paměť</b></font> (interní paměť může také selhat, ale pravděpodobnost je u slušných zařízení nižší). Android je otevřená platforma a existuje mnoho nespolehlivých zařízení. Pokud si ceníte svých dat, vyhněte se jim. Také se ujistěte, že <b>vždy bezpečně odpojujete SD karty</b> (a další externí úložiště) před jejich vyjmutím.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_piracy">Aplikaci lze snadno "cracknout" (tj. získat funkce PRO verze) pomocí různých automatických "patcherů". Kde jsou ty silné šifry?</b>
+		<br/><br/>		
+		 "Silné šifry" a veškeré šifrovací schopnosti aplikace nemají absolutně nic společného s ochranou proti pirátství PRO verze. V této aplikaci není (a nebude) žádná speciální ochrana proti pirátství, protože je obecně neúčinná a kontraproduktivní pro tento typ aplikace. Bezpečnostní aplikace musí být důvěryhodné a jejich nejsilnějšími atributy jsou <b>otevřený zdrojový kód</b>, neobfuskované sestavení, plná offline funkčnost, pokud je to možné, atd. Všechny tyto atributy jsou v rozporu s typickými ochranami proti pirátství, ale činí aplikaci mnohem spolehlivější. Nezaměňujte silné stránky za slabé. Toto není primárně projekt na "vydělávání peněz" (skončil by dříve, než by začal). Pokud se někdo chce spoléhat na cracknuté bezpečnostní aplikace a má rootnuté zařízení plné "crackerů a patcherů", je to jeho volba – proti gustu žádný dišputát.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="quantum-proof">Je tato aplikace odolná vůči kvantovým počítačům?</b>
+		<br/><br/>		
+		 Ano, tato aplikace používá pro šifrování dat pouze symetrické šifrovací algoritmy s délkou klíče 256 bitů nebo více. Symetrické šifrování je považováno za bezpečné i proti kvantovým počítačům, protože tyto algoritmy nejsou kvantovými útoky významně oslabeny. Naproti tomu kvantové počítače představují větší hrozbu pro asymetrické šifrování (jako RSA nebo ECC).
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_prolicense">Licence PRO Verze: Mohu znovu použít zakoupenou licenci SSE, nebo si ji musím koupit znovu?</b>
+		<br/><br/>
+		<b>A) Verze z Google Play:</b> Tuto verzi již nelze upgradovat na PRO kvůli změnám v zásadách monetizace obchodu Google Play, konkrétně ohledně zveřejňování telefonních čísel a adres, což je pro nás nepřijatelné.
+		Pro umožnění upgradu si prosím nainstalujte verzi <b>"F" flavor</b>, která je zcela nezávislá na Google Play Store a jeho službách.<br/><br/>
+
+		Verzi "F" flavor lze stáhnout z následujících zdrojů:<br/>
+		1) <b><a href="https://paranoiaworks.mobi/download/">Stránka vývojáře</a></b><br/>
+		2) <b><a href="https://f-droid.org/en/packages/com.paranoiaworks.unicus.android.sse/">F-Droid</a></b><br/><br/>
+
+		<b>Poznámky:</b><br/>
+		‣ Nainstalujte verzi "F" flavor přímo, aniž byste odinstalovali původní verzi z Google Play — tímto způsobem zůstanou všechna vaše data a nastavení zachována.<br/>
+		‣ Pokud migrujete z PRO verze Google Play na nové zařízení, verzi "F" flavor lze aktivovat pomocí kódu dostupného v části
+		<b>Další Nástroje → Aktivovat PRO Desktop (PC) Verze</b> na vašem starém zařízení (nezapomeňte si tento kód uložit pro budoucí použití).<br/><br/>
+
+		<b>B) Verze "F" Flavor (distribuovaná mimo Google Play, aktivovaná klíčem):</b>
+		Licence je doživotní a lze ji použít na neomezeném počtu vašich vlastních zařízení (Android + desktop).
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow">Clipboard Cleaner nefunguje – Proč?</b>
+		<br/><br/>		
+		Tento problém je řešen <a href="otherutils_help.html#anchor_clipboardCleaner">zde</a>.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow">Jak nabíjím telefon? Jak spouštím aplikace? Co mám dělat, když mi telefon spadl do záchodu? atd.</b>
+		<br/><br/>		
+		 Pro tyto typy otázek použijte prosím DuckDuckGo, Google nebo jiný vyhledávač. Nejsme ani servisní/školící středisko pro Android a aplikace třetích stran, ani výrobce vašeho telefonu.
+		<br/><br/>
+	
+	<h2 id="anchor_fe">Specifické pro Šifrování Souborů</h2>
+		<b class="strokeYellow" id="anchor_fe_visiblefiles">Můj soubor(y) je/jsou po zašifrování stále viditelný(é). Nefunguje aplikace, nebo dělám něco špatně?</b>
+		<br/><br/>
+		SSE Šifrování Souborů funguje jako archivátor (vytvoří se nový soubor .enc). Původní soubor(y) můžete po dokončení procesu šifrování smazat/vymazat (wipe), nebo to lze provést automaticky pomocí: <i><b>Nastavení: Šifrování Souborů → Smazat zdroje po zašifrování</b></i>.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_thumbnails">Moje obrázky/videa (nebo jiné dokumenty) byly zašifrovány/smazány, ale stále vidím miniatury v mé aplikaci pro prohlížení obrázků/galerii. Co mám dělat?</b>
+		<br/><br/>		
+		 Existuje mnoho aplikací galerií/prohlížečů obrázků, takže neexistuje univerzální řešení. Když je soubor obrázku smazán, váš software galerie si stále může ponechat vlastní "zmenšenou" kopii (miniaturu). Aktualizace tohoto stavu závisí na samotném softwaru galerie. Miniatury mohou být uloženy (v mezipaměti) v soukromém datovém prostoru softwaru galerie, který je pro jiné aplikace nepřístupný. <b>Podobný problém může nastat u jiných dokumentů</b>, pokud příslušná aplikace uchovává například kopie AutoSave.
+		<br/><br/>
+		
+		<span id="externalSD">
+			<hr/><br/>		
+			<b class="strokeYellow" id="anchor_fe_kitkat">Android 4.4 a vyšší: Externí SD karta (nebo USB disk) je pouze pro čtení (nebo není viditelná). Zpráva: EACCES (Přístup odepřen).</b>
+			<br/><br/>
+			Android 4.4+ omezuje přímý zápis na externí SD karty pro všechny aplikace kromě těch, které jsou předinstalovány výrobcem zařízení nebo systémového obrazu. Jediným řešením pro Android 4.4 je rootnout zařízení a změnit oprávnění. <b>Na Androidu 5+ použijte</b> <a href="fileenc_help.html#anchor_saf">SAF Mód</a>.
+			<br/><br/>
+			<img src="../../img/saf_button.jpg" style="width:300px; max-width: 100%;"/>
+			<br/>
+			<span id="SAF01">
+				<br/>
+				<ul><li>Tlačítko <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> nebo <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/></li></ul>
+			</span>
+			<br/>
+			Pro více informací použijte Google - hledejte něco jako: <code><b><font color="blue">android 4.4 external card read only</font></b></code>		
+			<br/><br/>
+			<b>☯ Alternativně ☯</b><br/>
+			Použijte (nebo vytvořte, pokud neexistuje) následující adresář na vaší externí SD kartě:<br/>
+			<code><b><font color="blue">Android/data/</font><br/><font color="red">com.paranoiaworks.unicus.android.sse</font></b></code><br/>
+			nebo
+			<br/>
+			<code><b><font color="blue">Android/media/</font><br/><font color="red">com.paranoiaworks.unicus.android.sse</font></b></code><br/><br/>
+			Tyto složky patří aplikaci a měla by v nich mít oprávnění k zápisu.<br/>
+			<i>Poznámka: Pokud aplikaci odinstalujete, obsah těchto složek bude automaticky smazán (v případě potřeby si předem vytvořte zálohu).</i>
+			<br/><br/>
+		</span>
+		
+	<h2 id="anchor_te">Specifické pro Šifrování Textu</h2>
+		<b class="strokeYellow" id="anchor_te_algdet">Text se dešifruje, i když změním algoritmus v nastavení aplikace. Jak je to možné?</b>
+		<br/><br/>
+		V nastavení nastavujete algoritmus <b>ŠIFROVÁNÍ</b>. Algoritmus dešifrování je detekován automaticky, protože informace o použitém algoritmu je součástí datového formátu aplikace.
+		<br/><br/><hr/><br/>
+		
+		<b class="strokeYellow" id="anchor_te_salt">Aplikace produkuje úplně jiný výstup (při stejném vstupu) pokaždé, když klepnu na tlačítko šifrovat. Jak je to možné?</b>
+		<br/><br/>
+		Dvě slova pro DuckDuckGo, Google nebo jiný vyhledávač:<br/> <code class="font120"><b><font color="blue">kryptografická sůl</font></b></code>
+		<br/><br/>
+		
+	<h2 id="anchor_pwv">Specifické pro Správce Hesel</h2>
+		<b class="strokeYellow" id="anchor_pwv_kem">Co je to KEM Pár Klíčů a k čemu se používá?</b>
+		<br/><br/>
+		V budoucnu může být tato funkce přímo integrována do Šifrování Souborů (a případně Šifrování Textu), ale již nyní ji můžete používat "ručně" jako způsob bezpečné výměny hesel. Využívá standardní techniky asymetrické kryptografie. Více se můžete dozvědět vyhledáním <code class="font120"><b><font color="blue">"key encapsulation mechanism"</font></b></code>.
+		<br/><br/>
+		Stručně:<br/>
+		1) Vygenerujte pár veřejného/soukromého klíče a veřejný klíč zašlete protistraně, se kterou chcete sdílet šifrované texty/soubory.<br/>
+		2) Protistrana použije váš klíč k vygenerování <b>sdíleného tajemství</b>, jehož zapouzdřenou verzi vám zašle.<br/>
+		3) Použijte svůj soukromý klíč k extrakci <b>sdíleného tajemství</b> - obě strany nyní mají <b>bezpečně vyměněné heslo</b> (sdílené tajemství), které můžete použít k šifrování.
+		<br/><br/>
+		
+	<div id="toMainMenu" class="gradient">
+		<span class="floatLeft"><a href="/sse/">&lt;&lt; SSE Hlavní Menu</a></span>
+		<div class="textToRight" style="margin-top: 0.0em; margin-bottom: -0.7em;" id='signHere'></div>		
+	</div>
+	<script language="JavaScript">
+		setSignElement('signHere', 'paranoiaworks', 'protonmail.com');
+		formatPage();
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), -10);
+			}
+		};
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+				document.getElementById("A10M01").style.display = 'none';
+				document.getElementById("A10M02").style.display = 'none';
+				document.getElementById("externalSD").style.display = 'none';
+			}
+			else {
+				document.getElementById("A10M03").style.display = 'none';
+			}
+		}catch(err){
+			document.getElementById("A10M03").style.display = 'none';
+		} 
+	</script>
+</body>
+</html>
