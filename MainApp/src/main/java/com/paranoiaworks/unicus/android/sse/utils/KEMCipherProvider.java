@@ -32,7 +32,7 @@ import sse.org.bouncycastle.util.encoders.Base64;
  * KEM Algorithms Helper
  *
  * @author Paranoia Works
- * @version 1.0.0
+ * @version 1.0.1
  */
 public class KEMCipherProvider {
 
@@ -246,7 +246,10 @@ public class KEMCipherProvider {
 		if(extendedSeed && context != null) {
 			try {
 				ExtendedEntropyProvider eep = ExtendedEntropyProvider.getFilledInstance(context, 2500);
-				random.setSeed(eep.getActualDataDigested());
+				byte[] extendedSeedBytes = eep.getActualDataDigested();
+				if(extendedSeedBytes != null) {
+					random.setSeed(extendedSeedBytes);
+				}
 			} catch (Exception e) {
 				throw new RuntimeException(e);
 			}

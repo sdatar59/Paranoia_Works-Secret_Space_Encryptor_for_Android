@@ -1,0 +1,3 @@
+Added localization for Italian + updated help documentation;
+
+more: https://paranoiaworks.mobi/sse/ssechangelog.htm

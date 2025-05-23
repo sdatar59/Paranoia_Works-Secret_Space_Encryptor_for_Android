@@ -95,12 +95,13 @@ import java.util.regex.Matcher;
 import java.util.zip.DataFormatException;
 
 import ext.com.andraskindler.quickscroll.QuickScroll;
+import ext.os.misc.AutoResizeTextView;
 
 /**
  * Password Vault activity class
  *
  * @author Paranoia Works
- * @version 2.0.5
+ * @version 2.0.6
  */
 public class PasswordVaultActivity extends CryptActivity implements Lockable {
 
@@ -213,6 +214,7 @@ private ViewGroup bottomRightContainer;
 private ViewGroup commentWrapContainer;
 private ViewGroup commentExtendedContainer;
 private ViewGroup convertToExtendedContainer;
+private ViewGroup nameKemOnlyContainer;
 private ViewGroup kemPrivateKeyEditOnlyContainer;
 private ViewGroup kemPublicKeyEditOnlyContainer;
 private ViewGroup kemSharedSecretEditOnlyContainer;
@@ -1236,6 +1238,7 @@ private void initLayoutItemDetail() {
 	commentWrapContainer = findViewById(R.id.PWVD_commentWrap);
 	commentExtendedContainer = findViewById(R.id.PWVD_commentExtendedContainer);
 	convertToExtendedContainer = (ViewGroup) findViewById(R.id.PWVD_convertToExtendedWrapper);
+	nameKemOnlyContainer = (ViewGroup) findViewById(R.id.PWVD_nameKemOnlyContainer);
 	kemPrivateKeyEditOnlyContainer = (ViewGroup) findViewById(R.id.PWVD_kemPrivateKeyEditOnlyContainer);
 	kemPublicKeyEditOnlyContainer = (ViewGroup) findViewById(R.id.PWVD_kemPublicKeyEditOnlyContainer);
 	kemSharedSecretEditOnlyContainer = (ViewGroup) findViewById(R.id.PWVD_kemSharedSecretEditOnlyContainer);
@@ -2101,6 +2104,8 @@ private void prepareLayoutItemDetailForShow(boolean extendedItem, boolean kemIte
 	prepareLayoutItemDetailForShow(extendedItem, kemItem, false);
 }
 
+
+
 /**
  * Set and Reset Item Detail Variables before show
  */
@@ -2120,6 +2125,7 @@ private void prepareLayoutItemDetailForShow(boolean extendedItem, boolean kemIte
 		accountContainer.setVisibility(View.VISIBLE);
 		urlContainer.setVisibility(View.VISIBLE);
 		customElementsView.setVisibility(View.VISIBLE);
+		nameKemOnlyContainer.setVisibility(View.GONE);
 		kemContainer.setVisibility(View.GONE);
 
 		customElementsAdapter = new CustomElementsAdapter(this, currentItem.getCustomElementsClone(), fontSizeMultiplier);
@@ -2136,8 +2142,10 @@ private void prepareLayoutItemDetailForShow(boolean extendedItem, boolean kemIte
 		urlContainer.setVisibility(View.GONE);
 		customElementsView.setVisibility(View.GONE);
 		itemColorSpinner.setVisibility(View.GONE);
-		kemHelpButton.setVisibility(View.VISIBLE);
+		nameKemOnlyContainer.setVisibility(View.VISIBLE);
 		kemContainer.setVisibility(View.VISIBLE);
+		textViewFiddle(R.id.PWVD_kemSharedSecretText);
+		textViewFiddle(R.id.PWVD_kemSharedSecretExtractedText);
 
 		commentExtendedContainer.addView(commentWrapContainer);
 		commentExtendedContainer.setVisibility(View.VISIBLE);
@@ -2150,7 +2158,7 @@ private void prepareLayoutItemDetailForShow(boolean extendedItem, boolean kemIte
 		accountContainer.setVisibility(View.GONE);
 		urlContainer.setVisibility(View.GONE);
 		customElementsView.setVisibility(View.GONE);
-		kemHelpButton.setVisibility(View.GONE);
+		nameKemOnlyContainer.setVisibility(View.GONE);
 		kemContainer.setVisibility(View.GONE);
 
 		customElementsAdapter = new CustomElementsAdapter(this, new ArrayList<StringSentinel[]>(), fontSizeMultiplier);
@@ -2759,6 +2767,13 @@ private synchronized void handleShowHide(Button button, EditText editText, Boole
 		img = getResources().getDrawable(R.drawable.visible_icon_cropped);
 	}
 	button.setCompoundDrawablesWithIntrinsicBounds(img, null, null, null);
+}
+
+private void textViewFiddle(int id) {
+	AutoResizeTextView textView = (AutoResizeTextView) findViewById(id);
+	TextView textSource = (TextView) findViewById(R.id.PWVD_kemPrivateKeyText);
+	textView.setTextSize(textSource.getTextSize());
+	textView.setText(textView.getText().toString());
 }
 
 private void openTextEncryptor(char[] text) {

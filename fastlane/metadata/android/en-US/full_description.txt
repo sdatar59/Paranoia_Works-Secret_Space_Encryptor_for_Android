@@ -1,14 +1,14 @@
-➤ <b>File Encryptor:</b> Securely encrypt your private and confidential files or whole folders.
-🎥 ~ <a href="https://youtu.be/asLRhjkfImw">basic file encryption video tutorial</a>
+➤ <b>File Encryptor:</b> Securely encrypt your private and confidential files or entire folders.
+🎥 ~ <a href="https://youtu.be/asLRhjkfImw">Basic file encryption video tutorial</a>
 
-➤ <b>Text Encryptor:</b> Keep your messages, notes, cryptocurrency keys (seeds, mnemonics), and other text information safe from unwanted readers. Use the internal database or just copy/paste to/from your favorite applications. A password is set for the current encryption/decryption session, and you may have an unlimited number of passwords for any purpose (notes, emails, social networking, communication with persons A, B, C, …).
-🎥 ~ <a href="https://youtu.be/IK9Sxqr0uJU">text encryption video tutorial</a>
+➤ <b>Text Encryptor:</b> Protect your messages, notes, cryptocurrency keys (seeds, mnemonics), and other sensitive text from unauthorized access. Use the internal database or simply copy and paste to/from your favorite apps. Set a password for each encryption/decryption session — you can use an unlimited number of passwords for different purposes (e.g., notes, emails, social networking, or communication with individuals A, B, C, etc.).
+🎥 ~ <a href="https://youtu.be/IK9Sxqr0uJU">Text encryption video tutorial</a>
 
-➤ <b>Password Vault:</b> Store and manage all passwords, PINs, and notes in one secure place protected by one master password. Import/Export function is available (compressed, fully encrypted .pwv file format or unencrypted, editable .xml file format).
+➤ <b>Password Vault:</b> Securely store and manage all your passwords, PINs, and notes in one place, protected by a single master password. Includes import/export functionality (compressed, fully encrypted .pwv format or unencrypted, editable .xml format).
 
-• Algorithms: Everything is encrypted using strong encryption algorithms: AES (Rijndael) 256bit, RC6 256bit, Serpent 256bit, Blowfish 448bit, Twofish 256bit, GOST 256bit + Threefish 1024bit, SHACAL-2 512bit and Paranoia C4 2048bit (for S.S.E. Pro Version) ciphers are available.
-• Steganography: Text Encryptor contains a steganographic feature (concealing a text within an image - JPG). A steganographic algorithm (F5 algorithm) is used in combination with chosen symmetric cipher algorithm to make a final steganogram (JPEG image).
-• Other Utils: Password Generator, Clipboard Cleaner, Algorithm Benchmark, …
-• Cross-platform desktop versions (Windows, Linux, Mac OS X, …) of Text Encryptor and File Encryptor are available on: <a href="https://paranoiaworks.mobi">https://paranoiaworks.mobi</a>
-• Paranoia Text Encryption for iOS (iPhone/iPad/iPod) is available.
-• An online (web-based) version of Text Encryptor (AES, client-side JavaScript) is available on: <a href="https://pteo.paranoiaworks.mobi">https://pteo.paranoiaworks.mobi</a>
+• <b>Encryption Algorithms:</b> Strong encryption with multiple ciphers, including AES (Rijndael) 256-bit, RC6 256-bit, Serpent 256-bit, Blowfish 448-bit, Twofish 256-bit, Threefish 1024-bit, SHACAL-2 512-bit, and Paranoia C4 2048-bit (available in the S.S.E. Pro version).
+• <b>Steganography:</b> Text Encryptor includes a steganographic feature that hides text within JPG images using the F5 algorithm, combined with your chosen cipher to produce a final steganogram (JPEG image).
+• <b>Additional Tools:</b> Password Generator, Clipboard Cleaner, Algorithm Benchmark, and more.
+• <b>Cross-platform Support:</b> Desktop versions (Windows, Linux, macOS) of File Encryptor and Text Encryptor are available at: <a href="https://paranoiaworks.mobi">https://paranoiaworks.mobi</a>
+• <b>iOS Support:</b> Paranoia Text Encryption is also available for iOS (iPhone/iPad/iPod).
+• <b>Web Version:</b> An online, client-side JavaScript version of Text Encryptor (AES) is available at: <a href="https://pteo.paranoiaworks.mobi">https://pteo.paranoiaworks.mobi</a>
