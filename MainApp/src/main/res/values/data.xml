@@ -128,7 +128,7 @@
 	<string name="filesSubdir" translatable="false">Files</string>
 	<string name="steganogramsSubDir" translatable="false">Steganograms</string>
 	<string name="fileExtensionVideo" translatable="false">|avi|mov|mpg|mpeg|mpe|svi|3gp|mp4|mkv|wmv|asf|swf|vob|divx|m1v|m2v|m4v|flv|</string>
-	<string name="fileExtensionAudio" translatable="false">|wav|mid|mp3|mp2|ogg|aac|flac|m4a|ape|wma|mpc|mp+|mpp|swa|</string>
+	<string name="fileExtensionAudio" translatable="false">|wav|mid|mp3|mp2|ogg|aac|flac|m4a|ape|wma|mpc|mp+|mpp|swa|opus|</string>
 	<string name="fileExtensionImage" translatable="false">|jpg|jpeg|jif|jp2|jps|png|pns|psp|gif|tga|tif|tiff|xcf|pcx|bmp|svg|svgz|webp|heic|heif|</string>
 	<string name="fileExtensionText" translatable="false">|txt|xml|log|htm|html|</string>
 	<string name="fileExtensionMSWord" translatable="false">|doc|dot|docx|docm|dotx|dotm|docb|</string>

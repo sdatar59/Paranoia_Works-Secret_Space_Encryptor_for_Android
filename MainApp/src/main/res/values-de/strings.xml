@@ -135,8 +135,8 @@
 	<string name="common_text_newFolderName">Neuer Ordnername</string>
 	<string name="common_text_folderAlreadyExists"><![CDATA[Ordner <b><1></b> existiert bereits]]></string>
 	<string name="common_cannotCreateAppDirectories"><![CDATA[App-Unterverzeichnisse können nicht erstellt werden:<br/><small><1></small><br/><br/>in:<br/><small><2></small><br/><br/>Einige Funktionen sind möglicherweise nicht verfügbar.]]></string>
-	<string name="common_import_text">Importieren</string>
-	<string name="common_export_text">Exportieren</string>
+	<string name="common_import_text">Import</string>
+	<string name="common_export_text">Export</string>
 	<string name="common_initialization_text">Initialisierung</string>
 	<string name="common_confirm_text">Bestätigen</string>
 	<string name="common_proVersionOnly_Text">Nur Pro-Version</string>

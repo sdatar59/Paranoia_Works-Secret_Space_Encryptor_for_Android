@@ -101,7 +101,7 @@ import ext.os.misc.AutoResizeTextView;
  * Password Vault activity class
  *
  * @author Paranoia Works
- * @version 2.0.6
+ * @version 2.0.7
  */
 public class PasswordVaultActivity extends CryptActivity implements Lockable {
 
@@ -2144,8 +2144,6 @@ private void prepareLayoutItemDetailForShow(boolean extendedItem, boolean kemIte
 		itemColorSpinner.setVisibility(View.GONE);
 		nameKemOnlyContainer.setVisibility(View.VISIBLE);
 		kemContainer.setVisibility(View.VISIBLE);
-		textViewFiddle(R.id.PWVD_kemSharedSecretText);
-		textViewFiddle(R.id.PWVD_kemSharedSecretExtractedText);
 
 		commentExtendedContainer.addView(commentWrapContainer);
 		commentExtendedContainer.setVisibility(View.VISIBLE);
@@ -3110,6 +3108,12 @@ private void solveViewAnimatorBug() {
 				}
 			}
 		}, 10);
+	}
+
+	if(kemSharedSecretEditOnlyContainer.getVisibility() == View.GONE) {
+		textViewFiddle(R.id.PWVD_kemSharedSecretText);
+		textViewFiddle(R.id.PWVD_kemSharedSecretExtractedText);
+		textViewFiddle(R.id.PWVD_kemSharedSecretEncapsulatedText);
 	}
 }
 

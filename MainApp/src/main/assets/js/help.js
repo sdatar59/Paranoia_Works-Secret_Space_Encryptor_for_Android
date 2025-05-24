@@ -54,9 +54,11 @@ function scrollToElement(id, offsetTop)
 			elem = elem.offsetParent;
 		}
 	}
+	
+	if (y + offsetTop >= 0) y += offsetTop;
 
-	if (runOnAndroid) window.SJSI.scrollToXY(x, y + offsetTop, docHeight);
-	else window.scroll(x, y + offsetTop);
+	if (runOnAndroid) window.SJSI.scrollToXY(x, y, docHeight);
+	else window.scroll(x, y);
 }
 
 function setSignElement(id, userId, domain)

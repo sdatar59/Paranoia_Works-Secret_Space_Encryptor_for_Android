@@ -29,7 +29,7 @@ import com.paranoiaworks.unicus.android.sse.dao.ActivityMessage;
  * used for application "Quick Help"
  *
  * @author Paranoia Works
- * @version 1.0.11
+ * @version 1.0.12
  * @related Help.js
  */
 public class SimpleHTMLDialog extends SecureDialog {
@@ -134,7 +134,9 @@ public class SimpleHTMLDialog extends SecureDialog {
 			handler.post(new Runnable() {
 				public void run() {
 					double multiplier = (double)webView.getBottom() / Double.parseDouble(height);
-					webView.scrollTo(Integer.parseInt(x), (int)(Double.parseDouble(y) * multiplier));
+					int finalX = Integer.parseInt(x);
+					int finalY = (int)(Double.parseDouble(y) * multiplier);
+					webView.scrollTo(finalX, finalY);
 				}
 			});
 		}
@@ -172,14 +174,18 @@ public class SimpleHTMLDialog extends SecureDialog {
 			{
 				webView.requestFocus();
 
-				handler.postDelayed(new Runnable() {
-					public void run() {
-						if (scrollToToken != null) {
-							webView.loadUrl("javascript:scrollToElement('" + scrollToToken + "')");
+				final int[] delays = {50, 200};
+				for (final int delay : delays) {
+					handler.postDelayed(new Runnable() {
+						@Override
+						public void run() {
+							if (scrollToToken != null) {
+								webView.loadUrl("javascript:scrollToElement('" + scrollToToken + "', -12)");
+							}
+							scrollToToken = null;
 						}
-						scrollToToken = null;
-					}
-				}, 50);
+					}, delay);
+				}
 			}
 			super.onProgressChanged(view, newProgress);
 		}
@@ -205,11 +211,15 @@ public class SimpleHTMLDialog extends SecureDialog {
 			// Handle anchor from URL if present
 			if (url.contains("#") && scrollToToken == null) {
 				String anchor = url.substring(url.indexOf("#") + 1);
-				handler.postDelayed(new Runnable() {
-					public void run() {
-						webView.loadUrl("javascript:scrollToElement('" + anchor + "')");
-					}
-				}, 50);
+				final int[] delays = {50, 200};
+				for (final int delay : delays) {
+					handler.postDelayed(new Runnable() {
+						@Override
+						public void run() {
+							webView.loadUrl("javascript:scrollToElement('" + anchor + "')");
+						}
+					}, delay);
+				}
 			}
 		}
 	}
