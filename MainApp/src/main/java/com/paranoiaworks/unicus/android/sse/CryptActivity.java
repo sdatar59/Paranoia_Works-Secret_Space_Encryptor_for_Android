@@ -1,13 +1,20 @@
 package com.paranoiaworks.unicus.android.sse;
 
 import android.app.Activity;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.KeyEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager.LayoutParams;
+import android.widget.LinearLayout;
 import android.widget.TextView;
+
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import com.paranoiaworks.unicus.android.sse.dao.ActivityMessage;
 import com.paranoiaworks.unicus.android.sse.dao.ApplicationStatusBean;
@@ -24,7 +31,7 @@ import java.security.MessageDigest;
  * Base parent class for other activities
  *
  * @author Paranoia Works
- * @version 1.0.20
+ * @version 1.0.21
  */
 public abstract class CryptActivity extends Activity {
 
@@ -32,6 +39,7 @@ public abstract class CryptActivity extends Activity {
 	PasswordAttributes passwordAttributes;
 	private ActivityMessage message;
 	private boolean noCustomTitle = false;
+	private boolean useEmbeddedTitle = false;
 	private String activitySettingId;
 	private boolean buttonsLock = false;
 	protected DBHelper dbHelper;
@@ -74,12 +82,44 @@ public abstract class CryptActivity extends Activity {
     	boolean preventScreenshots = settingDataHolder.getItemAsBoolean("SC_Common", "SI_PreventScreenshots");
     	if(preventScreenshots) getWindow().setFlags(LayoutParams.FLAG_SECURE, LayoutParams.FLAG_SECURE);
     	
-    	if(noCustomTitle)requestWindowFeature(Window.FEATURE_NO_TITLE);
+    	// On API 35+ FEATURE_CUSTOM_TITLE renders behind the status bar;
+    	// fall back to FEATURE_NO_TITLE and embed the title into the content layout
+    	useEmbeddedTitle = !noCustomTitle && Build.VERSION.SDK_INT >= 35;
+
+    	if(noCustomTitle || useEmbeddedTitle) requestWindowFeature(Window.FEATURE_NO_TITLE);
     	else requestWindowFeature(Window.FEATURE_CUSTOM_TITLE);
     }
     
     @Override
     public void setContentView(int layoutResId) {
+    	if (useEmbeddedTitle) {
+    		// API 35+ edge-to-edge: embed title bar into content layout since
+    		// FEATURE_CUSTOM_TITLE renders behind the status bar
+    		LinearLayout wrapper = new LinearLayout(this);
+    		wrapper.setOrientation(LinearLayout.VERTICAL);
+
+    		// Inflate title bar and style it like the system title container
+    		View titleView = getLayoutInflater().inflate(R.layout.lu_application_title, wrapper, false);
+    		titleView.setBackgroundResource(R.drawable.d_application_title_background);
+    		int padLR = dpToPx(8);
+    		titleView.setPadding(padLR, titleView.getPaddingTop(), padLR, titleView.getPaddingBottom());
+    		wrapper.addView(titleView, new LinearLayout.LayoutParams(
+    			ViewGroup.LayoutParams.MATCH_PARENT, dpToPx(25)));
+
+    		// Inflate original content layout
+    		View contentView = getLayoutInflater().inflate(layoutResId, wrapper, false);
+    		wrapper.addView(contentView, new LinearLayout.LayoutParams(
+    			ViewGroup.LayoutParams.MATCH_PARENT, 0, 1.0f));
+
+    		super.setContentView(wrapper);
+
+    		titleWrapper = titleView;
+    		title = (TextView) titleView.findViewById(R.id.title);
+    		titleRight = (TextView) titleView.findViewById(R.id.app_title_right);
+    		applyEdgeToEdgeInsets();
+    		return;
+    	}
+
     	/* TODO for more complex solution of titlebar
     	LinearLayout masterLayout = (LinearLayout)getLayoutInflater().inflate(R.layout.l_cryptactivity_master, null);
     	View currentLayout = (View)getLayoutInflater().inflate(layoutResId, masterLayout);
@@ -88,14 +128,44 @@ public abstract class CryptActivity extends Activity {
     	titleRight = (TextView)masterLayout.findViewById(R.id.app_title_right);
     	super.setContentView(masterLayout);
     	*/
-    	
-    	// Custom Title Bar
+
+    	// Custom Title Bar (API < 35)
     	super.setContentView(layoutResId);
-    	if(noCustomTitle) return;
+    	if(noCustomTitle) {
+    		applyEdgeToEdgeInsets();
+    		return;
+    	}
     	getWindow().setFeatureInt(Window.FEATURE_CUSTOM_TITLE, R.layout.lu_application_title);
     	titleWrapper = (View)findViewById(R.id.app_title);
     	title = (TextView)findViewById(R.id.title);
     	titleRight = (TextView)findViewById(R.id.app_title_right);
+    }
+
+    /**
+     * Adjusts padding on the content root so that UI elements are not
+     * drawn behind system bars on API 35+ where edge-to-edge is mandatory.
+     */
+    private void applyEdgeToEdgeInsets() {
+    	if (Build.VERSION.SDK_INT < 35) return;
+
+    	View contentRoot = ((ViewGroup) findViewById(android.R.id.content)).getChildAt(0);
+    	if (contentRoot == null) return;
+
+    	final int origLeft   = contentRoot.getPaddingLeft();
+    	final int origTop    = contentRoot.getPaddingTop();
+    	final int origRight  = contentRoot.getPaddingRight();
+    	final int origBottom = contentRoot.getPaddingBottom();
+
+    	ViewCompat.setOnApplyWindowInsetsListener(contentRoot, (v, windowInsets) -> {
+    		Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+    		v.setPadding(
+    			origLeft   + insets.left,
+    			origTop    + insets.top,
+    			origRight  + insets.right,
+    			origBottom + insets.bottom
+    		);
+    		return windowInsets;
+    	});
     }
     
 	/**+ Activity Direct Messaging */

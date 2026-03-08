@@ -101,7 +101,7 @@ import ext.os.misc.AutoResizeTextView;
  * Password Vault activity class
  *
  * @author Paranoia Works
- * @version 2.0.7
+ * @version 2.0.8
  */
 public class PasswordVaultActivity extends CryptActivity implements Lockable {
 
@@ -3163,7 +3163,7 @@ private void createNewItem(int position, boolean extendedItem, boolean kemItem) 
 	if (extendedItem) currentItem.enableExtendedItem();
 	if (kemItem) {
 		currentItem.enableKemItem();
-		currentItem.setItemKemAlgorithm(KEMCipherProvider.ALGORITHM_CRYSTALS_KYBER_1024.toCharArray());
+		currentItem.setItemKemAlgorithm(KEMCipherProvider.ALGORITHM_ML_KEM_1024.toCharArray());
 		kemAlgorithmSpinner.setSelection(KEMCipherProvider.getAlgorithmIndex(new String(currentItem.getItemKemAlgorithm())));
 	}
 	itemDeleteButton.setEnabled(false);

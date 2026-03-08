@@ -1,4 +1,4 @@
-package f5.engine;
+package f5.crypto;
 
 /**
  * interface that a message digest conforms to.

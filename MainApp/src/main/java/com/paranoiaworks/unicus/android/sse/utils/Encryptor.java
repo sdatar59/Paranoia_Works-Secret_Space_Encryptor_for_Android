@@ -47,6 +47,7 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.ObjectInputStream;
@@ -79,9 +80,11 @@ import java.util.zip.Inflater;
 
 import ext.os.misc.Base32EAM;
 import ext.os.misc.Base64;
-import f5.engine.RawImage;
-import f5.main.Embed;
-import f5.main.Extract;
+import f5.core.F5Embed;
+import f5.core.F5Extract;
+import f5.jpeg.RawImage;
+import f5.jpeg.JpegCoeffReader;
+import f5.jpeg.JpegEncoder;
 import io.lktk.NativeBlake3;
 import sse.org.bouncycastle.crypto.BufferedBlockCipher;
 import sse.org.bouncycastle.crypto.InvalidCipherTextException;
@@ -445,19 +448,32 @@ public class Encryptor {
 		byte[] key = null;
 		try {
 			RawImage rawImage = Helpers.loadToRawImage(sourceFile, imageScale);
+			int[] pixels = rawImage.getPixels();
 			
 			byte[] encryptedText = encryptStringToBytesVer3(text);
 			
 			byte[] salt = (Integer.toString(rawImage.getWidth()) + Integer.toString(rawImage.getHeight())).getBytes();
-			List<byte[]> encParams = deriveParamsScrypt(salt, 512 / 8, salt.length, ScryptParams.APP_CODE_TEXT_ENCRYPTOR, 2, l0PWHashB);	
-			
+			List<byte[]> encParams = deriveParamsScrypt(salt, 512 / 8, salt.length, ScryptParams.APP_CODE_TEXT_ENCRYPTOR, 2, l0PWHashB);
+
 			key = (byte[])encParams.get(0);
-			Embed.go(key, encryptedText, rawImage, outputFile.getAbsolutePath(), quality);
+
+			FileOutputStream jpegOut = new FileOutputStream(outputFile);
+			JpegEncoder encoder = new JpegEncoder(rawImage.getWidth(), rawImage.getHeight(), quality);
+			byte[] finalKey = key;
+			encoder.encode(pixels, jpegOut, (coeff, count) -> {
+				F5Embed.embed(coeff, count, encryptedText, finalKey);
+			});
+
 			rawImage = null;
-					
+
 			// Verify output
-			String testDecryption = importTextFromSteganogram(outputFile);
-			if(!text.trim().equals(testDecryption)) {
+			String testDecryption;
+			try {
+				testDecryption = importTextFromSteganogram(outputFile);
+			} catch (Exception e) {
+				throw new Exception("2000:: Verification Failed");
+			}
+			if (!text.trim().equals(testDecryption)) {
 				throw new Exception("2000:: Verification Failed");
 			}
 			
@@ -483,15 +499,28 @@ public class Encryptor {
 		
 		byte[] salt = (Integer.toString(imageDimension.get(0)) + Integer.toString(imageDimension.get(1))).getBytes();
 		List<byte[]> encParams = deriveParamsScrypt(salt, 512 / 8, salt.length, ScryptParams.APP_CODE_TEXT_ENCRYPTOR, 2, l0PWHashB);
-		
+
+		InputStream fis = inputFile.getInputStream();
+		ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+
+		int nRead;
+		byte[] data = new byte[16384];
+		while ((nRead = fis.read(data, 0, data.length)) != -1) {
+			buffer.write(data, 0, nRead);
+		}
+
+		byte[] jpegBytes = buffer.toByteArray();
 		byte[] key = (byte[])encParams.get(0);
-		byte[] encryptedText = Extract.go(key, inputFile.getInputStream(), inputFile.length());
+		JpegCoeffReader reader = new JpegCoeffReader();
+		JpegCoeffReader.CoeffData coeffData = reader.readCoefficients(jpegBytes);
+
+		byte[] extracted = F5Extract.extract(
+				coeffData.coefficients, coeffData.count,
+				key);
 
 		Arrays.fill(key, (byte) 0);
 		
-		String text = decryptStringFromBytesVerX(encryptedText);
-		
-		return text;
+		return decryptStringFromBytesVerX(extracted);
 	}
 
 	/** Encrypt byte array using EAX mode, Argon2 as key derivation function, attach algorithm code and KDF config */

@@ -3,7 +3,7 @@ Secret Space Encryptor (GPL License v3)
 The whole project has to be considered to be licensed under the GNU General Public License v3
 https://www.gnu.org/licenses/gpl-3.0-standalone.html
 
-However, some of the components may have one of the less restrictive licenses. 
+However, most components have one of the less restrictive licenses.
 These licences tree is listed below.
 
 ==============================================================================================
@@ -29,24 +29,25 @@ These licences tree is listed below.
 │   │
 │   └── src\main\java\org\tukaani\ | Public Domain | http://tukaani.org/xz/
 │
-├── CryptoLibs
-│   │
-│   ├── jni-Argon2\ | Mozilla Public License Version 2.0 | https://github.com/marcoh00/argon2jni
-│   │
-│   ├── src\main\java\de\wuthoehle\argon2jni\ | Mozilla Public License Version 2.0 | https://github.com/marcoh00/argon2jni
-│   │
-│   ├── jni-Blake3\ | Apache License 2.0 | https://github.com/sken77/BLAKE3jni
-│   │ 
-│   ├── jni-Blake3mt\ | CC0-1.0 or Apache-2.0 | https://github.com/BLAKE3-team/BLAKE3
-│   │
-│   ├── src\main\java\io\lktk\ | Apache License 2.0 | https://github.com/sken77/BLAKE3jni
-│   │
-│   ├── jni-scrypt\ | Apache License Version 2.0 | https://github.com/wg/scrypt
-│   │
-│   ├── src\main\java\com\lambdaworks\ | Apache License Version 2.0 | https://github.com/wg/scrypt
-│   │
-│   ├── src\main\java\at\gadermaier\argon2\ | MIT License | https://github.com/andreas1327250/argon2-java
-│   │
-│   └── src\main\java\sse\org\bouncycastle\ | MIT License | http://www.bouncycastle.org
-│	
-└── F5Steg | GNU LGPL Version 3 License | https://code.google.com/archive/p/f5-steganography
+└── CryptoLibs
+    │
+    ├── jni-Argon2\ | Mozilla Public License Version 2.0 | https://github.com/marcoh00/argon2jni
+    │
+    ├── src\main\java\de\wuthoehle\argon2jni\ | Mozilla Public License Version 2.0 | https://github.com/marcoh00/argon2jni
+    │
+    ├── jni-Blake3\ | Apache License 2.0 | https://github.com/sken77/BLAKE3jni
+    │ 
+    ├── jni-Blake3mt\ | CC0-1.0 or Apache-2.0 | https://github.com/BLAKE3-team/BLAKE3
+    │
+    ├── src\main\java\io\lktk\ | Apache License 2.0 | https://github.com/sken77/BLAKE3jni
+    │
+    ├── jni-scrypt\ | Apache License Version 2.0 | https://github.com/wg/scrypt
+    │
+    ├── src\main\java\com\lambdaworks\ | Apache License Version 2.0 | https://github.com/wg/scrypt
+    │
+    ├── src\main\java\at\gadermaier\argon2\ | MIT License | https://github.com/andreas1327250/argon2-java
+    │
+    ├── src\main\java\sse\org\bouncycastle\ | MIT License | http://www.bouncycastle.org
+	│
+	└── src\main\java\f5\ | BSD-2 + MIT License | https://paranoiaworks.mobi
+

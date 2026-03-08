@@ -1,4 +1,4 @@
-package f5.engine;
+package f5.jpeg;
 
 public class RawImage {
 

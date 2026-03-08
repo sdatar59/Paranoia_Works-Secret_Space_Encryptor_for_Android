@@ -26,6 +26,13 @@ import sse.org.bouncycastle.pqc.crypto.crystals.kyber.KyberParameters;
 import sse.org.bouncycastle.pqc.crypto.crystals.kyber.KyberPrivateKeyParameters;
 import sse.org.bouncycastle.pqc.crypto.crystals.kyber.KyberPublicKeyParameters;
 import sse.org.bouncycastle.pqc.crypto.crystals.kyber.PWKyberKEMExtractor;
+import sse.org.bouncycastle.pqc.crypto.mlkem.MLKEMExtractor;
+import sse.org.bouncycastle.pqc.crypto.mlkem.MLKEMGenerator;
+import sse.org.bouncycastle.pqc.crypto.mlkem.MLKEMKeyGenerationParameters;
+import sse.org.bouncycastle.pqc.crypto.mlkem.MLKEMKeyPairGenerator;
+import sse.org.bouncycastle.pqc.crypto.mlkem.MLKEMParameters;
+import sse.org.bouncycastle.pqc.crypto.mlkem.MLKEMPrivateKeyParameters;
+import sse.org.bouncycastle.pqc.crypto.mlkem.MLKEMPublicKeyParameters;
 import sse.org.bouncycastle.util.encoders.Base64;
 
 /**
@@ -40,6 +47,11 @@ public class KEMCipherProvider {
 	public static final String ALGORITHM_CRYSTALS_KYBER_512 = "CRYSTALS-Kyber-512";
 	public static final String ALGORITHM_CRYSTALS_KYBER_768 = "CRYSTALS-Kyber-768";
 	public static final String ALGORITHM_CRYSTALS_KYBER_1024 = "CRYSTALS-Kyber-1024";
+
+	private static final String ALGORITHM_FAMILY_ML_KEM = "ML-KEM";
+	public static final String ALGORITHM_ML_KEM_512 = "ML-KEM-512";
+	public static final String ALGORITHM_ML_KEM_768 = "ML-KEM-768";
+	public static final String ALGORITHM_ML_KEM_1024 = "ML-KEM-1024";
 
 	private static final int ITEM_PRIVATEKEY = 0;
 	private static final int ITEM_PUBLICKEY = 1;
@@ -60,6 +72,12 @@ public class KEMCipherProvider {
 		expectedSizes.put(ALGORITHM_CRYSTALS_KYBER_768, new ExpectedSizes(2400, 1184, 1088));
 		availableAlgorithms.add(ALGORITHM_CRYSTALS_KYBER_1024);
 		expectedSizes.put(ALGORITHM_CRYSTALS_KYBER_1024, new ExpectedSizes(3168, 1568, 1568));
+		availableAlgorithms.add(ALGORITHM_ML_KEM_512);
+		expectedSizes.put(ALGORITHM_ML_KEM_512, new ExpectedSizes(1632, 800, 768));
+		availableAlgorithms.add(ALGORITHM_ML_KEM_768);
+		expectedSizes.put(ALGORITHM_ML_KEM_768, new ExpectedSizes(2400, 1184, 1088));
+		availableAlgorithms.add(ALGORITHM_ML_KEM_1024);
+		expectedSizes.put(ALGORITHM_ML_KEM_1024, new ExpectedSizes(3168, 1568, 1568));
 	}
 
 	public static List<String> getAvailableAlgorithms() {
@@ -106,6 +124,15 @@ public class KEMCipherProvider {
 			keys[0] = ((KyberPrivateKeyParameters) keyPair.getPrivate()).getPrivateKey();
 			keys[1] = ((KyberPublicKeyParameters) keyPair.getPublic()).getPublicKey();
 		}
+		else if(algorithm.indexOf(ALGORITHM_FAMILY_ML_KEM) > -1) {
+			MLKEMKeyPairGenerator keyGen = new MLKEMKeyPairGenerator();
+			MLKEMParameters parameters = getParametersMLKEM();
+			keyGen.init(new MLKEMKeyGenerationParameters(getSecureRandom(), parameters));
+
+			AsymmetricCipherKeyPair keyPair = keyGen.generateKeyPair();
+			keys[0] = ((MLKEMPrivateKeyParameters) keyPair.getPrivate()).getEncoded();
+			keys[1] = ((MLKEMPublicKeyParameters) keyPair.getPublic()).getEncoded();
+		}
 
 		return keys;
 	}
@@ -134,6 +161,15 @@ public class KEMCipherProvider {
 			KyberPublicKeyParameters pkp = new KyberPublicKeyParameters(parameters, publicKey);
 
 			KyberKEMGenerator kemGen = new KyberKEMGenerator(getSecureRandom());
+			SecretWithEncapsulation secretEncap = kemGen.generateEncapsulated(pkp);
+			secrets[0] = secretEncap.getSecret();
+			secrets[1] = secretEncap.getEncapsulation();
+		}
+		else if(algorithm.indexOf(ALGORITHM_FAMILY_ML_KEM) > -1) {
+			MLKEMParameters parameters = getParametersMLKEM();
+			MLKEMPublicKeyParameters pkp = new MLKEMPublicKeyParameters(parameters, publicKey);
+
+			MLKEMGenerator kemGen = new MLKEMGenerator(getSecureRandom());
 			SecretWithEncapsulation secretEncap = kemGen.generateEncapsulated(pkp);
 			secrets[0] = secretEncap.getSecret();
 			secrets[1] = secretEncap.getEncapsulation();
@@ -170,6 +206,14 @@ public class KEMCipherProvider {
 			PWKyberKEMExtractor kex = new PWKyberKEMExtractor(parameters);
 
 			extractedSecret[0] = kex.extract(privateKey, secretEncapsulated);
+		}
+		else if(algorithm.indexOf(ALGORITHM_FAMILY_ML_KEM) > -1) {
+			MLKEMParameters parameters = getParametersMLKEM();
+			MLKEMPrivateKeyParameters privKeyParams = new MLKEMPrivateKeyParameters(parameters, privateKey);
+			MLKEMExtractor kex = new MLKEMExtractor(privKeyParams);
+
+			extractedSecret[0] = kex.extractSecret(secretEncapsulated);
+			Arrays.fill(privateKey, (byte) 0);
 		}
 
 		return extractedSecret;
@@ -210,6 +254,14 @@ public class KEMCipherProvider {
 		KyberParameters parameters = algorithm.equals(ALGORITHM_CRYSTALS_KYBER_1024)
 				? KyberParameters.kyber1024 : algorithm.equals(ALGORITHM_CRYSTALS_KYBER_768)
 				? KyberParameters.kyber768 : KyberParameters.kyber512;
+		return parameters;
+	}
+
+	private MLKEMParameters getParametersMLKEM()
+	{
+		MLKEMParameters parameters = algorithm.equals(ALGORITHM_ML_KEM_1024)
+				? MLKEMParameters.ml_kem_1024 : algorithm.equals(ALGORITHM_ML_KEM_768)
+				? MLKEMParameters.ml_kem_768 : MLKEMParameters.ml_kem_512;
 		return parameters;
 	}
 

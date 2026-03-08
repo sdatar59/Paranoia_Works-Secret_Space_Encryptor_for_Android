@@ -17,21 +17,21 @@
    this software. If not, see <http://creativecommons.org/publicdomain/zero/1.0/>.
 */
 
-package f5.engine;
+package f5.crypto;
 
 import java.io.PrintStream;
 import java.security.Key;
 import java.security.spec.AlgorithmParameterSpec;
 import java.util.Arrays;
 
-import static f5.engine.Blake2bHash.Engine.Assert.assertFail;
-import static f5.engine.Blake2bHash.Engine.Assert.exclusiveLowerBound;
-import static f5.engine.Blake2bHash.Engine.Assert.inclusiveLowerBound;
-import static f5.engine.Blake2bHash.Engine.Assert.inclusiveUpperBound;
-import static f5.engine.Blake2bHash.Engine.LittleEndian.readInt;
-import static f5.engine.Blake2bHash.Engine.LittleEndian.readLong;
-import static f5.engine.Blake2bHash.Engine.LittleEndian.writeInt;
-import static f5.engine.Blake2bHash.Engine.LittleEndian.writeLong;
+import static f5.crypto.Blake2bHash.Engine.Assert.assertFail;
+import static f5.crypto.Blake2bHash.Engine.Assert.exclusiveLowerBound;
+import static f5.crypto.Blake2bHash.Engine.Assert.inclusiveLowerBound;
+import static f5.crypto.Blake2bHash.Engine.Assert.inclusiveUpperBound;
+import static f5.crypto.Blake2bHash.Engine.LittleEndian.readInt;
+import static f5.crypto.Blake2bHash.Engine.LittleEndian.readLong;
+import static f5.crypto.Blake2bHash.Engine.LittleEndian.writeInt;
+import static f5.crypto.Blake2bHash.Engine.LittleEndian.writeLong;
 
 
 /**  */

@@ -89,7 +89,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import f5.engine.RawImage;
+import f5.jpeg.RawImage;
 
 public class Helpers {
 	
