@@ -24,21 +24,25 @@
 		<item>SC_MessageEnc||SI_Algorithm||1||Selector||AES (256 bit)::0|RC6 (256 bit)::1|Serpent (256 bit)::2|Twofish (256 bit)::4|Blowfish (448 bit)::6|~Threefish (1024 bit)::7|~SHACAL-2 (512 bit)::8|~Paranoia C4 (2048 bit)::9||6</item>
 		<item>SC_MessageEnc||SI_FinalEncoding||2||Selector||SIV_Base64SSE::0|SIV_Base32EAM::1|SIV_Base10Num::2||0</item>
 		<item>SC_MessageEnc||SI_Compression||3||Selector||SIV_Disabled::0|LZMA::1||1</item>
-		<item>SC_MessageEnc||SI_AddWhiteSpace||4||Selector||SIV_Disabled::0|1::1|2::2|3::3|4::4|5::5|6::6|7::7|8::8|9::9|10::10||0</item>
-		<item>SC_MessageEnc||SI_FontSizeME||5||Selector||60::0|80::1|100::2|130::3|160::4||2</item>
-		<item>SC_MessageEnc||SI_HideInfoMessage||6||CheckBox||---||false</item>
-		<item>SC_MessageEnc||SI_LockScreenTimeTE||7||Selector||SIV_Disabled::-1|SIV_Immediately::0|1 min::1|2 min::2|3 min::3|5 min::5|10 min::10|15 min::15|20 min::20|30 min::30|60 min::60||-1</item>
+		<item>SC_MessageEnc||SI_StegoAlgorithm||4||Selector||J-UNIWARD::1|F5::0||1</item>
+		<item>SC_MessageEnc||SI_AddWhiteSpace||5||Selector||SIV_Disabled::0|1::1|2::2|3::3|4::4|5::5|6::6|7::7|8::8|9::9|10::10||0</item>
+		<item>SC_MessageEnc||SI_FontSizeME||6||Selector||60::0|80::1|100::2|130::3|160::4||2</item>
+		<item>SC_MessageEnc||SI_HideInfoMessage||7||CheckBox||---||false</item>
+		<item>SC_MessageEnc||SI_LockScreenTimeTE||8||Selector||SIV_Disabled::-1|SIV_Immediately::0|1 min::1|2 min::2|3 min::3|5 min::5|10 min::10|15 min::15|20 min::20|30 min::30|60 min::60||-1</item>
+		
 
 		<!-- FileEnc -->
 		<item>SC_FileEnc||SI_Algorithm||1||Selector||AES (256 bit)::0|RC6 (256 bit)::1|Serpent (256 bit)::2|Twofish (256 bit)::4|Blowfish (448 bit)::6|~Threefish (1024 bit)::7|~SHACAL-2 (512 bit)::8|~Paranoia C4 (2048 bit)::9||0</item>
-		<item>SC_FileEnc||SI_EncFileDestination||2||Selector||SIV_SameAsSource::0|SIV_CustomLocation::1|SIV_LocationAsk::2||2</item>
-		<item>SC_FileEnc||SI_DecFileDestination||3||Selector||SIV_SameAsSource::0|SIV_CustomLocation::1|SIV_LocationAsk::2||2</item>
-		<item>SC_FileEnc||SI_WipeSourceFiles||4||CheckBox||---||false</item>
-		<item>SC_FileEnc||SI_DeleteAfterDecryption||5||CheckBox||---||false</item>
-		<item>SC_FileEnc||SI_EncFileExistWarning||6||CheckBox||---||true</item>
-		<item>SC_FileEnc||SI_ThumbnailSize||7||Selector||SIV_DisableThumbnails::0|100::1|125::2|150::3||1</item>
-		<item>SC_FileEnc||SI_LockScreenTimeFE||8||Selector||SIV_Disabled::-1|SIV_Immediately::0|1 min::1|2 min::2|3 min::3|5 min::5|10 min::10|15 min::15|20 min::20|30 min::30|60 min::60||-1</item>
-		
+		<item>SC_FileEnc||SI_StegoAlgorithm||2||Selector||J-UNIWARD::1|F5::0||1</item>
+		<item>SC_FileEnc||SI_EncFileDestination||3||Selector||SIV_SameAsSource::0|SIV_CustomLocation::1|SIV_LocationAsk::2||2</item>
+		<item>SC_FileEnc||SI_DecFileDestination||4||Selector||SIV_SameAsSource::0|SIV_CustomLocation::1|SIV_LocationAsk::2||2</item>
+		<item>SC_FileEnc||SI_WipeSourceFiles||5||CheckBox||---||false</item>
+		<item>SC_FileEnc||SI_DeleteAfterDecryption||6||CheckBox||---||false</item>
+		<item>SC_FileEnc||SI_EncFileExistWarning||7||CheckBox||---||true</item>
+		<item>SC_FileEnc||SI_ThumbnailSize||8||Selector||SIV_DisableThumbnails::0|100::1|125::2|150::3||1</item>
+		<item>SC_FileEnc||SI_LockScreenTimeFE||9||Selector||SIV_Disabled::-1|SIV_Immediately::0|1 min::1|2 min::2|3 min::3|5 min::5|10 min::10|15 min::15|20 min::20|30 min::30|60 min::60||-1</item>
+
+
 		<!-- Common parameters -->
 		<item>SC_Common||SI_ImportExportPath||1||Text:Path||---||???</item>
 		<item>SC_Common||SI_AppStartProtection||2||CheckBoxCustom:SettingsAppStartProtectionDialog||---||false</item>
@@ -63,22 +67,26 @@
 		<item>SC_MessageEnc||SI_Algorithm||1||Selector||AES (256 bit)::0|RC6 (256 bit)::1|Serpent (256 bit)::2|Twofish (256 bit)::4|Blowfish (448 bit)::6|Threefish (1024 bit)::7|SHACAL-2 (512 bit)::8|Paranoia C4 (2048 bit)::9||6</item>
 		<item>SC_MessageEnc||SI_FinalEncoding||2||Selector||SIV_Base64SSE::0|SIV_Base32EAM::1|SIV_Base10Num::2||0</item>
 		<item>SC_MessageEnc||SI_Compression||3||Selector||SIV_Disabled::0|LZMA::1||1</item>
-		<item>SC_MessageEnc||SI_AddWhiteSpace||4||Selector||SIV_Disabled::0|1::1|2::2|3::3|4::4|5::5|6::6|7::7|8::8|9::9|10::10||0</item>
-		<item>SC_MessageEnc||SI_FontSizeME||5||Selector||60::0|80::1|100::2|130::3|160::4||2</item>
-		<item>SC_MessageEnc||SI_HideInfoMessage||6||CheckBox||---||false</item>
-		<item>SC_MessageEnc||SI_LockScreenTimeTE||7||Selector||SIV_Disabled::-1|SIV_Immediately::0|1 min::1|2 min::2|3 min::3|5 min::5|10 min::10|15 min::15|20 min::20|30 min::30|60 min::60||-1</item>
-		
+		<item>SC_MessageEnc||SI_StegoAlgorithm||4||Selector||J-UNIWARD::1|F5::0||1</item>
+		<item>SC_MessageEnc||SI_AddWhiteSpace||5||Selector||SIV_Disabled::0|1::1|2::2|3::3|4::4|5::5|6::6|7::7|8::8|9::9|10::10||0</item>
+		<item>SC_MessageEnc||SI_FontSizeME||6||Selector||60::0|80::1|100::2|130::3|160::4||2</item>
+		<item>SC_MessageEnc||SI_HideInfoMessage||7||CheckBox||---||false</item>
+		<item>SC_MessageEnc||SI_LockScreenTimeTE||8||Selector||SIV_Disabled::-1|SIV_Immediately::0|1 min::1|2 min::2|3 min::3|5 min::5|10 min::10|15 min::15|20 min::20|30 min::30|60 min::60||-1</item>
+		<item>SC_MessageEnc||SI_StegoAlgorithm||9||Selector||J-UNIWARD::1|F5::0||1</item>
+
 		<!-- FileEnc -->
 		<item>SC_FileEnc||SI_Algorithm||1||Selector||AES (256 bit)::0|RC6 (256 bit)::1|Serpent (256 bit)::2|Twofish (256 bit)::4|Blowfish (448 bit)::6|Threefish (1024 bit)::7|SHACAL-2 (512 bit)::8|Paranoia C4 (2048 bit)::9||0</item>
-		<item>SC_FileEnc||SI_MultiSelection||2||CheckBox||---||false</item>
-		<item>SC_FileEnc||SI_EncFileDestination||3||Selector||SIV_SameAsSource::0|SIV_CustomLocation::1|SIV_LocationAsk::2||2</item>
-		<item>SC_FileEnc||SI_DecFileDestination||4||Selector||SIV_SameAsSource::0|SIV_CustomLocation::1|SIV_LocationAsk::2||2</item>
-		<item>SC_FileEnc||SI_WipeSourceFiles||5||CheckBox||---||false</item>
-		<item>SC_FileEnc||SI_DeleteAfterDecryption||6||CheckBox||---||false</item>
-		<item>SC_FileEnc||SI_EncFileExistWarning||7||CheckBox||---||true</item>
-		<item>SC_FileEnc||SI_ThumbnailSize||8||Selector||SIV_DisableThumbnails::0|100::1|125::2|150::3||1</item>
-		<item>SC_FileEnc||SI_LockScreenTimeFE||9||Selector||SIV_Disabled::-1|SIV_Immediately::0|1 min::1|2 min::2|3 min::3|5 min::5|10 min::10|15 min::15|20 min::20|30 min::30|60 min::60||-1</item>
-		
+		<item>SC_FileEnc||SI_StegoAlgorithm||2||Selector||J-UNIWARD::1|F5::0||1</item>
+		<item>SC_FileEnc||SI_MultiSelection||3||CheckBox||---||false</item>
+		<item>SC_FileEnc||SI_EncFileDestination||4||Selector||SIV_SameAsSource::0|SIV_CustomLocation::1|SIV_LocationAsk::2||2</item>
+		<item>SC_FileEnc||SI_DecFileDestination||5||Selector||SIV_SameAsSource::0|SIV_CustomLocation::1|SIV_LocationAsk::2||2</item>
+		<item>SC_FileEnc||SI_WipeSourceFiles||6||CheckBox||---||false</item>
+		<item>SC_FileEnc||SI_DeleteAfterDecryption||7||CheckBox||---||false</item>
+		<item>SC_FileEnc||SI_EncFileExistWarning||8||CheckBox||---||true</item>
+		<item>SC_FileEnc||SI_ThumbnailSize||9||Selector||SIV_DisableThumbnails::0|100::1|125::2|150::3||1</item>
+		<item>SC_FileEnc||SI_LockScreenTimeFE||10||Selector||SIV_Disabled::-1|SIV_Immediately::0|1 min::1|2 min::2|3 min::3|5 min::5|10 min::10|15 min::15|20 min::20|30 min::30|60 min::60||-1</item>
+
+
 		<!-- Common parameters -->
 		<item>SC_Common||SI_ImportExportPath||1||Text:Path||---||???</item>
 		<item>SC_Common||SI_AppStartProtection||2||CheckBoxCustom:SettingsAppStartProtectionDialog||---||false</item>
@@ -99,6 +107,7 @@
 		<item>SC_MessageEnc||SI_FinalEncoding||SI_FinalEncodingComment</item>
 		<item>SC_MessageEnc||SI_AddWhiteSpace||SI_AddWhiteSpaceComment</item>
 		<item>SC_MessageEnc||SI_LockScreenTimeTE||SI_LockScreenTimeCommentTE</item>
+		<item>SC_MessageEnc||SI_StegoAlgorithm||SI_StegoAlgorithmComment</item>
 		<item>SC_FileEnc||SI_ShowRoot||SI_ShowRootComment</item>
 		<item>SC_FileEnc||SI_MultiSelection||SI_MultiSelectionComment</item>
 		<item>SC_FileEnc||SI_WipeSourceFiles||SI_WipeSourceFilesComment</item>
@@ -108,6 +117,7 @@
 		<item>SC_FileEnc||SI_DecFileDestination||SI_DecFileDestinationComment</item>
 		<item>SC_FileEnc||SI_EncFileExistWarning||SI_EncFileExistWarningComment</item>
 		<item>SC_FileEnc||SI_ThumbnailSize||SI_ThumbnailSizeComment</item>
+		<item>SC_FileEnc||SI_StegoAlgorithm||SI_StegoAlgorithmComment</item>
 		<item>SC_Common||SI_ImportExportPath||SI_ImportExportPathComment</item>
 		<item>SC_Common||SI_PreventScreenshots||SI_PreventScreenshotsComment</item>
 		<item>SC_Common||SI_AskIfReturnToMainPage||SI_AskIfReturnToMainPageComment</item>

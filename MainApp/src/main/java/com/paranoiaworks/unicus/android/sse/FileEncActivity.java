@@ -59,7 +59,7 @@ import com.paranoiaworks.unicus.android.sse.services.FileEncryptionService;
 import com.paranoiaworks.unicus.android.sse.utils.ComponentProvider;
 import com.paranoiaworks.unicus.android.sse.utils.Encryptor;
 import com.paranoiaworks.unicus.android.sse.utils.Helpers;
-
+import com.paranoiaworks.unicus.android.sse.components.SteganogramSettingsDialog;
 import java.io.File;
 import java.security.NoSuchAlgorithmException;
 import java.security.spec.InvalidKeySpecException;
@@ -88,6 +88,16 @@ import ext.com.nononsenseapps.filepicker.FilePickerActivity;
 public class FileEncActivity extends CryptActivity implements Lockable {
 
     private int encryptAlgorithmCode;
+    private int stegoAlgorithm;
+    private File steganogramsDir;
+    private File steganogramsFilesDir;
+    private Encryptor steganoEncryptor;
+    private CryptFileWrapper pendingStegoSourceFile;
+    private CryptFileWrapper pendingStegoDecryptFile;
+    private int pendingStegoAction = PENDING_STEGO_NONE;
+    private Encryptor.SteganogramResult pendingStegoExtractResult;
+    private CryptFileWrapper pendingStegoExtractSourceFile;
+    private boolean stegoOutputDirMode = false;
     private boolean askOnLeave;
     private int lockOnPause = -1;
     private boolean nativeCodeDisabled;
@@ -172,6 +182,19 @@ public class FileEncActivity extends CryptActivity implements Lockable {
     private static final int FEA_MESSAGE_AFTERENCRYPT_REPORT = -3111;
     private static final int FEA_MESSAGE_AFTERENCRYPT_DELETE_ASK = -3112;
     private static final int FEA_MESSAGE_DIALOG_FILEACTION_CREATE_FOLDER_CONFIRM = -3113;
+    private static final int FEA_MESSAGE_DIALOG_CREATE_STEGANOGRAM = -3114;
+    private static final int FEA_MESSAGE_DIALOG_DECRYPT_STEGANOGRAM = -3115;
+    private static final int FEA_MESSAGE_STEGO_ALGORITHM_CHOICE = -3116;
+    private static final int FEA_MESSAGE_STEGO_OUTPUT_FILENAME = -3117;
+    private static final int FEA_HANDLE_CARRIER_IMAGE = 4010;
+    private static final int FEA_UNIVERSALHANDLER_STEGO_EXTRACT_DONE = -3118;
+    private static final int FEA_UNIVERSALHANDLER_STEGO_CREATE_REPORT = -3119;
+    private static final int REQUEST_CODE_DIRCHOOSER_STEGO = 105;
+    private static final int REQUEST_CODE_SAF_OUTPUT_STEGO = 106;
+
+    private static final int PENDING_STEGO_NONE = 0;
+    private static final int PENDING_STEGO_CREATE = 1;
+    private static final int PENDING_STEGO_DECRYPT = 2;
 
     public static final int FEA_MESSAGE_DIALOG_ENCDECCHOICE = -3120;
 
@@ -199,6 +222,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
         super.onCreate(savedInstanceState);
         this.setContentView(R.layout.la_fileenc);
         encryptAlgorithmCode = settingDataHolder.getItemAsInt("SC_FileEnc", "SI_Algorithm");
+        stegoAlgorithm = settingDataHolder.getItemAsInt("SC_FileEnc", "SI_StegoAlgorithm");
         multiSelection = settingDataHolder.getItemAsBoolean("SC_FileEnc", "SI_MultiSelection");
         askOnLeave = settingDataHolder.getItemAsBoolean("SC_Common", "SI_AskIfReturnToMainPage");
         lockOnPause = settingDataHolder.getItemAsInt("SC_FileEnc", "SI_LockScreenTimeFE");
@@ -225,12 +249,14 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                 sldVeto = true;
 
                 encryptor = null;
+                steganoEncryptor = null;
                 showPasswordDialogSetMode(predefinedPassword);
             } else {
                 externalFiles = getExternalFilesFromIntent(intent, this);
 
                 sessionPasswordActive = false;
                 encryptor = null;
+                steganoEncryptor = null;
                 if (sessionPasswordButton != null)
                     sessionPasswordButton.setCompoundDrawablesWithIntrinsicBounds(getResources().getDrawable(R.drawable.key_inact), null, null, null);
 
@@ -306,6 +332,10 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                     sessionPasswordActive = false;
                     if (encryptor != null && !pbLock) {
                         wipeEncryptor();
+                    }
+                    if (steganoEncryptor != null) {
+                        steganoEncryptor.wipeMasterKeys();
+                        steganoEncryptor = null;
                     }
                     sessionPasswordButton.setCompoundDrawablesWithIntrinsicBounds(getResources().getDrawable(R.drawable.key_inact), null, null, null);
                 } else {
@@ -729,6 +759,22 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                             commentList.add(null);
                             keyList.add("fe_fileactionDialog_openFile");
                             itemType.add(SelectionDialog.ITEMTYPE_NORMAL);
+
+                            // Create Steganogram - available for all non-encrypted files
+                            itemList.add(getResources().getString(R.string.fe_fileactionDialog_createSteganogram));
+                            commentList.add(null);
+                            keyList.add("fe_fileactionDialog_createSteganogram");
+                            itemType.add(SelectionDialog.ITEMTYPE_NORMAL);
+                        }
+                        // Decrypt Steganogram - available for .jpg/.jpeg files
+                        {
+                            String ext = Helpers.getFileExtWrapped(clickedFile).toLowerCase();
+                            if (ext.equals("jpg") || ext.equals("jpeg")) {
+                                itemList.add(getResources().getString(R.string.fe_fileactionDialog_decryptSteganogram));
+                                commentList.add(null);
+                                keyList.add("fe_fileactionDialog_decryptSteganogram");
+                                itemType.add(SelectionDialog.ITEMTYPE_NORMAL);
+                            }
                         }
                         itemList.add(getResources().getString(R.string.fe_fileactionDialog_sendFile));
                         commentList.add(null);
@@ -808,6 +854,16 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                 this.passwordAttributes = (PasswordAttributes) ((List) am.getAttachement()).get(0);
                 this.encryptor = (Encryptor) ((List) am.getAttachement()).get(1);
                 if (!nativeCodeDisabled) this.encryptor.enableNativeCodeEngine();
+                List encryptorList = (List) am.getAttachement();
+                if (encryptorList.size() > 2) {
+                    this.steganoEncryptor = (Encryptor) encryptorList.get(2);
+                    if (!nativeCodeDisabled) this.steganoEncryptor.enableNativeCodeEngine();
+                }
+                steganogramsDir = new File(Helpers.getImportExportDir(settingDataHolder).getAbsolutePath() + File.separator + getResources().getString(R.string.steganogramsSubDir));
+                if (!steganogramsDir.exists()) steganogramsDir.mkdirs();
+                //steganogramsFilesDir = new File(steganogramsDir, "Files");
+                //if (!steganogramsFilesDir.exists()) steganogramsFilesDir.mkdirs();
+                steganogramsFilesDir = steganogramsDir;
                 String parrentMessage = am.getMainMessage();
                 this.resetMessage();
 
@@ -815,6 +871,22 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                 {
                     sessionPasswordActive = true;
                     sessionPasswordButton.setCompoundDrawablesWithIntrinsicBounds(getResources().getDrawable(R.drawable.key_act), null, null, null);
+                } else if (pendingStegoAction == PENDING_STEGO_CREATE) {
+                    pendingStegoAction = PENDING_STEGO_NONE;
+                    if (progressBarToken != null && progressBarToken.getDialog() != null) {
+                        try { progressBarToken.getDialog().cancel(); } catch (Exception e) {}
+                    }
+                    deactivateButtonsLock();
+                    launchCarrierImagePicker();
+                } else if (pendingStegoAction == PENDING_STEGO_DECRYPT) {
+                    pendingStegoAction = PENDING_STEGO_NONE;
+                    if (progressBarToken != null && progressBarToken.getDialog() != null) {
+                        try { progressBarToken.getDialog().cancel(); } catch (Exception e) {}
+                    }
+                    deactivateButtonsLock();
+                    CryptFileWrapper stegFile = pendingStegoDecryptFile;
+                    pendingStegoDecryptFile = null;
+                    showStegoAlgorithmChoiceDialog(stegFile, false);
                 } else // Direct Encryption/Decryption
                 {
                     try {
@@ -967,9 +1039,183 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                     Dialog createFolderDialog = ComponentProvider.getCreateFolderDialog(this, currentDir, FEA_MESSAGE_DIALOG_FILEACTION_CREATE_FOLDER_CONFIRM);
                     createFolderDialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
                     createFolderDialog.show();
+                } else if (am.getMainMessage().equals("fe_fileactionDialog_createSteganogram")) {
+                    if (singleFile != null) {
+                        pendingStegoSourceFile = singleFile;
+                        if (encryptor == null && !sessionPasswordActive) {
+                            pendingStegoAction = PENDING_STEGO_CREATE;
+                            showPasswordDialogForStego(PasswordDialog.PD_MODE_SET_PASSWORD);
+                        } else {
+                            launchCarrierImagePicker();
+                        }
+                    }
+                } else if (am.getMainMessage().equals("fe_fileactionDialog_decryptSteganogram")) {
+                    if (singleFile != null) {
+                        if (encryptor == null && !sessionPasswordActive) {
+                            pendingStegoDecryptFile = singleFile;
+                            pendingStegoAction = PENDING_STEGO_DECRYPT;
+                            showPasswordDialogForStego(PasswordDialog.PD_MODE_ENTER_PASSWORD);
+                        } else {
+                            showStegoAlgorithmChoiceDialog(singleFile, false);
+                        }
+                    }
                 } else if (am.getMainMessage().equals("fes_terminateRunningTasks")) {
                     terminateRunningTasks();
                 }
+            }
+            this.resetMessage();
+            break;
+
+            case FileEncActivity.FEA_MESSAGE_DIALOG_CREATE_STEGANOGRAM: {
+                List<Object> parameters = (List) am.getAttachement();
+                final CryptFileWrapper carrierImage = (CryptFileWrapper) parameters.get(0);
+                final double imageScale = (Double) parameters.get(1);
+                final int jpegQuality = (Integer) parameters.get(2);
+                final CryptFileWrapper sourceFile = pendingStegoSourceFile;
+                pendingStegoSourceFile = null;
+
+                if (sourceFile == null) break;
+
+                waitDialog = new SimpleWaitDialog(this);
+                new Thread(new Runnable() {
+                    public void run() {
+                        PowerManager.WakeLock wakeLock;
+                        PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+                        wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "FE_MAKE_STEGANOGRAM");
+
+                        wakeLock.acquire();
+                        universalHandler.sendMessage(Message.obtain(universalHandler, FEA_UNIVERSALHANDLER_SHOW_WAITDIALOG));
+
+                        try {
+                            // Read source file
+                            java.io.InputStream fis = sourceFile.getInputStream();
+                            java.io.ByteArrayOutputStream bos = new java.io.ByteArrayOutputStream();
+                            byte[] buf = new byte[16384];
+                            int len;
+                            while ((len = fis.read(buf)) != -1) bos.write(buf, 0, len);
+                            fis.close();
+                            byte[] fileBytes = bos.toByteArray();
+
+                            // Generate output file name based on source file
+                            String srcName = sourceFile.getName();
+                            String stegoExt = stegoAlgorithm == Encryptor.STEGO_ALGORITHM_JUNIWARD ? ".juw" : ".f5";
+                            String baseName = srcName.contains(".") ? srcName.substring(0, srcName.lastIndexOf(".")) : srcName;
+                            String outputFilePath = steganogramsFilesDir.getAbsolutePath() + System.getProperty("file.separator") + baseName;
+                            File outFile = new File(outputFilePath + stegoExt + ".jpg");
+                            int i = 0;
+                            while (outFile.exists()) {
+                                i++;
+                                outFile = new File(outputFilePath + stegoExt + "(" + i + ")" + ".jpg");
+                            }
+
+                            // PayloadHelper framing + compress + encrypt + embed (all inside Encryptor)
+                            getSteganoEncryptor().exportSteganogram(null, sourceFile.getName(), fileBytes,
+                                    carrierImage, outFile, jpegQuality, imageScale, stegoAlgorithm);
+
+                            List<String> reportData = new ArrayList<String>();
+                            reportData.add(outFile.getAbsolutePath());
+                            reportData.add(encryptor.getEncryptAlgorithmComment());
+                            reportData.add(Encryptor.getStegoAlgorithmComment(stegoAlgorithm));
+                            universalHandler.sendMessage(Message.obtain(universalHandler, FEA_UNIVERSALHANDLER_STEGO_CREATE_REPORT, reportData));
+
+                        } catch (Exception e) {
+                            String msg = e.getMessage() != null ? e.getMessage() : "";
+                            if (msg.contains("insufficient capacity") || msg.contains("Verification Failed")) {
+                                universalHandler.sendMessage(Message.obtain(universalHandler, FEA_UNIVERSALHANDLER_SHOW_ERROR_DIALOG,
+                                        getResources().getString(R.string.me_steganogramInsufficientCapacity)));
+                            } else {
+                                e.printStackTrace();
+                                universalHandler.sendMessage(Message.obtain(universalHandler, FEA_UNIVERSALHANDLER_SHOW_ERROR_DIALOG,
+                                        Helpers.getShortenedStackTrace(e, 1)));
+                            }
+                            if (!sessionPasswordActive) {
+                                encryptor = null;
+                                if (steganoEncryptor != null) { steganoEncryptor.wipeMasterKeys(); steganoEncryptor = null; }
+                            }
+                        } catch (Throwable t) {
+                            String msg = t.getMessage() != null ? t.getMessage() : "";
+                            if (msg.contains("insufficient capacity") || msg.contains("Verification Failed")) {
+                                universalHandler.sendMessage(Message.obtain(universalHandler, FEA_UNIVERSALHANDLER_SHOW_ERROR_DIALOG,
+                                        getResources().getString(R.string.me_steganogramInsufficientCapacity)));
+                            } else {
+                                universalHandler.sendMessage(Message.obtain(universalHandler, FEA_UNIVERSALHANDLER_SHOW_ERROR_DIALOG,
+                                        getResources().getString(R.string.common_insufficientMemory)));
+                            }
+                            if (!sessionPasswordActive) {
+                                encryptor = null;
+                                if (steganoEncryptor != null) { steganoEncryptor.wipeMasterKeys(); steganoEncryptor = null; }
+                            }
+                        } finally {
+                            System.gc();
+                        }
+
+                        universalHandler.sendMessage(Message.obtain(universalHandler, FEA_UNIVERSALHANDLER_HIDE_WAITDIALOG));
+                        wakeLock.release();
+                    }
+                }).start();
+            }
+            this.resetMessage();
+            break;
+
+            case FileEncActivity.FEA_MESSAGE_STEGO_ALGORITHM_CHOICE: {
+                final int selectedAlgo = (Integer) am.getAttachement();
+                final CryptFileWrapper stegFile = (CryptFileWrapper) am.getAttachement2();
+
+                waitDialog = new SimpleWaitDialog(this);
+                new Thread(new Runnable() {
+                    public void run() {
+                        PowerManager.WakeLock wakeLock;
+                        PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+                        wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "FE_DECRYPT_STEGANOGRAM");
+
+                        wakeLock.acquire();
+                        universalHandler.sendMessage(Message.obtain(universalHandler, FEA_UNIVERSALHANDLER_SHOW_WAITDIALOG));
+
+                        try {
+                            Encryptor.SteganogramResult result;
+                            if (selectedAlgo < 0) {
+                                result = getSteganoEncryptor().importSteganogramAuto(stegFile);
+                            } else {
+                                result = getSteganoEncryptor().importSteganogram(stegFile, selectedAlgo);
+                            }
+
+                            universalHandler.sendMessage(Message.obtain(universalHandler,
+                                    FEA_UNIVERSALHANDLER_STEGO_EXTRACT_DONE, new Object[]{result, stegFile}));
+
+                        } catch (Exception e) {
+                            if (e instanceof IllegalStateException || e instanceof ArrayIndexOutOfBoundsException) {
+                                universalHandler.sendMessage(Message.obtain(universalHandler, FEA_UNIVERSALHANDLER_SHOW_ERROR_DIALOG,
+                                        getResources().getString(R.string.common_invalidPasswordOrSteganogram)));
+                            } else {
+                                universalHandler.sendMessage(Message.obtain(universalHandler, FEA_UNIVERSALHANDLER_SHOW_ERROR_DIALOG,
+                                        getResources().getString(R.string.common_invalidPasswordOrSteganogram)));
+                                e.printStackTrace();
+                            }
+                            if (!sessionPasswordActive) {
+                                encryptor = null;
+                                if (steganoEncryptor != null) { steganoEncryptor.wipeMasterKeys(); steganoEncryptor = null; }
+                            }
+                        } catch (Throwable t) {
+                            universalHandler.sendMessage(Message.obtain(universalHandler, FEA_UNIVERSALHANDLER_SHOW_ERROR_DIALOG,
+                                    getResources().getString(R.string.common_insufficientMemory)));
+                            if (!sessionPasswordActive) {
+                                encryptor = null;
+                                if (steganoEncryptor != null) { steganoEncryptor.wipeMasterKeys(); steganoEncryptor = null; }
+                            }
+                        } finally {
+                            System.gc();
+                        }
+
+                        universalHandler.sendMessage(Message.obtain(universalHandler, FEA_UNIVERSALHANDLER_HIDE_WAITDIALOG));
+                        wakeLock.release();
+                    }
+                }).start();
+            }
+            this.resetMessage();
+            break;
+
+            case FileEncActivity.FEA_MESSAGE_STEGO_OUTPUT_FILENAME: {
+                // This is handled in universalHandler - text output filename prompt
             }
             this.resetMessage();
             break;
@@ -1409,6 +1655,50 @@ public class FileEncActivity extends CryptActivity implements Lockable {
             case FileEncActivity.FEA_MESSAGE_OUTPUTDIR_SELECTION: {
                 boolean encryption = (Boolean) am.getAttachement2();
 
+                if (stegoOutputDirMode) {
+                    stegoOutputDirMode = false;
+                    File stegoOutDir = steganogramsFilesDir;
+
+                    if (am.getMainMessage().equals("fe_outputDir_asSource")) {
+                        if (pendingStegoExtractSourceFile != null
+                                && pendingStegoExtractSourceFile.getMode() == CryptFileWrapper.MODE_FILE
+                                && pendingStegoExtractSourceFile.getFile() != null) {
+                            File parentDir = pendingStegoExtractSourceFile.getFile().getParentFile();
+                            if (parentDir != null) stegoOutDir = parentDir;
+                        }
+                    } else if (am.getMainMessage().equals("fe_outputDir_decFilesDir")) {
+                        CryptFileWrapper decDir = getDecFilesDir();
+                        if (decDir != null && decDir.getFile() != null) stegoOutDir = decDir.getFile();
+                    } else if (am.getMainMessage().equals("fe_outputDir_selectDir")) {
+                        Intent intent = new Intent(context, FilePickerActivity.class);
+                        intent.putExtra(FilePickerActivity.EXTRA_ALLOW_CREATE_DIR, true);
+                        intent.putExtra(FilePickerActivity.EXTRA_MODE, FilePickerActivity.MODE_DIR);
+                        intent.putExtra(FilePickerActivity.EXTRA_START_PATH, currentDir.getAbsolutePath());
+                        stegoOutputDirMode = true;
+                        startActivityForResult(intent, REQUEST_CODE_DIRCHOOSER_STEGO);
+                        this.resetMessage();
+                        return;
+                    } else if (am.getMainMessage().equals("fe_outputDir_selectDirSAF")) {
+                        stegoOutputDirMode = true;
+                        Intent safIntent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+                        startActivityForResult(safIntent, REQUEST_CODE_SAF_OUTPUT_STEGO);
+                        this.resetMessage();
+                        return;
+                    } else if (am.getMainMessage().equals("fe_outputDir_custom")) {
+                        File customFile = (File) am.getAttachement();
+                        if (customFile != null && customFile.exists() && customFile.canWrite()) {
+                            stegoOutDir = customFile;
+                        }
+                    }
+
+                    Encryptor.SteganogramResult result = pendingStegoExtractResult;
+                    pendingStegoExtractResult = null;
+                    pendingStegoExtractSourceFile = null;
+                    saveStegoExtractedFile(stegoOutDir, result);
+                    this.resetMessage();
+                    break;
+                }
+
                 if (am.getMainMessage().equals("fe_outputDir_asSource")) {
                     // do nothing
                 } else if (am.getMainMessage().equals("fe_outputDir_encFilesDir")) {
@@ -1670,7 +1960,10 @@ public class FileEncActivity extends CryptActivity implements Lockable {
         intentMap.put("VAR_ShowRoot", showRoot);
         intentMap.put("VAR_SettingDataHolder", settingDataHolder);
 
-        if (!sessionPasswordActive) encryptor = null;
+        if (!sessionPasswordActive) {
+            encryptor = null;
+            if (steganoEncryptor != null) { steganoEncryptor.wipeMasterKeys(); steganoEncryptor = null; }
+        }
         intentMap.put("FLAG_WipeEncryptorAfterDone", !sessionPasswordActive);
 
         byte[] verificationToken = Helpers.concat("FES_".getBytes(), Encryptor.getRandomBA(64));
@@ -2121,6 +2414,10 @@ public class FileEncActivity extends CryptActivity implements Lockable {
         } else if (sessionPasswordActive && encryptor != null && !pbLock) {
             wipeEncryptor();
         }
+        if (steganoEncryptor != null) {
+            steganoEncryptor.wipeMasterKeys();
+            steganoEncryptor = null;
+        }
 
         super.onDestroy();
     }
@@ -2215,6 +2512,74 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                         "fe_outputDir_custom",
                         selectedDir,
                         requestCode == REQUEST_CODE_DIRCHOOSER_ENCRYPTION));
+            }
+        } else if (requestCode == REQUEST_CODE_DIRCHOOSER_STEGO) {
+            stegoOutputDirMode = false;
+            if (resultCode == RESULT_OK || resultCode == RESULT_CANCELED) sldVeto = true;
+            if (resultCode == RESULT_OK) {
+                File selectedDir = new File(resultData.getData().getPath());
+                if (selectedDir != null && selectedDir.exists()) {
+                    Encryptor.SteganogramResult result = pendingStegoExtractResult;
+                    pendingStegoExtractResult = null;
+                    pendingStegoExtractSourceFile = null;
+                    saveStegoExtractedFile(selectedDir, result);
+                }
+            }
+        } else if (requestCode == REQUEST_CODE_SAF_OUTPUT_STEGO) {
+            stegoOutputDirMode = false;
+            if (resultCode == RESULT_OK && resultData != null) {
+                Uri treeUri = resultData.getData();
+                DocumentFile pickedDir = DocumentFile.fromTreeUri(this, treeUri);
+                try {
+                    getContentResolver().takePersistableUriPermission(
+                            treeUri,
+                            Intent.FLAG_GRANT_READ_URI_PERMISSION |
+                                    Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+                // SAF directories don't have a direct File path; save to steganogramsFilesDir as fallback
+                File outputDir = steganogramsFilesDir;
+                if (pickedDir != null) {
+                    String path = Helpers.getRealPathFromUriExtended(this, pickedDir.getUri());
+                    if (path != null) {
+                        File realDir = new File(path);
+                        if (realDir.exists() && realDir.canWrite()) outputDir = realDir;
+                    }
+                }
+                Encryptor.SteganogramResult result = pendingStegoExtractResult;
+                pendingStegoExtractResult = null;
+                pendingStegoExtractSourceFile = null;
+                saveStegoExtractedFile(outputDir, result);
+            }
+        } else if (requestCode == FEA_HANDLE_CARRIER_IMAGE) {
+            if (resultCode == RESULT_OK && resultData != null) {
+                sldVeto = true;
+                CryptFileWrapper chosenFile = null;
+                try {
+                    String path = Helpers.getRealPathFromUriExtended(this, resultData.getData());
+                    if (path != null) {
+                        chosenFile = new CryptFileWrapper(new CryptFile(new File(path)));
+                    }
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+
+                if (chosenFile != null) {
+                    try {
+                        SteganogramSettingsDialog ssd = new SteganogramSettingsDialog(this, chosenFile, FEA_MESSAGE_DIALOG_CREATE_STEGANOGRAM);
+                        ssd.show();
+                    } catch (IllegalStateException e) {
+                        ComponentProvider.getImageToast(getResources().getString(R.string.common_invalidImageFile),
+                                ImageToast.TOAST_IMAGE_CANCEL, this).show();
+                    } catch (Throwable e) {
+                        ComponentProvider.getImageToast(getResources().getString(R.string.common_invalidImageFile),
+                                ImageToast.TOAST_IMAGE_CANCEL, this).show();
+                    }
+                } else {
+                    ComponentProvider.getImageToast(getResources().getString(R.string.common_invalidImageFile),
+                            ImageToast.TOAST_IMAGE_CANCEL, this).show();
+                }
             }
         }
     }
@@ -2356,6 +2721,85 @@ public class FileEncActivity extends CryptActivity implements Lockable {
 
     }
 
+    // Get the encryptor for steganogram operations (steganoEncryptor if available, else encryptor)
+    private Encryptor getSteganoEncryptor() {
+        return steganoEncryptor != null ? steganoEncryptor : encryptor;
+    }
+
+    // Show Password dialog for steganogram operations
+    private void showPasswordDialogForStego(int mode) {
+        if (isButtonsLockActivated()) return;
+        activateButtonsLock();
+        progressBarToken = new ProgressBarToken(renderPhase);
+        passwordDialog = new PasswordDialog(this, mode, Encryptor.PURPOSE_FILE_ENCRYPTION);
+        initProgressBar();
+        progressBarToken.setProgressHandler(progressHandler);
+        passwordDialog.setEncryptAlgorithmCode(encryptAlgorithmCode);
+        passwordDialog.setWaitDialog(progressBarToken, false);
+        passwordDialog.setOnCancelListener(new DialogInterface.OnCancelListener() {
+            @Override
+            public void onCancel(DialogInterface dialogInterface) {
+                deactivateButtonsLock();
+            }
+        });
+        if (mode == PasswordDialog.PD_MODE_ENTER_PASSWORD)
+            passwordDialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+        passwordDialog.show();
+    }
+
+    // Launch carrier image picker for steganogram creation
+    private void launchCarrierImagePicker() {
+        Intent intent = new Intent();
+        intent.setType("image/jpeg");
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setAction(Intent.ACTION_GET_CONTENT);
+        startActivityForResult(Intent.createChooser(intent, getResources().getString(R.string.fe_fileactionDialog_createSteganogram)), FEA_HANDLE_CARRIER_IMAGE);
+    }
+
+    // Save an extracted file steganogram to the given directory
+    private void saveStegoExtractedFile(File outputDir, Encryptor.SteganogramResult result) {
+        if (outputDir == null) outputDir = steganogramsFilesDir;
+        try {
+            String outputFileName = result.filename;
+            File outFile = new File(outputDir, outputFileName);
+            int idx = 0;
+            while (outFile.exists()) {
+                String baseName = outputFileName;
+                String ext = "";
+                int dotIdx = outputFileName.lastIndexOf(".");
+                if (dotIdx > 0) {
+                    baseName = outputFileName.substring(0, dotIdx);
+                    ext = outputFileName.substring(dotIdx);
+                }
+                idx++;
+                outFile = new File(outputDir, baseName + "(" + idx + ")" + ext);
+            }
+            java.io.FileOutputStream fos = new java.io.FileOutputStream(outFile);
+            fos.write(result.fileData);
+            fos.close();
+
+            if (!sessionPasswordActive) encryptor = null;
+
+            updateCurrentFiles();
+            fileArrayAdapter.notifyDataSetChanged();
+
+            StringBuffer report = new StringBuffer();
+            String algInfo = result.algorithmComment;
+            if (result.stegoAlgorithmComment != null) algInfo += " + " + result.stegoAlgorithmComment;
+            report.append(getResources().getString(R.string.common_algorithm_text) + ": <b>" + algInfo + "</b><br/><br/>");
+            report.append(getResources().getString(R.string.fe_report_outputFile).replaceAll("<1>", Matcher.quoteReplacement(outFile.getName())) + "<br/>");
+            if (outFile.getParentFile() != null)
+                report.append("<small>(" + outFile.getParentFile().getAbsolutePath() + ")</small>");
+
+            ComponentProvider.getShowMessageDialog(this,
+                    getResources().getString(R.string.common_decryption_text),
+                    report.toString(),
+                    ComponentProvider.DRAWABLE_ICON_OK).show();
+        } catch (Exception e) {
+            showErrorDialog(Helpers.getShortenedStackTrace(e, 1));
+        }
+    }
+
     // Show Password dialog (Set Password Mode - for Session Password)
     private void showPasswordDialogSetMode(char[] predefinedPassword) {
         if (isButtonsLockActivated()) return;
@@ -2392,7 +2836,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
 
 
         String dialogTitle = getResources().getString(R.string.fe_select_destination);
-        if (outputParameters.encAndDecNeeded)
+        if (outputParameters != null && outputParameters.encAndDecNeeded)
             dialogTitle += " (" + (encryption ? getResources().getString(R.string.common_encryption_text) : getResources().getString(R.string.common_decryption_text)) + ")";
 
         title.add(getResources().getString(R.string.SIV_SameAsSource));
@@ -2749,6 +3193,23 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                 keyList.add("fe_fileactionDialog_sendFile");
                 itemType.add(SelectionDialog.ITEMTYPE_NORMAL);
             }
+
+            // Steganogram options - single file only
+            if (selectedItemsMap.size() < 2 && firstItem.isFile()) {
+                if (!firstItem.isEncrypted()) {
+                    itemList.add(getResources().getString(R.string.fe_fileactionDialog_createSteganogram));
+                    commentList.add(null);
+                    keyList.add("fe_fileactionDialog_createSteganogram");
+                    itemType.add(SelectionDialog.ITEMTYPE_NORMAL);
+                }
+                String ext = Helpers.getFileExtWrapped(firstItem).toLowerCase();
+                if (ext.equals("jpg") || ext.equals("jpeg")) {
+                    itemList.add(getResources().getString(R.string.fe_fileactionDialog_decryptSteganogram));
+                    commentList.add(null);
+                    keyList.add("fe_fileactionDialog_decryptSteganogram");
+                    itemType.add(SelectionDialog.ITEMTYPE_NORMAL);
+                }
+            }
         }
 
         if (currentDir.getWritePermissionLevelForDir() > 0) {
@@ -2848,6 +3309,33 @@ public class FileEncActivity extends CryptActivity implements Lockable {
         }
 
         return true;
+    }
+
+    // Show steganographic algorithm selection dialog
+    private void showStegoAlgorithmChoiceDialog(CryptFileWrapper file, boolean forCreate) {
+        List<String> itemList = new ArrayList<String>();
+        List<String> commentList = new ArrayList<String>();
+        List<Object> keyList = new ArrayList<Object>();
+
+        itemList.add(getResources().getString(R.string.common_auto_recommended));
+        commentList.add(null);
+        keyList.add(-1); // auto
+
+        itemList.add("J-UNIWARD");
+        commentList.add(null);
+        keyList.add(Encryptor.STEGO_ALGORITHM_JUNIWARD);
+
+        itemList.add("F5");
+        commentList.add(null);
+        keyList.add(Encryptor.STEGO_ALGORITHM_F5);
+
+        SelectionDialog algoDialog = new SelectionDialog(this,
+                itemList, commentList, null, keyList,
+                getResources().getString(R.string.common_selectStegoAlgorithm), true);
+        algoDialog.setAttachment(file);
+        algoDialog.deferredInit();
+        algoDialog.setMessageCode(FEA_MESSAGE_STEGO_ALGORITHM_CHOICE);
+        algoDialog.show();
     }
 
     // Get user defined Home Directory
@@ -3165,8 +3653,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
             {
                 int selectedFiles = selectedItemsMap.size();
                 progressBarToken.getCancelDialog().cancel();
-                updateCurrentFilesPhase1();
-                updateCurrentFilesPhase3();
+                updateCurrentFiles();
                 fileArrayAdapter.notifyDataSetChanged();
                 if (selectedFiles < 2 || progressBarToken.getEncryptAllToOneFile()) {
                     try {
@@ -3277,6 +3764,81 @@ public class FileEncActivity extends CryptActivity implements Lockable {
             }
             if (msg.what == FEA_UNIVERSALHANDLER_SHOW_ERROR_DIALOG) {
                 showErrorDialog((String) msg.obj);
+                return;
+            }
+            if (msg.what == FEA_UNIVERSALHANDLER_STEGO_CREATE_REPORT) {
+                List<String> reportData = (List<String>) msg.obj;
+                File of = new File(reportData.get(0));
+                String encAlgComment = reportData.get(1);
+                String stegoAlgComment = reportData.get(2);
+
+                StringBuffer report = new StringBuffer();
+                report.append(getResources().getString(R.string.common_algorithm_text) + ": <b>" + encAlgComment + " + " + stegoAlgComment + "</b><br/><br/>");
+                report.append(getResources().getString(R.string.fe_report_outputFile).replaceAll("<1>", Matcher.quoteReplacement(of.getName())) + "<br/>");
+                if (of.getParentFile() != null)
+                    report.append("<small>(" + of.getParentFile().getAbsolutePath() + ")</small>");
+
+                if (!sessionPasswordActive) encryptor = null;
+
+                updateCurrentFiles();
+                fileArrayAdapter.notifyDataSetChanged();
+
+                ComponentProvider.getShowMessageDialog(FileEncActivity.this,
+                        getResources().getString(R.string.fe_report_enc_title),
+                        report.toString(),
+                        ComponentProvider.DRAWABLE_ICON_OK).show();
+                return;
+            }
+            if (msg.what == FEA_UNIVERSALHANDLER_STEGO_EXTRACT_DONE) {
+                Object[] params = (Object[]) msg.obj;
+                Encryptor.SteganogramResult result = (Encryptor.SteganogramResult) params[0];
+                CryptFileWrapper stegFile = (CryptFileWrapper) params[1];
+
+                if (!result.isFile) {
+                    // Text payload - prompt for output filename, then destination picker
+                    universalHandler.sendMessage(Message.obtain(universalHandler, FEA_MESSAGE_STEGO_OUTPUT_FILENAME,
+                            new Object[]{result, stegFile}));
+                } else {
+                    // File payload - always show destination picker
+                    pendingStegoExtractResult = result;
+                    pendingStegoExtractSourceFile = stegFile;
+                    stegoOutputDirMode = true;
+                    showChooseOutputDirectoryDialog(false);
+                }
+                return;
+            }
+            if (msg.what == FEA_MESSAGE_STEGO_OUTPUT_FILENAME) {
+                // Text payload from steganogram - ask for output filename, then show destination picker
+                final Object[] params = (Object[]) msg.obj;
+                final Encryptor.SteganogramResult textResult = (Encryptor.SteganogramResult) params[0];
+                final CryptFileWrapper stegFile = (CryptFileWrapper) params[1];
+
+                final android.widget.EditText input = new android.widget.EditText(FileEncActivity.this);
+                input.setText("steganogram_text");
+                input.selectAll();
+
+                android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(FileEncActivity.this);
+                builder.setTitle(getResources().getString(R.string.common_enterOutputFileName));
+                builder.setView(input);
+                builder.setNegativeButton("OK", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        String fileName = input.getText().toString().trim();
+                        if (fileName.isEmpty()) fileName = "steganogram_text";
+                        if (!fileName.endsWith(".txt")) fileName += ".txt";
+
+                        // Convert text result to file-like result with user's chosen filename
+                        pendingStegoExtractResult = Encryptor.SteganogramResult.file(
+                                fileName, textResult.text.getBytes(java.nio.charset.StandardCharsets.UTF_8),
+                                textResult.algorithmComment, textResult.stegoAlgorithmComment);
+                        pendingStegoExtractSourceFile = stegFile;
+                        stegoOutputDirMode = true;
+                        showChooseOutputDirectoryDialog(false);
+                    }
+                });
+                builder.setPositiveButton(getResources().getString(R.string.common_cancel_text), null);
+                builder.show();
+                input.requestFocus();
                 return;
             }
         }

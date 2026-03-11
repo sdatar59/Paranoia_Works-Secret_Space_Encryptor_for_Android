@@ -118,6 +118,10 @@
 	<string name="common_insufficientMemory">Insufficient memory to complete current operation:</string>
 	<string name="common_insufficientMemoryMaybe"><![CDATA[<b>Warning:</b><br/>There is a possibility of insufficient memory for this operation.]]></string>
 	<string name="common_invalidPasswordOrSteganogram"><![CDATA[Incorrect password or invalid steganogram.<br/><br/><small>Note: Use only SSE/PTE created steganograms.</small>]]></string>
+	<string name="common_selectStegoAlgorithm">Select Steganographic Algorithm</string>
+	<string name="common_auto_recommended">Auto (Recommended)</string>
+	<string name="common_steganogramContainsFile"><![CDATA[This steganogram contains a file payload.]]></string>
+	<string name="common_enterOutputFileName">Enter Output File Name</string>
 	<string name="common_newIFolders">New folders</string>
 	<string name="common_newItems">New items</string>
 	<string name="common_replacedItems">Replaced items</string>
@@ -204,6 +208,8 @@
 	<string name="fe_fileactionDialog_noFileSelected">no file selected</string>
 	<string name="fe_fileactionDialog_openFile">Open File</string>
 	<string name="fe_fileactionDialog_sendFile">Send to</string>
+	<string name="fe_fileactionDialog_createSteganogram">Create Steganogram</string>
+	<string name="fe_fileactionDialog_decryptSteganogram">Decrypt Steganogram</string>
 	<string name="fe_fileDeleted">Selected file has been deleted.</string>
 	<string name="fe_fileNotDeleted">Selected file cannot be deleted.</string>
 	<string name="fe_fileReadOnly">this file is read only</string>
@@ -461,6 +467,8 @@
 	<string name="SC_FileEnc">File Encryptor</string>
 	<string name="SC_Common">Common Settings</string>
 	<string name="SI_Algorithm">Encryption Algorithm</string>
+	<string name="SI_StegoAlgorithm">Steganographic Algorithm</string>
+	<string name="SI_StegoAlgorithmComment">algorithm used for steganographic embedding</string>
 	<string name="SI_LockScreenTime">Lock Screen (Password Vault)</string>
 	<string name="SI_LockScreenTimeComment">when application goes background</string>
 	<string name="SI_LockScreenTimeTE">Lock Screen (Text Encryptor)</string>

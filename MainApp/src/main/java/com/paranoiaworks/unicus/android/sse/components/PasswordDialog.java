@@ -422,6 +422,9 @@ public class PasswordDialog extends SecureDialog {
 
 			returnList.add(new PasswordAttributes(P1));
 			returnList.add(new Encryptor(P1, encryptAlgorithmCode, encryptorPurpose, unicodeAllowed));
+			if (encryptorPurpose == Encryptor.PURPOSE_FILE_ENCRYPTION) {
+				returnList.add(new Encryptor(P1, encryptAlgorithmCode, Encryptor.PURPOSE_TEXT_ENCRYPTION, unicodeAllowed));
+			}
 
 		} catch (IllegalArgumentException e) {
 			// part of the flow
@@ -432,7 +435,7 @@ public class PasswordDialog extends SecureDialog {
 			Arrays.fill(currentPassword, '\u0000');
 		}
 
-		if(returnList != null && returnList.size() == 2) return new ActivityMessage(CryptActivity.COMMON_MESSAGE_SET_ENCRYPTOR, parentMessage, returnList, attachment);
+		if(returnList != null && returnList.size() >= 2) return new ActivityMessage(CryptActivity.COMMON_MESSAGE_SET_ENCRYPTOR, parentMessage, returnList, attachment);
 		else return null;
 	}
 	

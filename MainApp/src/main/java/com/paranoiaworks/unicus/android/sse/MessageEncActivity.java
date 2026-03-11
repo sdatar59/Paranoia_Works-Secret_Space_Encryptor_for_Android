@@ -47,7 +47,6 @@ import com.paranoiaworks.unicus.android.sse.utils.ComponentProvider;
 import com.paranoiaworks.unicus.android.sse.utils.Encryptor;
 import com.paranoiaworks.unicus.android.sse.utils.Helpers;
 import com.paranoiaworks.unicus.android.sse.utils.TEChangeResolver;
-
 import java.io.File;
 import java.io.UnsupportedEncodingException;
 import java.security.NoSuchAlgorithmException;
@@ -75,6 +74,7 @@ import sse.org.bouncycastle.crypto.InvalidCipherTextException;
 public class MessageEncActivity extends CryptActivity implements Lockable {
 
     private int encryptAlgorithmCode;
+    private int stegoAlgorithm;
     private boolean hideInfoMessages;
     private boolean askOnLeave;
     private int finalEncoding;
@@ -83,6 +83,7 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
     private int lockOnPause = -1;
     private File steganogramsDir;
     private File carrierImagesDir;
+    private Encryptor.SteganogramResult pendingStegoFileResult;
     private View toClipBoardDecButton;
     private View fromClipBoardDecButton;
     private View encryptButton;
@@ -121,11 +122,13 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
     private static final int MEA_MESSAGE_MOREDIALOG_MAKE_STEGANOGRAM = -2301;
     private static final int MEA_MESSAGE_MOREDIALOG_DECRYPT_STEGANOGRAM = -2302;
     private static final int MEA_MESSAGE_MOREDIALOG_DELETE_STEGANOGRAM = -2303;
+    private static final int MEA_MESSAGE_STEGO_ALGORITHM_CHOICE = -2304;
     private static final int MEA_UNIVERSALHANDLER_SHOW_WAITDIALOG = -2401;
     private static final int MEA_UNIVERSALHANDLER_HIDE_WAITDIALOG = -2402;
     private static final int MEA_UNIVERSALHANDLER_SHOW_ERRORDIALOG = -2403;
     private static final int MEA_UNIVERSALHANDLER_STEGANOGRAM_MAKE_OUTPUTREPORT = -2404;
     private static final int MEA_UNIVERSALHANDLER_STEGANOGRAM_DECRYPT_SETOUTPUT = -2405;
+    private static final int MEA_UNIVERSALHANDLER_STEGO_EXTRACT_FILE_DONE = -2406;
     private static final int MEA_MESSAGE_EXPORT_ENCRYPTED_DIALOG = -2501;
     private static final int MEA_MESSAGE_EXPORT_UNENCRYPTED_DIALOG = -2502;
     private static final int MEA_MESSAGE_IMPORT_ENCRYPTED_DIALOG = -2503;
@@ -136,6 +139,7 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
     private static final int MEA_HANDLE_BROWSE_FOR_TEXTFILE_UNENCRYPTED = 4004;
     private static final int MEA_HANDLE_SAVE_TO_DIRECTORY_ENCRYPTED = 4005;
     private static final int MEA_HANDLE_SAVE_TO_DIRECTORY_UNENCRYPTED = 4006;
+    private static final int MEA_HANDLE_SAVE_STEGO_FILE = 4007;
 
 
     public static final String MEA_FILE_EXT = "txt";
@@ -158,6 +162,7 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
         this.setContentView(R.layout.la_messageenc);
         this.setTitle(getResources().getString(R.string.common_app_messageEncryptor_name));
         encryptAlgorithmCode = settingDataHolder.getItemAsInt("SC_MessageEnc", "SI_Algorithm");
+        stegoAlgorithm = settingDataHolder.getItemAsInt("SC_MessageEnc", "SI_StegoAlgorithm");
         hideInfoMessages = settingDataHolder.getItemAsBoolean("SC_MessageEnc", "SI_HideInfoMessage");
         finalEncoding = settingDataHolder.getItemAsInt("SC_MessageEnc", "SI_FinalEncoding");
         compression = settingDataHolder.getItemAsInt("SC_MessageEnc", "SI_Compression");
@@ -645,6 +650,14 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
             this.resetMessage();
             break;
 
+            case MessageEncActivity.MEA_MESSAGE_STEGO_ALGORITHM_CHOICE: {
+                int selectedAlgo = (Integer) am.getAttachement();
+                CryptFileWrapper stegFileForAlgo = (CryptFileWrapper) am.getAttachement2();
+                performDecryptSteganogram(stegFileForAlgo, selectedAlgo);
+            }
+            this.resetMessage();
+            break;
+
             case MessageEncActivity.MEA_HANDLE_CARRIER_PATH: {
                 CryptFileWrapper chosenFile = (CryptFileWrapper) am.getAttachement();
                 if (chosenFile != null) {
@@ -693,35 +706,43 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
                             String imageName = carrierImage.getName();
                             if (imageName.indexOf(".") < 0) imageName = imageName + ".img";
                             String outputFilePath = steganogramsDir.getAbsolutePath() + System.getProperty("file.separator") + imageName;
+                            String stegoExt = stegoAlgorithm == Encryptor.STEGO_ALGORITHM_JUNIWARD ? ".juw" : ".f5";
                             File outFile = new File(outputFilePath);
                             int i = 0;
                             while (outFile.exists() || i == 0) {
                                 outFile = new File(outputFilePath.substring(0,
                                         outputFilePath.lastIndexOf("."))
-                                        + ".f5" + (i != 0 ? "(" + i + ")" : "") + ".jpg");
+                                        + stegoExt + (i != 0 ? "(" + i + ")" : "") + ".jpg");
                                 ++i;
                             }
 
-                            encryptor.exportTextToSteganogram(inputText, carrierImage, outFile, jpegQuality, imageScale);
+                            encryptor.exportSteganogram(inputText, null, null, carrierImage, outFile, jpegQuality, imageScale, stegoAlgorithm);
 
                             List<String> outputReport = new ArrayList<String>();
                             outputReport.add(outFile.getAbsolutePath());
                             outputReport.add(encryptor.getEncryptAlgorithmComment());
+                            outputReport.add(Encryptor.getStegoAlgorithmComment(stegoAlgorithm));
                             universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_STEGANOGRAM_MAKE_OUTPUTREPORT, outputReport));
 
                         } catch (Exception e) {
-                            String[] message = e.getMessage().split("::");
-                            if (message[0].equals("1000")) {
+                            String msg = e.getMessage() != null ? e.getMessage() : "";
+                            String[] messageParts = msg.split("::");
+                            if (messageParts[0].equals("1000") || msg.contains("insufficient capacity") || msg.contains("Verification Failed")) {
                                 universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_SHOW_ERRORDIALOG, getResources().getString(R.string.me_steganogramInsufficientCapacity)));
                             } else {
                                 e.printStackTrace();
                                 universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_SHOW_ERRORDIALOG, Helpers.getShortenedStackTrace(e, 1)));
                             }
                         } catch (Throwable t) {
-                            if (t.getMessage().startsWith("MKE")) throw new Error(t.getMessage());
-                            universalHandler.sendMessage(Message.obtain(universalHandler,
-                                    MEA_UNIVERSALHANDLER_SHOW_ERRORDIALOG,
-                                    getResources().getString(R.string.common_insufficientMemory) + " (Java Max Heap: " + Helpers.getMaxHeapSizeInMB() + " MB)<br/><small>" + getResources().getString(R.string.me_steganogramInsufficientMemoryWhatToDo) + "</small>"));
+                            String msg = t.getMessage() != null ? t.getMessage() : "";
+                            if (msg.startsWith("MKE")) throw new Error(msg);
+                            if (msg.contains("insufficient capacity") || msg.contains("Verification Failed")) {
+                                universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_SHOW_ERRORDIALOG, getResources().getString(R.string.me_steganogramInsufficientCapacity)));
+                            } else {
+                                universalHandler.sendMessage(Message.obtain(universalHandler,
+                                        MEA_UNIVERSALHANDLER_SHOW_ERRORDIALOG,
+                                        getResources().getString(R.string.common_insufficientMemory) + " (Java Max Heap: " + Helpers.getMaxHeapSizeInMB() + " MB)<br/><small>" + getResources().getString(R.string.me_steganogramInsufficientMemoryWhatToDo) + "</small>"));
+                            }
                         } finally {
                             System.gc();
                         }
@@ -1310,6 +1331,33 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
     private void decryptSteganogram(String stegName, CryptFileWrapper stegCFW) {
         final CryptFileWrapper stegFile = stegCFW != null ? stegCFW : new CryptFileWrapper(new CryptFile(steganogramsDir + File.separator + stegName));
 
+        // Show algorithm selection dialog
+        List<String> itemList = new ArrayList<String>();
+        List<String> commentList = new ArrayList<String>();
+        List<Object> keyList = new ArrayList<Object>();
+
+        itemList.add(getResources().getString(R.string.common_auto_recommended));
+        commentList.add(null);
+        keyList.add(-1); // auto
+
+        itemList.add("J-UNIWARD");
+        commentList.add(null);
+        keyList.add(Encryptor.STEGO_ALGORITHM_JUNIWARD);
+
+        itemList.add("F5");
+        commentList.add(null);
+        keyList.add(Encryptor.STEGO_ALGORITHM_F5);
+
+        SelectionDialog algoDialog = new SelectionDialog(this,
+                itemList, commentList, null, keyList,
+                getResources().getString(R.string.common_selectStegoAlgorithm), true);
+        algoDialog.setAttachment(stegFile);
+        algoDialog.deferredInit();
+        algoDialog.setMessageCode(MEA_MESSAGE_STEGO_ALGORITHM_CHOICE);
+        algoDialog.show();
+    }
+
+    private void performDecryptSteganogram(final CryptFileWrapper stegFile, final int selectedAlgorithm) {
         waitDialog = new SimpleWaitDialog(this);
         new Thread(new Runnable() {
             public void run() {
@@ -1322,27 +1370,36 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
 
                 //+ Process
                 try {
-                    String outputText = encryptor.importTextFromSteganogram(stegFile);
+                    Encryptor.SteganogramResult result;
+                    if (selectedAlgorithm < 0) {
+                        result = encryptor.importSteganogramAuto(stegFile);
+                    } else {
+                        result = encryptor.importSteganogram(stegFile, selectedAlgorithm);
+                    }
 
-                    List<String> outputList = new ArrayList<String>();
-                    outputList.add(outputText);
-                    outputList.add(stegFile.getName());
-                    outputList.add(encryptor.getDecryptAlgorithmComment());
+                    if (result.isFile) {
+                        universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_STEGO_EXTRACT_FILE_DONE, result));
+                    } else {
+                        List<String> outputList = new ArrayList<String>();
+                        outputList.add(result.text);
+                        outputList.add(stegFile.getName());
+                        outputList.add(result.algorithmComment);
+                        outputList.add(result.stegoAlgorithmComment);
+                        universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_STEGANOGRAM_DECRYPT_SETOUTPUT, outputList));
+                    }
 
-                    universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_STEGANOGRAM_DECRYPT_SETOUTPUT, outputList));
-
-                } catch (IllegalStateException e) {
-                    universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_SHOW_ERRORDIALOG,
-                            getResources().getString(R.string.common_invalidPasswordOrSteganogram)));
-                } catch (ArrayIndexOutOfBoundsException e) {
-                    universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_SHOW_ERRORDIALOG,
-                            getResources().getString(R.string.common_invalidPasswordOrSteganogram)));
                 } catch (Exception e) {
-                    universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_SHOW_ERRORDIALOG,
-                            Helpers.getShortenedStackTrace(e, 1)));
-                    e.printStackTrace();
+                    if (e instanceof IllegalStateException || e instanceof ArrayIndexOutOfBoundsException) {
+                        universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_SHOW_ERRORDIALOG,
+                                getResources().getString(R.string.common_invalidPasswordOrSteganogram)));
+                    } else {
+                        universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_SHOW_ERRORDIALOG,
+                                Helpers.getShortenedStackTrace(e, 1)));
+                        e.printStackTrace();
+                    }
                 } catch (Throwable t) {
-                    if (t.getMessage().startsWith("MKE")) throw new Error(t.getMessage());
+                    String msg = t.getMessage() != null ? t.getMessage() : "";
+                    if (msg.startsWith("MKE")) throw new Error(msg);
                     universalHandler.sendMessage(Message.obtain(universalHandler,
                             MEA_UNIVERSALHANDLER_SHOW_ERRORDIALOG,
                             getResources().getString(R.string.common_insufficientMemory) + " (Java Max Heap: " + Helpers.getMaxHeapSizeInMB() + " MB)<br/><small>" + getResources().getString(R.string.me_steganogramInsufficientMemoryWhatToDo) + "</small>"));
@@ -1701,6 +1758,66 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
             Dialog fileSaveDialog = ComponentProvider.getMessageSetFileNameDialog(this, textToSave, lastLoadedFileName, new CryptFileWrapper(pickedDir, this));
             fileSaveDialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
             fileSaveDialog.show();
+        } else if (requestCode == MEA_HANDLE_SAVE_STEGO_FILE && resultCode == RESULT_OK && resultData != null) {
+            sldVeto = true;
+            Uri treeUri = resultData.getData();
+            DocumentFile pickedDir = DocumentFile.fromTreeUri(this, treeUri);
+            try {
+                getContentResolver().takePersistableUriPermission(
+                        treeUri,
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION |
+                                Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+            Encryptor.SteganogramResult result = pendingStegoFileResult;
+            pendingStegoFileResult = null;
+            if (result != null) {
+                File outputDir = steganogramsDir;
+                if (pickedDir != null) {
+                    String path = Helpers.getRealPathFromUriExtended(this, pickedDir.getUri());
+                    if (path != null) {
+                        File realDir = new File(path);
+                        if (realDir.exists() && realDir.canWrite()) outputDir = realDir;
+                    }
+                }
+                try {
+                    String outputFileName = result.filename;
+                    File outFile = new File(outputDir, outputFileName);
+                    int idx = 0;
+                    while (outFile.exists()) {
+                        String baseName = outputFileName;
+                        String ext = "";
+                        int dotIdx = outputFileName.lastIndexOf(".");
+                        if (dotIdx > 0) {
+                            baseName = outputFileName.substring(0, dotIdx);
+                            ext = outputFileName.substring(dotIdx);
+                        }
+                        idx++;
+                        outFile = new File(outputDir, baseName + "(" + idx + ")" + ext);
+                    }
+                    java.io.FileOutputStream fos = new java.io.FileOutputStream(outFile);
+                    fos.write(result.fileData);
+                    fos.close();
+
+                    String algInfo = result.algorithmComment;
+                    if (result.stegoAlgorithmComment != null) algInfo += " + " + result.stegoAlgorithmComment;
+
+                    StringBuffer report = new StringBuffer();
+                    report.append(getResources().getString(R.string.common_algorithm_text) + ": <b>" + algInfo + "</b><br/><br/>");
+                    report.append(getResources().getString(R.string.fe_report_outputFile).replaceAll("<1>", Matcher.quoteReplacement(outFile.getName())) + "<br/>");
+                    if (outFile.getParentFile() != null)
+                        report.append("<small>(" + outFile.getParentFile().getAbsolutePath() + ")</small>");
+
+                    ComponentProvider.getShowMessageDialog(this,
+                            getResources().getString(R.string.common_decryption_text),
+                            report.toString(),
+                            ComponentProvider.DRAWABLE_ICON_OK).show();
+                } catch (Exception e) {
+                    showErrorDialog(Helpers.getShortenedStackTrace(e, 1));
+                }
+            }
         }
     }
 
@@ -1755,11 +1872,41 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
                 List outputReport = (List) msg.obj;
                 String iFileName = (String) outputReport.get(1);
                 String decAlgComment = (String) outputReport.get(2);
+                String stegoAlgComment = (String) outputReport.get(3);
 
                 decryptedEditText.setText((String) outputReport.get(0));
 
                 encryptedEditText.setText("");
-                setStatusBarText(getResources().getString(R.string.common_decryption_text) + " : " + decAlgComment + " + F5 : " + iFileName + " : OK");
+                setStatusBarText(getResources().getString(R.string.common_decryption_text) + " : " + decAlgComment + " + " + stegoAlgComment + " : " + iFileName + " : OK");
+
+                return;
+            }
+            if (msg.what == MEA_UNIVERSALHANDLER_STEGO_EXTRACT_FILE_DONE) {
+                final Encryptor.SteganogramResult result = (Encryptor.SteganogramResult) msg.obj;
+                pendingStegoFileResult = result;
+
+                String algInfo = result.algorithmComment;
+                if (result.stegoAlgorithmComment != null) algInfo += " + " + result.stegoAlgorithmComment;
+
+                StringBuffer info = new StringBuffer();
+                info.append(getResources().getString(R.string.common_algorithm_text) + ": <b>" + algInfo + "</b><br/><br/>");
+                info.append(getResources().getString(R.string.common_steganogramContainsFile) + "<br/><br/>");
+                info.append(getResources().getString(R.string.common_file_text) + ": <b>" + result.filename + "</b>");
+
+                android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(MessageEncActivity.this);
+                builder.setTitle(getResources().getString(R.string.common_decryption_text));
+                builder.setMessage(android.text.Html.fromHtml(info.toString()));
+                builder.setNegativeButton(getResources().getString(R.string.common_save_text), new android.content.DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(android.content.DialogInterface dialog, int which) {
+                        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+                        saveStateReason = 3;
+                        startActivityForResult(intent, MEA_HANDLE_SAVE_STEGO_FILE);
+                    }
+                });
+                builder.setPositiveButton(getResources().getString(R.string.common_cancel_text), null);
+                builder.setIcon(android.R.drawable.ic_dialog_info);
+                builder.show();
 
                 return;
             }
@@ -1767,11 +1914,12 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
                 List outputReport = (List) msg.obj;
                 File of = new File((String) outputReport.get(0));
                 String encAlgComment = (String) outputReport.get(1);
+                String stegoAlgComment = (String) outputReport.get(2);
 
-                setStatusBarText(getResources().getString(R.string.common_encryption_text) + " : " + encAlgComment + " + F5 : " + of.getName() + " : OK");
+                setStatusBarText(getResources().getString(R.string.common_encryption_text) + " : " + encAlgComment + " + " + stegoAlgComment + " : " + of.getName() + " : OK");
 
                 StringBuffer report = new StringBuffer();
-                report.append(getResources().getString(R.string.common_algorithm_text) + ": <b>" + encAlgComment + " + F5</b><br/><br/>");
+                report.append(getResources().getString(R.string.common_algorithm_text) + ": <b>" + encAlgComment + " + " + stegoAlgComment + "</b><br/><br/>");
                 report.append(getResources().getString(R.string.fe_report_outputFile).replaceAll("<1>", Matcher.quoteReplacement(of.getName())) + "<br/>");
                 if (of.getParentFile() != null)
                     report.append("<small>(" + of.getParentFile().getAbsolutePath() + ")</small>");

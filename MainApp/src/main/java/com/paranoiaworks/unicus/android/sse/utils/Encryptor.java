@@ -80,11 +80,14 @@ import java.util.zip.Inflater;
 
 import ext.os.misc.Base32EAM;
 import ext.os.misc.Base64;
-import f5.core.F5Embed;
-import f5.core.F5Extract;
-import f5.jpeg.RawImage;
-import f5.jpeg.JpegCoeffReader;
-import f5.jpeg.JpegEncoder;
+import com.paranoiaworks.steganography.jpeg.RawImage;
+import com.paranoiaworks.steganography.jpeg.JpegCoeffReader;
+import com.paranoiaworks.steganography.jpeg.JpegEncoder;
+import com.paranoiaworks.steganography.stego.StegoAlgorithm;
+import com.paranoiaworks.steganography.stego.F5Algorithm;
+import com.paranoiaworks.steganography.stego.JuniwardAlgorithm;
+import com.paranoiaworks.steganography.stego.EmbedContext;
+import com.paranoiaworks.steganography.stego.PayloadHelper;
 import io.lktk.NativeBlake3;
 import sse.org.bouncycastle.crypto.BufferedBlockCipher;
 import sse.org.bouncycastle.crypto.InvalidCipherTextException;
@@ -128,6 +131,9 @@ public class Encryptor {
 	public static final int PURPOSE_TEXT_ENCRYPTION = 2;
 	public static final int PURPOSE_FILE_ENCRYPTION = 3;
 	
+	public static final int STEGO_ALGORITHM_F5 = 0;
+	public static final int STEGO_ALGORITHM_JUNIWARD = 1;
+
 	private static final int BASE_ALGORITHM_CODE = 0;
 	private static final double CRC_TIMECOEF = 0.3;
 	
@@ -282,14 +288,27 @@ public class Encryptor {
 	/** Encrypt Text (byte[] output) -  Version 3 */
 	public synchronized byte[] encryptStringToBytesVer3(String text) throws Exception
 	{
-		return encryptStringToBytesVer3(text, true);
+		return encryptPayloadVer3(text.trim().getBytes("UTF-8"));
 	}
 
 	/** Encrypt Text (byte[] output) -  Version 3 */
 	public synchronized byte[] encryptStringToBytesVer3(String text, boolean compress) throws Exception
 	{
 		byte[] charEnc = text.trim().getBytes("UTF-8");
+		if(!compress) {
+			lastEncZipped = false;
+		}
+		return encryptPayloadVer3(charEnc, compress);
+	}
 
+	/** Encrypt raw byte payload - Version 3 (LZMA compress + Argon2+EAX encrypt) */
+	private synchronized byte[] encryptPayloadVer3(byte[] data) throws Exception
+	{
+		return encryptPayloadVer3(data, true);
+	}
+
+	private synchronized byte[] encryptPayloadVer3(byte[] data, boolean compress) throws Exception
+	{
 		AlgorithmBean ab = getAvailableAlgorithms().get((Integer)encryptAlgorithmCode);
 
 		int saltSize = ab.blockSize;
@@ -300,10 +319,10 @@ public class Encryptor {
 
 		byte[] outputBytes = null;
 		if(compress) {
-			outputBytes = compressByteArrayLZMA(charEnc, true);
+			outputBytes = compressByteArrayLZMA(data, true);
 		}
 		else {
-			outputBytes = charEnc;
+			outputBytes = data;
 			lastEncZipped = false;
 		}
 
@@ -377,20 +396,37 @@ public class Encryptor {
 	/** Decrypt Text (from String) - Version 2+ */
 	private synchronized String decryptStringVerX(String text, String startSample) throws Exception
 	{
+		String base62Candidate = null;
+
 		int encTextLength = text.length();
-		if(startSample.lastIndexOf("=") > -1)
+		if(startSample.lastIndexOf("#") > -1)
+			text = text.substring(text.lastIndexOf("#") + 1, encTextLength);
+		else if(startSample.lastIndexOf("=") > -1)
 			text = text.substring(text.lastIndexOf("=") + 1, encTextLength);
 		else if(startSample.lastIndexOf("/") > -1)
 			text = text.substring(text.lastIndexOf("/") + 1, encTextLength);
+
+		// Base62 candidate
+		if(text.trim().endsWith("~")) {
+			String temp62Candidate = text.trim().substring(0, text.length() - 1).replaceAll("-", "");
+			if(temp62Candidate.matches(Base62.getAlphabetRegex()))
+				base62Candidate = temp62Candidate;
+		}
+
 		if(startSample.lastIndexOf("-") > -1)
 			text = text.replaceAll("-", "").replace("~", "]").replace(".", ")");
 
 		byte[] input = text.trim().replaceAll("\\s+", "").getBytes("UTF-8");
 		if((input[input.length - 1]) == '!') input = Helpers.getSubarray(input, 0, input.length - 1);
 
-		input = SSEBase64.decode(input);
-
-		return decryptStringFromBytesVerX(input);
+		try {
+			input = SSEBase64.decode(input);
+			return decryptStringFromBytesVerX(input);
+		} catch (Exception e) {
+			if(base62Candidate == null) throw e;
+			input = Base62.decode(base62Candidate);
+			return decryptStringFromBytesVerX(input);
+		}
 	}
 
 	/** Decrypt Text (from byte[]) - Versions 2+ */
@@ -413,8 +449,12 @@ public class Encryptor {
 	/** Decrypt Text (from byte[]) - Version 3 */
 	private synchronized String decryptStringFromBytesVer3(byte[] input, byte configByte) throws Exception
 	{
-		String output = "-1";
+		return new String(decryptPayloadVer3(input, configByte), "UTF-8");
+	}
 
+	/** Decrypt raw byte payload - Version 3 */
+	private synchronized byte[] decryptPayloadVer3(byte[] input, byte configByte) throws Exception
+	{
 		int compressed = (configByte >> 7) & 1;
 		int algorithmCode = 8 * ((configByte >> 3) & 1) + 4 * ((configByte >> 2) & 1) + 2 * ((configByte >> 1) & 1) + ((configByte >> 0) & 1);
 
@@ -434,49 +474,106 @@ public class Encryptor {
 		List<byte[]> encParams = deriveParamsArgon2id(salt, null, ab.keySize / 8, ab.blockSize / 8, null, Argon2Params.APP_CODE_TEXT_ENCRYPTOR, 3);
 		byte[] outputBytes = decompressByteArrayLZMA(decryptEAX(input, encParams.get(0), encParams.get(1), Helpers.concat(salt, new byte[]{configByte})), true);
 
-		output = new String(outputBytes, "UTF-8");
-
 		Arrays.fill(encParams.get(0), (byte) 0);
 		Arrays.fill(encParams.get(1), (byte) 0);
 
-		return output;
+		return outputBytes;
+	}
+
+	/** Decrypt raw byte payload - version dispatch (handles v2 and v3) */
+	private synchronized byte[] decryptPayloadVerX(byte[] input) throws Exception
+	{
+		byte firstConfigByte = (input[input.length - 1]);
+		int version = 4 * ((firstConfigByte >> 6) & 1) + 2 * ((firstConfigByte >> 5) & 1) + ((firstConfigByte >> 4) & 1);
+
+		if(version == 2){
+			return decryptStringFromBytesVer2(input, firstConfigByte).getBytes("UTF-8");
+		}
+		else if(version == 3){
+			return decryptPayloadVer3(input, firstConfigByte);
+		}
+		else{
+			throw new DataFormatException("3000::" + (new Integer(R.string.common_invalid_format_version)).toString() + "::" + version);
+		}
 	}
 	
-	/** Encrypt Text and Make Steganogram */
-	public void exportTextToSteganogram(String text, CryptFileWrapper sourceFile, File outputFile, int quality, double imageScale) throws Throwable
+	/** Get StegoAlgorithm instance by algorithm code */
+	private static StegoAlgorithm getStegoAlgorithm(int algorithmCode) {
+		if (algorithmCode == STEGO_ALGORITHM_JUNIWARD) return new JuniwardAlgorithm();
+		return new F5Algorithm();
+	}
+
+	/** Get stego algorithm name */
+	public static String getStegoAlgorithmComment(int algorithmCode) {
+		if (algorithmCode == STEGO_ALGORITHM_JUNIWARD) return "J-UNIWARD";
+		return "F5";
+	}
+
+	/** Derive steganographic key based on algorithm - F5 uses scrypt, J-UNIWARD uses Argon2id */
+	private byte[] deriveStegoKey(int stegoAlgorithm, int width, int height) throws Exception {
+		if (stegoAlgorithm == STEGO_ALGORITHM_JUNIWARD) {
+			// Argon2id with "JUNIWARD" + dimensions salt
+			byte[] salt = ("JUNIWARD" + width + "x" + height).getBytes("UTF-8");
+			Argon2Params ap = Argon2Params.getParametersForTE(3);
+			byte[] key = Argon2Provider.Argon2idHash(l0PWHashV3, salt, ap, 64);
+			return key;
+		} else {
+			// F5: scrypt with dimensions salt (backward compatible)
+			byte[] salt = (Integer.toString(width) + Integer.toString(height)).getBytes();
+			List<byte[]> encParams = deriveParamsScrypt(salt, 512 / 8, salt.length, ScryptParams.APP_CODE_TEXT_ENCRYPTOR, 2, l0PWHashB);
+			return (byte[]) encParams.get(0);
+		}
+	}
+
+	/** Unified steganogram export: text (filename==null) or file (filename!=null)
+	 *  Pipeline: PayloadHelper frame → LZMA compress → Argon2+EAX encrypt → stego embed → verify */
+	public void exportSteganogram(String text, String filename, byte[] fileData,
+			CryptFileWrapper sourceFile, File outputFile, int quality, double imageScale, int stegoAlgorithm) throws Throwable
 	{
 		byte[] key = null;
 		try {
+			// 1. Build payload
+			byte[] payload;
+			if (filename != null) {
+				payload = PayloadHelper.encodeFile(filename, fileData);
+			} else {
+				payload = text.trim().getBytes("UTF-8");
+			}
+
+			// 2. Encrypt (LZMA + Argon2+EAX + config byte)
+			byte[] encrypted = encryptPayloadVer3(payload);
+
+			// 3. Load carrier image
 			RawImage rawImage = Helpers.loadToRawImage(sourceFile, imageScale);
 			int[] pixels = rawImage.getPixels();
-			
-			byte[] encryptedText = encryptStringToBytesVer3(text);
-			
-			byte[] salt = (Integer.toString(rawImage.getWidth()) + Integer.toString(rawImage.getHeight())).getBytes();
-			List<byte[]> encParams = deriveParamsScrypt(salt, 512 / 8, salt.length, ScryptParams.APP_CODE_TEXT_ENCRYPTOR, 2, l0PWHashB);
 
-			key = (byte[])encParams.get(0);
+			// 4. Derive stego key and embed
+			key = deriveStegoKey(stegoAlgorithm, rawImage.getWidth(), rawImage.getHeight());
+			final StegoAlgorithm algo = getStegoAlgorithm(stegoAlgorithm);
 
 			FileOutputStream jpegOut = new FileOutputStream(outputFile);
 			JpegEncoder encoder = new JpegEncoder(rawImage.getWidth(), rawImage.getHeight(), quality);
 			byte[] finalKey = key;
-			encoder.encode(pixels, jpegOut, (coeff, count) -> {
-				F5Embed.embed(coeff, count, encryptedText, finalKey);
+			encoder.encode(pixels, jpegOut, (coeff, count, spatialY, yW, yH, quantTable) -> {
+				EmbedContext ctx = new EmbedContext(spatialY, yW, yH, quantTable);
+				algo.embed(coeff, count, encrypted, finalKey, ctx);
 			});
+			jpegOut.close();
 
 			rawImage = null;
 
-			// Verify output
-			String testDecryption;
+			// 5. Verify: extract from output → decrypt → compare with original payload
+			byte[] testExtracted = importFromSteganogramRaw(new CryptFileWrapper(new CryptFile(outputFile)), stegoAlgorithm);
+			byte[] testDecrypted;
 			try {
-				testDecryption = importTextFromSteganogram(outputFile);
+				testDecrypted = decryptPayloadVerX(testExtracted);
 			} catch (Exception e) {
 				throw new Exception("2000:: Verification Failed");
 			}
-			if (!text.trim().equals(testDecryption)) {
+			if (!Arrays.equals(payload, testDecrypted)) {
 				throw new Exception("2000:: Verification Failed");
 			}
-			
+
 		} catch (Throwable t) {
 			if(outputFile != null && outputFile.exists()) outputFile.delete();
 			throw t;
@@ -485,20 +582,40 @@ public class Encryptor {
 			if(key != null) Arrays.fill(key, (byte) 0);
 		}
 	}
-	
-	/** Load Steganogram and Decrypt Text */
-	public String importTextFromSteganogram(File inputFile) throws Exception
+
+	/** Unified steganogram import: extracts, decrypts, and decodes payload (text or file) */
+	public SteganogramResult importSteganogram(CryptFileWrapper inputFile, int stegoAlgorithm) throws Exception
 	{
-		return importTextFromSteganogram(new CryptFileWrapper(new CryptFile(inputFile)));
+		byte[] extracted = importFromSteganogramRaw(inputFile, stegoAlgorithm);
+		byte[] decrypted = decryptPayloadVerX(extracted);
+
+		PayloadHelper.PayloadResult pr = PayloadHelper.decode(decrypted);
+		String algComment = getDecryptAlgorithmComment();
+		String stegoAlgComment = getStegoAlgorithmComment(stegoAlgorithm);
+
+		if (pr.isFile) {
+			return SteganogramResult.file(pr.filename, pr.fileData, algComment, stegoAlgComment);
+		} else {
+			return SteganogramResult.text(pr.text, algComment, stegoAlgComment);
+		}
 	}
-	
-	/** Load Steganogram and Decrypt Text */
-	public String importTextFromSteganogram(CryptFileWrapper inputFile) throws Exception
+
+	/** Auto-detect steganogram algorithm (try J-UNIWARD first, then F5) */
+	public SteganogramResult importSteganogramAuto(CryptFileWrapper inputFile) throws Exception
+	{
+		try {
+			return importSteganogram(inputFile, STEGO_ALGORITHM_JUNIWARD);
+		} catch (Exception e1) {
+			return importSteganogram(inputFile, STEGO_ALGORITHM_F5);
+		}
+	}
+
+	/** Core steganogram extraction - returns raw embedded bytes */
+	private byte[] importFromSteganogramRaw(CryptFileWrapper inputFile, int stegoAlgorithm) throws Exception
 	{
 		List<Integer> imageDimension = Helpers.getImageDimension(inputFile);
-		
-		byte[] salt = (Integer.toString(imageDimension.get(0)) + Integer.toString(imageDimension.get(1))).getBytes();
-		List<byte[]> encParams = deriveParamsScrypt(salt, 512 / 8, salt.length, ScryptParams.APP_CODE_TEXT_ENCRYPTOR, 2, l0PWHashB);
+
+		byte[] key = deriveStegoKey(stegoAlgorithm, imageDimension.get(0), imageDimension.get(1));
 
 		InputStream fis = inputFile.getInputStream();
 		ByteArrayOutputStream buffer = new ByteArrayOutputStream();
@@ -510,17 +627,15 @@ public class Encryptor {
 		}
 
 		byte[] jpegBytes = buffer.toByteArray();
-		byte[] key = (byte[])encParams.get(0);
 		JpegCoeffReader reader = new JpegCoeffReader();
 		JpegCoeffReader.CoeffData coeffData = reader.readCoefficients(jpegBytes);
 
-		byte[] extracted = F5Extract.extract(
-				coeffData.coefficients, coeffData.count,
-				key);
+		StegoAlgorithm algo = getStegoAlgorithm(stegoAlgorithm);
+		byte[] extracted = algo.extract(coeffData.coefficients, coeffData.count, key);
 
 		Arrays.fill(key, (byte) 0);
-		
-		return decryptStringFromBytesVerX(extracted);
+
+		return extracted;
 	}
 
 	/** Encrypt byte array using EAX mode, Argon2 as key derivation function, attach algorithm code and KDF config */
@@ -2661,5 +2776,33 @@ public class Encryptor {
 		String ivCode = "IS" + Integer.toString(size);
 		byte[] iv = keysVault.get(ivCode);
 		return iv;
+	}
+
+	/** Steganogram import result — distinguishes text from file payloads */
+	public static class SteganogramResult {
+		public final boolean isFile;
+		public final String text;              // non-null if text
+		public final String filename;          // non-null if file
+		public final byte[] fileData;          // non-null if file (decrypted + decompressed)
+		public final String algorithmComment;  // encryption algorithm name (e.g. "AES-256")
+		public final String stegoAlgorithmComment;  // stego algorithm name ("F5" or "J-UNIWARD")
+
+		private SteganogramResult(boolean isFile, String text, String filename, byte[] fileData,
+				String algorithmComment, String stegoAlgorithmComment) {
+			this.isFile = isFile;
+			this.text = text;
+			this.filename = filename;
+			this.fileData = fileData;
+			this.algorithmComment = algorithmComment;
+			this.stegoAlgorithmComment = stegoAlgorithmComment;
+		}
+
+		public static SteganogramResult text(String text, String algorithmComment, String stegoAlgorithmComment) {
+			return new SteganogramResult(false, text, null, null, algorithmComment, stegoAlgorithmComment);
+		}
+
+		public static SteganogramResult file(String filename, byte[] fileData, String algorithmComment, String stegoAlgorithmComment) {
+			return new SteganogramResult(true, null, filename, fileData, algorithmComment, stegoAlgorithmComment);
+		}
 	}
 }

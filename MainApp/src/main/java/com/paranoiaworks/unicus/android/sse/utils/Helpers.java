@@ -89,7 +89,9 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import f5.jpeg.RawImage;
+import com.paranoiaworks.steganography.jpeg.RawImage;
+
+import ext.com.mortennobel.imagescaling.Lanczos3Resample;
 
 public class Helpers {
 	
@@ -2224,51 +2226,25 @@ public class Helpers {
 	
 	public static RawImage loadToRawImage(CryptFileWrapper sourceFile, Double imageScale) throws Exception
 	{
-		Bitmap image = null;
-		
+		Bitmap image = BitmapFactory.decodeStream(sourceFile.getInputStream());
+
 		if(imageScale != null && imageScale != 1.0) // resize
-		{	
-			List<Integer> imgSize = getImageDimension(sourceFile);
-			
-			int newWidth = (int)Math.round(imgSize.get(0) * imageScale);
-			int newHeight = (int)Math.round(imgSize.get(1) * imageScale);
-			
-			int inSampleSize = 1;
-			long freeMemory = Helpers.getMaxFreeMemory();
-			long neededMemoryFull = imgSize.get(0) * imgSize.get(1) * 8;
-			while(true) 
-			{
-				long neededMemory = neededMemoryFull / (inSampleSize * inSampleSize);
-				if(freeMemory > neededMemory) break;			
-				inSampleSize *= 2;
-			}			
-			
-			if(inSampleSize == 1)
-				image = BitmapFactory.decodeStream(sourceFile.getInputStream());
-			else 
-			{				
-				if(imgSize.get(0) / inSampleSize < newWidth)
-					inSampleSize = (int)Math.round(1 / imageScale);
-				BitmapFactory.Options bo = new BitmapFactory.Options();
-		        bo.inSampleSize = inSampleSize;			
-				image = BitmapFactory.decodeStream(sourceFile.getInputStream(), null, bo);
-			}
-			
-			while(true)
-			{
-				int partialWidth = (int)Math.round((double)image.getWidth() / 1.5);
-				int partialHeight = (int)Math.round((double)image.getHeight() / 1.5);
-				
-				if(partialWidth + partialHeight > newWidth + newHeight) {
-					image = Bitmap.createScaledBitmap(image, partialWidth, partialHeight, true);
-				}
-				else {
-					image = Bitmap.createScaledBitmap(image, newWidth, newHeight, true);
-					break;
-				}			
-			}
+		{
+			int newWidth = (int)Math.round(image.getWidth() * imageScale);
+			int newHeight = (int)Math.round(image.getHeight() * imageScale);
+
+			// Bitmap -> byte[]
+			ByteBuffer buf = ByteBuffer.allocate(image.getByteCount());
+			image.copyPixelsToBuffer(buf);
+			byte[] pixels = buf.array();  // ARGB_8888 → 4 channels
+
+			byte[] scaled = Lanczos3Resample.resize(pixels, image.getWidth(), image.getHeight(), 4, newWidth, newHeight);
+
+			// byte[] -> Bitmap
+			Bitmap out = Bitmap.createBitmap(newWidth, newHeight, Bitmap.Config.ARGB_8888);
+			out.copyPixelsFromBuffer(ByteBuffer.wrap(scaled));
+			image = out;
 		}
-		else image = BitmapFactory.decodeStream(sourceFile.getInputStream());
 		
 		int width = image.getWidth();
 		int height = image.getHeight();
