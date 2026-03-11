@@ -1,4 +1,4 @@
-package f5.jpeg;
+package com.paranoiaworks.steganography.jpeg;
 
 public class RawImage {
 

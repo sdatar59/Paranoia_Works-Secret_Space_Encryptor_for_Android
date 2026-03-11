@@ -6,7 +6,7 @@
  * Must produce byte-identical output to the original F5 implementation
  * for backward compatibility.
  */
-package f5.crypto;
+package com.paranoiaworks.steganography.crypto;
 
 /**
  * Password-seeded PRNG for F5 steganography.

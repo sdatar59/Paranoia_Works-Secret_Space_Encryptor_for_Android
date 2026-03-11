@@ -5,10 +5,10 @@
  * F5 extraction algorithm. Recovers hidden data from quantized DCT coefficients.
  * Algorithm based on: Westfeld, "F5 - A Steganographic Algorithm" (2001).
  */
-package f5.core;
+package com.paranoiaworks.steganography.core;
 
-import f5.crypto.F5Random;
-import f5.jpeg.JpegConstants;
+import com.paranoiaworks.steganography.crypto.F5Random;
+import com.paranoiaworks.steganography.jpeg.JpegConstants;
 
 import java.io.ByteArrayOutputStream;
 

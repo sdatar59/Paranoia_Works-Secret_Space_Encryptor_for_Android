@@ -4,9 +4,9 @@
  *
  * Fisher-Yates permutation, identical to original F5 for backward compatibility.
  */
-package f5.core;
+package com.paranoiaworks.steganography.core;
 
-import f5.crypto.F5Random;
+import com.paranoiaworks.steganography.crypto.F5Random;
 
 /**
  * Generates a permutation of indices [0..size-1] using Fisher-Yates shuffle.

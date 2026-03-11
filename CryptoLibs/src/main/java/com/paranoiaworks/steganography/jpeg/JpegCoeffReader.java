@@ -12,7 +12,7 @@
  * Reference: Apache Commons Imaging JpegDecoder (Apache 2.0) was used
  * as architectural reference for the marker parsing structure.
  */
-package f5.jpeg;
+package com.paranoiaworks.steganography.jpeg;
 
 import java.io.*;
 
@@ -59,13 +59,18 @@ public final class JpegCoeffReader {
         public final int count;
         public final int width, height, numComponents;
         public final int[] hSamp, vSamp;
+        /** Quantization tables indexed by component's QT selector.
+         *  Each table is 64 values in zigzag order (as stored in the JPEG DQT marker). */
+        public final int[][] quantTables;
 
-        CoeffData(int[] coefficients, int count, int w, int h, int nc, int[] hs, int[] vs) {
+        CoeffData(int[] coefficients, int count, int w, int h, int nc,
+                  int[] hs, int[] vs, int[][] qt) {
             this.coefficients = coefficients;
             this.count = count;
             this.width = w; this.height = h;
             this.numComponents = nc;
             this.hSamp = hs; this.vSamp = vs;
+            this.quantTables = qt;
         }
     }
 
@@ -198,8 +203,16 @@ public final class JpegCoeffReader {
             }
         }
 
+        // Build quantization table array for CoeffData
+        // Clone each table; compQtId maps component index to QT index
+        int[][] qtClone = new int[numComponents][];
+        for (int i = 0; i < numComponents; i++) {
+            int tq = compQtId[i];
+            qtClone[i] = (quantTables[tq] != null) ? quantTables[tq].clone() : new int[64];
+        }
+
         return new CoeffData(coeffs, pos, imageWidth, imageHeight,
-                numComponents, compH.clone(), compV.clone());
+                numComponents, compH.clone(), compV.clone(), qtClone);
     }
 
     // ---- Marker parsing ----

@@ -1,4 +1,4 @@
-package f5.crypto;
+package com.paranoiaworks.steganography.crypto;
 
 /**
  * interface that a message digest conforms to.

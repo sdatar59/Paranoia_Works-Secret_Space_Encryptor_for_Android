@@ -5,7 +5,7 @@
  * JPEG marker and table constants.
  * Values are from the public ITU-T T.81 / ISO 10918-1 specification.
  */
-package f5.jpeg;
+package com.paranoiaworks.steganography.jpeg;
 
 /** JPEG marker bytes and standard tables from ITU-T T.81. */
 public final class JpegConstants {

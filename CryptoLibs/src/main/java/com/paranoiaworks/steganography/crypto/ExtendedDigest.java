@@ -1,4 +1,4 @@
-package f5.crypto;
+package com.paranoiaworks.steganography.crypto;
 
 public interface ExtendedDigest 
     extends Digest

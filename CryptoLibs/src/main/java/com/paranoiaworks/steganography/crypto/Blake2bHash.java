@@ -17,21 +17,21 @@
    this software. If not, see <http://creativecommons.org/publicdomain/zero/1.0/>.
 */
 
-package f5.crypto;
+package com.paranoiaworks.steganography.crypto;
 
 import java.io.PrintStream;
 import java.security.Key;
 import java.security.spec.AlgorithmParameterSpec;
 import java.util.Arrays;
 
-import static f5.crypto.Blake2bHash.Engine.Assert.assertFail;
-import static f5.crypto.Blake2bHash.Engine.Assert.exclusiveLowerBound;
-import static f5.crypto.Blake2bHash.Engine.Assert.inclusiveLowerBound;
-import static f5.crypto.Blake2bHash.Engine.Assert.inclusiveUpperBound;
-import static f5.crypto.Blake2bHash.Engine.LittleEndian.readInt;
-import static f5.crypto.Blake2bHash.Engine.LittleEndian.readLong;
-import static f5.crypto.Blake2bHash.Engine.LittleEndian.writeInt;
-import static f5.crypto.Blake2bHash.Engine.LittleEndian.writeLong;
+import static com.paranoiaworks.steganography.crypto.Blake2bHash.Engine.Assert.assertFail;
+import static com.paranoiaworks.steganography.crypto.Blake2bHash.Engine.Assert.exclusiveLowerBound;
+import static com.paranoiaworks.steganography.crypto.Blake2bHash.Engine.Assert.inclusiveLowerBound;
+import static com.paranoiaworks.steganography.crypto.Blake2bHash.Engine.Assert.inclusiveUpperBound;
+import static com.paranoiaworks.steganography.crypto.Blake2bHash.Engine.LittleEndian.readInt;
+import static com.paranoiaworks.steganography.crypto.Blake2bHash.Engine.LittleEndian.readLong;
+import static com.paranoiaworks.steganography.crypto.Blake2bHash.Engine.LittleEndian.writeInt;
+import static com.paranoiaworks.steganography.crypto.Blake2bHash.Engine.LittleEndian.writeLong;
 
 
 /**  */

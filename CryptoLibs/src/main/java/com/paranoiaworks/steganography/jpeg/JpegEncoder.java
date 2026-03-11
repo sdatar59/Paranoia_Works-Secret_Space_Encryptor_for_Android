@@ -6,7 +6,7 @@
  * The DCT and Huffman encoding algorithms are from the IJG JPEG-6a library.
  * Quantization tables and Huffman tables are standard IJG tables.
  */
-package f5.jpeg;
+package com.paranoiaworks.steganography.jpeg;
 
 import java.io.BufferedOutputStream;
 import java.io.IOException;
@@ -93,6 +93,63 @@ public final class JpegEncoder {
     /** Callback interface for coefficient modification (F5 embedding). */
     public interface CoeffModifier {
         void modify(int[] coeff, int coeffCount) throws Exception;
+    }
+
+    /**
+     * Extended callback interface that also receives spatial Y and quant table context.
+     * Used by content-adaptive algorithms like J-UNIWARD.
+     */
+    public interface CoeffModifierEx {
+        void modify(int[] coeff, int coeffCount, double[] spatialY,
+                    int yWidth, int yHeight, int[] quantTable) throws Exception;
+    }
+
+    /**
+     * Encode pixels to JPEG with extended embedding context.
+     * Passes spatial luminance and quantization table to the embedder.
+     */
+    public void encode(int[] pixels, OutputStream out, CoeffModifierEx embedder) throws Exception {
+        BufferedOutputStream bos = new BufferedOutputStream(out);
+
+        // Step 1: RGB -> YCbCr with 4:2:0 subsampling
+        float[][] Y = new float[compHeight[0]][compWidth[0]];
+        float[][] Cb = new float[compHeight[1]][compWidth[1]];
+        float[][] Cr = new float[compHeight[2]][compWidth[2]];
+        rgbToYcc(pixels, Y, Cb, Cr);
+
+        // Extract spatial Y as double[] for J-UNIWARD cost map
+        int yW = compWidth[0], yH = compHeight[0];
+        double[] spatialY = new double[yW * yH];
+        for (int r = 0; r < yH; r++)
+            for (int c = 0; c < yW; c++)
+                spatialY[r * yW + c] = Y[r][c];
+
+        float[][][] components = {Y, Cb, Cr};
+
+        // Step 2: Forward DCT + Quantize -> flat coefficient array
+        int coeffCount = countCoefficients();
+        int[] coeff = new int[coeffCount];
+        forwardDctAndQuantize(components, coeff);
+
+        // Free component arrays
+        components = null; Y = null; Cb = null; Cr = null;
+
+        // Step 3: Extended embedding with spatial context
+        if (embedder != null) {
+            embedder.modify(coeff, coeffCount, spatialY, yW, yH,
+                    quantTables[0].clone());
+        }
+
+        // Step 4: Write JPEG headers
+        writeHeaders(bos);
+
+        // Step 5: Huffman encode coefficients
+        huffmanEncode(bos, coeff, coeffCount);
+
+        // Step 6: Write EOI
+        bos.write(0xFF);
+        bos.write(0xD9);
+        bos.flush();
     }
 
     // =======================================================================
@@ -186,6 +243,18 @@ public final class JpegEncoder {
                 CrFull[y][x] = 128 + (float) (0.5 * r - 0.41869 * g - 0.08131 * b);
                 idx++;
             }
+            // Replicate last column to padded width
+            for (int x = width; x < compWidth[0]; x++) {
+                Y[y][x]      = Y[y][width - 1];
+                CbFull[y][x] = CbFull[y][width - 1];
+                CrFull[y][x] = CrFull[y][width - 1];
+            }
+        }
+        // Replicate last row to padded height
+        for (int y = height; y < compHeight[0]; y++) {
+            System.arraycopy(Y[height - 1], 0, Y[y], 0, compWidth[0]);
+            System.arraycopy(CbFull[height - 1], 0, CbFull[y], 0, compWidth[0]);
+            System.arraycopy(CrFull[height - 1], 0, CrFull[y], 0, compWidth[0]);
         }
 
         // Downsample Cb and Cr (box filter, 2x2 -> 1)

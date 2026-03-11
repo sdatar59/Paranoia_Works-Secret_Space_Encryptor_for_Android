@@ -6,9 +6,9 @@
  * Uses matrix encoding (1,n,k) codes to minimize coefficient changes.
  * Algorithm: Westfeld, "F5 - A Steganographic Algorithm" (2001).
  */
-package f5.core;
+package com.paranoiaworks.steganography.core;
 
-import f5.crypto.F5Random;
+import com.paranoiaworks.steganography.crypto.F5Random;
 
 public final class F5Embed {
 
