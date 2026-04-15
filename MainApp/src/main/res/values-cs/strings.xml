@@ -116,12 +116,17 @@
 	<string name="common_newIFolders">Nové adresáře</string>
 	<string name="common_replacedItems">Nahrazené položky</string>
 	<string name="common_useHelpForDetails">pro více informací použijte nápovědu</string>
+	<string name="common_selectStegoAlgorithm">Vyberte steganografický algoritmus</string>
+	<string name="common_auto_recommended">Auto (doporučeno)</string>
+	<string name="common_steganogramContainsFile"><![CDATA[Tento steganogram obsahuje soubor.]]></string>
+	<string name="common_enterOutputFileName">Zadejte název výstupního souboru</string>
 	<string name="common_insufficientMemory">Nedostatek paměti na dokončení operace:</string>
 	<string name="common_insufficientMemoryMaybe"><![CDATA[<b>Varování:</b><br/>Pravděpodobnost nedostatku paměti pro tuto operaci.]]></string>
 	<string name="common_invalidPasswordOrSteganogram">Nesprávné heslo, nebo nevalidní steganogram.</string>
 	<string name="common_text_length">Délka</string>
 	<string name="common_browseForFile">Otevřít z jiného umístění ...</string>
 	<string name="common_openFilePicker">vybrat soubor</string>
+	<string name="common_invalidFile">Neplatný soubor</string>
 	<string name="common_replaceText_question">Přepsat existující text?</string>
 	<string name="common_error_invalid_mac_file">Nesprávný MAC (Message authentication code). Šifrovaný soubor byl pozměněn.</string>
 	<string name="common_internal_storage">interní úložiště</string>
@@ -132,6 +137,7 @@
 	<string name="common_text_createFolder">Vytvořit adresář</string>
 	<string name="common_text_newFolderName">Název adresáře</string>
 	<string name="common_text_folderAlreadyExists"><![CDATA[adresář <b><1></b> již existuje]]></string>
+	<string name="common_cannotCreateAppDirectories"><![CDATA[Nelze vytvořit podadresáře aplikace:<br/><small><1></small><br/><br/>v:<br/><small><2></small><br/><br/>Některé funkce mohou být nedostupné.]]></string>
 	<string name="common_import_text">Import</string>
 	<string name="common_export_text">Export</string>
 	<string name="common_initialization_text">Inicializace</string>
@@ -180,6 +186,10 @@
 	<string name="fe_deleteFolder_dialogTitle">Smazat adrasář</string>
 	<string name="fe_wipeFile_dialogTitle">Wipe soubor</string>
 	<string name="fe_wipeFolder_dialogTitle">Wipe adresář</string>
+	<string name="fe_zipFile_dialogTitle">Zazipovat soubor</string>
+	<string name="fe_zipFolder_dialogTitle">Zazipovat složku</string>
+	<string name="fe_unzipFile_dialogTitle">Rozbalit soubor</string>
+	<string name="fe_unzipFolder_dialogTitle">Rozbalit složku</string>
 	<string name="fe_fileactionDialog_universalTitle">Soubory/Složky</string>
 	<string name="fe_fileactionDialog_selectAll">Označit vše</string>
 	<string name="fe_fileactionDialog_deselectAll">Odoznačit vše</string>
@@ -190,6 +200,8 @@
 	<string name="fe_fileactionDialog_wipeFolder">Wipe adresář</string>
 	<string name="fe_fileactionDialog_wipeFiles">Wipe soubory</string>
 	<string name="fe_fileactionDialog_renameFile">Přejmenovat soubor</string>
+	<string name="fe_fileactionDialog_createSteganogram">Vytvořit steganogram</string>
+	<string name="fe_fileactionDialog_decryptSteganogram">Dešifrovat steganogram</string>
 	<string name="fe_fileactionDialog_renameFolder">Přejmenovat adresář</string>
 	<string name="fe_fileactionDialog_openFile">Otevřít soubor</string>
 	<string name="fe_fileactionDialog_sendFile">Odeslat</string>
@@ -237,6 +249,7 @@
 	<string name="fe_favouriteDialog_homeDir">Domovský adresář</string>
 	<string name="fe_favouriteDialog_encFileDir">Adresář pro šifrované soubory</string>
 	<string name="fe_favouriteDialog_decFileDir">Adresář pro dešifrované soubory</string>
+	<string name="fe_steganogramsDir">Steganograms Directory</string>
 	<string name="fe_readOnlyWarningTitle">Pouze pro čtení</string>
 	<string name="fe_fileaction_itemsFragment">položek</string>
 	<string name="fe_kitkatIssue"><![CDATA[<br/><hr/><br/><small>Poznámka:<br/> Pravděpodobně &quot;KitKat (Android 4.4) readonly external SD card limitation&quot;.</small>]]></string>
@@ -295,6 +308,9 @@
 	<string name="me_loadFromFile">Načíst ze souboru</string>
 	<string name="me_pasteFromClipboard">Vložit ze schránky</string>
 	<string name="me_noTextToExport">žádný text k exportu</string>
+	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
+	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
+	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
 	
 	<!-- PasswordVault Activity -->
 	<string name="pwv_start_helpMe">Pokračovat do správce hesel!</string>
@@ -321,6 +337,7 @@
 	<string name="pwv_moreDialog_importVault_ImportCriticalQuestion">Importovat soubor &lt;b&gt;&lt;1&gt;&lt;/b&gt;?&lt;br/&gt; Aktuální data správce budou ztracena.</string>
 	<string name="pwv_moreDialog_importVault_ImportQuestion">Importovat soubor &lt;b&gt;&lt;1&gt;&lt;/b&gt;?</string>
 	<string name="pwv_moreDialog_resetVault_ResetCriticalQuestion">Opravdu chcete provést reset?&lt;br/&gt; Aktuální data správce budou ztracena.</string>
+	<string name="pwv_autoBackupDir_Invalid">Adresář automatické zálohy je neplatný. Prosím použijte nastavení aplikace k jeho opravě.</string>
 	<string name="pwv_mergeVaultsInfo"><![CDATA[Nové položky budou přidány do současného souboru.<br/><br/> V případě shodných položek:<br/>Bude zachována novější položka (pozdější čas/datum modifikace).<br/><small>(poznámka: položky jsou považovány za shodné - pokud mají shodný název, shodnou ikonu a jsou umístěny ve stejném adresáři)</small>]]></string>
 	<string name="pwv_mergeVaults">Spojení dat</string>
 	<string name="pwv_newItemBasic">Základní položka</string>
@@ -348,7 +365,20 @@
 	<string name="pwv_pqc_generateKeyPair">Vygenerovat nový pár klíčů</string>
 	<string name="pwv_pqc_Encapsulate">Vygenerovat nové sdílené tajemství</string>
 	<string name="pwv_pqc_Extract">Extrahovat sdílené tajemství</string>
-	
+	<string name="pwv_pqc_encoding">Kódování</string>
+	<string name="pwv_pqc_exportTextBlock">Exportovat jako textový blok</string>
+	<string name="pwv_pqc_importTextBlock">Importovat z textového bloku</string>
+	<string name="pwv_pqc_exportToClipboard">Kopírovat do schránky</string>
+	<string name="pwv_pqc_exportToApp">Odeslat do aplikace</string>
+	<string name="pwv_pqc_exportToFile">Uložit do souboru</string>
+	<string name="pwv_pqc_importFromClipboard">Vložit ze schránky</string>
+	<string name="pwv_pqc_importFromFile">Načíst ze souboru</string>
+	<string name="pwv_pqc_importSuccess">KEM data úspěšně importována</string>
+	<string name="pwv_pqc_importFailed">Nepodařilo se analyzovat textový blok KEM</string>
+	<string name="pwv_pqc_noDataToExport">Žádná KEM data k exportu</string>
+	<string name="pwv_pqc_kemBlockDetected">Vložený text obsahuje data klíčů KEM. Funkce KEM je dostupná v Trezoru hesel.</string>
+	<string name="pwv_pqc_incorrectHex">Nesprávné HEX kódování</string>
+
 	<string name="pwv_data_folder_00">Zaměstnání</string>
 	<string name="pwv_data_folder_01">Osobní</string>
 	<string name="pwv_data_folder_02">Dlouhý klik pro detail</string>
@@ -376,6 +406,8 @@
 	<string name="ou_benchmark_nc">N.C.</string>
 	<string name="ou_benchmark_encryption">Šifrování</string>
 	<string name="ou_benchmark_decryption">Dešifrování</string>
+	<string name="ou_benchmark_withoutMac">Bez MAC</string>
+	<string name="ou_benchmark_withMac">S MAC</string>
 	<string name="ou_benchmark_log">Log</string>
 	
 	<!-- Password Generator Dialog -->
@@ -388,6 +420,7 @@
 	<string name="passwordGeneratorDialog_excludeCharacters"><![CDATA[&nbsp; Vynechat znaky: <b>0O\'`1l|I</b>]]></string>
 	<string name="passwordGeneratorDialog_replacePasswordQuestion">Pole heslo není prázdné. Nahradit heslo?</string>
 	<string name="passwordGeneratorDialog_copiedToClipboardOk">Heslo bylo uloženo do schránky systému (clipboard).</string>
+	<string name="passwordGeneratorDialog_customCharSet">Vlastní znaková sada</string>
 	
 	<!-- Password Dialog -->
 	<string name="passwordDialog_title_set">Definovat heslo</string>
@@ -412,6 +445,7 @@
 	<string name="passwordDialog_newPasswordSameAsCurrent">Nové heslo je shodné s aktuálním.</string>	
 	<string name="passwordDialog_passwordChanged">Heslo změněno.</string>
 	<string name="passwordDialog_cannotCancel">Zadání hesla nemůže být v této fázi přerušeno.</string>
+	<string name="passwordDialog_doNotPastePassword">Nevkládejte hesla s ne-ASCII znaky, může to vést k nepředvídatelným situacím.</string>
 	
 	<!-- Others -->
 	<string name="main_exitDialog_title">Konec</string>
@@ -511,6 +545,8 @@
 	<string name="SI_AllowExternalAutofillComment">povolit vyplňování textových polí SSE vnějším aplikacím</string>
 	<string name="SI_SpecialCommands">Speciální příkazy</string>
 	<string name="SI_SpecialCommandsComment">povolit speciální příkazy (v Dalších nástrojích)</string>
+	<string name="SI_StegoAlgorithm">Steganografický algoritmus</string>
+	<string name="SI_StegoAlgorithmComment">algoritmus používaný pro steganografické vkládání</string>
 	<string name="SIV_Immediately">Ihned</string>
 	
 	
@@ -551,4 +587,7 @@
 	<string name="icon_spec_tip">Spec. Tip</string>
 	<string name="icon_spec_keys">Spec. Klíče</string>
 	
+	<string name="SI_AppLanguage">Jazyk aplikace</string>
+	<string name="SI_AppLanguageComment">po změně je nutný restart aplikace</string>
+	<string name="SIV_SystemDefault">Systémový výchozí</string>
 </resources>

@@ -75,7 +75,13 @@
 	<div class="anchor" id="steganography">
 		<h2>Stéganographie</h2>
 		<ul>
-			<li>Une fonctionnalité stéganographique est incluse (dissimulation de texte dans une image - JPG). Un algorithme stéganographique <b>(algorithme F5)</b> est utilisé en combinaison avec l'algorithme de chiffrement symétrique choisi pour créer le stéganogramme final (image JPEG).</li>
+			<li>Une fonctionnalité stéganographique est incluse (dissimulation de textes ou fichiers dans une image - JPG). Deux algorithmes stéganographiques sont disponibles :</li>
+				<ul>
+					<li><b>J-UNIWARD</b> (par défaut) — meilleure résistance à la stéganalyse statistique (plus difficile à détecter).</li>
+					<li><b>F5</b> — traitement plus rapide, algorithme bien établi, adapté aux petites données.</li>
+				</ul>
+				<li>L'algorithme peut être sélectionné dans <b>Paramètres : Chiffreur de Texte → Algorithme stéganographique</b> (ou <b>Chiffreur de Fichiers → Algorithme stéganographique</b>).</li>
+				<li>Les fonctions stéganographiques sont également disponibles dans le <b>Chiffreur de Fichiers</b> pour dissimuler des fichiers dans des images.</li>
 			<li><font color="red"><b>NOTE IMPORTANTE :</b> <i>Certaines applications de communication (comme WhatsApp, Viber, Messenger, etc.) peuvent redimensionner ou recompresser les images pour réduire la bande passante. Les données dissimulées sont corrompues pendant ce processus (les JPG utilisent une compression avec perte).</i> => <i>Veuillez tester tous vos flux de travail et cas d'utilisation prévus pour vérifier le processus.</i></font></li>
 		</ul>
 		<br/>

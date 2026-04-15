@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="APP_VERSION_NAME" translatable="false">3.1</string>
-    <string name="APP_YEAR" translatable="false">2025</string>
+    <string name="APP_VERSION_NAME" translatable="false">3.2</string>
+    <string name="APP_YEAR" translatable="false">2026</string>
     
 	<!-- Settings -->
 	<string-array name="settings_categories" translatable="false"> <!-- (ID|Sequence) -->
@@ -22,7 +22,7 @@
 		
 		<!-- MessageEnc -->
 		<item>SC_MessageEnc||SI_Algorithm||1||Selector||AES (256 bit)::0|RC6 (256 bit)::1|Serpent (256 bit)::2|Twofish (256 bit)::4|Blowfish (448 bit)::6|~Threefish (1024 bit)::7|~SHACAL-2 (512 bit)::8|~Paranoia C4 (2048 bit)::9||6</item>
-		<item>SC_MessageEnc||SI_FinalEncoding||2||Selector||SIV_Base64SSE::0|SIV_Base32EAM::1|SIV_Base10Num::2||0</item>
+		<item>SC_MessageEnc||SI_FinalEncoding||2||Selector||SIV_Base64SSE::0|SIV_Base62::1|SIV_Base32EAM::2|SIV_Base10Num::3||0</item>
 		<item>SC_MessageEnc||SI_Compression||3||Selector||SIV_Disabled::0|LZMA::1||1</item>
 		<item>SC_MessageEnc||SI_StegoAlgorithm||4||Selector||J-UNIWARD::1|F5::0||1</item>
 		<item>SC_MessageEnc||SI_AddWhiteSpace||5||Selector||SIV_Disabled::0|1::1|2::2|3::3|4::4|5::5|6::6|7::7|8::8|9::9|10::10||0</item>
@@ -44,6 +44,7 @@
 
 
 		<!-- Common parameters -->
+		<item>SC_Common||SI_AppLanguage||0||Selector||SIV_SystemDefault::system|English::en|Čeština::cs|Deutsch::de|Español::es|Français::fr|हिन्दी::hi|Bahasa Indonesia::id|Italiano::it|日本語::ja|한국어::ko|Português::pt|Русский::ru|Українська::uk|Tiếng Việt::vi|简体中文::zh-CN|繁體中文::zh-TW||system</item>
 		<item>SC_Common||SI_ImportExportPath||1||Text:Path||---||???</item>
 		<item>SC_Common||SI_AppStartProtection||2||CheckBoxCustom:SettingsAppStartProtectionDialog||---||false</item>
 		<item>SC_Common||SI_PreventScreenshots||3||CheckBox||---||false!!apiversion|19</item>
@@ -52,8 +53,8 @@
 		<item>SC_Common||SI_AllowExternalAutofill||6||CheckBox||---||false!!apiversion|25</item>
 		<item>SC_Common||SI_RunClipboardCleanerOnExit||7||CheckBox||---||false</item>
 		<item>SC_Common||SI_SpecialCommands||8||CheckBox||---||false</item>
-		
-    </string-array>   
+
+    </string-array>
 	<string-array name="settings_items_pro" translatable="false"> <!-- (CatID|ItemID|Sequence|Type|ValueName|DefaultValue) -->
 		
 		<!-- PasswordVault -->
@@ -65,14 +66,13 @@
 		
 		<!-- MessageEnc -->
 		<item>SC_MessageEnc||SI_Algorithm||1||Selector||AES (256 bit)::0|RC6 (256 bit)::1|Serpent (256 bit)::2|Twofish (256 bit)::4|Blowfish (448 bit)::6|Threefish (1024 bit)::7|SHACAL-2 (512 bit)::8|Paranoia C4 (2048 bit)::9||6</item>
-		<item>SC_MessageEnc||SI_FinalEncoding||2||Selector||SIV_Base64SSE::0|SIV_Base32EAM::1|SIV_Base10Num::2||0</item>
+		<item>SC_MessageEnc||SI_FinalEncoding||2||Selector||SIV_Base64SSE::0|SIV_Base62::1|SIV_Base32EAM::2|SIV_Base10Num::3||0</item>
 		<item>SC_MessageEnc||SI_Compression||3||Selector||SIV_Disabled::0|LZMA::1||1</item>
 		<item>SC_MessageEnc||SI_StegoAlgorithm||4||Selector||J-UNIWARD::1|F5::0||1</item>
 		<item>SC_MessageEnc||SI_AddWhiteSpace||5||Selector||SIV_Disabled::0|1::1|2::2|3::3|4::4|5::5|6::6|7::7|8::8|9::9|10::10||0</item>
 		<item>SC_MessageEnc||SI_FontSizeME||6||Selector||60::0|80::1|100::2|130::3|160::4||2</item>
 		<item>SC_MessageEnc||SI_HideInfoMessage||7||CheckBox||---||false</item>
 		<item>SC_MessageEnc||SI_LockScreenTimeTE||8||Selector||SIV_Disabled::-1|SIV_Immediately::0|1 min::1|2 min::2|3 min::3|5 min::5|10 min::10|15 min::15|20 min::20|30 min::30|60 min::60||-1</item>
-		<item>SC_MessageEnc||SI_StegoAlgorithm||9||Selector||J-UNIWARD::1|F5::0||1</item>
 
 		<!-- FileEnc -->
 		<item>SC_FileEnc||SI_Algorithm||1||Selector||AES (256 bit)::0|RC6 (256 bit)::1|Serpent (256 bit)::2|Twofish (256 bit)::4|Blowfish (448 bit)::6|Threefish (1024 bit)::7|SHACAL-2 (512 bit)::8|Paranoia C4 (2048 bit)::9||0</item>
@@ -88,6 +88,7 @@
 
 
 		<!-- Common parameters -->
+		<item>SC_Common||SI_AppLanguage||0||Selector||SIV_SystemDefault::system|English::en|Čeština::cs|Deutsch::de|Español::es|Français::fr|हिन्दी::hi|Bahasa Indonesia::id|Italiano::it|日本語::ja|한국어::ko|Português::pt|Русский::ru|Українська::uk|Tiếng Việt::vi|简体中文::zh-CN|繁體中文::zh-TW||system</item>
 		<item>SC_Common||SI_ImportExportPath||1||Text:Path||---||???</item>
 		<item>SC_Common||SI_AppStartProtection||2||CheckBoxCustom:SettingsAppStartProtectionDialog||---||false</item>
 		<item>SC_Common||SI_PreventScreenshots||3||CheckBox||---||false!!apiversion|19</item>
@@ -96,8 +97,8 @@
 		<item>SC_Common||SI_AllowExternalAutofill||6||CheckBox||---||false!!apiversion|25</item>
 		<item>SC_Common||SI_RunClipboardCleanerOnExit||7||CheckBox||---||false</item>
 		<item>SC_Common||SI_SpecialCommands||8||CheckBox||---||false</item>
-		
-    </string-array>   
+
+    </string-array>
     <string-array name="settings_comments" translatable="false">
 		<item>SC_PasswordVault||SI_LockScreenTime||SI_LockScreenTimeComment</item>
 		<item>SC_PasswordVault||SI_ShowMenu||SI_ShowMenuComment</item>
@@ -118,6 +119,7 @@
 		<item>SC_FileEnc||SI_EncFileExistWarning||SI_EncFileExistWarningComment</item>
 		<item>SC_FileEnc||SI_ThumbnailSize||SI_ThumbnailSizeComment</item>
 		<item>SC_FileEnc||SI_StegoAlgorithm||SI_StegoAlgorithmComment</item>
+		<item>SC_Common||SI_AppLanguage||SI_AppLanguageComment</item>
 		<item>SC_Common||SI_ImportExportPath||SI_ImportExportPathComment</item>
 		<item>SC_Common||SI_PreventScreenshots||SI_PreventScreenshotsComment</item>
 		<item>SC_Common||SI_AskIfReturnToMainPage||SI_AskIfReturnToMainPageComment</item>

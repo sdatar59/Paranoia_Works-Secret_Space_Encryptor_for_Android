@@ -75,7 +75,13 @@
 	<div class="anchor" id="steganography">
 		<h2>Steganography</h2>
 		<ul>
-			<li>A steganographic feature is included (concealing text within an image - JPG). A steganographic algorithm <b>(F5 algorithm)</b> is used in combination with the chosen symmetric cipher algorithm to create the final steganogram (JPEG image).</li>
+			<li>A steganographic feature is included (concealing text or files within an image - JPG). A steganographic algorithm is used in combination with the chosen symmetric cipher algorithm to create the final steganogram (JPEG image). Two steganographic algorithms are available:</li>
+				<ul>
+					<li><b>J-UNIWARD</b> (default) — provides better resistance to statistical steganalysis (harder to detect).</li>
+					<li><b>F5</b> — faster processing, well-established algorithm, suitable for smaller payloads.</li>
+				</ul>
+				<li>The algorithm can be selected in <b>Settings: Text Encryptor → Steganographic Algorithm</b> (or <b>File Encryptor → Steganographic Algorithm</b>).</li>
+				<li>Steganographic features are also available in the <b>File Encryptor</b> for concealing files within images.</li>
 			<li><font color="red"><b>IMPORTANT NOTE:</b> <i>Some communication applications (like WhatsApp, Viber, Messenger, etc.) can resize or recompress images to reduce bandwidth. Concealed data is corrupted during this process (JPGs use lossy compression).</i> => <i>Please test all your intended workflows and use cases to verify the process.</i></font></li>
 		</ul>
 		<br/>

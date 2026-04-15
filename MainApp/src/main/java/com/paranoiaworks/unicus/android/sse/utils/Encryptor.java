@@ -112,7 +112,7 @@ import sse.org.bouncycastle.util.encoders.SSEBase64;
  * Main Encryptor Class 
  *
  * @author Paranoia Works
- * @version 2.1.0 Revision 1
+ * @version 2.1.0 Revision 3
  */
 public class Encryptor {
 	
@@ -122,8 +122,9 @@ public class Encryptor {
 	public static final String ENC_FILE_UNFINISHED_EXTENSION = "unfinished";
 	
 	public static final int OUTPUT_ENCODING_SSE64 = 0;
-	public static final int OUTPUT_ENCODING_BASE32EAM = 1;
-	public static final int OUTPUT_ENCODING_BASE10NUM= 2;
+	public static final int OUTPUT_ENCODING_BASE62 = 1;
+	public static final int OUTPUT_ENCODING_BASE32EAM = 2;
+	public static final int OUTPUT_ENCODING_BASE10NUM= 3;
 
 	public static final int PURPOSE_BASIC = -1;
 	public static final int PURPOSE_AUTHENTICATION = 0;
@@ -145,6 +146,7 @@ public class Encryptor {
 	private byte[] masterKeyIntegrityCheck = null;
 	private int purpose = -1;
 	private int encryptAlgorithmCode;
+	private Integer originalEncryptAlgorithmCode = null;
 	private int decryptAlgorithmCode;
 	private boolean lastEncZipped = false;
 	private boolean lastDecZipped = false;
@@ -176,6 +178,18 @@ public class Encryptor {
 	public Encryptor(char[] password) throws GeneralSecurityException, UnsupportedEncodingException
 	{
 		this(password, BASE_ALGORITHM_CODE, PURPOSE_BASIC, false);
+	}
+
+	public void setTemporaryEncryptionAlgorithm(int algorithmCode)
+	{
+		this.originalEncryptAlgorithmCode = this.encryptAlgorithmCode;
+		this.encryptAlgorithmCode = algorithmCode;
+	}
+
+	public void removeTemporaryEncryptionAlgorithm()
+	{
+		this.encryptAlgorithmCode = this.originalEncryptAlgorithmCode;
+		this.originalEncryptAlgorithmCode = null;
 	}
 
     /** Enable Native Code Enc/Dec where available */
@@ -264,6 +278,9 @@ public class Encryptor {
 			case OUTPUT_ENCODING_BASE10NUM:
 				output = SSEBase10.encode(outputBytes);
 				break;
+			case OUTPUT_ENCODING_BASE62:
+				output = HybridBase62.encode(outputBytes);
+				break;
 
 			default:
 				output = new String(SSEBase64.encode(outputBytes)) + "!";
@@ -350,7 +367,7 @@ public class Encryptor {
 		text = text.trim().replaceAll("\\s+", "");
 		String output = "-1";
 		String startSample = text.substring(0, text.length() < 1000 ? text.length() : 1000);
-		if(text.endsWith("!") || startSample.lastIndexOf("-") > -1) // version > 1 + standard output encoding
+		if(text.endsWith("!") || text.endsWith("~") || startSample.lastIndexOf("-") > -1) // version > 1 + standard output encoding
 			output = decryptStringVerX(text, startSample);
 		else
 			output = decryptStringVerAlt(text);
@@ -386,6 +403,16 @@ public class Encryptor {
 				//swallow
 			}
 		}
+
+		if(text.matches(HybridBase62.getAlphabetRegex()))
+		{
+			try {
+				input = HybridBase62.decode(text);
+				return decryptStringFromBytesVerX(input);
+			} catch (Exception e) {
+				//swallow
+			}
+		}
 		textUpperCase = null;
 
 		if(versionException != null) throw versionException;
@@ -397,6 +424,7 @@ public class Encryptor {
 	private synchronized String decryptStringVerX(String text, String startSample) throws Exception
 	{
 		String base62Candidate = null;
+		byte[] input = null;
 
 		int encTextLength = text.length();
 		if(startSample.lastIndexOf("#") > -1)
@@ -406,27 +434,35 @@ public class Encryptor {
 		else if(startSample.lastIndexOf("/") > -1)
 			text = text.substring(text.lastIndexOf("/") + 1, encTextLength);
 
-		// Base62 candidate
-		if(text.trim().endsWith("~")) {
-			String temp62Candidate = text.trim().substring(0, text.length() - 1).replaceAll("-", "");
-			if(temp62Candidate.matches(Base62.getAlphabetRegex()))
+		//+ Base62
+		final int sampleSize = 1000;
+		String base62Sample = text.length() > sampleSize ? text.substring(0, sampleSize).replaceAll("-", "") : null;
+		if(base62Sample == null || base62Sample.matches(HybridBase62.getAlphabetRegex()))
+		{
+			String temp62Candidate = text.endsWith("~") ? text.substring(0, text.length() - 1) : text;
+			temp62Candidate = temp62Candidate.replaceAll("-", "");
+			if(temp62Candidate.matches(HybridBase62.getAlphabetRegex()))
 				base62Candidate = temp62Candidate;
 		}
+
+		try {
+			if(base62Candidate != null) {
+				input = HybridBase62.decode(base62Candidate);
+				return decryptStringFromBytesVerX(input);
+			}
+		} catch (Exception e) {
+			// N/A
+		}
+		//-
 
 		if(startSample.lastIndexOf("-") > -1)
 			text = text.replaceAll("-", "").replace("~", "]").replace(".", ")");
 
-		byte[] input = text.trim().replaceAll("\\s+", "").getBytes("UTF-8");
+		input = text.trim().replaceAll("\\s+", "").getBytes("UTF-8");
 		if((input[input.length - 1]) == '!') input = Helpers.getSubarray(input, 0, input.length - 1);
 
-		try {
-			input = SSEBase64.decode(input);
-			return decryptStringFromBytesVerX(input);
-		} catch (Exception e) {
-			if(base62Candidate == null) throw e;
-			input = Base62.decode(base62Candidate);
-			return decryptStringFromBytesVerX(input);
-		}
+		input = SSEBase64.decode(input);
+		return decryptStringFromBytesVerX(input);
 	}
 
 	/** Decrypt Text (from byte[]) - Versions 2+ */

@@ -121,6 +121,10 @@
 	<string name="common_newItems">新規アイテム</string>
 	<string name="common_replacedItems">置換されたアイテム</string>
 	<string name="common_useHelpForDetails">詳細についてはヘルプを使用してください</string>
+	<string name="common_selectStegoAlgorithm">ステガノグラフィアルゴリズムを選択</string>
+	<string name="common_auto_recommended">自動（推奨）</string>
+	<string name="common_steganogramContainsFile"><![CDATA[このステガノグラムにはファイルが含まれています。]]></string>
+	<string name="common_enterOutputFileName">出力ファイル名を入力</string>
 	<string name="common_imagesizeunits_px">\u0020px\u0020</string>
 	<string name="common_browseForFile">ファイルを参照...</string>
 	<string name="common_openFilePicker">ファイルピッカーを開く</string>
@@ -197,6 +201,8 @@
 	<string name="fe_fileactionDialog_wipeFolder">フォルダーを消去</string>
 	<string name="fe_fileactionDialog_wipeFiles">ファイルを消去</string>
 	<string name="fe_fileactionDialog_renameFile">ファイル名を変更</string>
+	<string name="fe_fileactionDialog_createSteganogram">ステガノグラムを作成</string>
+	<string name="fe_fileactionDialog_decryptSteganogram">ステガノグラムを復号</string>
 	<string name="fe_fileactionDialog_renameFolder">フォルダー名を変更</string>
 	<string name="fe_fileactionDialog_noFileSelected">ファイルが選択されていません</string>
 	<string name="fe_fileactionDialog_openFile">ファイルを開く</string>
@@ -242,6 +248,7 @@
 	<string name="fe_favouriteDialog_homeDir">ホームディレクトリ</string>
 	<string name="fe_favouriteDialog_encFileDir">暗号化ファイルディレクトリ</string>
 	<string name="fe_favouriteDialog_decFileDir">復号ファイルディレクトリ</string>
+	<string name="fe_steganogramsDir">Steganograms Directory</string>
 	<string name="fe_favouriteDialog_setHome_confirmTitle">ホームを設定</string>
 	<string name="fe_favouriteDialog_setHome_confirmQuestion"><![CDATA[現在のディレクトリをホームに設定しますか？<br/><small>(<1>)</small>]]></string>
 	<string name="fe_favouriteDialog_setHome_confirm"><![CDATA[新しいホームディレクトリ:<br/><small><1></small>]]></string>
@@ -300,6 +307,9 @@
 	<string name="me_loadFromFile">ファイルから読み込む</string>
 	<string name="me_pasteFromClipboard">クリップボードから貼り付け</string>
 	<string name="me_noTextToExport">エクスポートするテキストがありません</string>
+	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
+	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
+	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
 
 	<string name="pwv_start_helpMe">助けて！</string>
 	<string name="pwv_folder_text">フォルダー</string>
@@ -353,6 +363,19 @@
 	<string name="pwv_pqc_generateKeyPair">新しいキーペアを生成</string>
 	<string name="pwv_pqc_Encapsulate">新しい共有秘密を生成</string>
 	<string name="pwv_pqc_Extract">共有秘密を抽出</string>
+	<string name="pwv_pqc_encoding">エンコーディング</string>
+	<string name="pwv_pqc_exportTextBlock">テキストブロックとしてエクスポート</string>
+	<string name="pwv_pqc_importTextBlock">テキストブロックからインポート</string>
+	<string name="pwv_pqc_exportToClipboard">クリップボードにコピー</string>
+	<string name="pwv_pqc_exportToApp">アプリケーションに送信</string>
+	<string name="pwv_pqc_exportToFile">ファイルに保存</string>
+	<string name="pwv_pqc_importFromClipboard">クリップボードから貼り付け</string>
+	<string name="pwv_pqc_importFromFile">ファイルから読み込み</string>
+	<string name="pwv_pqc_importSuccess">KEMデータのインポートに成功しました</string>
+	<string name="pwv_pqc_importFailed">KEMテキストブロックの解析に失敗しました</string>
+	<string name="pwv_pqc_noDataToExport">エクスポートするKEMデータがありません</string>
+	<string name="pwv_pqc_kemBlockDetected">貼り付けたテキストにKEM鍵データが含まれています。KEM機能はパスワードボールトで利用できます。</string>
+	<string name="pwv_pqc_incorrectHex">不正なHEXエンコーディング</string>
 
 
 	<string name="pwv_data_folder_00">私の仕事</string>
@@ -512,6 +535,8 @@
 	<string name="SI_AllowExternalAutofillComment">外部アプリケーションがSSE内のテキストフィールドに入力することを許可</string>
 	<string name="SI_SpecialCommands">特別コマンド</string>
 	<string name="SI_SpecialCommandsComment">その他のユーティリティで特別コマンドを有効化</string>
+	<string name="SI_StegoAlgorithm">ステガノグラフィアルゴリズム</string>
+	<string name="SI_StegoAlgorithmComment">ステガノグラフィ埋め込みに使用されるアルゴリズム</string>
 	<string name="SIV_SameAsSource">ソースと同じ</string>
 	<string name="SIV_CustomLocation">事前定義された場所</string>
 	<string name="SIV_LocationAsk">毎回確認</string>
@@ -558,4 +583,7 @@
 	<string name="icon_spec_tip">特殊 ヒント</string>
 	<string name="icon_spec_keys">特殊 キー</string>
 
+	<string name="SI_AppLanguage">アプリケーション言語</string>
+	<string name="SI_AppLanguageComment">変更後にアプリの再起動が必要です</string>
+	<string name="SIV_SystemDefault">システムデフォルト</string>
 </resources>

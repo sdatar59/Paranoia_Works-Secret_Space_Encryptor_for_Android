@@ -41,7 +41,8 @@
 				<ul>
 					<li><b>Algoritmo: </b>Algoritmo de cifrado para el Cifrador de Texto.</li>
 					<li><b>Tamaño de Fuente: </b>Tamaño del texto en los campos de texto no cifrado/cifrado.</li>
-					<li><b>Codificación Final: </b>Codificación del texto de salida. Codificaciones disponibles: Base64 (predeterminado PTE), Base32 (RFC 4648), Solo Números (0-9).</li>
+					<li><b>Codificación Final: </b>Codificación del texto de salida. Codificaciones disponibles: Base64 (predeterminado PTE), Base62 (a-Z + 0-9, sin caracteres especiales), Base32 (RFC 4648), Solo Números (0-9).</li>
+					<li><b>Algoritmo Esteganográfico: </b>Algoritmo utilizado para la incrustación esteganográfica. Opciones: J-UNIWARD (mejor resistencia a la detección) y F5 (más rápido, bien establecido).</li>
 					<li><b>Añadir Espacio: </b>Añadir espacio después de cada N caracteres (a textos codificados).</li>
 					<li><b>Ocultar Mensajes Informativos: </b>Ocultar mensajes emergentes menos importantes (por ejemplo: <i>mensaje fue copiado a...</i>).</li>
 					<li><b>Bloquear Pantalla: </b>Bloquear la pantalla del Cifrador de Texto cuando la aplicación pasa a segundo plano (cuando la aplicación se "minimiza").</li>
@@ -51,6 +52,7 @@
 			<li id="anchor_fe"><b class="font120">Cifrador de Archivos</b>
 				<ul>
 					<li><b>Algoritmo: </b>algoritmo de cifrado para el Cifrador de Archivos.</li>
+					<li><b>Algoritmo Esteganográfico: </b>Algoritmo utilizado para la incrustación esteganográfica. Opciones: J-UNIWARD (mejor resistencia a la detección) y F5 (más rápido, bien establecido).</li>
 					<li><b>Selección Múltiple de Archivos: (solo versión PRO)</b> - Activar/desactivar el modo de selección múltiple de archivos (procesamiento por lotes).</li>
 					<li><b>Destino de Archivos Cifrados: </b><br/>
 						<b>Igual que Fuente:</b> Los archivos de salida se colocan en el mismo directorio donde se encuentran los archivos de entrada.<br/>

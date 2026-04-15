@@ -38,6 +38,7 @@
 			<li><a href="#quick_start" class="large">Inicio Rápido</a></li>
 			<li><a href="#anchor_multiSelect" class="large">Procesamiento por Lotes</a></li>
 			<li><a href="#anchor_more" class="large">Más...</a></li>
+			<li><a href="#steganography" class="large">Esteganografía</a></li>
 			<li id="SAF01"><a href="#anchor_saf" class="large">Modo SAF (Android 5+)</a></li>
 			<li><a href="sse_faq.html#anchor_fe" class="large">FAQ</a></li>
 			<hr/>
@@ -217,6 +218,38 @@
 					<li>No hay forma de descifrar ningún archivo sin una contraseña correcta.</li>
 				</ul>
 			</li>
+		</ul>
+	</div>
+
+		<div class="anchor" id="steganography">
+		<h2>Esteganografía</h2>
+		<ul>
+			<li>El Cifrador de Archivos incluye una función esteganográfica (ocultar archivos dentro de una imagen - JPG).</li>
+			<ul>
+				<li><b>J-UNIWARD</b> (default) — mejor resistencia al estenálisis estadístico (más difícil de detectar).</li>
+				<li><b>F5</b> — procesamiento más rápido, algoritmo bien establecido, adecuado para datos más pequeños.</li>
+			</ul>
+			<li><b>Configuración: Cifrador de Archivos → Algoritmo Esteganográfico</b></li>
+			<li><font color="red"><b>IMPORTANT NOTE:</b> <i>Algunas aplicaciones de comunicación (como WhatsApp, Viber, Messenger, etc.) pueden redimensionar o recomprimir imágenes. Los datos ocultos se corrompen durante este proceso.</i> => <i>Por favor, pruebe todos los flujos de trabajo previstos.</i></font></li>
+		</ul>
+		<br/>
+		<ul>
+			<b>Crear Esteganograma</b>
+			<ul>
+				<li>Seleccione un archivo en el explorador de archivos.</li>
+				<li>Mantenga presionado el archivo (o use el botón "Más...") y elija "Crear Esteganograma".</li>
+				<li>Ingrese o establezca una contraseña (o use la contraseña de sesión).</li>
+				<li>Seleccione una imagen portadora (JPG, PNG, BMP).</li>
+				<li>El esteganograma se creará y guardará (tenga paciencia).</li>
+			</ul>
+			<br/>
+			<b>Descifrar Esteganograma</b>
+			<ul>
+				<li>Seleccione una imagen de esteganograma (JPG) en el explorador.</li>
+				<li>Mantenga presionado el archivo (o use el botón "Más...") y elija "Descifrar Esteganograma".</li>
+				<li>Ingrese la contraseña (o use la contraseña de sesión).</li>
+				<li>Elija el directorio de salida para el archivo extraído.</li>
+			</ul>
 		</ul>
 	</div>
 

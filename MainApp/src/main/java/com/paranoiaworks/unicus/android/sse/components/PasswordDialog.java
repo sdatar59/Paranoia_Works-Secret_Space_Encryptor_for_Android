@@ -43,7 +43,7 @@ import java.util.regex.Pattern;
  * (enter password, set password, change password implemented)
  * 
  * @author Paranoia Works
- * @version 1.2.0
+ * @version 1.2.1
  * @related PasswordAttributes.java (strengthMeasure)
  */
 public class PasswordDialog extends SecureDialog {
@@ -194,6 +194,12 @@ public class PasswordDialog extends SecureDialog {
     	passwordEditText2.setTransformationMethod(new PasswordTransformationMethod());
     	passwordOldPassword.setInputType(InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
     	passwordOldPassword.setTransformationMethod(new PasswordTransformationMethod());
+
+    	if(android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+    		passwordEditText1.setImeOptions(passwordEditText1.getImeOptions() | android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
+    		passwordEditText2.setImeOptions(passwordEditText2.getImeOptions() | android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
+    		passwordOldPassword.setImeOptions(passwordOldPassword.getImeOptions() | android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
+    	}
     	
     	if(!unicodeAllowed)
     	{

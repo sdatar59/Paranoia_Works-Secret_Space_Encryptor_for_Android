@@ -42,7 +42,8 @@
 					<li><b>算法：</b>文本加密的加密算法。</li>
 					<li><b>字号：</b>未加密/加密文本区中文本的大小。</li>
 					<li><b>隐藏信息消息：</b>隐藏不重要的弹出消息（例如： <i>消息已被复制到...</i>）。</li>
-					<li><b>最终编码：</b>输出文本编码。可用的编码： Base64 (PTE default), Base32 (RFC 4648), 仅数字(0-9)</li>
+					<li><b>最终编码：</b>输出文本编码。可用的编码： Base64 (PTE default), Base62 (a-Z + 0-9, 无特殊字符), Base32 (RFC 4648), 仅数字(0-9)</li>
+					<li><b>隐写术算法: </b>用于隐写术嵌入的算法。选项：J-UNIWARD（更好的检测抵抗力）和F5（更快，成熟）。</li>
 					<li><b>添加空格：</b>在第N个字符后 - 以对文本编码。</li>
 					<li><b>锁定屏幕：</b>当应用进入后台运行（当应用被&ldquo;最小化&rdquo;）。</li>
 				</ul>
@@ -51,6 +52,7 @@
 			<li id="anchor_fe"><b class="font120">文件加密</b>
 				<ul>
 					<li><b>算法：</b>文件加密的加密算法。</li>
+					<li><b>隐写术算法: </b>用于隐写术嵌入的算法。选项：J-UNIWARD（更好的检测抵抗力）和F5（更快，成熟）。</li>
 					<li><b>选中多个文件：（只限 Pro 版）</b> - 启用/停用文件多选模式（批处理）。</li>
 					<li><b>加密后擦除源文件：</b>加密后自动删除（并擦除）源文件。 在SAF模式下无法擦拭（<img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.png"/> 要么 <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.png"/>）。</li>
 					<li><b>解密后删除.enc文件：</b>解密后自动删除源文件（加密的.enc文件）。</li>

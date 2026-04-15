@@ -118,10 +118,15 @@
 	<string name="common_newIFolders">新文件夹</string>
 	<string name="common_replacedItems">替换项目</string>
 	<string name="common_useHelpForDetails">使用帮助获取更多详细信息</string>
+	<string name="common_selectStegoAlgorithm">选择隐写算法</string>
+	<string name="common_auto_recommended">自动（推荐）</string>
+	<string name="common_steganogramContainsFile"><![CDATA[此隐写图包含文件。]]></string>
+	<string name="common_enterOutputFileName">输入输出文件名</string>
 	<string name="common_invalidPasswordOrSteganogram">密码不正确或隐写文件无效。</string>
 	<string name="common_text_length">长度</string>
 	<string name="common_browseForFile">浏览文件...</string>
 	<string name="common_openFilePicker">打开文件选择器</string>
+	<string name="common_invalidFile">无效文件</string>
 	<string name="common_replaceText_question">是否要替换现有文本？</string>
 	<string name="common_error_invalid_mac_file">MAC（消息验证代码）不正确。加密文件已被修改。</string>
 	<string name="common_internal_storage">内部存储空间</string>
@@ -132,6 +137,7 @@
 	<string name="common_text_createFolder">创建文件夹</string>
 	<string name="common_text_newFolderName">新资料夹名称</string>
 	<string name="common_text_folderAlreadyExists"><![CDATA[文件夹<b><1></b>已经存在]]></string>
+	<string name="common_cannotCreateAppDirectories"><![CDATA[无法创建应用子目录：<br/><small><1></small><br/><br/>位于：<br/><small><2></small><br/><br/>部分功能可能不可用。]]></string>
 	<string name="common_import_text">导入</string>
 	<string name="common_export_text">导出</string>
 	<string name="common_initialization_text">初始化</string>
@@ -196,6 +202,8 @@
 	<string name="fe_fileactionDialog_wipeFolder">擦除文件夹</string>
 	<string name="fe_fileactionDialog_wipeFiles">擦除文件</string>
 	<string name="fe_fileactionDialog_renameFile">重命名文件</string>
+	<string name="fe_fileactionDialog_createSteganogram">创建隐写图</string>
+	<string name="fe_fileactionDialog_decryptSteganogram">解密隐写图</string>
 	<string name="fe_fileactionDialog_renameFolder">重命名文件夹</string>
 	<string name="fe_fileactionDialog_noFileSelected">没有选定文件。</string>
 	<string name="fe_fileactionDialog_openFile">打开文件</string>
@@ -242,6 +250,7 @@
 	<string name="fe_favouriteDialog_homeDir">主目录</string>
 	<string name="fe_favouriteDialog_encFileDir">加密文件目录</string>
 	<string name="fe_favouriteDialog_decFileDir">解密文件目录</string>
+	<string name="fe_steganogramsDir">Steganograms Directory</string>
 	<string name="fe_favouriteDialog_setHome_confirmTitle">设置主目录</string>
 	<string name="fe_favouriteDialog_setHome_confirmQuestion"><![CDATA[将当前目录设置为主目录？<br/><small>(<1>)</small>]]></string>
 	<string name="fe_favouriteDialog_setHome_confirm"><![CDATA[新的主目录：<br/><small><1></small>]]></string>
@@ -300,6 +309,9 @@
 	<string name="me_loadFromFile">从文件加载</string>
 	<string name="me_pasteFromClipboard">从剪贴板粘贴</string>
 	<string name="me_noTextToExport">没有要导出的文本</string>
+	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
+	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
+	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
 	
 	<!-- PasswordVault Activity -->
 	<string name="pwv_start_helpMe">帮我登录！</string>
@@ -354,6 +366,19 @@
 	<string name="pwv_pqc_generateKeyPair">生成新的密钥对</string>
 	<string name="pwv_pqc_Encapsulate">生成新的共享密钥</string>
 	<string name="pwv_pqc_Extract">提取共享密钥</string>
+	<string name="pwv_pqc_encoding">编码</string>
+	<string name="pwv_pqc_exportTextBlock">导出为文本块</string>
+	<string name="pwv_pqc_importTextBlock">从文本块导入</string>
+	<string name="pwv_pqc_exportToClipboard">复制到剪贴板</string>
+	<string name="pwv_pqc_exportToApp">发送到应用程序</string>
+	<string name="pwv_pqc_exportToFile">保存到文件</string>
+	<string name="pwv_pqc_importFromClipboard">从剪贴板粘贴</string>
+	<string name="pwv_pqc_importFromFile">从文件加载</string>
+	<string name="pwv_pqc_importSuccess">KEM数据导入成功</string>
+	<string name="pwv_pqc_importFailed">无法解析KEM文本块</string>
+	<string name="pwv_pqc_noDataToExport">没有KEM数据可导出</string>
+	<string name="pwv_pqc_kemBlockDetected">粘贴的文本包含KEM密钥数据。KEM功能在密码保险库中可用。</string>
+	<string name="pwv_pqc_incorrectHex">不正确的HEX编码</string>
 
 	<string name="pwv_data_folder_00">我的工作</string>
 	<string name="pwv_data_folder_01">个人</string>
@@ -382,6 +407,8 @@
 	<string name="ou_benchmark_nc">本机代码</string>
 	<string name="ou_benchmark_encryption">加密</string>
 	<string name="ou_benchmark_decryption">解密</string>
+	<string name="ou_benchmark_withoutMac">无 MAC</string>
+	<string name="ou_benchmark_withMac">有 MAC</string>
 	<string name="ou_benchmark_log">日志</string>
 	
 	<!-- Password Generator Dialog -->
@@ -394,6 +421,7 @@
 	<string name="passwordGeneratorDialog_excludeCharacters"><![CDATA[&nbsp;不包括字符：<b>0O\'`1l|I</b>]]></string>
 	<string name="passwordGeneratorDialog_replacePasswordQuestion">“密码”字段不为空。替换当前的密码？</string>
 	<string name="passwordGeneratorDialog_copiedToClipboardOk">密码已被复制到系统剪贴板中。</string>
+	<string name="passwordGeneratorDialog_customCharSet">自定义字符集</string>
 		
 	<!-- Password Dialog -->
 	<string name="passwordDialog_title_set">设置密码</string>
@@ -518,6 +546,8 @@
 	<string name="SI_AllowExternalAutofillComment">允许外部应用程序在SSE内填写文本字段</string>
 	<string name="SI_SpecialCommands">特殊命令</string>
 	<string name="SI_SpecialCommandsComment">在工具箱中启用特殊命令</string>
+	<string name="SI_StegoAlgorithm">隐写算法</string>
+	<string name="SI_StegoAlgorithmComment">用于隐写嵌入的算法</string>
 	<string name="SIV_Immediately">立即地</string>
 	
 	    	
@@ -559,4 +589,7 @@
 	<string name="icon_spec_tip">特殊忠告</string>
 	<string name="icon_spec_keys">特殊钥匙</string>
 
+	<string name="SI_AppLanguage">应用语言</string>
+	<string name="SI_AppLanguageComment">更改后需要重新启动应用</string>
+	<string name="SIV_SystemDefault">系统默认</string>
 </resources>

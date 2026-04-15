@@ -39,6 +39,7 @@ import com.paranoiaworks.unicus.android.sse.components.SimpleHTMLDialog;
 import com.paranoiaworks.unicus.android.sse.components.SimpleWaitDialog;
 import com.paranoiaworks.unicus.android.sse.components.SteganogramSettingsDialog;
 import com.paranoiaworks.unicus.android.sse.dao.ActivityMessage;
+import com.paranoiaworks.unicus.android.sse.dao.KEMDataModel;
 import com.paranoiaworks.unicus.android.sse.dao.PasswordAttributes;
 import com.paranoiaworks.unicus.android.sse.misc.CryptFile;
 import com.paranoiaworks.unicus.android.sse.misc.CryptFileWrapper;
@@ -69,7 +70,7 @@ import sse.org.bouncycastle.crypto.InvalidCipherTextException;
  * Message Encryptor activity class
  *
  * @author Paranoia Works
- * @version 1.1.15
+ * @version 1.2.0
  */
 public class MessageEncActivity extends CryptActivity implements Lockable {
 
@@ -373,6 +374,8 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
 
                 title.add(getResources().getString(R.string.me_sendToApp));
                 tag.add("me_sendToApp_Enc");
+                title.add(getResources().getString(R.string.me_copyToClipboardAsUrl));
+                tag.add("me_copyToClipboardAsUrl_Enc");
 
                 SelectionDialog exportEncryptedDialog = new SelectionDialog(v, title, null, null, tag,
                         Helpers.capitalizeAllFirstLetters(getResources().getString(R.string.me_encHint)));
@@ -689,69 +692,33 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
                 final double imageScale = (Double) parameters.get(1);
                 final int jpegQuality = (Integer) parameters.get(2);
 
-                //System.out.println(carrierPath + " : " + outputImageWidth + " : " + outputImageHeight + " : " + jpegQuality);
+                // Generate default filename from carrier image name
+                String imageName = carrierImage.getName();
+                if (imageName.indexOf(".") < 0) imageName = imageName + ".img";
+                String carrierBaseName = imageName.substring(0, imageName.lastIndexOf("."));
+                String stegoExt = stegoAlgorithm == Encryptor.STEGO_ALGORITHM_JUNIWARD ? ".juw" : ".f5";
+                String defaultFileName = carrierBaseName + stegoExt + ".jpg";
 
-                waitDialog = new SimpleWaitDialog(this);
-                new Thread(new Runnable() {
-                    public void run() {
-                        PowerManager.WakeLock wakeLock;
-                        PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
-                        wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ME_MAKE_STEGANOGRAM");
+                // Show filename input dialog
+                final android.widget.EditText fileNameInput = new android.widget.EditText(this);
+                fileNameInput.setText(defaultFileName);
+                // Select just the base name portion (before the stego extension)
+                fileNameInput.setSelection(0, carrierBaseName.length());
 
-                        wakeLock.acquire();
-                        universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_SHOW_WAITDIALOG));
-
-                        //+ Process
-                        try {
-                            String imageName = carrierImage.getName();
-                            if (imageName.indexOf(".") < 0) imageName = imageName + ".img";
-                            String outputFilePath = steganogramsDir.getAbsolutePath() + System.getProperty("file.separator") + imageName;
-                            String stegoExt = stegoAlgorithm == Encryptor.STEGO_ALGORITHM_JUNIWARD ? ".juw" : ".f5";
-                            File outFile = new File(outputFilePath);
-                            int i = 0;
-                            while (outFile.exists() || i == 0) {
-                                outFile = new File(outputFilePath.substring(0,
-                                        outputFilePath.lastIndexOf("."))
-                                        + stegoExt + (i != 0 ? "(" + i + ")" : "") + ".jpg");
-                                ++i;
-                            }
-
-                            encryptor.exportSteganogram(inputText, null, null, carrierImage, outFile, jpegQuality, imageScale, stegoAlgorithm);
-
-                            List<String> outputReport = new ArrayList<String>();
-                            outputReport.add(outFile.getAbsolutePath());
-                            outputReport.add(encryptor.getEncryptAlgorithmComment());
-                            outputReport.add(Encryptor.getStegoAlgorithmComment(stegoAlgorithm));
-                            universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_STEGANOGRAM_MAKE_OUTPUTREPORT, outputReport));
-
-                        } catch (Exception e) {
-                            String msg = e.getMessage() != null ? e.getMessage() : "";
-                            String[] messageParts = msg.split("::");
-                            if (messageParts[0].equals("1000") || msg.contains("insufficient capacity") || msg.contains("Verification Failed")) {
-                                universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_SHOW_ERRORDIALOG, getResources().getString(R.string.me_steganogramInsufficientCapacity)));
-                            } else {
-                                e.printStackTrace();
-                                universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_SHOW_ERRORDIALOG, Helpers.getShortenedStackTrace(e, 1)));
-                            }
-                        } catch (Throwable t) {
-                            String msg = t.getMessage() != null ? t.getMessage() : "";
-                            if (msg.startsWith("MKE")) throw new Error(msg);
-                            if (msg.contains("insufficient capacity") || msg.contains("Verification Failed")) {
-                                universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_SHOW_ERRORDIALOG, getResources().getString(R.string.me_steganogramInsufficientCapacity)));
-                            } else {
-                                universalHandler.sendMessage(Message.obtain(universalHandler,
-                                        MEA_UNIVERSALHANDLER_SHOW_ERRORDIALOG,
-                                        getResources().getString(R.string.common_insufficientMemory) + " (Java Max Heap: " + Helpers.getMaxHeapSizeInMB() + " MB)<br/><small>" + getResources().getString(R.string.me_steganogramInsufficientMemoryWhatToDo) + "</small>"));
-                            }
-                        } finally {
-                            System.gc();
-                        }
-                        //- Process
-
-                        universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_HIDE_WAITDIALOG));
-                        wakeLock.release();
+                android.app.AlertDialog.Builder fnBuilder = new android.app.AlertDialog.Builder(this);
+                fnBuilder.setTitle(getResources().getString(R.string.common_enterOutputFileName));
+                fnBuilder.setView(fileNameInput);
+                fnBuilder.setNegativeButton("OK", new android.content.DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(android.content.DialogInterface dialog, int which) {
+                        String chosenFileName = fileNameInput.getText().toString().trim();
+                        if (chosenFileName.isEmpty()) return;
+                        performStegoCreate(inputText, carrierImage, imageScale, jpegQuality, chosenFileName);
                     }
-                }).start();
+                });
+                fnBuilder.setPositiveButton(getResources().getString(R.string.common_cancel_text), null);
+                fnBuilder.show();
+                fileNameInput.requestFocus();
             }
             this.resetMessage();
             break;
@@ -823,6 +790,62 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
                                 continueHandler,
                                 false).show();
                     } else continueHandler.sendMessage(Message.obtain(continueHandler, 1));
+                } else if (mainMessage.equals("me_copyToClipboardAsUrl_Enc")) {
+                    // Re-encrypt the decrypted text using AES + Base62, then format as URL
+                    final String decText = decryptedEditText.getText().toString().trim();
+                    if (decText.isEmpty()) {
+                        ComponentProvider.getImageToast(getResources().getString(R.string.me_urlRequiresDecryptedText),
+                                ComponentProvider.DRAWABLE_ICON_CANCEL, this).show();
+                        blinkDecrypted();
+                        break;
+                    }
+
+                    Handler urlContinueHandler = new Handler() {
+                        public void handleMessage(Message msg) {
+                            if (msg.what == 1) {
+                                try {
+                                    encryptor.setTemporaryEncryptionAlgorithm(0); // AES-256
+                                    try {
+                                        String encrypted = encryptor.encryptString(decText, Encryptor.OUTPUT_ENCODING_BASE62, 0, true);
+                                        String url = "https://pteo.paranoiaworks.mobi/#" + encrypted;
+
+                                        // Insert '-' every 50 characters (except at the end)
+                                        StringBuilder sb = new StringBuilder();
+                                        for (int i = 0; i < url.length(); i++) {
+                                            sb.append(url.charAt(i));
+                                            if ((i + 1) % 50 == 0 && (i + 1) < url.length()) {
+                                                sb.append('-');
+                                            }
+                                        }
+                                        sb.append('~');
+
+                                        if (setToSystemClipboard(sb.toString())) {
+                                            currentEncTextUsed = true;
+                                            if (encryptedEditText.getTextColors().getDefaultColor() != Color.RED)
+                                                setEncTextColorBlackOrBlue();
+                                            ComponentProvider.getShowMessageDialog(MessageEncActivity.this,
+                                                    null,
+                                                    getResources().getString(R.string.me_urlCopiedToClipboard),
+                                                    ComponentProvider.DRAWABLE_ICON_OK).show();
+                                        }
+                                    } finally {
+                                        encryptor.removeTemporaryEncryptionAlgorithm();
+                                    }
+                                } catch (Exception e) {
+                                    showErrorDialog(e);
+                                }
+                            }
+                        }
+                    };
+
+                    if (checkChange()) {
+                        ComponentProvider.getBaseQuestionDialog(
+                                this,
+                                getResources().getString(R.string.common_continue_text),
+                                getResources().getString(R.string.me_redTextWarning),
+                                urlContinueHandler,
+                                false).show();
+                    } else urlContinueHandler.sendMessage(Message.obtain(urlContinueHandler, 1));
                 }
             }
             this.resetMessage();
@@ -872,6 +895,9 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
                         toast.show();
                         return;
                     }
+                    if (KEMDataModel.containsKEMBlock(text)) {
+                        showKemBlockDetectedDialog();
+                    }
                     currentEncTextUsed = true;
                     encryptedEditText.setText(text);
                     encryptedEditText.setSelection(encryptedEditText.length());
@@ -904,6 +930,9 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
                         toast = ComponentProvider.getImageToastKO(getResources().getString(R.string.me_emptyClipboard), this);
                         toast.show();
                         return;
+                    }
+                    if (KEMDataModel.containsKEMBlock(text)) {
+                        showKemBlockDetectedDialog();
                     }
                     decryptedEditText.setText(text);
                     decryptedEditText.setSelection(decryptedEditText.length());
@@ -1414,14 +1443,85 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
         }).start();
     }
 
+    private void performStegoCreate(final String inputText, final CryptFileWrapper carrierImage,
+                                     final double imageScale, final int jpegQuality, final String chosenFileName) {
+        waitDialog = new SimpleWaitDialog(this);
+        new Thread(new Runnable() {
+            public void run() {
+                PowerManager.WakeLock wakeLock;
+                PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+                wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ME_MAKE_STEGANOGRAM");
+
+                wakeLock.acquire();
+                universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_SHOW_WAITDIALOG));
+
+                //+ Process
+                try {
+                    // Ensure the filename ends with .jpg
+                    String fileName = chosenFileName;
+                    if (!fileName.toLowerCase().endsWith(".jpg")) fileName = fileName + ".jpg";
+
+                    String outputFilePath = steganogramsDir.getAbsolutePath() + System.getProperty("file.separator") + fileName;
+                    File outFile = new File(outputFilePath);
+
+                    // Deduplicate: strip .jpg, append counter, re-add .jpg
+                    String pathWithoutJpg = outputFilePath.substring(0, outputFilePath.length() - 4);
+                    int i = 0;
+                    while (outFile.exists()) {
+                        i++;
+                        outFile = new File(pathWithoutJpg + "(" + i + ").jpg");
+                    }
+
+                    encryptor.exportSteganogram(inputText, null, null, carrierImage, outFile, jpegQuality, imageScale, stegoAlgorithm);
+
+                    List<String> outputReport = new ArrayList<String>();
+                    outputReport.add(outFile.getAbsolutePath());
+                    outputReport.add(encryptor.getEncryptAlgorithmComment());
+                    outputReport.add(Encryptor.getStegoAlgorithmComment(stegoAlgorithm));
+                    universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_STEGANOGRAM_MAKE_OUTPUTREPORT, outputReport));
+
+                } catch (Exception e) {
+                    String msg = e.getMessage() != null ? e.getMessage() : "";
+                    String[] messageParts = msg.split("::");
+                    if (messageParts[0].equals("1000") || msg.contains("insufficient capacity") || msg.contains("Verification Failed")) {
+                        universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_SHOW_ERRORDIALOG, getResources().getString(R.string.me_steganogramInsufficientCapacity)));
+                    } else {
+                        e.printStackTrace();
+                        universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_SHOW_ERRORDIALOG, Helpers.getShortenedStackTrace(e, 1)));
+                    }
+                } catch (Throwable t) {
+                    String msg = t.getMessage() != null ? t.getMessage() : "";
+                    if (msg.startsWith("MKE")) throw new Error(msg);
+                    if (msg.contains("insufficient capacity") || msg.contains("Verification Failed")) {
+                        universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_SHOW_ERRORDIALOG, getResources().getString(R.string.me_steganogramInsufficientCapacity)));
+                    } else {
+                        universalHandler.sendMessage(Message.obtain(universalHandler,
+                                MEA_UNIVERSALHANDLER_SHOW_ERRORDIALOG,
+                                getResources().getString(R.string.common_insufficientMemory) + " (Java Max Heap: " + Helpers.getMaxHeapSizeInMB() + " MB)<br/><small>" + getResources().getString(R.string.me_steganogramInsufficientMemoryWhatToDo) + "</small>"));
+                    }
+                } finally {
+                    System.gc();
+                }
+                //- Process
+
+                universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_HIDE_WAITDIALOG));
+                wakeLock.release();
+            }
+        }).start();
+    }
+
     private void decryptText(String text) {
         Toast toast;
         try {
-            decryptedEditText.setText(encryptor.decryptString(text));
+            String decryptedText = encryptor.decryptString(text);
+            decryptedEditText.setText(decryptedText);
             decryptedEditText.setSelection(decryptedEditText.length());
             changeResolver.setLastProcessed(decryptedEditText.getText().toString(), encryptedEditText.getText().toString());
             setEncTextColorBlackOrBlue();
             setStatusBarText(getResources().getString(R.string.common_decryption_text) + " : " + encryptor.getDecryptAlgorithmComment() + " : OK");
+            if (KEMDataModel.containsKEMBlock(decryptedText)) {
+                showKemBlockDetectedDialog();
+            }
         } catch (DataFormatException e) {
             String exceptionMessage = getResources().getString(R.string.me_decryptChecksumError);
             try {
@@ -1713,6 +1813,9 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
                         String text = Helpers.loadStringFromFile(chosenFile);
                         lastLoadedFileName = Helpers.removeExt(chosenFile.getName(), MEA_FILE_EXT);
 
+                        if (KEMDataModel.containsKEMBlock(text)) {
+                            showKemBlockDetectedDialog();
+                        }
                         if (requestCode == MEA_HANDLE_BROWSE_FOR_TEXTFILE) {
                             currentEncTextUsed = true;
                             encryptedEditText.setText(text);
@@ -1774,7 +1877,8 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
             Encryptor.SteganogramResult result = pendingStegoFileResult;
             pendingStegoFileResult = null;
             if (result != null) {
-                File outputDir = steganogramsDir;
+                // Try to resolve SAF URI to a real File path
+                File outputDir = null;
                 if (pickedDir != null) {
                     String path = Helpers.getRealPathFromUriExtended(this, pickedDir.getUri());
                     if (path != null) {
@@ -1782,33 +1886,73 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
                         if (realDir.exists() && realDir.canWrite()) outputDir = realDir;
                     }
                 }
+
                 try {
                     String outputFileName = result.filename;
-                    File outFile = new File(outputDir, outputFileName);
-                    int idx = 0;
-                    while (outFile.exists()) {
-                        String baseName = outputFileName;
-                        String ext = "";
-                        int dotIdx = outputFileName.lastIndexOf(".");
-                        if (dotIdx > 0) {
-                            baseName = outputFileName.substring(0, dotIdx);
-                            ext = outputFileName.substring(dotIdx);
-                        }
-                        idx++;
-                        outFile = new File(outputDir, baseName + "(" + idx + ")" + ext);
+                    String baseName = outputFileName;
+                    String ext = "";
+                    int dotIdx = outputFileName.lastIndexOf(".");
+                    if (dotIdx > 0) {
+                        baseName = outputFileName.substring(0, dotIdx);
+                        ext = outputFileName.substring(dotIdx);
                     }
-                    java.io.FileOutputStream fos = new java.io.FileOutputStream(outFile);
-                    fos.write(result.fileData);
-                    fos.close();
+
+                    String savedDisplayName;
+                    String savedParentPath = null;
+
+                    if (outputDir != null) {
+                        // Path resolution succeeded - use File API
+                        File outFile = new File(outputDir, outputFileName);
+                        int idx = 0;
+                        while (outFile.exists()) {
+                            idx++;
+                            outFile = new File(outputDir, baseName + "(" + idx + ")" + ext);
+                        }
+                        java.io.FileOutputStream fos = new java.io.FileOutputStream(outFile);
+                        fos.write(result.fileData);
+                        fos.close();
+                        savedDisplayName = outFile.getName();
+                        if (outFile.getParentFile() != null)
+                            savedParentPath = outFile.getParentFile().getAbsolutePath();
+                    } else if (pickedDir != null) {
+                        // Path resolution failed - use DocumentFile API (SAF)
+                        String uniqueName = outputFileName;
+                        DocumentFile existing = pickedDir.findFile(uniqueName);
+                        int idx = 0;
+                        while (existing != null && existing.exists()) {
+                            idx++;
+                            uniqueName = baseName + "(" + idx + ")" + ext;
+                            existing = pickedDir.findFile(uniqueName);
+                        }
+                        DocumentFile outDoc = pickedDir.createFile("application/octet-stream", uniqueName);
+                        java.io.OutputStream os = getContentResolver().openOutputStream(outDoc.getUri());
+                        os.write(result.fileData);
+                        os.close();
+                        savedDisplayName = outDoc.getName();
+                    } else {
+                        // No valid directory - save to steganograms dir as last resort
+                        File outFile = new File(steganogramsDir, outputFileName);
+                        int idx = 0;
+                        while (outFile.exists()) {
+                            idx++;
+                            outFile = new File(steganogramsDir, baseName + "(" + idx + ")" + ext);
+                        }
+                        java.io.FileOutputStream fos = new java.io.FileOutputStream(outFile);
+                        fos.write(result.fileData);
+                        fos.close();
+                        savedDisplayName = outFile.getName();
+                        if (outFile.getParentFile() != null)
+                            savedParentPath = outFile.getParentFile().getAbsolutePath();
+                    }
 
                     String algInfo = result.algorithmComment;
                     if (result.stegoAlgorithmComment != null) algInfo += " + " + result.stegoAlgorithmComment;
 
                     StringBuffer report = new StringBuffer();
                     report.append(getResources().getString(R.string.common_algorithm_text) + ": <b>" + algInfo + "</b><br/><br/>");
-                    report.append(getResources().getString(R.string.fe_report_outputFile).replaceAll("<1>", Matcher.quoteReplacement(outFile.getName())) + "<br/>");
-                    if (outFile.getParentFile() != null)
-                        report.append("<small>(" + outFile.getParentFile().getAbsolutePath() + ")</small>");
+                    report.append(getResources().getString(R.string.fe_report_outputFile).replaceAll("<1>", Matcher.quoteReplacement(savedDisplayName)) + "<br/>");
+                    if (savedParentPath != null)
+                        report.append("<small>(" + savedParentPath + ")</small>");
 
                     ComponentProvider.getShowMessageDialog(this,
                             getResources().getString(R.string.common_decryption_text),
@@ -1841,6 +1985,12 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
     }
 
     @SuppressWarnings("deprecation")
+    private void showKemBlockDetectedDialog() {
+        ComponentProvider.getShowMessageDialog(this, null,
+                getResources().getString(R.string.pwv_pqc_kemBlockDetected),
+                ComponentProvider.DRAWABLE_ICON_INFO_BLUE).show();
+    }
+
     private String getFromSystemClipboard() {
         ClipboardManager ClipMan = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
         String text = null;

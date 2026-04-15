@@ -40,6 +40,7 @@
 			<li><a href="#quick_start" class="large">Rychlý Start</a></li>
 			<li><a href="#anchor_multiSelect" class="large">Vícenásobné označení souborů</a></li>
 			<li><a href="#anchor_more" class="large">Více...</a></li>
+			<li><a href="#steganography" class="large">Steganografie</a></li>
 			<li id="SAF01"><a href="#anchor_saf" class="large">SAF Mód (Android 5+)</a></li>
 			<li><a href="#anchor_faq" class="large">FAQ</a></li>
 		</ul>	
@@ -208,6 +209,38 @@
 		</ul>
 	</div>
 	
+		<div class="anchor" id="steganography">
+		<h2>Steganografie</h2>
+		<ul>
+			<li>Šifrátor souborů obsahuje steganografickou funkci (ukrývání souborů v obrázku - JPG).</li>
+			<ul>
+				<li><b>J-UNIWARD</b> (default) — lepší odolnost proti statistické steganályze (hůře detekovatelný).</li>
+				<li><b>F5</b> — rychlejší zpracování, osvědčený algoritmus, vhodný pro menší data.</li>
+			</ul>
+			<li><b>Nastavení: Šifrátor souborů → Steganografický algoritmus</b></li>
+			<li><font color="red"><b>IMPORTANT NOTE:</b> <i>Některé komunikační aplikace (např. WhatsApp, Viber, Messenger atd.) mohou změnšovat nebo znovu komprimovat obrázky. Skrytá data se tímto procesem poškodí.</i> => <i>Prosím otestujte všechny zamýšlené pracovní postupy.</i></font></li>
+		</ul>
+		<br/>
+		<ul>
+			<b>Vytvořit steganogram</b>
+			<ul>
+				<li>Vyberte soubor v prohlížeči souborů.</li>
+				<li>Dlouze stiskněte soubor (nebo použijte tlačítko "Více...") a zvolte "Vytvořit steganogram".</li>
+				<li>Zadejte nebo nastavte heslo (nebo použijte heslo relace).</li>
+				<li>Vyberte nosný obrázek (JPG, PNG, BMP).</li>
+				<li>Steganogram bude vytvořen a uložen (buďte trpěliví).</li>
+			</ul>
+			<br/>
+			<b>Dešifrovat steganogram</b>
+			<ul>
+				<li>Vyberte obrázek steganogramu (JPG) v prohlížeči souborů.</li>
+				<li>Dlouze stiskněte soubor (nebo použijte tlačítko "Více...") a zvolte "Dešifrovat steganogram".</li>
+				<li>Zadejte heslo (nebo použijte heslo relace).</li>
+				<li>Zvolte výstupní adresář pro extrahovaný soubor.</li>
+			</ul>
+		</ul>
+	</div>
+
 	<div class="anchor" id="anchor_saf">
 		<h2>SAF Mód (Android 5+)</h2>
 		<span>V Androidu 4.4 (KitKat) se Google rozhodl, že odřízne 3rd-party aplikace (aplikace, které nejsou dodávané jako součást systému) od práva zápisu na externí média. Díky tomuto rozhodnutí přestala celá řada aplikací řádně fungovat. Po tlaku ze strany vývojářů a veřejnosti bylo do Androidu 5 integrováno kompromisní řešení - aplikace může zapisovat na externí média za pomocí SAF (Storage Access Framework).</span><br/>

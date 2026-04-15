@@ -75,7 +75,13 @@
 	<div class="anchor" id="steganography">
 		<h2>Steganographie</h2>
 		<ul>
-			<li>Eine steganographische Funktion ist enthalten (Verbergen eines Textes in einem Bild - JPG). Ein steganographischer Algorithmus <b>(F5-Algorithmus)</b> wird in Kombination mit dem gewählten symmetrischen Chiffrieralgorithmus verwendet, um ein finales Steganogramm (JPEG-Bild) zu erstellen.</li>
+			<li>Eine steganographische Funktion ist enthalten (Verbergen von Texten oder Dateien in einem Bild - JPG). Zwei steganographische Algorithmen stehen zur Verfügung:</li>
+				<ul>
+					<li><b>J-UNIWARD</b> (Standard) — bessere Resistenz gegen statistische Steganalyse (schwerer zu erkennen).</li>
+					<li><b>F5</b> — schnellere Verarbeitung, bewährter Algorithmus, geeignet für kleinere Daten.</li>
+				</ul>
+				<li>Der Algorithmus kann unter <b>Einstellungen: Textverschlüsseler → Steganographischer Algorithmus</b> (oder <b>Dateiverschlüsseler → Steganographischer Algorithmus</b>) ausgewählt werden.</li>
+				<li>Steganographische Funktionen sind auch im <b>Dateiverschlüsseler</b> zum Verbergen von Dateien in Bildern verfügbar.</li>
 			<li><font color="red"><b>WICHTIGER HINWEIS:</b> <i>Einige Kommunikationsanwendungen (wie WhatsApp, Viber, Messenger, ...) können Bilder zur Verringerung der Bandbreite verkleinern oder neu komprimieren. Verborgene Daten werden während des Vorgangs beschädigt (JPGs verwenden verlustbehaftete Komprimierung)</i> => <i>Bitte testen Sie alle Ihre beabsichtigten Arbeitsabläufe und Anwendungsfälle, um den Prozess zu überprüfen.</i></font></li>
 		</ul>
 		<br/>

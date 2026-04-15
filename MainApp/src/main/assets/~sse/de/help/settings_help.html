@@ -41,7 +41,8 @@
 				<ul>
 					<li><b>Algorithmus: </b>Verschlüsselungsalgorithmus für den Textverschlüsseler.</li>
 					<li><b>Schriftgröße: </b>Textgröße in den Feldern für unverschlüsselten/verschlüsselten Text.</li>
-					<li><b>Endgültige Kodierung: </b>Eine Ausgabetext-Kodierung. Verfügbare Kodierungen: Base64 (PTE-Standard), Base32 (RFC 4648), Nur Zahlen (0-9).</li>
+					<li><b>Endgültige Kodierung: </b>Eine Ausgabetext-Kodierung. Verfügbare Kodierungen: Base64 (PTE-Standard), Base62 (a-Z + 0-9, keine Sonderzeichen), Base32 (RFC 4648), Nur Zahlen (0-9).</li>
+					<li><b>Steganographischer Algorithmus: </b>Algorithmus für steganographische Einbettung. Optionen: J-UNIWARD (bessere Erkennungsresistenz) und F5 (schneller, bewährt).</li>
 					<li><b>Leerzeichen hinzufügen: </b>Fügt nach jedem N-ten Zeichen ein Leerzeichen hinzu (zu kodierten Texten).</li>
 					<li><b>Infomeldungen ausblenden: </b>Blenden Sie weniger wichtige Pop-up-Meldungen aus (z. B.: <i>Nachricht wurde kopiert nach...</i>).</li>
 					<li><b>Bildschirm sperren: </b>Sperrt den Bildschirm des Textverschlüsselers, wenn die Anwendung in den Hintergrund wechselt (wenn die Anwendung „minimiert“ wird).</li>
@@ -51,6 +52,7 @@
 			<li id="anchor_fe"><b class="font120">Dateiverschlüsseler</b>
 				<ul>
 					<li><b>Algorithmus: </b>Verschlüsselungsalgorithmus für den Dateiverschlüsseler.</li>
+					<li><b>Steganographischer Algorithmus: </b>Algorithmus für steganographische Einbettung. Optionen: J-UNIWARD (bessere Erkennungsresistenz) und F5 (schneller, bewährt).</li>
 					<li><b>Mehrfachdateiauswahl: (Nur PRO-Version)</b> - Aktiviert/deaktiviert den Modus zur Mehrfachdateiauswahl (Stapelverarbeitung).</li>
 					<li><b>Ziel für verschlüsselte Dateien: </b><br/>
 						<b>Wie Quelle:</b> Ausgabedateien werden im selben Verzeichnis abgelegt, in dem sich die Eingabedateien befinden.<br/>

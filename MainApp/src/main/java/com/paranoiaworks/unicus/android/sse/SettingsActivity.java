@@ -3,6 +3,7 @@ package com.paranoiaworks.unicus.android.sse;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.res.Resources;
 import android.os.Bundle;
 import android.os.Handler;
@@ -43,7 +44,7 @@ import ext.com.nononsenseapps.filepicker.FilePickerActivity;
  * Settings activity class
  *
  * @author Paranoia Works
- * @version 1.0.17
+ * @version 1.0.18
  * @related SettingDataHolder.java, data.xml
  */
 public class SettingsActivity extends CryptActivity {
@@ -561,6 +562,14 @@ public class SettingsActivity extends CryptActivity {
         }
 
         settingDataHolder.save();
+
+        // Sync language preference to SharedPreferences for early access in attachBaseContext
+        String langValue = settingDataHolder.getItem("SC_Common", "SI_AppLanguage");
+        if (langValue != null) {
+            SharedPreferences prefs = getSharedPreferences(LANGUAGE_PREFS_NAME, Context.MODE_PRIVATE);
+            prefs.edit().putString(LANGUAGE_PREFS_KEY, langValue).apply();
+        }
+
         return true;
     }
 

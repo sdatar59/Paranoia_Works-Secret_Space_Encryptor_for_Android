@@ -64,6 +64,7 @@ import com.paranoiaworks.unicus.android.sse.adapters.CustomElementsAdapter;
 import com.paranoiaworks.unicus.android.sse.adapters.PWVFolderAdapter;
 import com.paranoiaworks.unicus.android.sse.adapters.PWVItemArrayAdapter;
 import com.paranoiaworks.unicus.android.sse.dao.ActivityMessage;
+import com.paranoiaworks.unicus.android.sse.dao.KEMDataModel;
 import com.paranoiaworks.unicus.android.sse.dao.PasswordAttributes;
 import com.paranoiaworks.unicus.android.sse.dao.Vault;
 import com.paranoiaworks.unicus.android.sse.dao.VaultFolderV2;
@@ -80,6 +81,9 @@ import com.paranoiaworks.unicus.android.sse.utils.ComponentProvider;
 import com.paranoiaworks.unicus.android.sse.utils.Encryptor;
 import com.paranoiaworks.unicus.android.sse.utils.Helpers;
 import com.paranoiaworks.unicus.android.sse.utils.KEMCipherProvider;
+import com.paranoiaworks.unicus.android.sse.utils.HybridBase62;
+
+import androidx.documentfile.provider.DocumentFile;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -101,7 +105,7 @@ import ext.os.misc.AutoResizeTextView;
  * Password Vault activity class
  *
  * @author Paranoia Works
- * @version 2.0.8
+ * @version 2.1.0
  */
 public class PasswordVaultActivity extends CryptActivity implements Lockable {
 
@@ -117,6 +121,7 @@ private PWVFolderAdapter iconAdapter = null;
 private ViewAnimator layoutSwitcher;
 private SpinnerAdapter itemColorSpinnerAdapter = new ColorListAdapter(this, ColorHelper.getColorList(), ColorListAdapter.ICONSET_ITEMS);
 private SpinnerAdapter kemAlgorithmSpinnerAdapter = new BasicListAdapter(this, KEMCipherProvider.getAvailableAlgorithms());
+
 private Dialog waitDialog;
 private ScreenLockDialog sld;
 private PasswordDialog changePasswordDialog;
@@ -208,6 +213,9 @@ private Button addNewCustomElementButton;
 private TextView kemGenerateNewKeyPairButton;
 private TextView kemGenerateNewSecretButton;
 private TextView kemExtractSharedSecretButton;
+private TextView kemExportTextBlockButton;
+private TextView kemImportTextBlockButton;
+private View kemTextBlockContainer;
 private TextView noteCharCounter;
 private ViewGroup topLeftContainer;
 private ViewGroup bottomRightContainer;
@@ -237,6 +245,9 @@ public static final String PWV_EXTRA_LOCKSCREEN_ON = "LOCKSCREEN_ON";
 public static final String PWV_EXPORT_EXT = "pwv";
 private static final int PWV_FORMAT_VERSION = 4;
 private static final int REQUEST_CODE_SEND_PASSWORD = 101;
+private static final int REQUEST_CODE_KEM_SAVE_TO_DIRECTORY = 102;
+private static final int REQUEST_CODE_KEM_LOAD_FROM_FILE = 103;
+private String pendingKemExportTextBlock = null;
 
 public static final int PWV_MESSAGE_FOLDER_NEW = -1101;
 public static final int PWV_MESSAGE_FOLDER_SAVE = -1102;
@@ -267,6 +278,11 @@ public static final int PWV_UNIVERSALHANDLER_SEARCH_FINISH = -1505;
 public static final int PWV_UNIVERSALHANDLER_KEM_SETKEYS = -1506;
 public static final int PWV_UNIVERSALHANDLER_KEM_SETSECRETS = -1507;
 public static final int PWV_UNIVERSALHANDLER_KEM_SETEXTRACTEDSECRET = -1508;
+public static final int PWV_MESSAGE_KEM_EXPORT_DIALOG = -1509;
+public static final int PWV_MESSAGE_KEM_IMPORT_DIALOG = -1510;
+public static final int PWV_MESSAGE_KEM_COPY_ENCODING_DIALOG = -1511;
+public static final int PWV_MESSAGE_KEM_EXPORT_ENCODING_DIALOG = -1512;
+public static final int PWV_MESSAGE_KEM_ENCRYPTOR_ENCODING_DIALOG = -1513;
 
 private static final int PWV_LAYOUT_START = 0;
 private static final int PWV_LAYOUT_FOLDERS = 1;
@@ -799,6 +815,160 @@ void processMessage() {
 		this.resetMessage();
 		break;
 
+		case PWV_MESSAGE_KEM_EXPORT_DIALOG: {
+			String textBlock = (String) am.getAttachement2();
+			String exportAction = (String) am.getAttachement();
+			if (exportAction.equals("kem_export_clipboard")) {
+				kemShowExportEncodingDialog(textBlock, "clipboard");
+			} else if (exportAction.equals("kem_export_app")) {
+				kemShowExportEncodingDialog(textBlock, "app");
+			} else if (exportAction.equals("kem_export_file")) {
+				kemShowExportEncodingDialog(textBlock, "file");
+			}
+		}
+		this.resetMessage();
+		break;
+
+		case PWV_MESSAGE_KEM_IMPORT_DIALOG: {
+			String kemImportAction = (String) am.getAttachement();
+			if (kemImportAction.equals("kem_import_clipboard")) {
+				ClipboardManager clipMan = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+				String text = null;
+				try {
+					text = clipMan.getText().toString().trim();
+				} catch (Exception e) {
+					// Empty clipboard
+				}
+				if (text == null || text.isEmpty()) {
+					ComponentProvider.getImageToastKO(getResources().getString(R.string.common_noTextToCopy), this).show();
+					return;
+				}
+				KEMDataModel model = KEMDataModel.parse(text);
+				if (model == null) {
+					ComponentProvider.getImageToastKO(getResources().getString(R.string.pwv_pqc_importFailed), this).show();
+					return;
+				}
+				kemApplyModelToEditor(model);
+				ComponentProvider.getImageToast(getResources().getString(R.string.pwv_pqc_importSuccess),
+						ImageToast.TOAST_IMAGE_OK, this).show();
+			} else if (kemImportAction.equals("kem_import_file")) {
+				Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+				intent.addCategory(Intent.CATEGORY_OPENABLE);
+				intent.setType("*/*");
+				startActivityForResult(Intent.createChooser(intent, getResources().getString(R.string.pwv_pqc_importFromFile)), REQUEST_CODE_KEM_LOAD_FROM_FILE);
+			}
+		}
+		this.resetMessage();
+		break;
+
+		case PWV_MESSAGE_KEM_COPY_ENCODING_DIALOG: {
+			String base64Text = (String) am.getAttachement2();
+			String copyAction = (String) am.getAttachement();
+			try {
+				String textToCopy;
+				if (copyAction.equals("copy_hex")) {
+					textToCopy = new String(KEMCipherProvider.base64ToHex(base64Text.toCharArray()));
+				} else if (copyAction.equals("copy_base62")) {
+					byte[] raw = android.util.Base64.decode(base64Text, android.util.Base64.DEFAULT);
+					textToCopy = HybridBase62.encode(raw);
+					Arrays.fill(raw, (byte) 0);
+				} else {
+					textToCopy = base64Text;
+				}
+				setToSystemClipboard(textToCopy);
+				ComponentProvider.getImageToastOK(getResources().getString(R.string.common_textCopiedToSystemClipboard), this).show();
+			} catch (Exception e) {
+				e.printStackTrace();
+				ComponentProvider.getShowMessageDialog(this, null,
+						e.getLocalizedMessage() != null ? e.getLocalizedMessage() : e.toString(),
+						ComponentProvider.DRAWABLE_ICON_CANCEL).show();
+			}
+		}
+		this.resetMessage();
+		break;
+
+		case PWV_MESSAGE_KEM_EXPORT_ENCODING_DIALOG: {
+			String base64TextBlock = (String) am.getAttachement2();
+			String choice = (String) am.getAttachement();
+			try {
+				// choice format: "destination:encoding" e.g. "file:hex", "clipboard:base64"
+				String[] parts = choice.split(":");
+				String destination = parts[0];
+				String encoding = parts[1];
+
+				String finalTextBlock;
+				if (encoding.equals("hex")) {
+					KEMDataModel model = KEMDataModel.parse(base64TextBlock);
+					if (model != null) {
+						model.convertToHex();
+						finalTextBlock = model.toTextBlock();
+					} else {
+						finalTextBlock = base64TextBlock;
+					}
+				} else {
+					finalTextBlock = base64TextBlock;
+				}
+
+				if (destination.equals("clipboard")) {
+					setToSystemClipboard(finalTextBlock);
+					ComponentProvider.getImageToast(getResources().getString(R.string.common_textCopiedToSystemClipboard),
+							ImageToast.TOAST_IMAGE_OK, this).show();
+				} else if (destination.equals("app")) {
+					Intent sendIntent = new Intent();
+					sendIntent.setAction(Intent.ACTION_SEND);
+					sendIntent.putExtra(Intent.EXTRA_TEXT, finalTextBlock);
+					sendIntent.setType("text/plain");
+					startActivity(Intent.createChooser(sendIntent, getResources().getText(R.string.pwv_pqc_exportTextBlock)));
+				} else if (destination.equals("file")) {
+					pendingKemExportTextBlock = finalTextBlock;
+					Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+					startActivityForResult(intent, REQUEST_CODE_KEM_SAVE_TO_DIRECTORY);
+				}
+			} catch (Exception e) {
+				e.printStackTrace();
+				ComponentProvider.getShowMessageDialog(this, null,
+						e.getLocalizedMessage() != null ? e.getLocalizedMessage() : e.toString(),
+						ComponentProvider.DRAWABLE_ICON_CANCEL).show();
+			}
+		}
+		this.resetMessage();
+		break;
+
+		case PWV_MESSAGE_KEM_ENCRYPTOR_ENCODING_DIALOG: {
+			String base64Text = (String) am.getAttachement2();
+			String choice = (String) am.getAttachement();
+			try {
+				// choice format: "destination:encoding" e.g. "text:hex", "file:base62"
+				String[] parts = choice.split(":");
+				String destination = parts[0];
+				String encoding = parts[1];
+
+				char[] converted;
+				if (encoding.equals("hex")) {
+					converted = KEMCipherProvider.base64ToHex(base64Text.toCharArray());
+				} else if (encoding.equals("base62")) {
+					byte[] raw = android.util.Base64.decode(base64Text, android.util.Base64.DEFAULT);
+					converted = HybridBase62.encode(raw).toCharArray();
+					Arrays.fill(raw, (byte) 0);
+				} else {
+					converted = base64Text.toCharArray();
+				}
+
+				if (destination.equals("text")) {
+					openTextEncryptor(converted);
+				} else {
+					openFileEncryptor(converted);
+				}
+			} catch (Exception e) {
+				e.printStackTrace();
+				ComponentProvider.getShowMessageDialog(this, null,
+						e.getLocalizedMessage() != null ? e.getLocalizedMessage() : e.toString(),
+						ComponentProvider.DRAWABLE_ICON_CANCEL).show();
+			}
+		}
+		this.resetMessage();
+		break;
+
 		case COMMON_MESSAGE_CONFIRM_EXIT:
 			if (am.getAttachement() == null || am.getAttachement().equals(new Integer(1))) {
 				finish();
@@ -1231,6 +1401,9 @@ private void initLayoutItemDetail() {
 	kemGenerateNewKeyPairButton = (TextView) findViewById(R.id.PWVD_kemGenerateNewKeyPairButton);
 	kemGenerateNewSecretButton = (TextView) findViewById(R.id.PWVD_kemGenerateNewSecretButton);
 	kemExtractSharedSecretButton = (TextView) findViewById(R.id.PWVD_kemExtractSharedSecretButton);
+	kemExportTextBlockButton = (TextView) findViewById(R.id.PWVD_kemExportTextBlockButton);
+	kemImportTextBlockButton = (TextView) findViewById(R.id.PWVD_kemImportTextBlockButton);
+	kemTextBlockContainer = findViewById(R.id.PWVD_kemTextBlockContainer);
 	noteCharCounter = (TextView) findViewById(R.id.PWVD_noteCharCounter);
 	switchTopBottomButton = (Button) findViewById(R.id.PWVD_switchTopBottomButton);
 	topLeftContainer = findViewById(R.id.PWVD_mainTopLeft);
@@ -1393,6 +1566,22 @@ private void initLayoutItemDetail() {
 		}
 	});
 
+	this.kemExportTextBlockButton.setOnClickListener(new OnClickListener() {
+		@Override
+		public synchronized void onClick(View v) {
+			if (detectDoubleClick()) return;
+			kemShowExportDialog();
+		}
+	});
+
+	this.kemImportTextBlockButton.setOnClickListener(new OnClickListener() {
+		@Override
+		public synchronized void onClick(View v) {
+			if (detectDoubleClick()) return;
+			kemShowImportDialog();
+		}
+	});
+
 	this.convertToExtendedButton.setTag("");
 	this.convertToExtendedButton.setOnClickListener(new OnClickListener() {
 		@Override
@@ -1502,16 +1691,7 @@ private void initLayoutItemDetail() {
 		@Override
 		public synchronized void onClick(View v) {
 			if (detectDoubleClick()) return;
-
-			char[] text = kemSharedSecret.getPassword();
-			text = Helpers.trim(text);
-
-			if (text.length == 0) {
-				ComponentProvider.getImageToastKO(getResources().getString(R.string.common_noTextToCopy), v).show();
-				return;
-			}
-
-			openTextEncryptor(text);
+			kemShowEncryptorEncodingDialog(kemSharedSecret, "text");
 		}
 	});
 
@@ -1519,16 +1699,7 @@ private void initLayoutItemDetail() {
 		@Override
 		public synchronized void onClick(View v) {
 			if (detectDoubleClick()) return;
-
-			char[] text = kemSharedSecret.getPassword();
-			text = Helpers.trim(text);
-
-			if (text.length == 0) {
-				ComponentProvider.getImageToastKO(getResources().getString(R.string.common_noTextToCopy), v).show();
-				return;
-			}
-
-			openFileEncryptor(text);
+			kemShowEncryptorEncodingDialog(kemSharedSecret, "file");
 		}
 	});
 
@@ -1536,16 +1707,7 @@ private void initLayoutItemDetail() {
 		@Override
 		public synchronized void onClick(View v) {
 			if (detectDoubleClick()) return;
-
-			char[] text = kemSharedSecretExtracted.getPassword();
-			text = Helpers.trim(text);
-
-			if (text.length == 0) {
-				ComponentProvider.getImageToastKO(getResources().getString(R.string.common_noTextToCopy), v).show();
-				return;
-			}
-
-			openTextEncryptor(text);
+			kemShowEncryptorEncodingDialog(kemSharedSecretExtracted, "text");
 		}
 	});
 
@@ -1553,16 +1715,7 @@ private void initLayoutItemDetail() {
 		@Override
 		public synchronized void onClick(View v) {
 			if (detectDoubleClick()) return;
-
-			char[] text = kemSharedSecretExtracted.getPassword();
-			text = Helpers.trim(text);
-
-			if (text.length == 0) {
-				ComponentProvider.getImageToastKO(getResources().getString(R.string.common_noTextToCopy), v).show();
-				return;
-			}
-
-			openFileEncryptor(text);
+			kemShowEncryptorEncodingDialog(kemSharedSecretExtracted, "file");
 		}
 	});
 
@@ -1627,9 +1780,9 @@ private void initLayoutItemDetail() {
 	installCopyToClipboardButtonListener(urlToClipboardButton, itemUrlEditText);
 	installCopyToClipboardButtonListener(kemPrivateKeyToClipboardButton, kemPrivateKey);
 	installCopyToClipboardButtonListener(kemPublicKeyToClipboardButton, kemPublicKey);
-	installCopyToClipboardButtonListener(kemSharedSecretToClipboardButton, kemSharedSecret);
+	installKemCopyToClipboardButtonListener(kemSharedSecretToClipboardButton, kemSharedSecret);
 	installCopyToClipboardButtonListener(kemSharedSecretEncapsulatedToClipboardButton, kemSharedSecretEncapsulated);
-	installCopyToClipboardButtonListener(kemSharedSecretExtractedToClipboardButton, kemSharedSecretExtracted);
+	installKemCopyToClipboardButtonListener(kemSharedSecretExtractedToClipboardButton, kemSharedSecretExtracted);
 
 	installPasteFromClipboardButtonListener(kemPrivateKeyFromClipboardButton, kemPrivateKey);
 	installPasteFromClipboardButtonListener(kemPublicKeyFromClipboardButton, kemPublicKey);
@@ -1666,6 +1819,43 @@ private void installCopyToClipboardButtonListener(Button button, EditText editTe
 	});
 }
 
+private void installKemCopyToClipboardButtonListener(Button button, EditText editText)
+{
+	button.setOnClickListener(new OnClickListener() {
+		@Override
+		public synchronized void onClick(View v) {
+			if (detectDoubleClick()) return;
+			String text = editText.getText().toString().trim();
+			if (text.length() == 0) {
+				ComponentProvider.getImageToastKO(getResources().getString(R.string.common_noTextToCopy), PasswordVaultActivity.this).show();
+				return;
+			}
+
+			List<String> title = new ArrayList<String>();
+			List<String> comment = new ArrayList<String>();
+			List<Object> tag = new ArrayList<Object>();
+
+			title.add(getResources().getString(R.string.common_copyToClipboard_text) + " (Base64)");
+			comment.add(null);
+			tag.add("copy_base64");
+
+			title.add(getResources().getString(R.string.common_copyToClipboard_text) + " (HEX)");
+			comment.add(null);
+			tag.add("copy_hex");
+
+			title.add(getResources().getString(R.string.common_copyToClipboard_text) + " (Base62)");
+			comment.add(null);
+			tag.add("copy_base62");
+
+			SelectionDialog copyDialog = new SelectionDialog(PasswordVaultActivity.this, title, comment, null, tag,
+					getResources().getString(R.string.common_copyToClipboard_text));
+			copyDialog.setAttachment(text);
+			copyDialog.setMessageCode(PWV_MESSAGE_KEM_COPY_ENCODING_DIALOG);
+			copyDialog.show();
+		}
+	});
+}
+
 private void installPasteFromClipboardButtonListener(Button button, EditText editText)
 {
 	button.setOnClickListener(new OnClickListener() {
@@ -1692,6 +1882,41 @@ private void installShowHideButtonListener(Button button, EditText editText)
 			handleShowHide(button, editText, null);
 		}
 	});
+}
+
+/**
+ * Show encoding choice dialog before sending secret to Text/File Encryptor
+ * @param field the SecureEditText containing the Base64 secret
+ * @param destination "text" or "file"
+ */
+private void kemShowEncryptorEncodingDialog(EditText field, String destination) {
+	String text = field.getText().toString().trim();
+	if (text.length() == 0) {
+		ComponentProvider.getImageToastKO(getResources().getString(R.string.common_noTextToCopy), this).show();
+		return;
+	}
+
+	List<String> title = new ArrayList<String>();
+	List<String> comment = new ArrayList<String>();
+	List<Object> tag = new ArrayList<Object>();
+
+	title.add("Base64");
+	comment.add(null);
+	tag.add(destination + ":base64");
+
+	title.add("HEX");
+	comment.add(null);
+	tag.add(destination + ":hex");
+
+	title.add("Base62");
+	comment.add(null);
+	tag.add(destination + ":base62");
+
+	SelectionDialog encodingDialog = new SelectionDialog(this, title, comment, null, tag,
+			getResources().getString(R.string.pwv_pqc_encoding));
+	encodingDialog.setAttachment(text);
+	encodingDialog.setMessageCode(PWV_MESSAGE_KEM_ENCRYPTOR_ENCODING_DIALOG);
+	encodingDialog.show();
 }
 
 /**
@@ -2098,6 +2323,142 @@ private void kemExtractSharedSecret(String algorithm, char[] privateKey, char[] 
 }
 
 /**
+ * Build a KEMDataModel from current editor fields
+ */
+private KEMDataModel kemBuildModelFromEditor() {
+	KEMDataModel model = new KEMDataModel();
+
+	String algName = KEMCipherProvider.getAlgorithmNameByIndex(kemAlgorithmSpinner.getSelectedItemPosition());
+	if (algName.contains("ML-KEM-512")) model.setVariant(KEMDataModel.VARIANT_ML_KEM_512);
+	else if (algName.contains("ML-KEM-768")) model.setVariant(KEMDataModel.VARIANT_ML_KEM_768);
+	else model.setVariant(KEMDataModel.VARIANT_ML_KEM_1024);
+
+	model.setEncoding(KEMDataModel.ENCODING_BASE64);
+
+	model.setPublicKey(new String(Helpers.trim(kemPublicKey.toCharArray())));
+	model.setPrivateKey(new String(Helpers.trim(kemPrivateKey.toCharArray())));
+	model.setSharedSecret(new String(Helpers.trim(kemSharedSecret.toCharArray())));
+	model.setEncapsulatedSecret(new String(Helpers.trim(kemSharedSecretEncapsulated.toCharArray())));
+	model.setNote(itemCommentEditText.getText().toString().trim());
+
+	return model;
+}
+
+/**
+ * Show export dialog with options
+ */
+private void kemShowExportDialog() {
+	KEMDataModel model = kemBuildModelFromEditor();
+
+	boolean hasData = !model.getPublicKey().isEmpty() || !model.getPrivateKey().isEmpty()
+			|| !model.getSharedSecret().isEmpty() || !model.getEncapsulatedSecret().isEmpty();
+	if (!hasData) {
+		ComponentProvider.getImageToastKO(getResources().getString(R.string.pwv_pqc_noDataToExport), this).show();
+		return;
+	}
+
+	String textBlock = model.toTextBlock();
+
+	List<String> title = new ArrayList<String>();
+	List<String> comment = new ArrayList<String>();
+	List<Object> tag = new ArrayList<Object>();
+
+	title.add(getResources().getString(R.string.pwv_pqc_exportToClipboard));
+	comment.add(null);
+	tag.add("kem_export_clipboard");
+
+	title.add(getResources().getString(R.string.pwv_pqc_exportToApp));
+	comment.add(null);
+	tag.add("kem_export_app");
+
+	title.add(getResources().getString(R.string.pwv_pqc_exportToFile));
+	comment.add(null);
+	tag.add("kem_export_file");
+
+	SelectionDialog exportDialog = new SelectionDialog(this, title, comment, null, tag,
+			getResources().getString(R.string.pwv_pqc_exportTextBlock));
+	exportDialog.setAttachment(textBlock);
+	exportDialog.setMessageCode(PWV_MESSAGE_KEM_EXPORT_DIALOG);
+	exportDialog.show();
+}
+
+/**
+ * Show import dialog with options
+ */
+private void kemShowImportDialog() {
+	List<String> title = new ArrayList<String>();
+	List<String> comment = new ArrayList<String>();
+	List<Object> tag = new ArrayList<Object>();
+
+	title.add(getResources().getString(R.string.pwv_pqc_importFromClipboard));
+	comment.add(null);
+	tag.add("kem_import_clipboard");
+
+	title.add(getResources().getString(R.string.pwv_pqc_importFromFile));
+	comment.add(null);
+	tag.add("kem_import_file");
+
+	SelectionDialog importDialog = new SelectionDialog(this, title, comment, null, tag,
+			getResources().getString(R.string.pwv_pqc_importTextBlock));
+	importDialog.setMessageCode(PWV_MESSAGE_KEM_IMPORT_DIALOG);
+	importDialog.show();
+}
+
+/**
+ * Show encoding choice dialog for text block export (Base64 or HEX)
+ * @param textBlock the Base64 text block to export
+ * @param destination "clipboard", "app", or "file"
+ */
+private void kemShowExportEncodingDialog(String textBlock, String destination) {
+	List<String> title = new ArrayList<String>();
+	List<String> comment = new ArrayList<String>();
+	List<Object> tag = new ArrayList<Object>();
+
+	title.add("Base64");
+	comment.add(null);
+	tag.add(destination + ":base64");
+
+	title.add("HEX");
+	comment.add(null);
+	tag.add(destination + ":hex");
+
+	SelectionDialog encodingDialog = new SelectionDialog(this, title, comment, null, tag,
+			getResources().getString(R.string.pwv_pqc_encoding));
+	encodingDialog.setAttachment(textBlock);
+	encodingDialog.setMessageCode(PWV_MESSAGE_KEM_EXPORT_ENCODING_DIALOG);
+	encodingDialog.show();
+}
+
+/**
+ * Apply parsed KEMDataModel to editor fields
+ */
+private void kemApplyModelToEditor(KEMDataModel model) {
+	// Set algorithm spinner
+	String algName = model.getAlgorithmName();
+	List<String> algorithms = KEMCipherProvider.getAvailableAlgorithms();
+	for (int i = 0; i < algorithms.size(); i++) {
+		if (algorithms.get(i).contains(algName)) {
+			kemAlgorithmSpinner.setSelection(i);
+			break;
+		}
+	}
+
+	// If imported model is HEX, convert values to Base64 for storage
+	boolean isHex = model.getEncoding() == KEMDataModel.ENCODING_HEX;
+
+	if (!model.getPublicKey().isEmpty())
+		kemPublicKey.setText(isHex ? new String(KEMCipherProvider.hexToBase64(model.getPublicKey().toCharArray())) : model.getPublicKey());
+	if (!model.getPrivateKey().isEmpty())
+		kemPrivateKey.setText(isHex ? new String(KEMCipherProvider.hexToBase64(model.getPrivateKey().toCharArray())) : model.getPrivateKey());
+	if (!model.getSharedSecret().isEmpty())
+		kemSharedSecret.setText(isHex ? new String(KEMCipherProvider.hexToBase64(model.getSharedSecret().toCharArray())) : model.getSharedSecret());
+	if (!model.getEncapsulatedSecret().isEmpty())
+		kemSharedSecretEncapsulated.setText(isHex ? new String(KEMCipherProvider.hexToBase64(model.getEncapsulatedSecret().toCharArray())) : model.getEncapsulatedSecret());
+	if (!model.getNote().isEmpty())
+		itemCommentEditText.setText(model.getNote());
+}
+
+/**
  * Set and Reset Item Detail Variables before show
  */
 private void prepareLayoutItemDetailForShow(boolean extendedItem, boolean kemItem) {
@@ -2127,6 +2488,7 @@ private void prepareLayoutItemDetailForShow(boolean extendedItem, boolean kemIte
 		customElementsView.setVisibility(View.VISIBLE);
 		nameKemOnlyContainer.setVisibility(View.GONE);
 		kemContainer.setVisibility(View.GONE);
+		kemTextBlockContainer.setVisibility(View.GONE);
 
 		customElementsAdapter = new CustomElementsAdapter(this, currentItem.getCustomElementsClone(), fontSizeMultiplier);
 		customElementsView.setAdapter(customElementsAdapter);
@@ -2158,6 +2520,7 @@ private void prepareLayoutItemDetailForShow(boolean extendedItem, boolean kemIte
 		customElementsView.setVisibility(View.GONE);
 		nameKemOnlyContainer.setVisibility(View.GONE);
 		kemContainer.setVisibility(View.GONE);
+		kemTextBlockContainer.setVisibility(View.GONE);
 
 		customElementsAdapter = new CustomElementsAdapter(this, new ArrayList<StringSentinel[]>(), fontSizeMultiplier);
 		customElementsView.setAdapter(customElementsAdapter);
@@ -2237,6 +2600,7 @@ private void makeLayoutItemDetailReadOnly() {
 	kemGenerateNewKeyPairButton.setVisibility(View.GONE);
 	kemGenerateNewSecretButton.setVisibility(View.GONE);
 	kemExtractSharedSecretButton.setVisibility(View.GONE);
+	kemTextBlockContainer.setVisibility(View.GONE);
 
 	itemColorSpinner.setEnabled(false);
 	kemAlgorithmSpinner.setEnabled(false);
@@ -2300,6 +2664,8 @@ private void makeLayoutItemDetailEditable() {
 	kemGenerateNewKeyPairButton.setVisibility(View.VISIBLE);
 	kemGenerateNewSecretButton.setVisibility(View.VISIBLE);
 	kemExtractSharedSecretButton.setVisibility(View.VISIBLE);
+	if (currentItem != null && currentItem.isKemItem()) kemTextBlockContainer.setVisibility(View.VISIBLE);
+	else kemTextBlockContainer.setVisibility(View.GONE);
 
 	itemColorSpinner.setEnabled(true);
 	kemAlgorithmSpinner.setEnabled(true);
@@ -2918,15 +3284,17 @@ public void onBackPressed() {
 									Helpers.compareDeepElements(currentItem.getCustomElements(), customElementsAdapter.getDataSet())
 					);
 
-			boolean kemItemChange =
-					currentItem.isKemItem() && !(
-							Arrays.equals(currentItem.getItemKemAlgorithm(), KEMCipherProvider.getAlgorithmNameByIndex(kemAlgorithmSpinner.getSelectedItemPosition()).toCharArray()) &&
-									Arrays.equals(currentItem.getItemKemPrivateKey(), Helpers.trim(kemPrivateKey.toCharArray())) &&
-									Arrays.equals(currentItem.getItemKemPublicKey(), Helpers.trim(kemPublicKey.toCharArray())) &&
-									Arrays.equals(currentItem.getItemKemSharedSecret(), Helpers.trim(kemSharedSecret.toCharArray())) &&
-									Arrays.equals(currentItem.getItemKemSharedSecretEncapsulated(), Helpers.trim(kemSharedSecretEncapsulated.toCharArray())) &&
-									Arrays.equals(currentItem.getItemKemSharedSecretExtracted(), Helpers.trim(kemSharedSecretExtracted.toCharArray()))
-					);
+			boolean kemItemChange = false;
+			if (currentItem.isKemItem()) {
+				kemItemChange = !(
+						Arrays.equals(currentItem.getItemKemAlgorithm(), KEMCipherProvider.getAlgorithmNameByIndex(kemAlgorithmSpinner.getSelectedItemPosition()).toCharArray()) &&
+								Arrays.equals(currentItem.getItemKemPrivateKey(), Helpers.trim(kemPrivateKey.toCharArray())) &&
+								Arrays.equals(currentItem.getItemKemPublicKey(), Helpers.trim(kemPublicKey.toCharArray())) &&
+								Arrays.equals(currentItem.getItemKemSharedSecret(), Helpers.trim(kemSharedSecret.toCharArray())) &&
+								Arrays.equals(currentItem.getItemKemSharedSecretEncapsulated(), Helpers.trim(kemSharedSecretEncapsulated.toCharArray())) &&
+								Arrays.equals(currentItem.getItemKemSharedSecretExtracted(), Helpers.trim(kemSharedSecretExtracted.toCharArray()))
+				);
+			}
 
 			if (itemChanged || extendedItemChange || kemItemChange || isItemConversionInProgress()) {
 				ComponentProvider.getBaseQuestionDialog(this,
@@ -2993,6 +3361,45 @@ public void onActivityResult(int requestCode, int resultCode, Intent resultData)
 			sldVeto = true;
 		else
 			setMessage(new ActivityMessage(EXIT_CASCADE, null));
+	} else if (requestCode == REQUEST_CODE_KEM_SAVE_TO_DIRECTORY && resultCode == RESULT_OK && resultData != null) {
+		sldVeto = true;
+		Uri treeUri = resultData.getData();
+		DocumentFile pickedDir = DocumentFile.fromTreeUri(this, treeUri);
+		try {
+			getContentResolver().takePersistableUriPermission(treeUri,
+					Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		if (pendingKemExportTextBlock != null && pickedDir != null) {
+			String textToSave = pendingKemExportTextBlock;
+			pendingKemExportTextBlock = null;
+			Dialog fileSaveDialog = ComponentProvider.getGenericSetFileNameDialog(this, textToSave, "kem_export", "txt", new CryptFileWrapper(pickedDir, this));
+			fileSaveDialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+			fileSaveDialog.show();
+		}
+	} else if (requestCode == REQUEST_CODE_KEM_LOAD_FROM_FILE && resultCode == RESULT_OK && resultData != null) {
+		sldVeto = true;
+		CryptFileWrapper chosenFile = Helpers.getCFWFromChooserIntent(this, resultData, false);
+		if (chosenFile != null) {
+			try {
+				String text = Helpers.loadStringFromFile(chosenFile);
+				KEMDataModel model = KEMDataModel.parse(text);
+				if (model == null) {
+					ComponentProvider.getImageToastKO(getResources().getString(R.string.pwv_pqc_importFailed), this).show();
+				} else {
+					kemApplyModelToEditor(model);
+					ComponentProvider.getImageToast(getResources().getString(R.string.pwv_pqc_importSuccess),
+							ImageToast.TOAST_IMAGE_OK, this).show();
+				}
+			} catch (Exception e) {
+				showErrorDialog(getResources().getString(R.string.common_invalidFile));
+			} catch (Throwable t) {
+				showErrorDialog(getResources().getString(R.string.common_insufficientMemory));
+			}
+		} else {
+			showErrorDialog(getResources().getString(R.string.common_invalidPath_text));
+		}
 	}
 }
 

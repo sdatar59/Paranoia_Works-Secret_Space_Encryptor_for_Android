@@ -121,6 +121,10 @@
 	<string name="common_newItems">새 항목</string>
 	<string name="common_replacedItems">바뀐 항목</string>
 	<string name="common_useHelpForDetails">자세한 내용은 도움말을 참조하십시오</string>
+	<string name="common_selectStegoAlgorithm">스테가노그래피 알고리즘 선택</string>
+	<string name="common_auto_recommended">자동 (권장)</string>
+	<string name="common_steganogramContainsFile"><![CDATA[이 스테가노그램에는 파일이 포함되어 있습니다.]]></string>
+	<string name="common_enterOutputFileName">출력 파일 이름 입력</string>
 	<string name="common_imagesizeunits_px">\u0020px\u0020</string>
 	<string name="common_browseForFile">파일 찾아보기 ...</string>
 	<string name="common_openFilePicker">파일 선택기 열기</string>
@@ -197,6 +201,8 @@
 	<string name="fe_fileactionDialog_wipeFolder">폴더 완전 삭제</string>
 	<string name="fe_fileactionDialog_wipeFiles">파일 완전 삭제</string>
 	<string name="fe_fileactionDialog_renameFile">파일 이름 바꾸기</string>
+	<string name="fe_fileactionDialog_createSteganogram">스테가노그램 생성</string>
+	<string name="fe_fileactionDialog_decryptSteganogram">스테가노그램 복호화</string>
 	<string name="fe_fileactionDialog_renameFolder">폴더 이름 바꾸기</string>
 	<string name="fe_fileactionDialog_noFileSelected">선택된 파일 없음</string>
 	<string name="fe_fileactionDialog_openFile">파일 열기</string>
@@ -242,6 +248,7 @@
 	<string name="fe_favouriteDialog_homeDir">홈 디렉터리</string>
 	<string name="fe_favouriteDialog_encFileDir">암호화된 파일 디렉터리</string>
 	<string name="fe_favouriteDialog_decFileDir">복호화된 파일 디렉터리</string>
+	<string name="fe_steganogramsDir">Steganograms Directory</string>
 	<string name="fe_favouriteDialog_setHome_confirmTitle">홈 설정</string>
 	<string name="fe_favouriteDialog_setHome_confirmQuestion"><![CDATA[현재 디렉터리를 홈으로 설정하시겠습니까?<br/><small>(<1>)</small>]]></string>
 	<string name="fe_favouriteDialog_setHome_confirm"><![CDATA[새 홈 디렉터리:<br/><small><1></small>]]></string>
@@ -300,6 +307,9 @@
 	<string name="me_loadFromFile">파일에서 로드</string>
 	<string name="me_pasteFromClipboard">클립보드에서 붙여넣기</string>
 	<string name="me_noTextToExport">내보낼 텍스트가 없습니다</string>
+	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
+	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
+	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
 
 	<string name="pwv_start_helpMe">도와주세요!</string>
 	<string name="pwv_folder_text">폴더</string>
@@ -353,8 +363,21 @@
 	<string name="pwv_pqc_generateKeyPair">새 키 쌍 생성</string>
 	<string name="pwv_pqc_Encapsulate">새 공유 비밀 생성</string>
 	<string name="pwv_pqc_Extract">공유 비밀 추출</string>
+	<string name="pwv_pqc_encoding">인코딩</string>
+	<string name="pwv_pqc_exportTextBlock">텍스트 블록으로 내보내기</string>
+	<string name="pwv_pqc_importTextBlock">텍스트 블록에서 가져오기</string>
+	<string name="pwv_pqc_exportToClipboard">클립보드에 복사</string>
+	<string name="pwv_pqc_exportToApp">애플리케이션으로 보내기</string>
+	<string name="pwv_pqc_exportToFile">파일에 저장</string>
+	<string name="pwv_pqc_importFromClipboard">클립보드에서 붙여넣기</string>
+	<string name="pwv_pqc_importFromFile">파일에서 불러오기</string>
+	<string name="pwv_pqc_importSuccess">KEM 데이터를 성공적으로 가져왔습니다</string>
+	<string name="pwv_pqc_importFailed">KEM 텍스트 블록을 구문 분석하지 못했습니다</string>
+	<string name="pwv_pqc_noDataToExport">내보낼 KEM 데이터가 없습니다</string>
+	<string name="pwv_pqc_kemBlockDetected">붙여넣은 텍스트에 KEM 키 데이터가 포함되어 있습니다. KEM 기능은 비밀번호 보관소에서 사용할 수 있습니다.</string>
+	<string name="pwv_pqc_incorrectHex">잘못된 HEX 인코딩</string>
 
-	
+
 	<string name="pwv_data_folder_00">내 직업</string>
 	<string name="pwv_data_folder_01">개인</string>
 	<string name="pwv_data_folder_02">팁: 길게 눌러 상세 정보 보기</string>
@@ -512,6 +535,8 @@
 	<string name="SI_AllowExternalAutofillComment">외부 애플리케이션이 SSE 내부의 텍스트 필드를 채우도록 허용</string>
 	<string name="SI_SpecialCommands">특수 명령어</string>
 	<string name="SI_SpecialCommandsComment">기타 유틸리티에서 특수 명령어 활성화</string>
+	<string name="SI_StegoAlgorithm">스테가노그래피 알고리즘</string>
+	<string name="SI_StegoAlgorithmComment">스테가노그래피 임베딩에 사용되는 알고리즘</string>
 	<string name="SIV_SameAsSource">원본과 동일</string>
 	<string name="SIV_CustomLocation">미리 정의된 위치</string>
 	<string name="SIV_LocationAsk">질문</string>
@@ -559,4 +584,7 @@
 	<string name="icon_spec_tip">특수. 팁</string>
 	<string name="icon_spec_keys">특수. 키</string>
 
+	<string name="SI_AppLanguage">애플리케이션 언어</string>
+	<string name="SI_AppLanguageComment">변경 후 애플리케이션 재시작이 필요합니다</string>
+	<string name="SIV_SystemDefault">시스템 기본값</string>
 </resources>

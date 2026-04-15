@@ -19,7 +19,7 @@ import java.util.Arrays;
  * Suppress Autofill + Set/Get Text as char[]
  *
  * @author Paranoia Works
- * @version 1.1.2
+ * @version 1.1.3
  */
 
 @SuppressLint("AppCompatCustomView")
@@ -79,6 +79,9 @@ public class SecureEditText extends EditText {
         Activity a = Helpers.getActivityFromContext(context);
         if(a != null && a instanceof CryptActivity)
             autofillEnabled = ((CryptActivity)a).getSettingDataHolder().getItemAsBoolean("SC_Common", "SI_AllowExternalAutofill");
+
+        if(!autofillEnabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+            setImportantForAutofill(IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
     }
 
     @TargetApi(Build.VERSION_CODES.LOLLIPOP)

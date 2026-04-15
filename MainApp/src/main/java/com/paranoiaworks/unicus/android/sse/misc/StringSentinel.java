@@ -22,7 +22,7 @@ import sse.org.bouncycastle.crypto.modes.SICBlockCipher;
  * Stores texts in operating memory in encrypted form
  *
  * @author Paranoia Works
- * @version 1.0.1
+ * @version 1.0.2
  */
 public class StringSentinel implements Serializable, Cloneable, Comparable<StringSentinel> {
 
@@ -149,9 +149,9 @@ public class StringSentinel implements Serializable, Cloneable, Comparable<Strin
         Object obj = super.clone();
         StringSentinel ssc = (StringSentinel)obj;
 
-        ssc.keyStamp = Helpers.getByteArrayCopy(this.keyStamp);
-        ssc.nonce = Helpers.getByteArrayCopy(this.nonce);
-        ssc.data = Helpers.getByteArrayCopy(this.data);
+        ssc.keyStamp = this.keyStamp != null ? Helpers.getByteArrayCopy(this.keyStamp) : null;
+        ssc.nonce = this.nonce != null ? Helpers.getByteArrayCopy(this.nonce) : null;
+        ssc.data = this.data != null ? Helpers.getByteArrayCopy(this.data) : null;
 
         return ssc;
     }

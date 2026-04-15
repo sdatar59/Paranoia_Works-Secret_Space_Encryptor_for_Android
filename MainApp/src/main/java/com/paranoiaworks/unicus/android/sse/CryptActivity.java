@@ -1,6 +1,9 @@
 package com.paranoiaworks.unicus.android.sse;
 
 import android.app.Activity;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.SystemClock;
@@ -31,7 +34,7 @@ import java.security.MessageDigest;
  * Base parent class for other activities
  *
  * @author Paranoia Works
- * @version 1.0.21
+ * @version 1.0.22
  */
 public abstract class CryptActivity extends Activity {
 
@@ -60,10 +63,36 @@ public abstract class CryptActivity extends Activity {
 	private static Object[] temporaryObjectStorage = null;
 	
 	public static final int COMMON_MESSAGE_SET_ENCRYPTOR = -101;
-	public static final int COMMON_MESSAGE_CONFIRM_EXIT = -102;	
+	public static final int COMMON_MESSAGE_CONFIRM_EXIT = -102;
 	public static final int RESTART_PASSWORDVAULTACTIVITY = 8001;
-	public static final int EXIT_CASCADE = 8888;	
-	
+	public static final int EXIT_CASCADE = 8888;
+
+	public static final String LANGUAGE_PREFS_NAME = "sse_language";
+	public static final String LANGUAGE_PREFS_KEY = "app_language";
+
+	@Override
+	protected void attachBaseContext(Context newBase) {
+		super.attachBaseContext(applyLanguageContext(newBase));
+	}
+
+	public static Context applyLanguageContext(Context context) {
+		SharedPreferences prefs = context.getSharedPreferences(LANGUAGE_PREFS_NAME, Context.MODE_PRIVATE);
+		String langCode = prefs.getString(LANGUAGE_PREFS_KEY, "system");
+		if (langCode == null || langCode.equals("system")) return context;
+
+		java.util.Locale locale;
+		if (langCode.contains("-")) {
+			String[] parts = langCode.split("-");
+			locale = new java.util.Locale(parts[0], parts[1]);
+		} else {
+			locale = new java.util.Locale(langCode);
+		}
+
+		java.util.Locale.setDefault(locale);
+		Configuration config = new Configuration(context.getResources().getConfiguration());
+		config.setLocale(locale);
+		return context.createConfigurationContext(config);
+	}
 
     @Override
     public void onCreate(Bundle savedInstanceState) {

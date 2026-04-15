@@ -67,6 +67,8 @@
     <string name="SI_ShowRootComment">показать корневую папку на этом устройстве</string>
     <string name="SI_SpecialCommands">Специальные команды</string>
     <string name="SI_SpecialCommandsComment">активирует специальные команды в Других утилитах</string>
+	<string name="SI_StegoAlgorithm">Стеганографический алгоритм</string>
+	<string name="SI_StegoAlgorithmComment">алгоритм, используемый для стеганографического встраивания</string>
     <string name="SI_SystemErrorLog">Включить системный журнал функций</string>
     <string name="SI_SystemErrorLogComment">только для целей устранения (по умолчанию: выключен)</string>
     <string name="SI_ThumbnailSize">Размер эскизов</string>
@@ -182,6 +184,7 @@
     <string name="common_notes_text">Заметки</string>
     <string name="common_ok_text">OK</string>
     <string name="common_openFilePicker">открыть выбор файла</string>
+	<string name="common_invalidFile">Недопустимый файл</string>
     <string name="common_outputImageSize">Выходной размер изображения (ширина x высота)</string>
     <string name="common_passwordCopiedToClipboard_text">Пароль скопирован в системный буфер обмена.</string>
     <string name="common_password_text">Пароль</string>
@@ -216,6 +219,7 @@
     <string name="common_textCopiedToSystemClipboard">Текст скопирован в системный буфер обмена.</string>
     <string name="common_text_createFolder">Создать папку</string>
     <string name="common_text_folderAlreadyExists">папка &lt;b>&lt;1>&lt;/b> уже существует</string>
+	<string name="common_cannotCreateAppDirectories"><![CDATA[Невозможно создать подкаталоги приложения:<br/><small><1></small><br/><br/>в:<br/><small><2></small><br/><br/>Некоторые функции могут быть недоступны.]]></string>
     <string name="common_text_length">Длина</string>
     <string name="common_text_newFolderName">Имя новой папки</string>
     <string name="common_title_text">Заголовок</string>
@@ -224,6 +228,10 @@
     <string name="common_unknownAlgorithm_text">Неизвестный алгоритм или повреждены данные.</string>
     <string name="common_unlock_text">Разблокировать</string>
     <string name="common_useHelpForDetails">используйте справку для подробностей</string>
+	<string name="common_selectStegoAlgorithm">Выберите стеганографический алгоритм</string>
+	<string name="common_auto_recommended">Авто (рекомендуется)</string>
+	<string name="common_steganogramContainsFile"><![CDATA[Эта стеганограмма содержит файл.]]></string>
+	<string name="common_enterOutputFileName">Введите имя выходного файла</string>
     <string name="common_warning_text">Внимание</string>
     <string name="common_whatsNew">Что нового</string>
     <string name="common_wiping_text">Зачистка</string>
@@ -256,6 +264,7 @@
     <string name="fe_emptyDir_text">Пустая папка</string>
     <string name="fe_encFilesAlreadyExistsWarning">&lt;b>&lt;small>Следующий(-е) .enc файл(-ы) уже существует(-ют):&lt;/b>&lt;/small></string>
     <string name="fe_favouriteDialog_decFileDir">Папка расшифрованных файлов</string>
+    <string name="fe_steganogramsDir">Steganograms Directory</string>
     <string name="fe_favouriteDialog_encFileDir">Папка зашифрованных файлов</string>
     <string name="fe_favouriteDialog_goHome">Перейти в домашнюю папку</string>
     <string name="fe_favouriteDialog_goToLastSAF">Перейти в последнюю выбранную SAF-папку</string>
@@ -279,6 +288,8 @@
     <string name="fe_fileactionDialog_noFileSelected">Нет выбранных файлов.</string>
     <string name="fe_fileactionDialog_openFile">Открыть файл</string>
     <string name="fe_fileactionDialog_renameFile">Переименовать файл</string>
+	<string name="fe_fileactionDialog_createSteganogram">Создать стеганограмму</string>
+	<string name="fe_fileactionDialog_decryptSteganogram">Расшифровать стеганограмму</string>
     <string name="fe_fileactionDialog_renameFolder">Переименовать папку</string>
     <string name="fe_fileactionDialog_selectAll">Выбрать все</string>
     <string name="fe_fileactionDialog_sendFile">Отправить</string>
@@ -410,6 +421,9 @@
     <string name="me_moreDialog_saveMessage_Saved">Текст &lt;b>&lt;1>&lt;/b> успешно сохранен.</string>
     <string name="me_moreDialog_saveMessage_SetNameTitle">Введите имя текста</string>
     <string name="me_noTextToExport">нет текста для экспорта</string>
+    <string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
+    <string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
+    <string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
     <string name="me_pasteFromClipboard">Вставить из буфера обмена</string>
     <string name="me_redTextWarning">Зашифрованный текст, возможно, не совпадает (выделенный красным текст) с текущим незашифрованным текстом. Продолжить?</string>
     <string name="me_saveToFile">Сохранить в файл</string>
@@ -425,6 +439,8 @@
     <string name="ou_applicationReport">Отчёт приложения</string>
     <string name="ou_benchmark_benchmark">АТТЕСТАЦИЯ</string>
     <string name="ou_benchmark_decryption">Расшифровка</string>
+	<string name="ou_benchmark_withoutMac">Без MAC</string>
+	<string name="ou_benchmark_withMac">С MAC</string>
     <string name="ou_benchmark_encryption">Шифрование</string>
     <string name="ou_benchmark_io_notincluded">Этот тест не включает время на операции ввода/вывода.</string>
     <string name="ou_benchmark_log">Журнал</string>
@@ -460,6 +476,7 @@
     <string name="passwordDialog_title_set_session">Задать пароль сессии</string>
     <string name="passwordGeneratorDialog_charset_text">Набор символов</string>
     <string name="passwordGeneratorDialog_copiedToClipboardOk">Пароль скопирован в системный буфер обмена.</string>
+	<string name="passwordGeneratorDialog_customCharSet">Пользовательский набор символов</string>
     <string name="passwordGeneratorDialog_excludeCharacters">"&amp;nbsp; Исключить символы: &lt;b>0O'`1l|I&lt;/b>"</string>
     <string name="passwordGeneratorDialog_generate_text">Генерировать</string>
     <string name="passwordGeneratorDialog_lehgth_text">Длина</string>
@@ -531,5 +548,21 @@
     <string name="pwv_pqc_generateKeyPair">Создать новую пару ключей</string>
     <string name="pwv_pqc_Encapsulate">Создать новый общий секрет</string>
     <string name="pwv_pqc_Extract">Извлечь общий секрет</string>
+    <string name="pwv_pqc_encoding">Кодировка</string>
+    <string name="pwv_pqc_exportTextBlock">Экспорт как текстовый блок</string>
+    <string name="pwv_pqc_importTextBlock">Импорт из текстового блока</string>
+    <string name="pwv_pqc_exportToClipboard">Копировать в буфер обмена</string>
+    <string name="pwv_pqc_exportToApp">Отправить в приложение</string>
+    <string name="pwv_pqc_exportToFile">Сохранить в файл</string>
+    <string name="pwv_pqc_importFromClipboard">Вставить из буфера обмена</string>
+    <string name="pwv_pqc_importFromFile">Загрузить из файла</string>
+    <string name="pwv_pqc_importSuccess">Данные KEM успешно импортированы</string>
+    <string name="pwv_pqc_importFailed">Не удалось разобрать текстовый блок KEM</string>
+    <string name="pwv_pqc_noDataToExport">Нет данных KEM для экспорта</string>
+    <string name="pwv_pqc_kemBlockDetected">Вставленный текст содержит данные ключей KEM. Функциональность KEM доступна в Хранилище паролей.</string>
+    <string name="pwv_pqc_incorrectHex">Неправильная кодировка HEX</string>
     <string name="s_saveSettings">Сохранить изменения</string>
+	<string name="SI_AppLanguage">Язык приложения</string>
+	<string name="SI_AppLanguageComment">после изменения необходим перезапуск приложения</string>
+	<string name="SIV_SystemDefault">Системный по умолчанию</string>
 </resources>

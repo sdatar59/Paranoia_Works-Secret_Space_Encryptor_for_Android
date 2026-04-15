@@ -41,7 +41,8 @@
 				<ul>
 					<li><b>Algoritmo: </b>Algoritmo de criptografia para o Criptografador de Texto.</li>
 					<li><b>Tamanho da Fonte: </b>Tamanho do texto nos campos de texto não criptografado/criptografado.</li>
-					<li><b>Codificação Final: </b>Codificação do texto de saída. Opções disponíveis: Base64 (padrão PTE), Base32 (RFC 4648), Apenas Números (0-9).</li>
+					<li><b>Codificação Final: </b>Codificação do texto de saída. Opções disponíveis: Base64 (padrão PTE), Base62 (a-Z + 0-9, sem caracteres especiais), Base32 (RFC 4648), Apenas Números (0-9).</li>
+					<li><b>Algoritmo Esteganográfico: </b>Algoritmo utilizado para incorporação esteganográfica. Opções: J-UNIWARD (melhor resistência à detecção) e F5 (mais rápido, bem estabelecido).</li>
 					<li><b>Adicionar Espaço: </b>Adicionar um espaço após cada N-ésimo caractere em textos codificados.</li>
 					<li><b>Ocultar Mensagens de Informação: </b>Ocultar mensagens pop-up menos importantes (por exemplo, "mensagem foi copiada para...").</li>
 					<li><b>Tela de Bloqueio: </b>Bloquear a tela do Criptografador de Texto quando o aplicativo vai para segundo plano (é "minimizado").</li>
@@ -51,6 +52,7 @@
 			<li id="anchor_fe"><b class="font120">Criptografador de Arquivos</b>
 				<ul>
 					<li><b>Algoritmo: </b>Algoritmo de criptografia para o Criptografador de Arquivos.</li>
+					<li><b>Algoritmo Esteganográfico: </b>Algoritmo utilizado para incorporação esteganográfica. Opções: J-UNIWARD (melhor resistência à detecção) e F5 (mais rápido, bem estabelecido).</li>
 					<li><b>Seleção Múltipla de Arquivos: (somente versão PRO)</b> - Ativar/desativar o modo de seleção múltipla de arquivos (processamento em lote).</li>
 					<li><b>Destino dos Arquivos Criptografados: </b><br/>
 						<b>Mesmo que a Fonte:</b> Arquivos de saída são colocados no mesmo diretório que os arquivos de entrada.<br/>

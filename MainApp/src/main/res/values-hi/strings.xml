@@ -121,6 +121,10 @@
 	<string name="common_newItems">नए आइटम</string>
 	<string name="common_replacedItems">बदले गए आइटम</string>
 	<string name="common_useHelpForDetails">अधिक विवरण के लिए सहायता का उपयोग करें</string>
+	<string name="common_selectStegoAlgorithm">स्टेगनोग्राफ़िक एल्गोरिदम चुनें</string>
+	<string name="common_auto_recommended">ऑटो (अनुशंसित)</string>
+	<string name="common_steganogramContainsFile"><![CDATA[इस स्टेगनोग्राम में एक फ़ाइल है।]]></string>
+	<string name="common_enterOutputFileName">आउटपुट फ़ाइल का नाम दर्ज करें</string>
 	<string name="common_imagesizeunits_px">\u0020px\u0020</string>
 	<string name="common_browseForFile">फ़ाइल के लिए ब्राउज़ करें ...</string>
 	<string name="common_openFilePicker">फ़ाइल पिकर खोलें</string>
@@ -197,6 +201,8 @@
 	<string name="fe_fileactionDialog_wipeFolder">फ़ोल्डर वाइप करें</string>
 	<string name="fe_fileactionDialog_wipeFiles">फ़ाइलें वाइप करें</string>
 	<string name="fe_fileactionDialog_renameFile">फ़ाइल का नाम बदलें</string>
+	<string name="fe_fileactionDialog_createSteganogram">स्टेगनोग्राम बनाएं</string>
+	<string name="fe_fileactionDialog_decryptSteganogram">स्टेगनोग्राम डिक्रिप्ट करें</string>
 	<string name="fe_fileactionDialog_renameFolder">फ़ोल्डर का नाम बदलें</string>
 	<string name="fe_fileactionDialog_noFileSelected">कोई फ़ाइल चयनित नहीं है</string>
 	<string name="fe_fileactionDialog_openFile">फ़ाइल खोलें</string>
@@ -242,6 +248,7 @@
 	<string name="fe_favouriteDialog_homeDir">होम डायरेक्टरी</string>
 	<string name="fe_favouriteDialog_encFileDir">एन्क्रिप्टेड फ़ाइल डायरेक्टरी</string>
 	<string name="fe_favouriteDialog_decFileDir">डिक्रिप्टेड फ़ाइल डायरेक्टरी</string>
+	<string name="fe_steganogramsDir">Steganograms Directory</string>
 	<string name="fe_favouriteDialog_setHome_confirmTitle">होम सेट करें</string>
 	<string name="fe_favouriteDialog_setHome_confirmQuestion"><![CDATA[वर्तमान डायरेक्टरी को होम के रूप में सेट करें?<br/><small>(<1>)</small>]]></string>
 	<string name="fe_favouriteDialog_setHome_confirm"><![CDATA[नई होम डायरेक्टरी:<br/><small><1></small>]]></string>
@@ -300,6 +307,9 @@
 	<string name="me_loadFromFile">फ़ाइल से लोड करें</string>
 	<string name="me_pasteFromClipboard">क्लिपबोर्ड से पेस्ट करें</string>
 	<string name="me_noTextToExport">निर्यात करने के लिए कोई टेक्स्ट नहीं</string>
+	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
+	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
+	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
 
 	<string name="pwv_start_helpMe">अंदर आने में मेरी मदद करें!</string>
 	<string name="pwv_folder_text">फ़ोल्डर</string>
@@ -353,6 +363,19 @@
 	<string name="pwv_pqc_generateKeyPair">नई कुंजी जोड़ी उत्पन्न करें</string>
 	<string name="pwv_pqc_Encapsulate">नया साझा रहस्य उत्पन्न करें</string>
 	<string name="pwv_pqc_Extract">साझा रहस्य निकालें</string>
+	<string name="pwv_pqc_encoding">एन्कोडिंग</string>
+	<string name="pwv_pqc_exportTextBlock">टेक्स्ट ब्लॉक के रूप में निर्यात करें</string>
+	<string name="pwv_pqc_importTextBlock">टेक्स्ट ब्लॉक से आयात करें</string>
+	<string name="pwv_pqc_exportToClipboard">क्लिपबोर्ड पर कॉपी करें</string>
+	<string name="pwv_pqc_exportToApp">एप्लिकेशन को भेजें</string>
+	<string name="pwv_pqc_exportToFile">फ़ाइल में सहेजें</string>
+	<string name="pwv_pqc_importFromClipboard">क्लिपबोर्ड से पेस्ट करें</string>
+	<string name="pwv_pqc_importFromFile">फ़ाइल से लोड करें</string>
+	<string name="pwv_pqc_importSuccess">KEM डेटा सफलतापूर्वक आयात किया गया</string>
+	<string name="pwv_pqc_importFailed">KEM टेक्स्ट ब्लॉक को पार्स करने में विफल</string>
+	<string name="pwv_pqc_noDataToExport">निर्यात करने के लिए कोई KEM डेटा नहीं</string>
+	<string name="pwv_pqc_kemBlockDetected">पेस्ट किए गए टेक्स्ट में KEM कुंजी डेटा है। KEM कार्यक्षमता पासवर्ड वॉल्ट में उपलब्ध है।</string>
+	<string name="pwv_pqc_incorrectHex">गलत HEX एन्कोडिंग</string>
 
 
 	<string name="pwv_data_folder_00">मेरा काम</string>
@@ -512,6 +535,8 @@
 	<string name="SI_AllowExternalAutofillComment">बाहरी एप्लिकेशनों को SSE के अंदर टेक्स्ट फ़ील्ड भरने की अनुमति दें</string>
 	<string name="SI_SpecialCommands">विशेष कमांड</string>
 	<string name="SI_SpecialCommandsComment">अन्य उपयोगिताओं में विशेष कमांड सक्षम करें</string>
+	<string name="SI_StegoAlgorithm">स्टेगनोग्राफ़िक एल्गोरिदम</string>
+	<string name="SI_StegoAlgorithmComment">स्टेगनोग्राफ़िक एम्बेडिंग के लिए उपयोग किया जाने वाला एल्गोरिदम</string>
 	<string name="SIV_SameAsSource">स्रोत के समान</string>
 	<string name="SIV_CustomLocation">पूर्वनिर्धारित स्थान</string>
 	<string name="SIV_LocationAsk">पूछें</string>
@@ -559,4 +584,7 @@
 	<string name="icon_spec_tip">विशेष सुझाव</string>
 	<string name="icon_spec_keys">विशेष कुंजियाँ</string>
 
+	<string name="SI_AppLanguage">अनुप्रयोग भाषा</string>
+	<string name="SI_AppLanguageComment">परिवर्तन के बाद अनुप्रयोग पुनर्स्टार्ट आवश्यक</string>
+	<string name="SIV_SystemDefault">सिस्टम डिफ़ॉल्ट</string>
 </resources>

@@ -75,7 +75,13 @@
 	<div class="anchor" id="steganography">
 		<h2>Esteganografia</h2>
 		<ul>
-			<li>Um recurso esteganográfico está incluído (ocultar texto dentro de uma imagem - JPG). Um algoritmo esteganográfico <b>(algoritmo F5)</b> é usado em combinação com o algoritmo de cifra simétrica escolhido para criar o esteganograma final (imagem JPEG).</li>
+			<li>Um recurso esteganográfico está incluído (ocultar textos ou arquivos dentro de uma imagem - JPG). Dois algoritmos esteganográficos estão disponíveis:</li>
+				<ul>
+					<li><b>J-UNIWARD</b> (padrão) — melhor resistência à estenálise estatística (mais difícil de detectar).</li>
+					<li><b>F5</b> — processamento mais rápido, algoritmo bem estabelecido, adequado para cargas menores.</li>
+				</ul>
+				<li>O algoritmo pode ser selecionado em <b>Configurações: Criptografador de Texto → Algoritmo Esteganográfico</b> (ou <b>Criptografador de Arquivos → Algoritmo Esteganográfico</b>).</li>
+				<li>Os recursos esteganográficos também estão disponíveis no <b>Criptografador de Arquivos</b> para ocultar arquivos dentro de imagens.</li>
 			<li><font color="red"><b>NOTA IMPORTANTE:</b> <i>Alguns aplicativos de comunicação (como WhatsApp, Viber, Messenger, etc.) podem redimensionar ou recomprimir imagens para reduzir a largura de banda. Dados ocultos são corrompidos durante este processo (JPGs usam compressão com perdas).</i> => <i>Por favor, teste todos os seus fluxos de trabalho e casos de uso pretendidos para verificar o processo.</i></font></li>
 		</ul>
 		<br/>

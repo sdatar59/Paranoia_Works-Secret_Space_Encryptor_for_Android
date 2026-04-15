@@ -121,6 +121,10 @@
 	<string name="common_newItems">Nouveaux éléments</string>
 	<string name="common_replacedItems">Éléments remplacés</string>
 	<string name="common_useHelpForDetails">consultez l\'aide pour plus de détails</string>
+	<string name="common_selectStegoAlgorithm">Sélectionner l\'algorithme stéganographique</string>
+	<string name="common_auto_recommended">Auto (recommandé)</string>
+	<string name="common_steganogramContainsFile"><![CDATA[Ce stéganogramme contient un fichier.]]></string>
+	<string name="common_enterOutputFileName">Entrez le nom du fichier de sortie</string>
 	<string name="common_imagesizeunits_px">\u0020px\u0020</string>
 	<string name="common_browseForFile">Parcourir les Fichiers ...</string>
 	<string name="common_openFilePicker">ouvrir le sélecteur de fichiers</string>
@@ -197,6 +201,8 @@
 	<string name="fe_fileactionDialog_wipeFolder">Effacer le Dossier</string>
 	<string name="fe_fileactionDialog_wipeFiles">Effacer les Fichiers</string>
 	<string name="fe_fileactionDialog_renameFile">Renommer le Fichier</string>
+	<string name="fe_fileactionDialog_createSteganogram">Créer un stéganogramme</string>
+	<string name="fe_fileactionDialog_decryptSteganogram">Déchiffrer le stéganogramme</string>
 	<string name="fe_fileactionDialog_renameFolder">Renommer le Dossier</string>
 	<string name="fe_fileactionDialog_noFileSelected">aucun fichier sélectionné</string>
 	<string name="fe_fileactionDialog_openFile">Ouvrir le Fichier</string>
@@ -242,6 +248,7 @@
 	<string name="fe_favouriteDialog_homeDir">Dossier Personnel</string>
 	<string name="fe_favouriteDialog_encFileDir">Dossier des Fichiers Chiffrés</string>
 	<string name="fe_favouriteDialog_decFileDir">Dossier des Fichiers Déchiffrés</string>
+	<string name="fe_steganogramsDir">Steganograms Directory</string>
 	<string name="fe_favouriteDialog_setHome_confirmTitle">Définir comme Perso</string>
 	<string name="fe_favouriteDialog_setHome_confirmQuestion"><![CDATA[Définir le dossier actuel comme dossier Personnel ?<br/><small>(<1>)</small>]]></string>
 	<string name="fe_favouriteDialog_setHome_confirm"><![CDATA[Nouveau Dossier Personnel :<br/><small><1></small>]]></string>
@@ -300,6 +307,9 @@
 	<string name="me_loadFromFile">Charger depuis un Fichier</string>
 	<string name="me_pasteFromClipboard">Coller depuis le Presse-papiers</string>
 	<string name="me_noTextToExport">aucun texte à exporter</string>
+	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
+	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
+	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
 
 	<string name="pwv_start_helpMe">Aidez-moi à entrer !</string>
 	<string name="pwv_folder_text">Dossier</string>
@@ -353,7 +363,20 @@
 	<string name="pwv_pqc_generateKeyPair">Générer une Nouvelle Paire de Clés</string>
 	<string name="pwv_pqc_Encapsulate">Générer un Nouveau Secret Partagé</string>
 	<string name="pwv_pqc_Extract">Extraire le Secret Partagé</string>
-	
+	<string name="pwv_pqc_encoding">Encodage</string>
+	<string name="pwv_pqc_exportTextBlock">Exporter en bloc de texte</string>
+	<string name="pwv_pqc_importTextBlock">Importer depuis un bloc de texte</string>
+	<string name="pwv_pqc_exportToClipboard">Copier dans le presse-papiers</string>
+	<string name="pwv_pqc_exportToApp">Envoyer à une application</string>
+	<string name="pwv_pqc_exportToFile">Enregistrer dans un fichier</string>
+	<string name="pwv_pqc_importFromClipboard">Coller depuis le presse-papiers</string>
+	<string name="pwv_pqc_importFromFile">Charger depuis un fichier</string>
+	<string name="pwv_pqc_importSuccess">Données KEM importées avec succès</string>
+	<string name="pwv_pqc_importFailed">Impossible d\'analyser le bloc de texte KEM</string>
+	<string name="pwv_pqc_noDataToExport">Aucune donnée KEM à exporter</string>
+	<string name="pwv_pqc_kemBlockDetected">Le texte collé contient des données de clés KEM. La fonctionnalité KEM est disponible dans le Coffre-fort de mots de passe.</string>
+	<string name="pwv_pqc_incorrectHex">Encodage HEX incorrect</string>
+
 	<string name="pwv_data_folder_00">Mon Travail</string>
 	<string name="pwv_data_folder_01">Personnel</string>
 	<string name="pwv_data_folder_02">Astuce : Appui long pour Détails</string>
@@ -510,6 +533,8 @@
 	<string name="SI_AllowExternalAutofillComment">autoriser les applications externes à remplir les champs de texte dans SSE</string>
 	<string name="SI_SpecialCommands">Commandes Spéciales</string>
 	<string name="SI_SpecialCommandsComment">activer les commandes spéciales dans Autres Utilitaires</string>
+	<string name="SI_StegoAlgorithm">Algorithme stéganographique</string>
+	<string name="SI_StegoAlgorithmComment">algorithme utilisé pour l\'intégration stéganographique</string>
 	<string name="SIV_SameAsSource">Identique à la Source</string>
 	<string name="SIV_CustomLocation">Emplacement Prédéfini</string>
 	<string name="SIV_LocationAsk">Demander</string>
@@ -556,4 +581,7 @@
 	<string name="icon_spec_tip">Spéc. Astuce</string>
 	<string name="icon_spec_keys">Spéc. Clés</string>
 
+	<string name="SI_AppLanguage">Langue de l\'application</string>
+	<string name="SI_AppLanguageComment">un redémarrage de l\'application est nécessaire après le changement</string>
+	<string name="SIV_SystemDefault">Par défaut du système</string>
 </resources>

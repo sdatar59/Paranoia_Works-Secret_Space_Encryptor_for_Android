@@ -45,7 +45,7 @@ import java.util.regex.Matcher;
  * Provides shared and even single-purpose Components (mainly dialogs) 
  * 
  * @author Paranoia Works
- * @version 1.0.15
+ * @version 1.0.16
  */ 
 public class ComponentProvider {
 	
@@ -714,7 +714,111 @@ public class ComponentProvider {
 
     	return dialog;
     }
-    
+
+	/** Generic Set File Name Dialog for saving text to a file (works with any CryptActivity) */
+	public static Dialog getGenericSetFileNameDialog(final Activity a, final String textToSave, final String defaultFileName, final String fileExtension, final CryptFileWrapper directory)
+	{
+		final Dialog dialog = new Dialog(a);
+
+		dialog.setCancelable(true);
+		dialog.setCanceledOnTouchOutside(false);
+		dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+		dialog.setContentView(R.layout.lc_settext_dialog);
+
+		final TextView titleView = (TextView)dialog.findViewById(R.id.STD_Title);
+		titleView.setText(a.getResources().getString(R.string.common_enterFileName_text));
+
+		final EditText enteredText = (EditText)dialog.findViewById(R.id.enteredText);
+		enteredText.setFilters(new InputFilter[] { Helpers.getFileNameInputFilter() });
+
+		if(defaultFileName != null && defaultFileName.trim().length() > 0) {
+			enteredText.setText(defaultFileName);
+			enteredText.selectAll();
+		}
+
+		final Handler miscHandler = new Handler()
+		{
+			public void handleMessage(Message msg)
+			{
+				if (msg.what == 1000)
+				{
+					ActivityMessage am = (ActivityMessage)msg.obj;
+					if(am.getAttachement().equals(new Integer(1)))
+					{
+						Object[] fileBundle = (Object[])am.getAttachement2();
+						String fileName = (String)fileBundle[1];
+						try {
+							Helpers.saveStringToFile(((CryptFileWrapper) fileBundle[0]).createFileWithReplace(fileName), textToSave);
+							getImageToast(a.getResources().getString(R.string.me_moreDialog_saveMessage_Saved).replaceAll("<1>", Matcher.quoteReplacement(fileName)), ImageToast.TOAST_IMAGE_OK, a).show();
+							dialog.cancel();
+						} catch (Exception e) {
+							getShowMessageDialog(a, "Error", e.getLocalizedMessage(), DRAWABLE_ICON_CANCEL).show();
+							e.printStackTrace();
+						}
+					}
+				}
+			}
+		};
+
+		// OK Button
+		Button okButton = (Button)dialog.findViewById(R.id.okButton);
+		okButton.setOnClickListener(new OnClickListener()
+		{
+			@Override
+			public void onClick(View v)
+			{
+				try {
+					String et = enteredText.getText().toString().trim();
+
+					if (et.equals(""))
+					{
+						getImageToast(a.getResources().getString(R.string.me_moreDialog_noName).toLowerCase(), ImageToast.TOAST_IMAGE_CANCEL, a).show();
+						return;
+					}
+
+					String fullFileName = et + "." + fileExtension;
+
+					if (directory.existsChild(fullFileName))
+					{
+						Object[] fileBundle = {directory, fullFileName};
+						getBaseQuestionDialog(a, miscHandler,
+								a.getResources().getString(R.string.common_replacefile_text),
+								a.getResources().getString(R.string.common_replacefile_question).replaceAll("<1>", Matcher.quoteReplacement(fullFileName)),
+								"", 1000, fileBundle).show();
+						return;
+					}
+					else
+					{
+						Helpers.saveStringToFile(directory.createFile(fullFileName), textToSave);
+					}
+
+					getImageToast(a.getResources().getString(R.string.me_moreDialog_saveMessage_Saved).replaceAll("<1>", Matcher.quoteReplacement(fullFileName)), ImageToast.TOAST_IMAGE_OK, a).show();
+
+				} catch (Exception e) {
+					getShowMessageDialog(a, "Error", e.getLocalizedMessage(), DRAWABLE_ICON_CANCEL).show();
+					e.printStackTrace();
+				}
+				dialog.cancel();
+			}
+		});
+
+
+		// Cancel Button
+		Button cancelButton = (Button)dialog.findViewById(R.id.cancelButton);
+		cancelButton.setOnClickListener(new OnClickListener()
+		{
+			@Override
+			public void onClick(View v)
+			{
+				dialog.cancel();
+			}
+		});
+
+		enteredText.requestFocus();
+
+		return dialog;
+	}
+
     public static Dialog getVaultSetNameDialog(View v, VaultV2 vault)
     {
     	return getVaultSetNameDialog((PasswordVaultActivity)v.getContext(), vault);

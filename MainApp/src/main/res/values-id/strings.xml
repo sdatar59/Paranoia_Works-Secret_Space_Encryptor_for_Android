@@ -121,6 +121,10 @@
 	<string name="common_newItems">Item baru</string>
 	<string name="common_replacedItems">Item diganti</string>
 	<string name="common_useHelpForDetails">gunakan bantuan untuk detail lebih lanjut</string>
+	<string name="common_selectStegoAlgorithm">Pilih Algoritma Steganografi</string>
+	<string name="common_auto_recommended">Otomatis (Disarankan)</string>
+	<string name="common_steganogramContainsFile"><![CDATA[Steganogram ini berisi muatan berkas.]]></string>
+	<string name="common_enterOutputFileName">Masukkan Nama Berkas Keluaran</string>
 	<string name="common_imagesizeunits_px">\u0020px\u0020</string>
 	<string name="common_browseForFile">Cari Berkas ...</string>
 	<string name="common_openFilePicker">buka pemilih berkas</string>
@@ -197,6 +201,8 @@
 	<string name="fe_fileactionDialog_wipeFolder">Hapus Permanen Folder</string>
 	<string name="fe_fileactionDialog_wipeFiles">Hapus Permanen Berkas</string>
 	<string name="fe_fileactionDialog_renameFile">Ganti Nama Berkas</string>
+	<string name="fe_fileactionDialog_createSteganogram">Buat Steganogram</string>
+	<string name="fe_fileactionDialog_decryptSteganogram">Dekripsi Steganogram</string>
 	<string name="fe_fileactionDialog_renameFolder">Ganti Nama Folder</string>
 	<string name="fe_fileactionDialog_noFileSelected">tidak ada berkas yang dipilih</string>
 	<string name="fe_fileactionDialog_openFile">Buka Berkas</string>
@@ -242,6 +248,7 @@
 	<string name="fe_favouriteDialog_homeDir">Direktori Beranda</string>
 	<string name="fe_favouriteDialog_encFileDir">Direktori Berkas Terenkripsi</string>
 	<string name="fe_favouriteDialog_decFileDir">Direktori Berkas Terdekripsi</string>
+	<string name="fe_steganogramsDir">Steganograms Directory</string>
 	<string name="fe_favouriteDialog_setHome_confirmTitle">Tetapkan Beranda</string>
 	<string name="fe_favouriteDialog_setHome_confirmQuestion"><![CDATA[Tetapkan dir saat ini sebagai Beranda?<br/><small>(<1>)</small>]]></string>
 	<string name="fe_favouriteDialog_setHome_confirm"><![CDATA[Dir Beranda Baru:<br/><small><1></small>]]></string>
@@ -300,6 +307,9 @@
 	<string name="me_loadFromFile">Muat dari Berkas</string>
 	<string name="me_pasteFromClipboard">Tempel dari Papan Klip</string>
 	<string name="me_noTextToExport">tidak ada teks untuk diekspor</string>
+	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
+	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
+	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
 
 	<string name="pwv_start_helpMe">Bantu saya masuk!</string>
 	<string name="pwv_folder_text">Folder</string>
@@ -353,8 +363,21 @@
 	<string name="pwv_pqc_generateKeyPair">Hasilkan Pasangan Kunci Baru</string>
 	<string name="pwv_pqc_Encapsulate">Hasilkan Rahasia Bersama Baru</string>
 	<string name="pwv_pqc_Extract">Ekstrak Rahasia Bersama</string>
+	<string name="pwv_pqc_encoding">Pengkodean</string>
+	<string name="pwv_pqc_exportTextBlock">Ekspor sebagai Blok Teks</string>
+	<string name="pwv_pqc_importTextBlock">Impor dari Blok Teks</string>
+	<string name="pwv_pqc_exportToClipboard">Salin ke Papan Klip</string>
+	<string name="pwv_pqc_exportToApp">Kirim ke Aplikasi</string>
+	<string name="pwv_pqc_exportToFile">Simpan ke File</string>
+	<string name="pwv_pqc_importFromClipboard">Tempel dari Papan Klip</string>
+	<string name="pwv_pqc_importFromFile">Muat dari File</string>
+	<string name="pwv_pqc_importSuccess">Data KEM berhasil diimpor</string>
+	<string name="pwv_pqc_importFailed">Gagal mengurai blok teks KEM</string>
+	<string name="pwv_pqc_noDataToExport">Tidak ada data KEM untuk diekspor</string>
+	<string name="pwv_pqc_kemBlockDetected">Teks yang ditempel berisi data kunci KEM. Fungsionalitas KEM tersedia di Brankas Kata Sandi.</string>
+	<string name="pwv_pqc_incorrectHex">Pengkodean HEX salah</string>
 
-	
+
 	<string name="pwv_data_folder_00">Pekerjaan Saya</string>
 	<string name="pwv_data_folder_01">Pribadi</string>
 	<string name="pwv_data_folder_02">Tip: Ketuk lama untuk Detail</string>
@@ -512,6 +535,8 @@
 	<string name="SI_AllowExternalAutofillComment">izinkan aplikasi eksternal mengisi bidang teks di dalam SSE</string>
 	<string name="SI_SpecialCommands">Perintah Khusus</string>
 	<string name="SI_SpecialCommandsComment">aktifkan perintah khusus di Utilitas Lain</string>
+	<string name="SI_StegoAlgorithm">Algoritma Steganografi</string>
+	<string name="SI_StegoAlgorithmComment">algoritma yang digunakan untuk penyematan steganografi</string>
 	<string name="SIV_SameAsSource">Sama seperti Sumber</string>
 	<string name="SIV_CustomLocation">Lokasi yang Ditentukan</string>
 	<string name="SIV_LocationAsk">Tanya</string>
@@ -559,4 +584,7 @@
 	<string name="icon_spec_tip">Spesial Tip</string>
 	<string name="icon_spec_keys">Spesial Kunci</string>
 
+	<string name="SI_AppLanguage">Bahasa Aplikasi</string>
+	<string name="SI_AppLanguageComment">diperlukan restart aplikasi setelah perubahan</string>
+	<string name="SIV_SystemDefault">Default Sistem</string>
 </resources>

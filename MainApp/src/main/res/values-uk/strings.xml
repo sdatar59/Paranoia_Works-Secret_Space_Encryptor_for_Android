@@ -116,6 +116,10 @@
   <string name="common_newIFolders">Нові папки</string>
   <string name="common_replacedItems">Замінені елементи</string>
   <string name="common_useHelpForDetails">використайте довідку для подробиць</string>
+	<string name="common_selectStegoAlgorithm">Виберіть стеганографічний алгоритм</string>
+	<string name="common_auto_recommended">Авто (рекомендовано)</string>
+	<string name="common_steganogramContainsFile"><![CDATA[Ця стеганограма містить файл.]]></string>
+	<string name="common_enterOutputFileName">Введіть ім\'я вихідного файлу</string>
   <string name="common_imagesizeunits_px">\u0020пкс\u0020</string>
   <string name="common_text_length">Довжина</string>
   <string name="common_error_invalid_mac_file">Невірний MAC (Message authentication code). Зашифрований файл було змінено.</string>
@@ -127,6 +131,7 @@
   <string name="common_text_createFolder">Створити папку</string>
   <string name="common_text_newFolderName">Назва нової папки</string>
   <string name="common_text_folderAlreadyExists"><![CDATA[папка <b><1></b> уже існує]]></string>
+	<string name="common_cannotCreateAppDirectories"><![CDATA[Неможливо створити підкаталоги додатку:<br/><small><1></small><br/><br/>у:<br/><small><2></small><br/><br/>Деякі функції можуть бути недоступні.]]></string>
   <string name="common_proVersionOnly_Text">тільки версія PRO</string>
   <string name="common_search_Text">Пошук</string>
   <string name="common_search_Important">Важливо</string>
@@ -181,6 +186,8 @@
   <string name="fe_fileactionDialog_wipeFolder">Зачистити папку</string>
   <string name="fe_fileactionDialog_wipeFiles">Зачистити файли</string>
   <string name="fe_fileactionDialog_renameFile">Перейменувати файл</string>
+	<string name="fe_fileactionDialog_createSteganogram">Створити стеганограму</string>
+	<string name="fe_fileactionDialog_decryptSteganogram">Розшифрувати стеганограму</string>
   <string name="fe_fileactionDialog_renameFolder">Перейменувати папку</string>
   <string name="fe_fileactionDialog_noFileSelected">Немає обраний файлів.</string>
   <string name="fe_fileactionDialog_openFile">Відкрити файл</string>
@@ -329,6 +336,19 @@
   <string name="pwv_pqc_generateKeyPair">Створити нову пару ключів</string>
   <string name="pwv_pqc_Encapsulate">Створити новий спільний секрет</string>
   <string name="pwv_pqc_Extract">Витягти спільний секрет</string>
+  <string name="pwv_pqc_encoding">Кодування</string>
+  <string name="pwv_pqc_exportTextBlock">Експорт як текстовий блок</string>
+  <string name="pwv_pqc_importTextBlock">Імпорт з текстового блоку</string>
+  <string name="pwv_pqc_exportToClipboard">Копіювати до буферу обміну</string>
+  <string name="pwv_pqc_exportToApp">Надіслати до додатку</string>
+  <string name="pwv_pqc_exportToFile">Зберегти у файл</string>
+  <string name="pwv_pqc_importFromClipboard">Вставити з буферу обміну</string>
+  <string name="pwv_pqc_importFromFile">Завантажити з файлу</string>
+  <string name="pwv_pqc_importSuccess">Дані KEM успішно імпортовано</string>
+  <string name="pwv_pqc_importFailed">Не вдалося розібрати текстовий блок KEM</string>
+  <string name="pwv_pqc_noDataToExport">Немає даних KEM для експорту</string>
+  <string name="pwv_pqc_kemBlockDetected">Вставлений текст містить дані ключів KEM. Функціональність KEM доступна у Сховищі паролів.</string>
+  <string name="pwv_pqc_incorrectHex">Неправильне кодування HEX</string>
   <string name="ou_passwordGenerator">Генератор паролів</string>
   <string name="ou_clipboardCleaner">Прибиральник буферу обміну</string>
   <string name="ou_algorithmBenchmark">Атестація алгоритмів</string>
@@ -340,6 +360,8 @@
   <string name="ou_benchmark_nc">В.К.</string>
   <string name="ou_benchmark_encryption">Шифрування</string>
   <string name="ou_benchmark_decryption">Розшифрування</string>
+	<string name="ou_benchmark_withoutMac">Без MAC</string>
+	<string name="ou_benchmark_withMac">З MAC</string>
   <string name="ou_benchmark_overallScore_text">Загальний рахунок</string>
   <string name="ou_benchmark_points_text">очок</string>
   <string name="ou_benchmark_io_notincluded">Цей тест не включає час на операції введення/виведення.</string>
@@ -353,6 +375,7 @@
   <string name="passwordGeneratorDialog_excludeCharacters">&amp;nbsp; Виключити символи: &lt;b&gt;0O\'`1l|I&lt;/b&gt;</string>
   <string name="passwordGeneratorDialog_replacePasswordQuestion">Поле пароля не порожнє. Замінити поточний пароль?</string>
   <string name="passwordGeneratorDialog_copiedToClipboardOk">Пароль скопійовано в системний буфер обміну.</string>
+	<string name="passwordGeneratorDialog_customCharSet">Власний набір символів</string>
   <string name="passwordDialog_title_set">Задати пароль</string>
   <string name="passwordDialog_title_set_session">Задати пароль сесії</string>
   <string name="passwordDialog_title_enter">Введіть пароль</string>
@@ -478,6 +501,7 @@
   <string name="fe_favouriteDialog_homeDir">Домашня папка</string>
   <string name="fe_favouriteDialog_encFileDir">Папка зашифрованих файлів</string>
   <string name="fe_favouriteDialog_decFileDir">Папка розшифрованих файлів</string>
+  <string name="fe_steganogramsDir">Steganograms Directory</string>
   <string name="fe_select_destination">Вибрати кінцеву папку</string>
   <string name="fe_report_outputFilePath">Шлях виводу</string>
   <string name="fe_encFilesAlreadyExistsWarning"><![CDATA[<b><small>Наступний(-і) файл(-и) .enc вже існує(-ють):</b></small>]]></string>
@@ -512,6 +536,7 @@
   <string name="SI_AppStartProtectionComment">запитувати аутентифікацію для кожного запуску додатка (див. довідку дадатка для подробиць)</string>	
   <string name="common_browseForFile">Вибрати файл...</string>
   <string name="common_openFilePicker">відкрити вибір файла</string>
+	<string name="common_invalidFile">Недійсний файл</string>
   <string name="common_replaceText_question">Ви бажаєте замінити існуючий текст?</string>
   <string name="fe_sourceFilesSDeleted">Початковий файл(и) видалено</string>
   <string name="SI_RunClipboardCleanerOnExit">Очистіть Буфер Обміну при Виході</string>
@@ -527,9 +552,17 @@
   <string name="me_loadFromFile">Завантажити з файлу</string>
   <string name="me_pasteFromClipboard">Вставити з буфера</string>
   <string name="me_noTextToExport">відсутній текст для експортування</string>
+  <string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
+  <string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
+  <string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
   <string name="common_import_text">Імпорт</string>
   <string name="common_export_text">Експорт</string>
   <string name="common_confirm_text">Підтвердити</string>
   <string name="SI_SpecialCommands">Спеціальні команди</string>
   <string name="SI_SpecialCommandsComment">активує спеціальні команди в Інші програми</string>
+	<string name="SI_StegoAlgorithm">Стеганографічний алгоритм</string>
+	<string name="SI_StegoAlgorithmComment">алгоритм, що використовується для стеганографічного вбудовування</string>
+	<string name="SI_AppLanguage">Мова додатку</string>
+	<string name="SI_AppLanguageComment">після зміни необхідний перезапуск додатку</string>
+	<string name="SIV_SystemDefault">Системне за замовчуванням</string>
 </resources>

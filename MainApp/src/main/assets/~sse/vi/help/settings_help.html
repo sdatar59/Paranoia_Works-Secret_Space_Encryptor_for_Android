@@ -41,7 +41,8 @@
                 <ul>
                     <li><b>Thuật toán: </b>Thuật toán mã hóa cho Trình mã hóa Văn bản.</li>
                     <li><b>Kích thước Phông chữ: </b>Kích thước văn bản trong các trường văn bản không mã hóa/mã hóa.</li>
-                    <li><b>Mã hóa Cuối cùng: </b>Mã hóa văn bản đầu ra. Các tùy chọn khả dụng: Base64 (mặc định PTE), Base32 (RFC 4648), Chỉ Số (0-9).</li>
+                    <li><b>Mã hóa Cuối cùng: </b>Mã hóa văn bản đầu ra. Các tùy chọn khả dụng: Base64 (mặc định PTE), Base62 (a-Z + 0-9, không có ký tự đặc biệt), Base32 (RFC 4648), Chỉ Số (0-9).</li>
+					<li><b>Thuật toán Steganographic: </b>Thuật toán được sử dụng cho việc nhúng steganographic. Tùy chọn: J-UNIWARD (khả năng chống phát hiện tốt hơn) và F5 (nhanh hơn, đã được kiểm chứng).</li>
                     <li><b>Thêm Khoảng trắng: </b>Thêm khoảng trắng sau mỗi ký tự thứ N trong văn bản được mã hóa.</li>
                     <li><b>Ẩn Thông báo Thông tin: </b>Ẩn các thông báo pop-up ít quan trọng hơn (ví dụ: "tin nhắn đã được sao chép vào...").</li>
                     <li><b>Màn hình Khóa: </b>Khóa màn hình Trình mã hóa Văn bản khi ứng dụng chạy nền (được "thu nhỏ").</li>
@@ -51,6 +52,7 @@
             <li id="anchor_fe"><b class="font120">Trình mã hóa tệp</b>
                 <ul>
                     <li><b>Thuật toán: </b>Thuật toán mã hóa cho Trình mã hóa Tệp.</li>
+					<li><b>Thuật toán Steganographic: </b>Thuật toán được sử dụng cho việc nhúng steganographic. Tùy chọn: J-UNIWARD (khả năng chống phát hiện tốt hơn) và F5 (nhanh hơn, đã được kiểm chứng).</li>
                     <li><b>Chọn Nhiều Tệp: (Chỉ phiên bản PRO)</b> - Kích hoạt/hủy kích hoạt chế độ chọn nhiều tệp (xử lý hàng loạt).</li>
                     <li><b>Đích Tệp Mã hóa: </b><br/>
                         <b>Giống như Nguồn:</b> Các tệp đầu ra được đặt trong cùng thư mục với các tệp đầu vào.<br/>

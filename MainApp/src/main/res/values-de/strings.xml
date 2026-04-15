@@ -121,6 +121,10 @@
 	<string name="common_newItems">Neue Einträge</string>
 	<string name="common_replacedItems">Ersetzte Einträge</string>
 	<string name="common_useHelpForDetails">Weitere Details finden Sie in der Hilfe</string>
+	<string name="common_selectStegoAlgorithm">Steganografischen Algorithmus auswählen</string>
+	<string name="common_auto_recommended">Auto (empfohlen)</string>
+	<string name="common_steganogramContainsFile"><![CDATA[Dieses Steganogramm enthält eine Datei.]]></string>
+	<string name="common_enterOutputFileName">Ausgabedateinamen eingeben</string>
 	<string name="common_imagesizeunits_px">\u0020px\u0020</string>
 	<string name="common_browseForFile">Datei suchen ...</string>
 	<string name="common_openFilePicker">Dateiauswahl öffnen</string>
@@ -197,6 +201,8 @@
 	<string name="fe_fileactionDialog_wipeFolder">Ordner sicher löschen</string>
 	<string name="fe_fileactionDialog_wipeFiles">Dateien sicher löschen</string>
 	<string name="fe_fileactionDialog_renameFile">Datei umbenennen</string>
+	<string name="fe_fileactionDialog_createSteganogram">Steganogramm erstellen</string>
+	<string name="fe_fileactionDialog_decryptSteganogram">Steganogramm entschlüsseln</string>
 	<string name="fe_fileactionDialog_renameFolder">Ordner umbenennen</string>
 	<string name="fe_fileactionDialog_noFileSelected">Keine Datei ausgewählt</string>
 	<string name="fe_fileactionDialog_openFile">Datei öffnen</string>
@@ -242,6 +248,7 @@
 	<string name="fe_favouriteDialog_homeDir">Home-Verzeichnis</string>
 	<string name="fe_favouriteDialog_encFileDir">Verzeichnis für verschlüsselte Dateien</string>
 	<string name="fe_favouriteDialog_decFileDir">Verzeichnis für entschlüsselte Dateien</string>
+	<string name="fe_steganogramsDir">Steganograms Directory</string>
 	<string name="fe_favouriteDialog_setHome_confirmTitle">Home festlegen</string>
 	<string name="fe_favouriteDialog_setHome_confirmQuestion"><![CDATA[Aktuelles Verzeichnis als Home festlegen?<br/><small>(<1>)</small>]]></string>
 	<string name="fe_favouriteDialog_setHome_confirm"><![CDATA[Neues Home-Verzeichnis:<br/><small><1></small>]]></string>
@@ -300,6 +307,9 @@
 	<string name="me_loadFromFile">Aus Datei laden</string>
 	<string name="me_pasteFromClipboard">Aus Zwischenablage einfügen</string>
 	<string name="me_noTextToExport">Kein Text zum Exportieren</string>
+	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
+	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
+	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
 
 	<string name="pwv_start_helpMe">Hilf mir reinzukommen!</string>
 	<string name="pwv_folder_text">Ordner</string>
@@ -353,8 +363,21 @@
 	<string name="pwv_pqc_generateKeyPair">Neues Schlüsselpaar generieren</string>
 	<string name="pwv_pqc_Encapsulate">Neues gemeinsames Geheimnis generieren</string>
 	<string name="pwv_pqc_Extract">Gemeinsames Geheimnis extrahieren</string>
+	<string name="pwv_pqc_encoding">Kodierung</string>
+	<string name="pwv_pqc_exportTextBlock">Als Textblock exportieren</string>
+	<string name="pwv_pqc_importTextBlock">Aus Textblock importieren</string>
+	<string name="pwv_pqc_exportToClipboard">In Zwischenablage kopieren</string>
+	<string name="pwv_pqc_exportToApp">An Anwendung senden</string>
+	<string name="pwv_pqc_exportToFile">In Datei speichern</string>
+	<string name="pwv_pqc_importFromClipboard">Aus Zwischenablage einfügen</string>
+	<string name="pwv_pqc_importFromFile">Aus Datei laden</string>
+	<string name="pwv_pqc_importSuccess">KEM-Daten erfolgreich importiert</string>
+	<string name="pwv_pqc_importFailed">KEM-Textblock konnte nicht analysiert werden</string>
+	<string name="pwv_pqc_noDataToExport">Keine KEM-Daten zum Exportieren</string>
+	<string name="pwv_pqc_kemBlockDetected">Der eingefügte Text enthält KEM-Schlüsseldaten. Die KEM-Funktionalität ist im Passworttresor verfügbar.</string>
+	<string name="pwv_pqc_incorrectHex">Falsche HEX-Kodierung</string>
 
-	
+
 	<string name="pwv_data_folder_00">Mein Job</string>
 	<string name="pwv_data_folder_01">Persönlich</string>
 	<string name="pwv_data_folder_02">Ein Tipp: Lange tippen für Details</string>
@@ -512,6 +535,8 @@
 	<string name="SI_AllowExternalAutofillComment">Externen Anwendungen erlauben, Textfelder innerhalb von SSE auszufüllen</string>
 	<string name="SI_SpecialCommands">Spezialbefehle</string>
 	<string name="SI_SpecialCommandsComment">Spezialbefehle in Weitere Dienstprogramme aktivieren</string>
+	<string name="SI_StegoAlgorithm">Steganografischer Algorithmus</string>
+	<string name="SI_StegoAlgorithmComment">Algorithmus für steganografische Einbettung</string>
 	<string name="SIV_SameAsSource">Wie Quelle</string>
 	<string name="SIV_CustomLocation">Vordefinierter Ort</string>
 	<string name="SIV_LocationAsk">Fragen</string>
@@ -559,4 +584,7 @@
 	<string name="icon_spec_tip">Spez. Tipp</string>
 	<string name="icon_spec_keys">Spez. Schlüssel</string>
 
+	<string name="SI_AppLanguage">Anwendungssprache</string>
+	<string name="SI_AppLanguageComment">nach Änderung ist ein Neustart der Anwendung erforderlich</string>
+	<string name="SIV_SystemDefault">Systemstandard</string>
 </resources>

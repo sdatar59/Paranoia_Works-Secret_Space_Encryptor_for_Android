@@ -75,7 +75,13 @@
 	<div class="anchor" id="steganography">
 		<h2>Steganografi</h2>
 		<ul>
-			<li>Fitur steganografi disertakan (menyembunyikan teks di dalam gambar - JPG). Sebuah algoritma steganografi <b>(algoritma F5)</b> digunakan dalam kombinasi dengan algoritma cipher simetris yang dipilih untuk membuat steganogram akhir (gambar JPEG).</li>
+			<li>Fitur steganografi disertakan (menyembunyikan teks atau file di dalam gambar - JPG). Dua algoritma steganografi tersedia:</li>
+				<ul>
+					<li><b>J-UNIWARD</b> (default) — ketahanan lebih baik terhadap steganalisis statistik (lebih sulit dideteksi).</li>
+					<li><b>F5</b> — pemrosesan lebih cepat, algoritma yang sudah mapan, cocok untuk muatan yang lebih kecil.</li>
+				</ul>
+				<li>Algoritma dapat dipilih di <b>Pengaturan: Enkriptor Teks → Algoritma Steganografi</b> (atau <b>Enkriptor File → Algoritma Steganografi</b>).</li>
+				<li>Fitur steganografi juga tersedia di <b>Enkriptor File</b> untuk menyembunyikan file di dalam gambar.</li>
 			<li><font color="red"><b>CATATAN PENTING:</b> <i>Beberapa aplikasi komunikasi (seperti WhatsApp, Viber, Messenger, dll.) dapat mengubah ukuran atau mengompres ulang gambar untuk mengurangi bandwidth. Data tersembunyi rusak selama proses ini (JPG menggunakan kompresi lossy).</i> => <i>Silakan uji semua alur kerja dan kasus penggunaan yang Anda inginkan untuk memverifikasi prosesnya.</i></font></li>
 		</ul>
 		<br/>

@@ -121,6 +121,10 @@
 	<string name="common_newItems">Nuovi elementi</string>
 	<string name="common_replacedItems">Elementi sostituiti</string>
 	<string name="common_useHelpForDetails">usa l\'aiuto per maggiori dettagli</string>
+	<string name="common_selectStegoAlgorithm">Seleziona Algoritmo Steganografico</string>
+	<string name="common_auto_recommended">Auto (consigliato)</string>
+	<string name="common_steganogramContainsFile"><![CDATA[Questo steganogramma contiene un file.]]></string>
+	<string name="common_enterOutputFileName">Inserisci il Nome del File di Output</string>
 	<string name="common_imagesizeunits_px">\u0020px\u0020</string>
 	<string name="common_browseForFile">Sfoglia File ...</string>
 	<string name="common_openFilePicker">apri selettore file</string>
@@ -197,6 +201,8 @@
 	<string name="fe_fileactionDialog_wipeFolder">Cancella Cartella</string>
 	<string name="fe_fileactionDialog_wipeFiles">Cancella File</string>
 	<string name="fe_fileactionDialog_renameFile">Rinomina File</string>
+	<string name="fe_fileactionDialog_createSteganogram">Crea Steganogramma</string>
+	<string name="fe_fileactionDialog_decryptSteganogram">Decifra Steganogramma</string>
 	<string name="fe_fileactionDialog_renameFolder">Rinomina Cartella</string>
 	<string name="fe_fileactionDialog_noFileSelected">nessun file selezionato</string>
 	<string name="fe_fileactionDialog_openFile">Apri File</string>
@@ -242,6 +248,7 @@
 	<string name="fe_favouriteDialog_homeDir">Cartella Home</string>
 	<string name="fe_favouriteDialog_encFileDir">Cartella File Cifrati</string>
 	<string name="fe_favouriteDialog_decFileDir">Cartella File Decifrati</string>
+	<string name="fe_steganogramsDir">Steganograms Directory</string>
 	<string name="fe_favouriteDialog_setHome_confirmTitle">Imposta Home</string>
 	<string name="fe_favouriteDialog_setHome_confirmQuestion"><![CDATA[Impostare la cartella corrente come Home?<br/><small>({1})</small>]]></string>
 	<string name="fe_favouriteDialog_setHome_confirm"><![CDATA[Nuova Cartella Home:<br/><small>{1}</small>]]></string>
@@ -300,6 +307,9 @@
 	<string name="me_loadFromFile">Carica da File</string>
 	<string name="me_pasteFromClipboard">Incolla da Appunti</string>
 	<string name="me_noTextToExport">nessun testo da esportare</string>
+	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
+	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
+	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
 
 	<string name="pwv_start_helpMe">Aiutami ad entrare!</string>
 	<string name="pwv_folder_text">Cartella</string>
@@ -353,8 +363,21 @@
 	<string name="pwv_pqc_generateKeyPair">Genera Nuova Coppia di Chiavi</string>
 	<string name="pwv_pqc_Encapsulate">Genera Nuovo Segreto Condiviso</string>
 	<string name="pwv_pqc_Extract">Estrai Segreto Condiviso</string>
+	<string name="pwv_pqc_encoding">Codifica</string>
+	<string name="pwv_pqc_exportTextBlock">Esporta come blocco di testo</string>
+	<string name="pwv_pqc_importTextBlock">Importa da blocco di testo</string>
+	<string name="pwv_pqc_exportToClipboard">Copia negli appunti</string>
+	<string name="pwv_pqc_exportToApp">Invia all\'applicazione</string>
+	<string name="pwv_pqc_exportToFile">Salva su file</string>
+	<string name="pwv_pqc_importFromClipboard">Incolla dagli appunti</string>
+	<string name="pwv_pqc_importFromFile">Carica da file</string>
+	<string name="pwv_pqc_importSuccess">Dati KEM importati con successo</string>
+	<string name="pwv_pqc_importFailed">Impossibile analizzare il blocco di testo KEM</string>
+	<string name="pwv_pqc_noDataToExport">Nessun dato KEM da esportare</string>
+	<string name="pwv_pqc_kemBlockDetected">Il testo incollato contiene dati di chiavi KEM. La funzionalità KEM è disponibile nel Vault delle Password.</string>
+	<string name="pwv_pqc_incorrectHex">Codifica HEX errata</string>
 
-	
+
 	<string name="pwv_data_folder_00">Il Mio Lavoro</string>
 	<string name="pwv_data_folder_01">Personale</string>
 	<string name="pwv_data_folder_02">Suggerimento: Tocco lungo per Dettagli</string>
@@ -512,6 +535,8 @@
 	<string name="SI_AllowExternalAutofillComment">consenti ad applicazioni esterne di riempire i campi di testo all\'interno di SSE</string>
 	<string name="SI_SpecialCommands">Comandi Speciali</string>
 	<string name="SI_SpecialCommandsComment">abilita comandi speciali in Altre Utilità</string>
+	<string name="SI_StegoAlgorithm">Algoritmo Steganografico</string>
+	<string name="SI_StegoAlgorithmComment">algoritmo utilizzato per l\'incorporamento steganografico</string>
 	<string name="SIV_SameAsSource">Come Sorgente</string>
 	<string name="SIV_CustomLocation">Posizione Predefinita</string>
 	<string name="SIV_LocationAsk">Chiedi</string>
@@ -559,4 +584,7 @@
 	<string name="icon_spec_tip">Spec. Suggerimento</string>
 	<string name="icon_spec_keys">Spec. Chiavi</string>
 
+	<string name="SI_AppLanguage">Lingua dell\'applicazione</string>
+	<string name="SI_AppLanguageComment">è necessario riavviare l\'applicazione dopo la modifica</string>
+	<string name="SIV_SystemDefault">Predefinito di sistema</string>
 </resources>

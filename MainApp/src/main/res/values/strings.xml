@@ -126,7 +126,7 @@
 	<string name="common_newItems">New items</string>
 	<string name="common_replacedItems">Replaced items</string>
 	<string name="common_useHelpForDetails">use help for more details</string>
-	<string name="common_imagesizeunits_px">\u0020px\u0020</string>
+	<string name="common_imagesizeunits_px" translatable="false">\u0020px\u0020</string>
 	<string name="common_browseForFile">Browse for File ...</string>
 	<string name="common_openFilePicker">open file picker</string>
 	<string name="common_invalidFile">Invalid file</string>
@@ -251,6 +251,7 @@
 	<string name="fe_favouriteDialog_homeDir">Home Directory</string>
 	<string name="fe_favouriteDialog_encFileDir">Encrypted Files Directory</string>
 	<string name="fe_favouriteDialog_decFileDir">Decrypted Files Directory</string>
+	<string name="fe_steganogramsDir">Steganograms Directory</string>
 	<string name="fe_favouriteDialog_setHome_confirmTitle">Set Home</string>
 	<string name="fe_favouriteDialog_setHome_confirmQuestion"><![CDATA[Set current dir as Home?<br/><small>(<1>)</small>]]></string>
 	<string name="fe_favouriteDialog_setHome_confirm"><![CDATA[New Home Dir:<br/><small><1></small>]]></string>
@@ -310,6 +311,9 @@
 	<string name="me_loadFromFile">Load from File</string>
 	<string name="me_pasteFromClipboard">Paste from Clipboard</string>
 	<string name="me_noTextToExport">no text to export</string>
+	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
+	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
+	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
 
 	<!-- PasswordVault Activity -->
 	<string name="pwv_start_helpMe">Help me get in!</string>
@@ -364,8 +368,21 @@
 	<string name="pwv_pqc_generateKeyPair">Generate New Key Pair</string>
 	<string name="pwv_pqc_Encapsulate">Generate New Shared Secret</string>
 	<string name="pwv_pqc_Extract">Extract Shared Secret</string>
+	<string name="pwv_pqc_encoding">Encoding</string>
+	<string name="pwv_pqc_exportTextBlock">Export as Text Block</string>
+	<string name="pwv_pqc_importTextBlock">Import from Text Block</string>
+	<string name="pwv_pqc_exportToClipboard">Copy to Clipboard</string>
+	<string name="pwv_pqc_exportToApp">Send to Application</string>
+	<string name="pwv_pqc_exportToFile">Save to File</string>
+	<string name="pwv_pqc_importFromClipboard">Paste from Clipboard</string>
+	<string name="pwv_pqc_importFromFile">Load from File</string>
+	<string name="pwv_pqc_importSuccess">KEM data imported successfully</string>
+	<string name="pwv_pqc_importFailed">Failed to parse KEM text block</string>
+	<string name="pwv_pqc_noDataToExport">No KEM data to export</string>
+	<string name="pwv_pqc_kemBlockDetected">The pasted text contains KEM key data. KEM functionality is available in the Password Vault.</string>
+	<string name="pwv_pqc_incorrectHex">Incorrect HEX encoding</string>
 
-	
+
 	<string name="pwv_data_folder_00">My Job</string>
 	<string name="pwv_data_folder_01">Personal</string>
 	<string name="pwv_data_folder_02">Tip: Long-tap for Details</string>
@@ -530,12 +547,16 @@
 	<string name="SI_AllowExternalAutofillComment">allow external applications to fill in text fields inside SSE</string>
 	<string name="SI_SpecialCommands">Special Commands</string>
 	<string name="SI_SpecialCommandsComment">enable special commands in Other Utilities</string>
+	<string name="SI_AppLanguage">Application Language</string>
+	<string name="SI_AppLanguageComment">application restart is needed after change</string>
+	<string name="SIV_SystemDefault">System Default</string>
 	<string name="SIV_SameAsSource">Same as Source</string>
 	<string name="SIV_CustomLocation">Predefined Location</string>
 	<string name="SIV_LocationAsk">Ask</string>
 	<string name="SIV_DisableThumbnails">Disable Thumbnails</string>
 	<string name="SIV_Base64SSE">Base64 (PTE default)</string>
-	<string name="SIV_Base32EAM">Base32 (RFC 4648)</string>
+	<string name="SIV_Base62" translatable="false">Base62 (a-Z + 0-9)</string>
+	<string name="SIV_Base32EAM" translatable="false">Base32 (RFC 4648)</string>
 	<string name="SIV_Base10Num">Numbers Only (0-9)</string>
 	<string name="SIV_Disabled">Disabled</string>
 	<string name="SIV_Immediately">Immediately</string>

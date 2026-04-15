@@ -38,6 +38,7 @@
 			<li><a href="#quick_start" class="large">Quick Start</a></li>
 			<li><a href="#anchor_multiSelect" class="large">Batch Processing</a></li>
 			<li><a href="#anchor_more" class="large">More...</a></li>
+			<li><a href="#steganography" class="large">Steganography</a></li>
 			<li id="SAF01"><a href="#anchor_saf" class="large">SAF Mode (Android 5+)</a></li>
 			<li><a href="sse_faq.html#anchor_fe" class="large">FAQ</a></li>
 			<hr/>
@@ -219,6 +220,38 @@
 		</ul>
 	</div>
 	
+	<div class="anchor" id="steganography">
+		<h2>Steganography</h2>
+		<ul>
+			<li>The File Encryptor includes a steganographic feature (concealing files within an image - JPG). A steganographic algorithm is used in combination with the chosen symmetric cipher algorithm to create the final steganogram (JPEG image). Two steganographic algorithms are available:</li>
+			<ul>
+				<li><b>J-UNIWARD</b> (default) — better resistance to statistical steganalysis (harder to detect).</li>
+				<li><b>F5</b> — faster processing, well-established algorithm, suitable for smaller payloads.</li>
+			</ul>
+			<li>The algorithm can be selected in <b>Settings: File Encryptor → Steganographic Algorithm</b>.</li>
+			<li><font color="red"><b>IMPORTANT NOTE:</b> <i>Some communication applications (like WhatsApp, Viber, Messenger, etc.) can resize or recompress images to reduce bandwidth. Concealed data is corrupted during this process (JPGs use lossy compression).</i> => <i>Please test all your intended workflows and use cases to verify the process.</i></font></li>
+		</ul>
+		<br/>
+		<ul>
+			<b>Create Steganogram</b>
+			<ul>
+				<li>Select a file in the file browser.</li>
+				<li>Long-press the file (or use the "More..." button) and choose "Create Steganogram".</li>
+				<li>Enter or set a password (or use the session password).</li>
+				<li>Select a carrier image (JPG, PNG, BMP).</li>
+				<li>The steganogram will be created and saved (please be patient, this can take some time).</li>
+			</ul>
+			<br/>
+			<b>Decrypt Steganogram</b>
+			<ul>
+				<li>Select a steganogram image (JPG) in the file browser.</li>
+				<li>Long-press the file (or use the "More..." button) and choose "Decrypt Steganogram".</li>
+				<li>Enter the password (or use the session password).</li>
+				<li>Choose the output directory for the extracted file.</li>
+			</ul>
+		</ul>
+	</div>
+
 	<div class="anchor" id="anchor_saf">
 		<h2>SAF Mode (Android 5+)</h2>	
 			<b>Where?</b><br/><br/>

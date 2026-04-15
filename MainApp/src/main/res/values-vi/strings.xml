@@ -121,6 +121,10 @@
     <string name="common_newItems">Mục mới</string>
     <string name="common_replacedItems">Mục đã thay thế</string>
     <string name="common_useHelpForDetails">sử dụng trợ giúp để biết thêm chi tiết</string>
+	<string name="common_selectStegoAlgorithm">Chọn thuật toán giấu tin</string>
+	<string name="common_auto_recommended">Tự động (Khuyến nghị)</string>
+	<string name="common_steganogramContainsFile"><![CDATA[Steganogram này chứa một tệp.]]></string>
+	<string name="common_enterOutputFileName">Nhập tên tệp đầu ra</string>
     <string name="common_imagesizeunits_px">\u0020px\u0020</string>
     <string name="common_browseForFile">Duyệt tìm tệp...</string>
     <string name="common_openFilePicker">mở trình chọn tệp</string>
@@ -197,6 +201,8 @@
     <string name="fe_fileactionDialog_wipeFolder">Xóa sạch thư mục</string>
     <string name="fe_fileactionDialog_wipeFiles">Xóa sạch tệp</string>
     <string name="fe_fileactionDialog_renameFile">Đổi tên tệp</string>
+	<string name="fe_fileactionDialog_createSteganogram">Tạo steganogram</string>
+	<string name="fe_fileactionDialog_decryptSteganogram">Giải mã steganogram</string>
     <string name="fe_fileactionDialog_renameFolder">Đổi tên thư mục</string>
     <string name="fe_fileactionDialog_noFileSelected">không có tệp nào được chọn</string>
     <string name="fe_fileactionDialog_openFile">Mở tệp</string>
@@ -242,6 +248,7 @@
     <string name="fe_favouriteDialog_homeDir">Thư mục chính</string>
     <string name="fe_favouriteDialog_encFileDir">Thư mục tệp mã hóa</string>
     <string name="fe_favouriteDialog_decFileDir">Thư mục tệp giải mã</string>
+    <string name="fe_steganogramsDir">Steganograms Directory</string>
     <string name="fe_favouriteDialog_setHome_confirmTitle">Đặt thư mục chính</string>
     <string name="fe_favouriteDialog_setHome_confirmQuestion"><![CDATA[Đặt thư mục hiện tại làm thư mục chính?<br/><small>(<1>)</small>]]></string>
     <string name="fe_favouriteDialog_setHome_confirm"><![CDATA[Thư mục chính mới:<br/><small><1></small>]]></string>
@@ -300,6 +307,9 @@
     <string name="me_loadFromFile">Tải từ Tệp</string>
     <string name="me_pasteFromClipboard">Dán từ Clipboard</string>
     <string name="me_noTextToExport">không có văn bản để xuất</string>
+    <string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
+    <string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
+    <string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
 
     <string name="pwv_start_helpMe">Giúp tôi vào!</string>
     <string name="pwv_folder_text">Thư mục</string>
@@ -353,6 +363,19 @@
     <string name="pwv_pqc_generateKeyPair">Tạo Cặp Khóa Mới</string>
     <string name="pwv_pqc_Encapsulate">Tạo Khóa Bí mật Chia sẻ Mới</string>
     <string name="pwv_pqc_Extract">Trích xuất Khóa Bí mật Chia sẻ</string>
+    <string name="pwv_pqc_encoding">Mã hóa</string>
+    <string name="pwv_pqc_exportTextBlock">Xuất dưới dạng Khối Văn bản</string>
+    <string name="pwv_pqc_importTextBlock">Nhập từ Khối Văn bản</string>
+    <string name="pwv_pqc_exportToClipboard">Sao chép vào Bộ nhớ tạm</string>
+    <string name="pwv_pqc_exportToApp">Gửi đến Ứng dụng</string>
+    <string name="pwv_pqc_exportToFile">Lưu vào Tệp</string>
+    <string name="pwv_pqc_importFromClipboard">Dán từ Bộ nhớ tạm</string>
+    <string name="pwv_pqc_importFromFile">Tải từ Tệp</string>
+    <string name="pwv_pqc_importSuccess">Nhập dữ liệu KEM thành công</string>
+    <string name="pwv_pqc_importFailed">Không thể phân tích khối văn bản KEM</string>
+    <string name="pwv_pqc_noDataToExport">Không có dữ liệu KEM để xuất</string>
+    <string name="pwv_pqc_kemBlockDetected">Văn bản đã dán chứa dữ liệu khóa KEM. Chức năng KEM có sẵn trong Kho Mật khẩu.</string>
+    <string name="pwv_pqc_incorrectHex">Mã hóa HEX không chính xác</string>
 
 
     <string name="pwv_data_folder_00">Công việc của tôi</string>
@@ -512,6 +535,8 @@
     <string name="SI_AllowExternalAutofillComment">cho phép các ứng dụng bên ngoài điền vào các trường văn bản bên trong SSE</string>
     <string name="SI_SpecialCommands">Lệnh Đặc biệt</string>
     <string name="SI_SpecialCommandsComment">kích hoạt các lệnh đặc biệt trong Tiện ích khác</string>
+	<string name="SI_StegoAlgorithm">Thuật toán giấu tin</string>
+	<string name="SI_StegoAlgorithmComment">thuật toán được sử dụng để nhúng giấu tin</string>
     <string name="SIV_SameAsSource">Giống như Nguồn</string>
     <string name="SIV_CustomLocation">Vị trí Định sẵn</string>
     <string name="SIV_LocationAsk">Hỏi</string>
@@ -559,4 +584,7 @@
     <string name="icon_spec_tip">Đặc biệt Mẹo</string>
     <string name="icon_spec_keys">Đặc biệt Khóa</string>
 
+	<string name="SI_AppLanguage">Ngôn ngữ ứng dụng</string>
+	<string name="SI_AppLanguageComment">cần khởi động lại ứng dụng sau khi thay đổi</string>
+	<string name="SIV_SystemDefault">Mặc định hệ thống</string>
 </resources>

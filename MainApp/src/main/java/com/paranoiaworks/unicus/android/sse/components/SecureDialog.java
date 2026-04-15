@@ -3,7 +3,14 @@ package com.paranoiaworks.unicus.android.sse.components;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.ContextWrapper;
+import android.os.Build;
+import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowManager;
+
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import com.paranoiaworks.unicus.android.sse.CryptActivity;
 import com.paranoiaworks.unicus.android.sse.dao.SettingDataHolder;
@@ -12,7 +19,7 @@ import com.paranoiaworks.unicus.android.sse.dao.SettingDataHolder;
  * Dialog with screen-shot taking protection
  * 
  * @author Paranoia Works
- * @version 1.0.1
+ * @version 1.0.2
  */
 
 public class SecureDialog extends Dialog {
@@ -37,6 +44,55 @@ public class SecureDialog extends Dialog {
 		super(context, themeResId);
 		setSDH(context);
 		setProtection();
+	}
+
+	@Override
+	public void setContentView(int layoutResID) {
+		super.setContentView(layoutResID);
+		applyEdgeToEdgeInsets();
+	}
+
+	@Override
+	public void setContentView(View view) {
+		super.setContentView(view);
+		applyEdgeToEdgeInsets();
+	}
+
+	@Override
+	public void setContentView(View view, ViewGroup.LayoutParams params) {
+		super.setContentView(view, params);
+		applyEdgeToEdgeInsets();
+	}
+
+	/**
+	 * On API 35+ (edge-to-edge mandatory), dialogs with MATCH_PARENT windows
+	 * draw behind system bars. Apply padding to the content root to avoid this.
+	 */
+	private void applyEdgeToEdgeInsets() {
+		if (Build.VERSION.SDK_INT < 35) return;
+		if (getWindow() == null) return;
+
+		View contentRoot = getWindow().getDecorView().findViewById(android.R.id.content);
+		if (contentRoot instanceof ViewGroup) {
+			View child = ((ViewGroup) contentRoot).getChildAt(0);
+			if (child != null) {
+				final int origLeft   = child.getPaddingLeft();
+				final int origTop    = child.getPaddingTop();
+				final int origRight  = child.getPaddingRight();
+				final int origBottom = child.getPaddingBottom();
+
+				ViewCompat.setOnApplyWindowInsetsListener(child, (v, windowInsets) -> {
+					Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+					v.setPadding(
+						origLeft   + insets.left,
+						origTop    + insets.top,
+						origRight  + insets.right,
+						origBottom + insets.bottom
+					);
+					return windowInsets;
+				});
+			}
+		}
 	}
 
 	private void setSDH(Context context)

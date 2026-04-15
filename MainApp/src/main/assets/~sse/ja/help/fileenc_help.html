@@ -39,6 +39,7 @@
 			<li><a href="#quick_start" class="large">クイックスタート</a></li>
 			<li><a href="#anchor_multiSelect" class="large">バッチ処理</a></li>
 			<li><a href="#anchor_more" class="large">その他...</a></li>
+			<li><a href="#steganography" class="large">ステガノグラフィー</a></li>
 			<li id="SAF01"><a href="#anchor_saf" class="large">SAFモード (Android 5+)</a></li>
 			<li><a href="sse_faq.html#anchor_fe" class="large">FAQ</a></li>
 			<hr/>
@@ -220,6 +221,38 @@
 					<li>正しいパスワードなしでファイルを復号する方法はありません。</li>
 				</ul>
 			</li>
+		</ul>
+	</div>
+
+		<div class="anchor" id="steganography">
+		<h2>ステガノグラフィー</h2>
+		<ul>
+			<li>ファイル暗号化にはステガノグラフィー機能（ファイルを画像内に隠す - JPG）が含まれています。</li>
+			<ul>
+				<li><b>J-UNIWARD</b> (default) — 統計的ステガノアナリシスに対する耐性が優れている（検出が困難）.</li>
+				<li><b>F5</b> — 高速処理、実績のあるアルゴリズム、小さいペイロードに適している.</li>
+			</ul>
+			<li><b>設定: ファイル暗号化 → ステガノグラフィーアルゴリズム</b></li>
+			<li><font color="red"><b>IMPORTANT NOTE:</b> <i>一部の通信アプリ（WhatsApp、Viber、Messengerなど）は画像をリサイズまたは再圧縮することがあります。隠しデータはこのプロセスで破損します。</i> => <i>すべての意図したワークフローをテストしてください。</i></font></li>
+		</ul>
+		<br/>
+		<ul>
+			<b>ステガノグラムを作成</b>
+			<ul>
+				<li>ファイルブラウザでファイルを選択します。</li>
+				<li>ファイルを長押し（または「その他...」ボタンを使用）し、「ステガノグラムを作成」を選択します。</li>
+				<li>パスワードを入力または設定します（またはセッションパスワードを使用）。</li>
+				<li>キャリア画像を選択します（JPG、PNG、BMP）。</li>
+				<li>ステガノグラムが作成され保存されます（しばらくお待ちください）。</li>
+			</ul>
+			<br/>
+			<b>ステガノグラムを復号</b>
+			<ul>
+				<li>ファイルブラウザでステガノグラム画像（JPG）を選択します。</li>
+				<li>ファイルを長押し（または「その他...」ボタンを使用）し、「ステガノグラムを復号」を選択します。</li>
+				<li>パスワードを入力します（またはセッションパスワードを使用）。</li>
+				<li>抽出したファイルの出力ディレクトリを選択します。</li>
+			</ul>
 		</ul>
 	</div>
 

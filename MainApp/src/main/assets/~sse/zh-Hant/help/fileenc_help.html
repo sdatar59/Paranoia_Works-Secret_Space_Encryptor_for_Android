@@ -38,6 +38,7 @@
 			<li><a href="#quick_start" class="large">快速入門</a></li>
 			<li><a href="#anchor_multiSelect" class="large">批次處理</a></li>
 			<li><a href="#anchor_more" class="large">其他...</a></li>
+			<li><a href="#steganography" class="large">隱寫術</a></li>
 			<li id="SAF01"><a href="#anchor_saf" class="large">SAF 模式（Android 5+）</a></li>
 			<li><a href="#anchor_faq" class="large">常見問題解答</a></li>
 		</ul>	
@@ -205,6 +206,38 @@
 		</ul>
 	</div>
 	
+		<div class="anchor" id="steganography">
+		<h2>隱寫術</h2>
+		<ul>
+			<li>檔案加密包含隱寫術功能（在圖像中隱藏檔案 - JPG）。</li>
+			<ul>
+				<li><b>J-UNIWARD</b> (default) — 對統計隱寫分析有更好的抵抗力（更難被偵測）.</li>
+				<li><b>F5</b> — 處理速度更快，成熟演算法，適合較小的資料.</li>
+			</ul>
+			<li><b>設定：檔案加密 → 隱寫術演算法</b></li>
+			<li><font color="red"><b>IMPORTANT NOTE:</b> <i>某些通訊應用（如WhatsApp、Viber、Messenger等）可能會調整或重新壓縮圖像。隱藏資料會在此過程中損壞。</i> => <i>請測試所有預期的工作流程。</i></font></li>
+		</ul>
+		<br/>
+		<ul>
+			<b>建立隱寫圖</b>
+			<ul>
+				<li>在檔案瀏覽器中選擇檔案。</li>
+				<li>長按檔案（或使用「更多...」按鈕）並選擇「建立隱寫圖」。</li>
+				<li>輸入或設定密碼（或使用會話密碼）。</li>
+				<li>選擇載體圖像（JPG、PNG、BMP）。</li>
+				<li>隱寫圖將被建立並儲存（請耐心等待）。</li>
+			</ul>
+			<br/>
+			<b>解密隱寫圖</b>
+			<ul>
+				<li>在檔案瀏覽器中選擇隱寫圖圖像（JPG）。</li>
+				<li>長按檔案（或使用「更多...」按鈕）並選擇「解密隱寫圖」。</li>
+				<li>輸入密碼（或使用會話密碼）。</li>
+				<li>選擇提取檔案的輸出目錄。</li>
+			</ul>
+		</ul>
+	</div>
+
 	<div class="anchor" id="anchor_saf">
 		<h2>SAF 模式（Android 5+）</h2>
 			<b>背景</b><br/> <span>谷歌在 Android 4.4（KitKat）版中突然取消了所有協力廠商（非預裝）應用程式寫入外部/卸除式存儲裝置的授權權限。由於這項決定，很多應用程式的功能受到嚴重影響，還有些則完全無法使用。在開發商的壓力下，谷歌在 Android 5 中整合了一個折衷解決方案。透過使用一個新的 API，借助 SAF（存儲存取框架），應用程式又可以重新獲得寫入外部存儲裝置的權限。</span><br/><br/><b>第一次啟動</b><br/> <span>

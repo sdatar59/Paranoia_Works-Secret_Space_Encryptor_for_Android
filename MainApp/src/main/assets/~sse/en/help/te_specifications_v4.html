@@ -18,7 +18,7 @@
 	<b>*A - Compression: </b>LZMA algorithm; It's used only if not disabled and if the compressed data size is smaller than the uncompressed one;<br/>
 	<b>*B - Encryption: </b>Chosen algorithm in EAX mode; Tag size - chosen blockcipher block size or 256bit max;<br/>
 	<b>*C - Salt </b><br/>
-	<b>*D - BASE64: </b>BASE64 encoding without padding; "+" symbol is replaced by ")", "/" by "]"; "!" symbol is attached as the last character; Alternative encodings: Base32 (RFC 4648), Numbers Only (0-9);<br/>
+	<b>*D - BASE64: </b>BASE64 encoding without padding; "+" symbol is replaced by ")", "/" by "]"; "!" symbol is attached as the last character; Alternative encodings: Base62, Base32 (RFC 4648), Numbers Only (0-9);<br/>
 	<b>*E - Config:</b> 1b - custom KDF parameters flag (currently not used); 3b - major version; 2b - minor version; 2b - salt size: multiplier, where for size in bits applies: <b>size = 64 * 2^multiplier</b> (chosen blockcipher block size or 256bit max);<br/>
 	<b>*F - Encrypted Config:</b> XORed with 1B key generated for this purpose;<br/>
 	<b>*G - Compression Algorithm Codes: </b><br/>
@@ -56,10 +56,10 @@
 	m = 30720 kB<br/>
 	h = 4<br/>
 	<br/>
-	<h2>Steganography (F5 - JPEG)</h2>
+	<h2>Steganography (F5 / J-UNIWARD - JPEG)</h2>
 	<img src="../../img/pte_steganogram_v3.svg" style="width:600px; max-width: 100%;" alt="Text Encryption Format"/>
 	<br/><br/>
-	<b>*A - Steganography: </b>F5 algorithm; Pseudorandom generator based on BLAKE2 hash function;<br/>
+	<b>*A - Steganography: </b>F5 or J-UNIWARD algorithm; Pseudorandom generator based on BLAKE2 hash function;<br/>
 	<b>*B - Encryption: </b>Exactly the same process and format as <a href="#anchor_main">above</a> - only BASE64 encoding is excluded;<br/>
 	<b>*C - Steganographic Key: </b>Pseudorandom generator seed;<br/>
 	<b>• Argon2 parameters: </b>Exactly the same process and parameters as <a href="#anchor_kdf">KDF above</a>;<br/>
