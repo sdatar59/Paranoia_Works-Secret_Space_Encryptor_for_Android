@@ -61,6 +61,9 @@ import com.paranoiaworks.unicus.android.sse.utils.Encryptor;
 import com.paranoiaworks.unicus.android.sse.utils.Helpers;
 import com.paranoiaworks.unicus.android.sse.components.SteganogramSettingsDialog;
 import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.security.NoSuchAlgorithmException;
 import java.security.spec.InvalidKeySpecException;
 import java.util.ArrayList;
@@ -83,7 +86,7 @@ import ext.com.nononsenseapps.filepicker.FilePickerActivity;
  * File Encryptor activity class
  *
  * @author Paranoia Works
- * @version 1.1.14
+ * @version 1.1.15
  */
 public class FileEncActivity extends CryptActivity implements Lockable {
 
@@ -234,6 +237,12 @@ public class FileEncActivity extends CryptActivity implements Lockable {
         decFileDestination = settingDataHolder.getItemAsInt("SC_FileEnc", "SI_DecFileDestination");
         thumbnailSizeCode = settingDataHolder.getItemAsInt("SC_FileEnc", "SI_ThumbnailSize");
         context = this;
+
+        if (Build.VERSION.SDK_INT >= 33) {
+            if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 334);
+            }
+        }
 
         if ((new HtmlAlertDialog(this, getResources().getString(R.string.alerts_dir) + "Alert_UninstallWarning.html", "")).getWillBeShown())
             uninstallWarningPathsList = Helpers.getAppDirsCanonicalPaths(this);
@@ -972,16 +981,10 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                         Intent intent = new Intent();
                         intent.setAction(Intent.ACTION_VIEW);
 
-                        Uri contentUri = null;
-                        if (android.os.Build.VERSION.SDK_INT <= 23 || singleFile.getMode() == CryptFileWrapper.MODE_DOCUMENT_FILE)
-                            contentUri = singleFile.getUri();
-                        else
-                            contentUri = FileProvider.getUriForFile(this, getPackageName() + ".fileProvider", singleFile.getFile());
+                        Uri contentUri = getShareableUri(singleFile);
 
                         intent.setDataAndType(contentUri, type);
-
-                        if (singleFile.getMode() == CryptFileWrapper.MODE_DOCUMENT_FILE || android.os.Build.VERSION.SDK_INT > 23)
-                            intent.setFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+                        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                         startActivity(Intent.createChooser(intent, getResources().getString(R.string.fe_fileactionDialog_openFile)));
                     } catch (Exception e) {
                         e.printStackTrace();
@@ -1002,11 +1005,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
 
                             intent = new Intent(Intent.ACTION_SEND);
 
-                            Uri contentUri = null;
-                            if (android.os.Build.VERSION.SDK_INT <= 23 || singleFile.getMode() == CryptFileWrapper.MODE_DOCUMENT_FILE)
-                                contentUri = singleFile.getUri();
-                            else
-                                contentUri = FileProvider.getUriForFile(this, getPackageName() + ".fileProvider", singleFile.getFile());
+                            Uri contentUri = getShareableUri(singleFile);
 
                             intent.putExtra(Intent.EXTRA_STREAM, contentUri);
                             intent.setType(type);
@@ -1015,18 +1014,15 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                             if (type == null) type = "*/*";
 
                             ArrayList<Uri> uriList = new ArrayList<Uri>(fileList.size());
-
-                            if (android.os.Build.VERSION.SDK_INT <= 23 || (fileList.size() > 0 && fileList.get(0).getMode() == CryptFileWrapper.MODE_DOCUMENT_FILE))
-                                for (CryptFileWrapper item : fileList) uriList.add(item.getUri());
-                            else
-                                for (CryptFileWrapper item : fileList)
-                                    uriList.add(FileProvider.getUriForFile(this, getPackageName() + ".fileProvider", item.getFile()));
+                            for (CryptFileWrapper item : fileList)
+                                uriList.add(getShareableUri(item));
 
                             intent = new Intent(Intent.ACTION_SEND_MULTIPLE);
                             intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uriList);
                             intent.setType(type);
                         }
 
+                        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                         startActivity(Intent.createChooser(intent, getResources().getString(R.string.fe_fileactionDialog_sendFile)));
 
                     } catch (Exception e) {
@@ -4105,5 +4101,48 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                 throw new AssertionError();
             }
         }
+    }
+
+    /**
+     * Get a shareable content:// URI for any file (regular or SAF DocumentFile).
+     * For SAF DocumentFiles: copies to cache and returns FileProvider URI.
+     * For regular files on API > 23: returns FileProvider URI (tries direct, falls back to cache copy).
+     * For regular files on API <= 23: returns file:// URI.
+     */
+    private Uri getShareableUri(CryptFileWrapper file) throws Exception
+    {
+        if (android.os.Build.VERSION.SDK_INT <= 23 && file.getMode() == CryptFileWrapper.MODE_FILE) {
+            return file.getUri();
+        }
+
+        if (file.getMode() == CryptFileWrapper.MODE_FILE) {
+            try {
+                return FileProvider.getUriForFile(this, getPackageName() + ".fileProvider", file.getFile());
+            } catch (IllegalArgumentException e) {
+                // FileProvider paths may not cover this location (e.g. removable SD card) - fall through to cache copy
+            }
+        }
+
+        // Copy to cache and share via FileProvider
+        File cacheDir = new File(getCacheDir(), "shared");
+        if (!cacheDir.exists()) cacheDir.mkdirs();
+        File cachedFile = new File(cacheDir, file.getName());
+
+        InputStream in = null;
+        OutputStream out = null;
+        try {
+            in = file.getInputStream();
+            out = new FileOutputStream(cachedFile);
+            byte[] buffer = new byte[65536];
+            int len;
+            while ((len = in.read(buffer)) > 0) {
+                out.write(buffer, 0, len);
+            }
+        } finally {
+            if (in != null) try { in.close(); } catch (Exception ignored) {}
+            if (out != null) try { out.close(); } catch (Exception ignored) {}
+        }
+
+        return FileProvider.getUriForFile(this, getPackageName() + ".fileProvider", cachedFile);
     }
 }

@@ -7,7 +7,7 @@ android {
         applicationId "com.paranoiaworks.unicus.android.sse"
         minSdkVersion 14
         targetSdkVersion 36
-        versionCode 133
+        versionCode 140
         versionName "3.2.0"
         buildToolsVersion "34.0.0"
         ndkVersion "25.1.8937393"

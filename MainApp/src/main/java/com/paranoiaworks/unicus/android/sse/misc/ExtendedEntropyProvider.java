@@ -5,10 +5,12 @@ import android.hardware.Sensor;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
+import android.os.Debug;
 import android.os.SystemClock;
 
 import com.paranoiaworks.unicus.android.sse.utils.Helpers;
 
+import java.security.SecureRandom;
 import java.util.concurrent.CyclicBarrier;
 
 import sse.org.bouncycastle.crypto.digests.SHA3Digest;
@@ -18,7 +20,7 @@ import sse.org.bouncycastle.crypto.digests.SkeinDigest;
  * Additional Entropy Provider
  * 
  * @author Paranoia Works
- * @version 1.0.3
+ * @version 1.0.4
  */
 public class ExtendedEntropyProvider implements SensorEventListener {
 	
@@ -54,10 +56,10 @@ public class ExtendedEntropyProvider implements SensorEventListener {
 	public static String getSystemStateData()
 	{
 		StringBuffer systemVariables = new StringBuffer();
-		
+
 		systemVariables.append(String.valueOf(System.currentTimeMillis()));
 		systemVariables.append(" ");
-		
+
 		try {
 			if(android.os.Build.VERSION.SDK_INT >= 17)
 			{
@@ -67,35 +69,35 @@ public class ExtendedEntropyProvider implements SensorEventListener {
 		} catch (Throwable e) {
 			// N/A
 		}
-		
+
 		try {
 			systemVariables.append(SystemClock.uptimeMillis());
 			systemVariables.append(" ");
 		} catch (Throwable e) {
 			// N/A
 		}
-		
+
 		try {
 			systemVariables.append(SystemClock.currentThreadTimeMillis());
 			systemVariables.append(" ");
 		} catch (Throwable e) {
 			// N/A
 		}
-		
+
 		try {
 			systemVariables.append(Runtime.getRuntime().freeMemory());
 			systemVariables.append(" ");
 		} catch (Throwable e) {
 			// N/A
 		}
-		
+
 		try {
 			systemVariables.append(android.os.Process.myTid());
 			systemVariables.append(" ");
 		} catch (Throwable e) {
 			// N/A
 		}
-		
+
 		try {
 			systemVariables.append(android.os.Process.getElapsedCpuTime());
 			systemVariables.append(" ");
@@ -107,6 +109,108 @@ public class ExtendedEntropyProvider implements SensorEventListener {
 			systemVariables.append(System.identityHashCode(systemVariables));
 			systemVariables.append("-");
 			systemVariables.append(System.identityHashCode(new String()));
+			systemVariables.append(" ");
+		} catch (Throwable e) {
+			// N/A
+		}
+
+		// System.nanoTime - high-resolution timer, independent of wall clock
+		try {
+			systemVariables.append(System.nanoTime());
+			systemVariables.append(" ");
+		} catch (Throwable e) {
+			// N/A
+		}
+
+		// Thread and runtime state
+		try {
+			systemVariables.append(Thread.activeCount());
+			systemVariables.append("-");
+			systemVariables.append(Thread.currentThread().getId());
+			systemVariables.append("-");
+			systemVariables.append(Thread.currentThread().getPriority());
+			systemVariables.append(" ");
+		} catch (Throwable e) {
+			// N/A
+		}
+
+		// Runtime memory state - totalMemory and maxMemory complement freeMemory
+		try {
+			Runtime rt = Runtime.getRuntime();
+			systemVariables.append(rt.totalMemory());
+			systemVariables.append("-");
+			systemVariables.append(rt.maxMemory());
+			systemVariables.append(" ");
+		} catch (Throwable e) {
+			// N/A
+		}
+
+		// GC and finalization counts
+		try {
+			systemVariables.append(Runtime.getRuntime().availableProcessors());
+			systemVariables.append(" ");
+		} catch (Throwable e) {
+			// N/A
+		}
+
+		// Native heap state
+		try {
+			systemVariables.append(Debug.getNativeHeapAllocatedSize());
+			systemVariables.append("-");
+			systemVariables.append(Debug.getNativeHeapFreeSize());
+			systemVariables.append("-");
+			systemVariables.append(Debug.getNativeHeapSize());
+			systemVariables.append(" ");
+		} catch (Throwable e) {
+			// N/A
+		}
+
+		// Thread-specific CPU time (if available)
+		try {
+			systemVariables.append(Debug.threadCpuTimeNanos());
+			systemVariables.append(" ");
+		} catch (Throwable e) {
+			// N/A
+		}
+
+		// Object identity hash codes - influenced by GC and heap layout
+		try {
+			Object tempObj1 = new Object();
+			Object tempObj2 = new byte[0];
+			systemVariables.append(System.identityHashCode(tempObj1));
+			systemVariables.append("-");
+			systemVariables.append(System.identityHashCode(tempObj2));
+			systemVariables.append("-");
+			systemVariables.append(System.identityHashCode(new Object()));
+			systemVariables.append(" ");
+		} catch (Throwable e) {
+			// N/A
+		}
+
+		// Process PID and UID
+		try {
+			systemVariables.append(android.os.Process.myPid());
+			systemVariables.append("-");
+			systemVariables.append(android.os.Process.myUid());
+			systemVariables.append(" ");
+		} catch (Throwable e) {
+			// N/A
+		}
+
+		// SecureRandom.generateSeed - OS-level entropy
+		try {
+			byte[] seed = new SecureRandom().generateSeed(32);
+			for (byte b : seed) {
+				systemVariables.append(b & 0xFF);
+			}
+			systemVariables.append(" ");
+		} catch (Throwable e) {
+			// N/A
+		}
+
+		// Second nanoTime sample - delta with first sample adds timing jitter
+		try {
+			systemVariables.append(System.nanoTime());
 			systemVariables.append(" ");
 		} catch (Throwable e) {
 			// N/A

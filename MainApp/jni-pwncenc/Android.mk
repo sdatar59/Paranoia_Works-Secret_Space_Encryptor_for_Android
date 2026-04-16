@@ -189,7 +189,7 @@ LOCAL_MODULE := pwncenc
 LOCAL_SRC_FILES := $(addprefix $(CRYPTOPP_PATH),$(CRYPTOPP_LIB_FILES))
 LOCAL_CPPFLAGS := -Wall
 LOCAL_CPP_FEATURES := rtti exceptions
-LOCAL_LDFLAGS := -Wl,--exclude-libs,ALL -Wl,--as-needed
+LOCAL_LDFLAGS := -Wl,--exclude-libs,ALL -Wl,--as-needed -Wl,-z,max-page-size=16384
 
 ifeq ($(TARGET_ARCH),arm)
     LOCAL_ARM_MODE := arm
@@ -225,7 +225,7 @@ LOCAL_MODULE := test_shared
 LOCAL_SRC_FILES := $(addprefix $(CRYPTOPP_PATH),test_shared.cxx)
 LOCAL_CPPFLAGS := -Wall -fvisibility=hidden
 LOCAL_CPP_FEATURES := rtti exceptions
-LOCAL_LDFLAGS := -Wl,--exclude-libs,ALL -Wl,--as-needed
+LOCAL_LDFLAGS := -Wl,--exclude-libs,ALL -Wl,--as-needed -Wl,-z,max-page-size=16384
 
 ifeq ($(TARGET_ARCH),arm)
     LOCAL_ARM_MODE := arm

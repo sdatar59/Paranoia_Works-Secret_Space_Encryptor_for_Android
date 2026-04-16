@@ -2,6 +2,7 @@ LOCAL_PATH := $(call my-dir)
 include $(CLEAR_VARS)
  
 LOCAL_MODULE := scrypt
+LOCAL_LDFLAGS += -Wl,-z,max-page-size=16384
 
 FILE_LIST_C := $(wildcard $(LOCAL_PATH)/*.c)
 

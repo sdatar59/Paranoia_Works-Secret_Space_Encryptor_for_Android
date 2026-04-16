@@ -70,7 +70,7 @@ import sse.org.bouncycastle.crypto.InvalidCipherTextException;
  * Message Encryptor activity class
  *
  * @author Paranoia Works
- * @version 1.2.0
+ * @version 1.2.1
  */
 public class MessageEncActivity extends CryptActivity implements Lockable {
 
@@ -823,9 +823,13 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
                                             currentEncTextUsed = true;
                                             if (encryptedEditText.getTextColors().getDefaultColor() != Color.RED)
                                                 setEncTextColorBlackOrBlue();
+                                            String message = getResources().getString(R.string.me_urlCopiedToClipboard);
+                                            if (sb.length() > 32000) {
+                                                message += String.format(getResources().getString(R.string.me_urlTooLong), sb.length());
+                                            }
                                             ComponentProvider.getShowMessageDialog(MessageEncActivity.this,
                                                     null,
-                                                    getResources().getString(R.string.me_urlCopiedToClipboard),
+                                                    message,
                                                     ComponentProvider.DRAWABLE_ICON_OK).show();
                                         }
                                     } finally {

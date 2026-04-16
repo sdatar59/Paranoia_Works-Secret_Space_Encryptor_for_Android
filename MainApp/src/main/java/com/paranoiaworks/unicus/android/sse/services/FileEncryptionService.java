@@ -42,7 +42,7 @@ import androidx.core.app.NotificationCompat;
  * File Encryptor tasks service
  *
  * @author Paranoia Works
- * @version 1.0.3
+ * @version 1.0.4
  */
 public class FileEncryptionService extends IntentService {
 
@@ -522,7 +522,8 @@ public class FileEncryptionService extends IntentService {
         NotificationManager mNotificationManager = (NotificationManager) this.getSystemService(Context.NOTIFICATION_SERVICE);
 
         String id = CHANNEL_ID;
-        NotificationChannel mChannel = new NotificationChannel(id, id, NotificationManager.IMPORTANCE_LOW);
+        String channelName = getResources().getString(R.string.common_app_fileEncryptor_name);
+        NotificationChannel mChannel = new NotificationChannel(id, channelName, NotificationManager.IMPORTANCE_LOW);
 
         mChannel.enableLights(true);
         mChannel.setLightColor(Color.BLUE);

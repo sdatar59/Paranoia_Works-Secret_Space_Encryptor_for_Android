@@ -301,7 +301,7 @@
 	<string name="me_sendToApplication">Send to Application</string>
 	<string name="me_selectCarrierImage">Select Carrier Image (jpg, png, bmp)</string>
 	<string name="me_steganogramInsufficientCapacity"><![CDATA[Insufficient carrier image capacity.<br/>Choose a larger output image or increase JPEG quality.]]></string>
-	<string name="me_steganogramInsufficientMemoryWhatToDo"><![CDATA[Try to use a smaller output image size or use a desktop (PC) version of this application (<i>Paranoia Text Encryption for PC - <font color="#AAAAAA">http://paranoiaworks.mobi/ptepc</font></i>).]]></string>
+	<string name="me_steganogramInsufficientMemoryWhatToDo"><![CDATA[Try to use a smaller output image size or use a desktop (PC) version of this application (<i>Paranoia Text Encryption for PC - <font color="#AAAAAA">https://paranoiaworks.mobi/ptepc</font></i>).]]></string>
 	<string name="me_steganogramLongTimeWarning"><![CDATA[<b>Warning:</b><br/>It can take a long time to process an output image of this size.]]></string>
 	<string name="me_steganogramImportantNoteTitle">IMPORTANT NOTE</string>
 	<string name="me_steganogramImportantNote">This feature is intended for experienced users who know what they are doing. Some applications for communication (like WhatsApp, Viber, Messenger, ...) can resize or recompress images to lower bandwidth. Concealed data are corrupted during the process (JPGs use lossy compression). Please try all your intended workflows and usecases to verify the process.</string>
@@ -313,6 +313,7 @@
 	<string name="me_noTextToExport">no text to export</string>
 	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
 	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
+	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Warning:</b> The resulting link is quite long (%d characters). This may lead to problems with some browsers.</small>]]></string>
 	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
 
 	<!-- PasswordVault Activity -->

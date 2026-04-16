@@ -151,7 +151,7 @@
 	<string name="fileExtensionPWV" translatable="false">|pwv|</string>
 
 	<!-- What's new file -->
-	<string name="whatsNewFile" translatable="false">New_Version_31.html</string>
+	<string name="whatsNewFile" translatable="false">New_Version_32.html</string>
 	
 	<!-- Alert Directory -->
 	<string name="alerts_dir">file:///android_asset/~sse/en/alerts/</string>

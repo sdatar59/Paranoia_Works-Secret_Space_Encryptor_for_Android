@@ -39,7 +39,7 @@ import sse.org.bouncycastle.util.encoders.Base64;
  * KEM Algorithms Helper
  *
  * @author Paranoia Works
- * @version 1.0.2
+ * @version 1.0.3
  */
 public class KEMCipherProvider {
 
@@ -223,6 +223,30 @@ public class KEMCipherProvider {
 	public char[][] extractSecretEncoded(char[] privateKey, char[] secretEncapsulated)
 	{
 		return encode(extractSecret(privateKey, secretEncapsulated));
+	}
+
+	/** Convert Base64-encoded char[] to lowercase HEX char[] */
+	public static char[] base64ToHex(char[] base64Chars)
+	{
+		byte[] asBytes = new byte[base64Chars.length];
+		for (int i = 0; i < base64Chars.length; ++i) asBytes[i] = (byte) base64Chars[i];
+		byte[] raw = Base64.decode(asBytes);
+		Arrays.fill(asBytes, (byte) 0);
+		char[] hex = Helpers.byteArrayToHexString(raw).toLowerCase().toCharArray();
+		Arrays.fill(raw, (byte) 0);
+		return hex;
+	}
+
+	/** Convert HEX char[] to Base64-encoded char[] */
+	public static char[] hexToBase64(char[] hexChars)
+	{
+		byte[] raw = Helpers.hexStringToByteArray(new String(hexChars));
+		byte[] b64Bytes = Base64.encode(raw);
+		Arrays.fill(raw, (byte) 0);
+		char[] b64 = new char[b64Bytes.length];
+		for (int i = 0; i < b64Bytes.length; ++i) b64[i] = (char) (b64Bytes[i] & 0xFF);
+		Arrays.fill(b64Bytes, (byte) 0);
+		return b64;
 	}
 
 	private char[][] encode(byte[][] input)
