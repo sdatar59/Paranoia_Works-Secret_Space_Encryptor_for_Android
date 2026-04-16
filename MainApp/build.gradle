@@ -5,7 +5,7 @@ android {
     compileSdkVersion 36
     defaultConfig {
         applicationId "com.paranoiaworks.unicus.android.sse"
-        minSdkVersion 14
+        minSdkVersion 21
         targetSdkVersion 36
         versionCode 140
         versionName "3.2.0"
@@ -25,9 +25,11 @@ android {
         }
     }
 
-    lintOptions {
+    lint {
         checkReleaseBuilds false
     }
+
+    namespace 'com.paranoiaworks.unicus.android.sse'
 
     sourceSets.main {
         //jni.srcDirs = [] //disable automatic ndk-build call
@@ -72,11 +74,19 @@ if (buildFlavor != "FDROID") {
     }
 }
 
+configurations.configureEach {
+    resolutionStrategy {
+        force 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
+    }
+}
+
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
-    implementation 'androidx.appcompat:appcompat:1.4.2'
-    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
-    implementation "androidx.documentfile:documentfile:1.0.1"
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
+    implementation "androidx.documentfile:documentfile:1.1.0"
     implementation project(':CompressLibs')
     implementation project(':CryptoLibs')
 }

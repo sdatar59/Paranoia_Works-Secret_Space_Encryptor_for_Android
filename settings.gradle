@@ -1,1 +1,1 @@
-include ':MainApp', ':CompressLibs', ':CryptoLibs', ':F5Steg'
+include ':MainApp', ':CompressLibs', ':CryptoLibs'
