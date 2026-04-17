@@ -85,9 +85,9 @@ if (buildFlavor != "FDROID") {
 
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
-    implementation 'androidx.appcompat:appcompat:1.7.1'
-    implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
-    implementation "androidx.documentfile:documentfile:1.1.0"
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation "androidx.documentfile:documentfile:1.0.1"
     implementation project(':CompressLibs')
     implementation project(':CryptoLibs')
 }
