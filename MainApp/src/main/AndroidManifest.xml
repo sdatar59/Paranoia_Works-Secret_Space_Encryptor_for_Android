@@ -32,6 +32,7 @@
 		android:resizeableActivity="true"
 		android:requestLegacyExternalStorage="true"
 		android:enableOnBackInvokedCallback="false"
+		android:pageSizeCompat="enabled"
 		>
 		<activity
 			android:name="LauncherActivity"
