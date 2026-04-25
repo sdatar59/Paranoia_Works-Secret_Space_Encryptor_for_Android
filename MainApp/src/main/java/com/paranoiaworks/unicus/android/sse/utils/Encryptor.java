@@ -112,7 +112,7 @@ import sse.org.bouncycastle.util.encoders.SSEBase64;
  * Main Encryptor Class 
  *
  * @author Paranoia Works
- * @version 2.1.0 Revision 3
+ * @version 2.1.0 Revision 4
  */
 public class Encryptor {
 	
@@ -577,7 +577,8 @@ public class Encryptor {
 			}
 
 			// 2. Encrypt (LZMA + Argon2+EAX + config byte)
-			byte[] encrypted = encryptPayloadVer3(payload);
+			// NOTE: clone to protect `payload` from in-place mutation by cascade CTR layers
+			byte[] encrypted = encryptPayloadVer3(payload.clone());
 
 			// 3. Load carrier image
 			RawImage rawImage = Helpers.loadToRawImage(sourceFile, imageScale);
@@ -604,9 +605,12 @@ public class Encryptor {
 			try {
 				testDecrypted = decryptPayloadVerX(testExtracted);
 			} catch (Exception e) {
+				android.util.Log.e("SSE-Stego", "Verification decrypt failed", e);
 				throw new Exception("2000:: Verification Failed");
 			}
 			if (!Arrays.equals(payload, testDecrypted)) {
+				android.util.Log.e("SSE-Stego", "Verification mismatch: payload=" + payload.length
+						+ " decrypted=" + (testDecrypted == null ? -1 : testDecrypted.length));
 				throw new Exception("2000:: Verification Failed");
 			}
 
@@ -653,16 +657,16 @@ public class Encryptor {
 
 		byte[] key = deriveStegoKey(stegoAlgorithm, imageDimension.get(0), imageDimension.get(1));
 
-		InputStream fis = inputFile.getInputStream();
-		ByteArrayOutputStream buffer = new ByteArrayOutputStream();
-
-		int nRead;
-		byte[] data = new byte[16384];
-		while ((nRead = fis.read(data, 0, data.length)) != -1) {
-			buffer.write(data, 0, nRead);
+		byte[] jpegBytes;
+		try (InputStream fis = inputFile.getInputStream();
+			 ByteArrayOutputStream buffer = new ByteArrayOutputStream()) {
+			int nRead;
+			byte[] data = new byte[16384];
+			while ((nRead = fis.read(data, 0, data.length)) != -1) {
+				buffer.write(data, 0, nRead);
+			}
+			jpegBytes = buffer.toByteArray();
 		}
-
-		byte[] jpegBytes = buffer.toByteArray();
 		JpegCoeffReader reader = new JpegCoeffReader();
 		JpegCoeffReader.CoeffData coeffData = reader.readCoefficients(jpegBytes);
 

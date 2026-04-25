@@ -11,16 +11,10 @@ import java.util.Arrays;
  *   File: [0xFF][2-byte LE filename length][filename UTF-8][file content]
  *
  * Valid UTF-8 text never starts with 0xFF, so byte 0 safely discriminates.
- *
- * Backward compatibility with legacy web app payloads (inside PTE encryption):
- *   0x01 → legacy text (strip prefix)
- *   0x02 → legacy file (BE filename length)
  */
 public class PayloadHelper {
 
     private static final int FILE_MARKER = 0xFF;
-    private static final int LEGACY_TEXT_MARKER = 0x01;
-    private static final int LEGACY_FILE_MARKER = 0x02;
 
     /**
      * Encode a text payload: raw UTF-8 bytes, no prefix.
@@ -54,7 +48,6 @@ public class PayloadHelper {
 
         int marker = raw[0] & 0xFF;
 
-        // New file format: 0xFF sentinel
         if (marker == FILE_MARKER && raw.length >= 3) {
             int nameLen = (raw[1] & 0xFF) | ((raw[2] & 0xFF) << 8); // LE
             if (3 + nameLen <= raw.length) {
@@ -64,22 +57,6 @@ public class PayloadHelper {
             }
         }
 
-        // Legacy web app text (0x01 prefix inside PTE encryption)
-        if (marker == LEGACY_TEXT_MARKER) {
-            return PayloadResult.text(new String(raw, 1, raw.length - 1, StandardCharsets.UTF_8));
-        }
-
-        // Legacy web app file (0x02 prefix, BE filename length)
-        if (marker == LEGACY_FILE_MARKER && raw.length >= 3) {
-            int nameLen = ((raw[1] & 0xFF) << 8) | (raw[2] & 0xFF); // BE (old format)
-            if (3 + nameLen <= raw.length) {
-                String filename = new String(raw, 3, nameLen, StandardCharsets.UTF_8);
-                byte[] fileData = Arrays.copyOfRange(raw, 3 + nameLen, raw.length);
-                return PayloadResult.file(filename, fileData);
-            }
-        }
-
-        // Raw UTF-8 text (new format + backward compat with Java raw embeddings)
         return PayloadResult.text(new String(raw, StandardCharsets.UTF_8));
     }
 

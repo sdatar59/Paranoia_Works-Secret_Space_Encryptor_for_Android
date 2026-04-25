@@ -1,0 +1,10 @@
+# Pin the Rust toolchain to match F-Droid's buildserver-trixie image, so
+# libblake3mt.so reproduces byte-for-byte between developer and F-Droid builds.
+# Update both fields together if F-Droid rotates rustc.
+[toolchain]
+channel = "1.86.0"
+targets = [
+    "armv7-linux-androideabi",
+    "aarch64-linux-android",
+    "x86_64-linux-android",
+]
