@@ -1,28 +1,33 @@
 import org.apache.tools.ant.taskdefs.condition.Os
-apply plugin: 'com.android.application'
+
+plugins {
+    id "com.android.application"
+}
 
 android {
-    compileSdkVersion 34
-	buildToolsVersion "34.0.0"
-	ndkVersion "25.1.8937393"
-		
+    namespace "com.paranoiaworks.unicus.android.sse"
+    compileSdk 36
+    buildToolsVersion "36.0.0"
+    ndkVersion "25.1.8937393"
+
     defaultConfig {
         applicationId "com.paranoiaworks.unicus.android.sse"
-        minSdkVersion 21
-        targetSdkVersion 34
-        versionCode 140
-        versionName "3.2.0.4"
+        minSdk 21
+        targetSdk 36
+        versionCode 141
+        versionName "3.2.0.5"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
+
     buildTypes {
         release {
             minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
         debug {
             minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
     }
 
@@ -30,81 +35,87 @@ android {
         checkReleaseBuilds false
     }
 
-    namespace 'com.paranoiaworks.unicus.android.sse'
-
     sourceSets.main {
-        //jni.srcDirs = [] //disable automatic ndk-build call
-        jniLibs.srcDir 'libs'
-    }
-
-    task ndkBuild(type: Exec) {
-            workingDir file('jni-pwncenc')
-            commandLine getNdkBuildCmd(), 'V=1', 'NDK_PROJECT_PATH=.', 'NDK_APPLICATION_MK=Application.mk', 'NDK_LIBS_OUT=../libs/', 'NDK_APP_LDFLAGS="-Wl,--build-id=none"', 'NDK_DEBUG=0'
-   
-        doLast {
-            copy {
-                from "TempLibs"
-                into "./libs/"
-            }
-        }
-    }
-
-    task cleanNative(type: Exec) {
-        workingDir file('jni-pwncenc')
-        commandLine getNdkBuildCmd(), 'NDK_PROJECT_PATH=.', 'NDK_APPLICATION_MK=Application.mk', 'clean'
+        jniLibs.srcDir "libs"
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
-    }	
-
-    preBuild.dependsOn ndkBuild
-    clean.dependsOn cleanNative
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
 }
 
 configurations.configureEach {
     resolutionStrategy {
-        force 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22'
-        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22'
-        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
+        force "org.jetbrains.kotlin:kotlin-stdlib:1.9.24"
+        force "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.24"
+        force "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.24"
     }
 }
 
-def buildFlavor = System.env.BUILD_FLAVOR
-if (buildFlavor != "FDROID") {
-    apply plugin: "com.github.willir.rust.cargo-ndk-android"
+// --- native build tasks ---
 
-    cargoNdk {
-        module = "CryptoLibs/jni-Blake3mt/blake3jni"
-        targets = ["arm64", "arm", "x86_64"]
-        buildType = "release"
-        apiLevel = 19
+def ndkBuildCmd = {
+    def ndkdir = System.env.ANDROID_NDK_ROOT
+    if (ndkdir == null) {
+        Properties properties = new Properties()
+        properties.load(project.rootProject.file("local.properties").newDataInputStream())
+        ndkdir = properties.getProperty("ndk.dir", null)
+    }
+    if (ndkdir == null) throw new GradleException("NDK location not found.")
+    def cmd = ndkdir + "/ndk-build"
+    if (Os.isFamily(Os.FAMILY_WINDOWS)) cmd += ".cmd"
+    return cmd
+}
+
+tasks.register("ndkBuild", Exec) {
+    workingDir file("jni-pwncenc")
+    commandLine ndkBuildCmd(), "V=1", "NDK_PROJECT_PATH=.",
+            "NDK_APPLICATION_MK=Application.mk",
+            "NDK_LIBS_OUT=../libs/",
+            "NDK_APP_LDFLAGS=-Wl,--build-id=none",
+            "NDK_DEBUG=0"
+    doLast {
+        copy {
+            from "TempLibs"
+            into "./libs/"
+        }
     }
 }
 
+tasks.register("cleanNative", Exec) {
+    workingDir file("jni-pwncenc")
+    commandLine ndkBuildCmd(), "NDK_PROJECT_PATH=.", "NDK_APPLICATION_MK=Application.mk", "clean"
+}
+
+// Build Rust libblake3mt.so via the same release.sh that F-Droid uses,
+// so the locally built APK is byte-aligned with F-Droid CI on this lib too.
+tasks.register("buildRust") {
+    doLast {
+        def script = file("../CryptoLibs/jni-Blake3mt/blake3jni/release.sh")
+        script.setExecutable(true)
+        ["arm64-v8a", "armeabi-v7a", "x86_64"].each { abi ->
+            exec {
+                workingDir file("../CryptoLibs/jni-Blake3mt/blake3jni")
+                commandLine "bash", script.absolutePath, abi
+                environment "ANDROID_NDK_ROOT", System.env.ANDROID_NDK_ROOT
+                environment "PATH", System.env.PATH
+                environment "HOME", System.env.HOME
+            }
+        }
+        // release.sh writes to MainApp/TempLibs/<abi>/, ndkBuild copies that into libs/
+    }
+}
+
+preBuild.dependsOn tasks.named("ndkBuild")
+preBuild.dependsOn tasks.named("buildRust")
+clean.dependsOn tasks.named("cleanNative")
 
 dependencies {
-    implementation fileTree(include: ['*.jar'], dir: 'libs')
-    implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation fileTree(include: ["*.jar"], dir: "libs")
+    implementation "androidx.appcompat:appcompat:1.6.1"
+    implementation "androidx.constraintlayout:constraintlayout:2.1.4"
     implementation "androidx.documentfile:documentfile:1.0.1"
-    implementation project(':CompressLibs')
-    implementation project(':CryptoLibs')
+    implementation project(":CompressLibs")
+    implementation project(":CryptoLibs")
 }
-
-def getNdkDir() {
-    if (System.env.ANDROID_NDK_ROOT != null) return System.env.ANDROID_NDK_ROOT
-    Properties properties = new Properties()
-    properties.load(project.rootProject.file('local.properties').newDataInputStream())
-    def ndkdir = properties.getProperty('ndk.dir', null)
-    if (ndkdir == null) throw new GradleException("NDK location not found. Define location with ndk.dir in the local.properties file or with an ANDROID_NDK_ROOT environment variable.")
-    return ndkdir
-}
-
-def getNdkBuildCmd() {
-    def ndkbuild = getNdkDir() + "/ndk-build"
-    if (Os.isFamily(Os.FAMILY_WINDOWS)) ndkbuild += ".cmd"
-    return ndkbuild
-}
-
