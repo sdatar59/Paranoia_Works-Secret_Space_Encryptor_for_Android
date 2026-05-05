@@ -8,7 +8,7 @@ android {
     namespace "com.paranoiaworks.unicus.android.sse"
     compileSdk 36
     buildToolsVersion "36.0.0"
-    ndkVersion "29.0.14206865"
+    ndkVersion "25.1.8937393"
 
     defaultConfig {
         applicationId "com.paranoiaworks.unicus.android.sse"
@@ -78,6 +78,7 @@ def ndkBuildCmd = {
 tasks.register("ndkBuild", Exec) {
     workingDir file("jni-pwncenc")
     commandLine ndkBuildCmd(), "V=1", "NDK_PROJECT_PATH=.",
+            "APP_BUILD_SCRIPT=Android.mk",
             "NDK_APPLICATION_MK=Application.mk",
             "NDK_LIBS_OUT=../libs/",
             "NDK_APP_LDFLAGS=-Wl,--build-id=none",
@@ -92,7 +93,9 @@ tasks.register("ndkBuild", Exec) {
 
 tasks.register("cleanNative", Exec) {
     workingDir file("jni-pwncenc")
-    commandLine ndkBuildCmd(), "NDK_PROJECT_PATH=.", "NDK_APPLICATION_MK=Application.mk", "clean"
+    commandLine ndkBuildCmd(), "NDK_PROJECT_PATH=.",
+            "APP_BUILD_SCRIPT=Android.mk",
+            "NDK_APPLICATION_MK=Application.mk", "clean"
 }
 
 // Build Rust libblake3mt.so via the same release.sh that F-Droid uses,
@@ -120,9 +123,9 @@ clean.dependsOn tasks.named("cleanNative")
 
 dependencies {
     implementation fileTree(include: ["*.jar"], dir: "libs")
-    implementation "androidx.appcompat:appcompat:1.7.1"
-    implementation "androidx.constraintlayout:constraintlayout:2.2.1"
-    implementation "androidx.documentfile:documentfile:1.1.0"
+    implementation "androidx.appcompat:appcompat:1.6.1"
+    implementation "androidx.constraintlayout:constraintlayout:2.1.4"
+    implementation "androidx.documentfile:documentfile:1.0.1"
     implementation project(":CompressLibs")
     implementation project(":CryptoLibs")
 }
