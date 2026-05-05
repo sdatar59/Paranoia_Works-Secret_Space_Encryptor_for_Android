@@ -1,6 +1,6 @@
-Password Vault: Added the post-quantum algorithm ML-KEM (NIST FIPS 203) for secure password exchange;
-File Encryptor: File steganography — you can now encrypt and hide files (not just text) inside JPEG images;
-New steganographic algorithm J-UNIWARD;
-New compatible web apps are available at: https://pteo.paranoiaworks.mobi
+- Password Vault: Added the post-quantum algorithm ML-KEM (NIST FIPS 203) for secure password exchange;
+- File Encryptor: File steganography — you can now encrypt and hide files (not just text) inside JPEG images;
+- New steganographic algorithm J-UNIWARD;
+- New compatible web apps are available at: https://pteo.paranoiaworks.mobi
 
 more: https://paranoiaworks.mobi/sse/ssechangelog.htm

@@ -1,9 +1,5 @@
-APP_BUILD_SCRIPT := Android.mk   
-APP_BUILD_SCRIPT += ../../CryptoLibs/jni-Argon2/Android.mk
-#APP_BUILD_SCRIPT += ../../CryptoLibs/jni-Blake3/Android.mk
-APP_BUILD_SCRIPT += ../../CryptoLibs/jni-scrypt/Android.mk
-APP_ABI := armeabi-v7a arm64-v8a x86_64
+APP_ABI := arm64-v8a armeabi-v7a x86_64
+APP_PLATFORM := android-21
 APP_STL := c++_static
-APP_CPPFLAGS += -fexceptions
-APP_CFLAGS += -O3
-LOCAL_CFLAGS := -w
+APP_CPPFLAGS := -fexceptions -frtti -std=c++17 -O3 -DNDEBUG
+APP_LDFLAGS := -Wl,--build-id=none

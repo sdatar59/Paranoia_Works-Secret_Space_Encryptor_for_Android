@@ -24,10 +24,17 @@ android {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+            // AGP 8 embeds the current git commit hash at
+            // META-INF/version-control-info.textproto, which breaks F-Droid's
+            // reproducible-build verification whenever the tag is moved
+            // (e.g. fastlane-only re-tag). Disable the stamp so the APK is
+            // tied to source content, not commit identity.
+            vcsInfo { include = false }
         }
         debug {
             minifyEnabled false
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+            vcsInfo { include = false }
         }
     }
 
@@ -113,9 +120,9 @@ clean.dependsOn tasks.named("cleanNative")
 
 dependencies {
     implementation fileTree(include: ["*.jar"], dir: "libs")
-    implementation "androidx.appcompat:appcompat:1.6.1"
-    implementation "androidx.constraintlayout:constraintlayout:2.1.4"
-    implementation "androidx.documentfile:documentfile:1.0.1"
+    implementation "androidx.appcompat:appcompat:1.7.1"
+    implementation "androidx.constraintlayout:constraintlayout:2.2.1"
+    implementation "androidx.documentfile:documentfile:1.1.0"
     implementation project(":CompressLibs")
     implementation project(":CryptoLibs")
 }
