@@ -46,29 +46,49 @@ void Serpent_KeySchedule(word32 *k, unsigned int rounds, const byte *userKey, si
 	afterS2(LK); afterS2(S3); afterS3(SK);
 }
 
-void Serpent::Base::UncheckedSetKey(const byte *userKey, unsigned int keylen, const NameValuePairs &)
+void Serpent::Base::UncheckedSetKey(const byte *userKey, unsigned int keylen, const NameValuePairs &params)
 {
 	AssertValidKeyLength(keylen);
-	// Tnepres: schedule from the byte-reversed user key. Use a local copy so
-	// the caller's buffer is not mutated.
-	SecByteBlock keyRev(userKey, keylen);
-	Serpent::ReverseBytes(keyRev, keylen);
-	Serpent_KeySchedule(m_key, 32, keyRev, keylen);
+	// PW: read optional "SerpentMode" parameter — 0 (default) = Tnepres,
+	// 1 = Standard Crypto++ Serpent. Absent → keep whatever SetModeCode set
+	// (or the default 0). Direct callers can also use SetModeCode() before SetKey.
+	int mode = m_modeCode;
+	(void)params.GetIntValue("SerpentMode", mode);
+	m_modeCode = mode;
+
+	if (m_modeCode == 1) {
+		// Standard Serpent: schedule directly from the user key.
+		Serpent_KeySchedule(m_key, 32, userKey, keylen);
+	} else {
+		// Tnepres (default, m_modeCode == 0): schedule from the byte-reversed user
+		// key. Use a local copy so the caller's buffer is not mutated.
+		SecByteBlock keyRev(userKey, keylen);
+		Serpent::ReverseBytes(keyRev, keylen);
+		Serpent_KeySchedule(m_key, 32, keyRev, keylen);
+	}
 }
 
 typedef BlockGetAndPut<word32, LittleEndian> Block;
 
 void Serpent::Enc::ProcessAndXorBlock(const byte *inBlock, const byte *xorBlock, byte *outBlock) const
 {
-	// Tnepres-flavored Serpent encrypt of a single block.
-	// Algorithm: out = REVERSE(STD_SERPENT(REVERSE(in))) XOR xor (byte-wise).
-	// We use stack-local buffers for the byte-reversal so that no caller-supplied
-	// buffer is mutated, and we do not rely on any mode-dependent global state.
-	CRYPTOPP_ALIGN_DATA(16) byte revIn[16];
-	for (int i = 0; i < 16; ++i) revIn[i] = inBlock[15 - i];
+	// Algorithm:
+	//   m_modeCode == 0 (Tnepres):  out = REVERSE(STD_SERPENT(REVERSE(in))) XOR xor (byte-wise).
+	//   m_modeCode == 1 (Standard): out = STD_SERPENT(in) XOR xor (byte-wise).
+	// Stack-local buffers for the byte-reversal so caller buffers are not mutated.
+	const bool tnepres = (m_modeCode != 1);
+
+	CRYPTOPP_ALIGN_DATA(16) byte localIn[16];
+	const byte *effectiveIn;
+	if (tnepres) {
+		for (int i = 0; i < 16; ++i) localIn[i] = inBlock[15 - i];
+		effectiveIn = localIn;
+	} else {
+		effectiveIn = inBlock;
+	}
 
 	word32 a, b, c, d, e;
-	Block::Get(revIn)(a)(b)(c)(d);
+	Block::Get(effectiveIn)(a)(b)(c)(d);
 
 	const word32 *k = m_key;
 	unsigned int i=1;
@@ -102,20 +122,36 @@ void Serpent::Enc::ProcessAndXorBlock(const byte *inBlock, const byte *xorBlock,
 	CRYPTOPP_ALIGN_DATA(16) byte stdOut[16];
 	Block::Put(NULLPTR, stdOut)(d)(e)(b)(a);
 
-	if (xorBlock) {
-		for (int j = 0; j < 16; ++j) outBlock[j] = stdOut[15 - j] ^ xorBlock[j];
+	if (tnepres) {
+		if (xorBlock) {
+			for (int j = 0; j < 16; ++j) outBlock[j] = stdOut[15 - j] ^ xorBlock[j];
+		} else {
+			for (int j = 0; j < 16; ++j) outBlock[j] = stdOut[15 - j];
+		}
 	} else {
-		for (int j = 0; j < 16; ++j) outBlock[j] = stdOut[15 - j];
+		if (xorBlock) {
+			for (int j = 0; j < 16; ++j) outBlock[j] = stdOut[j] ^ xorBlock[j];
+		} else {
+			for (int j = 0; j < 16; ++j) outBlock[j] = stdOut[j];
+		}
 	}
 }
 
 void Serpent::Dec::ProcessAndXorBlock(const byte *inBlock, const byte *xorBlock, byte *outBlock) const
 {
-	CRYPTOPP_ALIGN_DATA(16) byte revIn[16];
-	for (int i = 0; i < 16; ++i) revIn[i] = inBlock[15 - i];
+	const bool tnepres = (m_modeCode != 1);
+
+	CRYPTOPP_ALIGN_DATA(16) byte localIn[16];
+	const byte *effectiveIn;
+	if (tnepres) {
+		for (int i = 0; i < 16; ++i) localIn[i] = inBlock[15 - i];
+		effectiveIn = localIn;
+	} else {
+		effectiveIn = inBlock;
+	}
 
 	word32 a, b, c, d, e=0;
-	Block::Get(revIn)(a)(b)(c)(d);
+	Block::Get(effectiveIn)(a)(b)(c)(d);
 
 	const word32 *k = m_key + 96;
 	unsigned int i=4;
@@ -145,10 +181,18 @@ start:
 	CRYPTOPP_ALIGN_DATA(16) byte stdOut[16];
 	Block::Put(NULLPTR, stdOut)(a)(d)(b)(e);
 
-	if (xorBlock) {
-		for (int j = 0; j < 16; ++j) outBlock[j] = stdOut[15 - j] ^ xorBlock[j];
+	if (tnepres) {
+		if (xorBlock) {
+			for (int j = 0; j < 16; ++j) outBlock[j] = stdOut[15 - j] ^ xorBlock[j];
+		} else {
+			for (int j = 0; j < 16; ++j) outBlock[j] = stdOut[15 - j];
+		}
 	} else {
-		for (int j = 0; j < 16; ++j) outBlock[j] = stdOut[15 - j];
+		if (xorBlock) {
+			for (int j = 0; j < 16; ++j) outBlock[j] = stdOut[j] ^ xorBlock[j];
+		} else {
+			for (int j = 0; j < 16; ++j) outBlock[j] = stdOut[j];
+		}
 	}
 }
 
@@ -414,13 +458,16 @@ size_t Serpent_SIMD_Dec8_Loop(const word32* round_keys,
 size_t Serpent::Enc::AdvancedProcessBlocks(const byte *inBlocks, const byte *xorBlocks,
                                            byte *outBlocks, size_t length, word32 flags) const
 {
+    // SIMD bitslice paths are Tnepres-flavored only. Standard Serpent (m_modeCode == 1)
+    // falls through to BlockTransformation::AdvancedProcessBlocks → scalar ProcessAndXorBlock.
+    const bool simdEligible = (m_modeCode != 1);
 #if defined(PWN_HAS_AVX2)
-    if (serpent_avx2_runtime_available() && serpent_simd_supported_flags(flags) && length >= 128) {
+    if (simdEligible && serpent_avx2_runtime_available() && serpent_simd_supported_flags(flags) && length >= 128) {
         length = Serpent_SIMD_Enc8_Loop(m_key.data(), inBlocks, xorBlocks, outBlocks, length, flags);
     }
 #endif
 #if defined(PWN_SERPENT_HAS_SIMD)
-    if (serpent_simd_runtime_available() && serpent_simd_supported_flags(flags) && length >= 64) {
+    if (simdEligible && serpent_simd_runtime_available() && serpent_simd_supported_flags(flags) && length >= 64) {
         length = Serpent_SIMD_Enc_Loop(m_key.data(), inBlocks, xorBlocks, outBlocks, length, flags);
     }
 #endif
@@ -430,13 +477,15 @@ size_t Serpent::Enc::AdvancedProcessBlocks(const byte *inBlocks, const byte *xor
 size_t Serpent::Dec::AdvancedProcessBlocks(const byte *inBlocks, const byte *xorBlocks,
                                            byte *outBlocks, size_t length, word32 flags) const
 {
+    // See Enc::AdvancedProcessBlocks — SIMD bitslice is Tnepres-flavored only.
+    const bool simdEligible = (m_modeCode != 1);
 #if defined(PWN_HAS_AVX2)
-    if (serpent_avx2_runtime_available() && serpent_simd_supported_flags(flags) && length >= 128) {
+    if (simdEligible && serpent_avx2_runtime_available() && serpent_simd_supported_flags(flags) && length >= 128) {
         length = Serpent_SIMD_Dec8_Loop(m_key.data(), inBlocks, xorBlocks, outBlocks, length, flags);
     }
 #endif
 #if defined(PWN_SERPENT_HAS_SIMD)
-    if (serpent_simd_runtime_available() && serpent_simd_supported_flags(flags) && length >= 64) {
+    if (simdEligible && serpent_simd_runtime_available() && serpent_simd_supported_flags(flags) && length >= 64) {
         length = Serpent_SIMD_Dec_Loop(m_key.data(), inBlocks, xorBlocks, outBlocks, length, flags);
     }
 #endif

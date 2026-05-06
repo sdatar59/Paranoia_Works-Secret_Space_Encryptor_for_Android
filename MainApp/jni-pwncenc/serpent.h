@@ -38,8 +38,18 @@ private:
 	public:
 		void UncheckedSetKey(const byte *userKey, unsigned int length, const NameValuePairs &params);
 
+		// PW: per-instance Serpent flavor selector.
+		//   0 = Tnepres (default; byte-reversal at key + I/O boundaries — matches OLD 5.6.2 with setModeCode(0) or (1))
+		//   1 = Standard Crypto++ Serpent (no byte-reversal — vanilla Serpent)
+		// Call AFTER SetKey() takes effect (or call before SetKey on the same instance — UncheckedSetKey re-reads m_modeCode).
+		// SIMD bitslice path is gated off in mode 1 and falls back to scalar; perf sensitivity should be minimal for the
+		// new-format use-case (vault opt-in), and avoids maintaining a _Std SIMD twin for every backend.
+		void SetModeCode(int code) { m_modeCode = code; }
+		int GetModeCode() const { return m_modeCode; }
+
 	protected:
 		FixedSizeSecBlock<word32, 33*4> m_key;
+		int m_modeCode = 0;
 	};
 
 	/// \brief Serpent encryption transformation
