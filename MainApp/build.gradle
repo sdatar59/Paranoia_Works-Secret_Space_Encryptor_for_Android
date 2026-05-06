@@ -78,7 +78,6 @@ def ndkBuildCmd = {
 tasks.register("ndkBuild", Exec) {
     workingDir file("jni-pwncenc")
     commandLine ndkBuildCmd(), "V=1", "NDK_PROJECT_PATH=.",
-            "APP_BUILD_SCRIPT=Android.mk",
             "NDK_APPLICATION_MK=Application.mk",
             "NDK_LIBS_OUT=../libs/",
             "NDK_APP_LDFLAGS=-Wl,--build-id=none",
@@ -94,7 +93,6 @@ tasks.register("ndkBuild", Exec) {
 tasks.register("cleanNative", Exec) {
     workingDir file("jni-pwncenc")
     commandLine ndkBuildCmd(), "NDK_PROJECT_PATH=.",
-            "APP_BUILD_SCRIPT=Android.mk",
             "NDK_APPLICATION_MK=Application.mk", "clean"
 }
 

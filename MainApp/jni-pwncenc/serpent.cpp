@@ -191,6 +191,12 @@ inline bool serpent_simd_runtime_available() {
     return HasSSE2() && HasSSSE3();
 #elif defined(PWN_HAS_NEON)
     return HasNEON();
+#elif defined(PWN_HAS_RVV)
+    // RVV: any binary built with -march=rv64gcv has the V extension at
+    // runtime by ABI contract. A more careful build for a heterogeneous
+    // RVV/non-RVV deployment would gate via __riscv_hwprobe(); for now
+    // we trust the compile-time march.
+    return true;
 #else
     return false;
 #endif

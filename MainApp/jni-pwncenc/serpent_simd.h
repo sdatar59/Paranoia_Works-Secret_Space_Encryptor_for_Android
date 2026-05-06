@@ -28,6 +28,11 @@
 # define PWN_HAS_NEON 1
 #endif
 
+#if defined(__riscv_vector)
+# include <riscv_vector.h>
+# define PWN_HAS_RVV 1
+#endif
+
 #if defined(__SSE2__) && defined(__SSSE3__)
 # define PWN_HAS_SIMD_X86 1
 #endif
@@ -36,7 +41,7 @@
 # define PWN_HAS_AVX2 1
 #endif
 
-#if defined(PWN_HAS_SIMD_X86) || defined(PWN_HAS_NEON)
+#if defined(PWN_HAS_SIMD_X86) || defined(PWN_HAS_NEON) || defined(PWN_HAS_RVV)
 # define PWN_SERPENT_HAS_SIMD 1
 #endif
 
@@ -163,6 +168,133 @@ inline void transpose4(Vec128& B0, Vec128& B1, Vec128& B2, Vec128& B3) {
     B1.v = vcombine_u32(vget_low_u32(r01.val[1]),  vget_low_u32(r23.val[1]));
     B2.v = vcombine_u32(vget_high_u32(r01.val[0]), vget_high_u32(r23.val[0]));
     B3.v = vcombine_u32(vget_high_u32(r01.val[1]), vget_high_u32(r23.val[1]));
+}
+
+#elif defined(PWN_HAS_RVV)
+
+// --- RISC-V Vector (RVV 1.0) backend ---
+//
+// Treats Vec128 as a 4-lane uint32 vector at LMUL=1. On VLEN=128 hardware that
+// is the entire register; on VLEN=256+ hardware we just don't use the upper
+// lanes (vl is pinned at 4). A future optimisation would scale to wider VLEN
+// for an N-block bitslice (N = VLEN/32) — keeping it 4 here for parity with
+// the existing SSE/NEON path and the templated S-boxes.
+//
+// KNOWN GCC 14.2 BUG: the bitslice round body produces wrong output when the
+// containing TU (serpent.cpp) is compiled at -O1 / -O2 / -O3 — likely a code-
+// gen bug around the `riscv_rvv_vector_bits(128)` class member combined with
+// templated S-box operator overloads. -O0, -Os, and -Og all work correctly.
+// QEMU-validated workaround: build serpent.cpp at -Os when targeting RVV
+// (other TUs can stay -O3 — the bug is specific to the bitslice instantiation
+// in serpent.cpp). Once NDK ships RISC-V support (clang-based) we can re-test
+// at -O3.
+
+namespace detail {
+    constexpr size_t kRVVLanes = 4;  // 4 word32 = 128 bits = 1 Serpent block
+    inline size_t vl4() { return __riscv_vsetvl_e32m1(kRVVLanes); }
+}
+
+// Pin the RVV type to a fixed 128-bit width so it can live as a class member.
+// Without this attribute, vuint32m1_t is "sizeless" (varies with hardware VLEN)
+// and the C++ ABI forbids it as a struct/class field.
+typedef vuint32m1_t pwn_rvv_u32x4_t __attribute__((riscv_rvv_vector_bits(128)));
+
+class Vec128 {
+public:
+    pwn_rvv_u32x4_t v;
+    Vec128() = default;
+    Vec128(vuint32m1_t x) : v(x) {}
+
+    Vec128& operator^=(const Vec128& o) { v = __riscv_vxor_vv_u32m1(v, o.v, detail::vl4()); return *this; }
+    Vec128& operator|=(const Vec128& o) { v = __riscv_vor_vv_u32m1 (v, o.v, detail::vl4()); return *this; }
+    Vec128& operator&=(const Vec128& o) { v = __riscv_vand_vv_u32m1(v, o.v, detail::vl4()); return *this; }
+
+    Vec128 operator^(const Vec128& o) const { return Vec128(__riscv_vxor_vv_u32m1(v, o.v, detail::vl4())); }
+    Vec128 operator|(const Vec128& o) const { return Vec128(__riscv_vor_vv_u32m1 (v, o.v, detail::vl4())); }
+    Vec128 operator&(const Vec128& o) const { return Vec128(__riscv_vand_vv_u32m1(v, o.v, detail::vl4())); }
+    Vec128 operator~() const { return Vec128(__riscv_vnot_v_u32m1(v, detail::vl4())); }
+};
+
+template <unsigned int N>
+inline Vec128 rotl(const Vec128& a) {
+    static_assert(N > 0 && N < 32, "rotl<N>: N must be in [1,31]");
+    size_t vl = detail::vl4();
+    return Vec128(__riscv_vor_vv_u32m1(
+        __riscv_vsll_vx_u32m1(a.v, N, vl),
+        __riscv_vsrl_vx_u32m1(a.v, 32 - N, vl), vl));
+}
+
+template <unsigned int N>
+inline Vec128 rotr(const Vec128& a) {
+    static_assert(N > 0 && N < 32, "rotr<N>: N must be in [1,31]");
+    size_t vl = detail::vl4();
+    return Vec128(__riscv_vor_vv_u32m1(
+        __riscv_vsrl_vx_u32m1(a.v, N, vl),
+        __riscv_vsll_vx_u32m1(a.v, 32 - N, vl), vl));
+}
+
+template <unsigned int N>
+inline Vec128 shl(const Vec128& a) {
+    return Vec128(__riscv_vsll_vx_u32m1(a.v, N, detail::vl4()));
+}
+
+inline Vec128 broadcast32(word32 x) {
+    return Vec128(__riscv_vmv_v_x_u32m1(x, detail::vl4()));
+}
+
+inline Vec128 vec_load(const byte* p) {
+    return Vec128(__riscv_vle32_v_u32m1((const uint32_t*)p, detail::vl4()));
+}
+inline void vec_store(byte* p, Vec128 v) {
+    __riscv_vse32_v_u32m1((uint32_t*)p, v.v, detail::vl4());
+}
+
+// Reverse the 16 bytes within a 128-bit vector (Tnepres byte-reversal).
+// Two-step: byte-reverse within each word32 lane, then reverse lane order.
+// Zvbb path (when available) collapses the per-word byte-reverse to a single
+// `vbrev8.v`. The manual shift/AND/OR fallback is kept for V-only hardware.
+inline Vec128 byte_reverse_16(Vec128 a) {
+    size_t vl = detail::vl4();
+#if defined(__riscv_zvbb)
+    // Zvbb: 1 instruction for byte-reverse within each word32 lane.
+    // vrev8 = byte-reverse within element (NOT vbrev8, which is BIT-reverse
+    // within each byte and would scramble the AES/Serpent state).
+    vuint32m1_t bswapped = __riscv_vrev8_v_u32m1(a.v, vl);
+#else
+    // Portable V-only: 11 ops (4 vsrl/vsll, 2 vand, 3 vor).
+    //   bswap32(x) = (x >> 24) | ((x >> 8) & 0x0000FF00) |
+    //                ((x << 8) & 0x00FF0000) | (x << 24)
+    vuint32m1_t hi8  = __riscv_vsrl_vx_u32m1(a.v, 24, vl);
+    vuint32m1_t hi16 = __riscv_vand_vx_u32m1(__riscv_vsrl_vx_u32m1(a.v, 8, vl),  0x0000FF00u, vl);
+    vuint32m1_t lo16 = __riscv_vand_vx_u32m1(__riscv_vsll_vx_u32m1(a.v, 8, vl),  0x00FF0000u, vl);
+    vuint32m1_t lo8  = __riscv_vsll_vx_u32m1(a.v, 24, vl);
+    vuint32m1_t bswapped = __riscv_vor_vv_u32m1(
+        __riscv_vor_vv_u32m1(hi8, hi16, vl),
+        __riscv_vor_vv_u32m1(lo16, lo8, vl), vl);
+#endif
+    // Reverse lane order (0,1,2,3) -> (3,2,1,0) via vrgather.
+    static const uint32_t rev_idx[4] = {3, 2, 1, 0};
+    vuint32m1_t idx = __riscv_vle32_v_u32m1(rev_idx, vl);
+    return Vec128(__riscv_vrgather_vv_u32m1(bswapped, idx, vl));
+}
+
+// 4x4 32-bit lane transpose: B_i originally holds 4 words of block i;
+// after transpose, B_j holds word j from each of the 4 blocks.
+// Implemented via memory spill + strided reload, which is the simplest
+// correctness-first approach. A pure-register implementation using
+// vrgather + slidedown is left as a future optimisation.
+inline void transpose4(Vec128& B0, Vec128& B1, Vec128& B2, Vec128& B3) {
+    size_t vl = detail::vl4();
+    uint32_t mat[16];
+    __riscv_vse32_v_u32m1(mat +  0, B0.v, vl);
+    __riscv_vse32_v_u32m1(mat +  4, B1.v, vl);
+    __riscv_vse32_v_u32m1(mat +  8, B2.v, vl);
+    __riscv_vse32_v_u32m1(mat + 12, B3.v, vl);
+    // Strided loads pick column j of the 4x4 matrix into B_j.
+    B0.v = __riscv_vlse32_v_u32m1(mat + 0, /*stride bytes*/ 16, vl);
+    B1.v = __riscv_vlse32_v_u32m1(mat + 1, 16, vl);
+    B2.v = __riscv_vlse32_v_u32m1(mat + 2, 16, vl);
+    B3.v = __riscv_vlse32_v_u32m1(mat + 3, 16, vl);
 }
 
 #endif // arch select

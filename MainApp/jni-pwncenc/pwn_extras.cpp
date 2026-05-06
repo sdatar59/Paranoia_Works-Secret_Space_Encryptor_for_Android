@@ -51,4 +51,26 @@ bool AssignIntToInteger(const std::type_info &, void *, const void *)
 #include "secblock.h"
 template class AllocatorWithCleanup<byte, false>;
 template class AllocatorWithCleanup<word32, false>;
+
+// CPU_Probe* stubs. cpu.cpp's DetectArmFeatures() (gated by
+// !CRYPTOPP_DISABLE_ASM) calls these as a fallback after CPU_Query*. The real
+// probe bodies live in cpu_simd.cpp upstream and use SIGILL handlers to test
+// instructions; we don't ship cpu_simd.cpp. On Android, android_getCpuFeatures()
+// in CPU_Query* answers correctly for AES/NEON/etc., so these stubs returning
+// false never lose detections in practice.
+#if defined(__arm__) || defined(__aarch64__) || defined(__aarch32__) || defined(_M_ARM64)
+// CPU_ProbeAES is provided by rijndael_simd.cpp itself (it has the probe
+// gated under CRYPTOPP_ARM_AES_AVAILABLE), so do not re-define it here.
+bool CPU_ProbeARMv7()  { return false; }
+bool CPU_ProbeNEON()   { return false; }
+bool CPU_ProbeCRC32()  { return false; }
+bool CPU_ProbePMULL()  { return false; }
+bool CPU_ProbeSHA1()   { return false; }
+bool CPU_ProbeSHA256() { return false; }
+bool CPU_ProbeSHA512() { return false; }
+bool CPU_ProbeSHA3()   { return false; }
+bool CPU_ProbeSM3()    { return false; }
+bool CPU_ProbeSM4()    { return false; }
+#endif
+
 NAMESPACE_END

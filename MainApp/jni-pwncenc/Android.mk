@@ -31,11 +31,23 @@ ifeq ($(TARGET_ARCH_ABI),x86_64)
 endif
 ifeq ($(TARGET_ARCH_ABI),arm64-v8a)
     # arm64-v8a: bitslice Serpent (NEON) is on by default via serpent_simd.h.
-    # ARMv8-AES / SHA-NI hardware path stays off because pulling cpu_simd.cpp
-    # + sha.cpp + the probe machinery would bloat the subset; revisit if AES
-    # arm64 perf becomes a profile bottleneck. CRYPTOPP_DISABLE_ASM keeps
-    # cpu.cpp from referencing probes we don't ship.
-    LOCAL_CFLAGS += -DCRYPTOPP_DISABLE_ASM
+    # ARMv8-AES hardware path is enabled — AES is the default cipher and
+    # arm64 cores universally ship the +crypto extension. -march=armv8-a+crypto
+    # makes vaeseq_u8/vaesdq_u8 in rijndael_simd.cpp emittable; runtime
+    # dispatch in rijndael.cpp falls back to the scalar table-lookup path
+    # when HasAES() is false, so software fallback is preserved.
+    # ARMv8 SHA / PMULL / CRC32 / SM3 / SM4 paths stay off — would only
+    # accelerate SHACAL-2 and the upstream Crypto++ subset has no ARMv8
+    # SHACAL-2 implementation anyway. CPU_Probe* externs in cpu.cpp are
+    # stubbed in pwn_extras.cpp — Android's android_getCpuFeatures() answers
+    # HasAES() without needing the SIGILL-probe machinery from cpu_simd.cpp.
+    LOCAL_CFLAGS += -march=armv8-a+crypto \
+                    -DCRYPTOPP_DISABLE_ARM_SHA \
+                    -DCRYPTOPP_DISABLE_ARM_SHA3 \
+                    -DCRYPTOPP_DISABLE_ARM_PMULL \
+                    -DCRYPTOPP_DISABLE_ARM_CRC32 \
+                    -DCRYPTOPP_DISABLE_ARM_SM3 \
+                    -DCRYPTOPP_DISABLE_ARM_SM4
 endif
 ifeq ($(TARGET_ARCH_ABI),armeabi-v7a)
     # 32-bit ARM: no SIMD bitslice (NEON disabled in this build) and disable
