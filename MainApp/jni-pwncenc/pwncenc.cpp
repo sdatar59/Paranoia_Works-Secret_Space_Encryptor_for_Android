@@ -44,7 +44,7 @@ static void cbc_enc(byte* iv, jsize ivlen, byte* key, jsize keylen, byte* data, 
     typename CBC_Mode<Cipher>::Encryption m;
     AlgorithmParameters params = MakeParameters
         (Name::IV(),     ConstByteArrayParameter((const byte*)iv, ivlen, false))
-        ("SerpentMode",  serpentMode);
+        ("SerpentMode",  serpentMode, /*throwIfNotUsed=*/false);
     m.SetKey((const byte*)key, keylen, params);
     m.ProcessData(data, data, len);
 }
@@ -53,7 +53,7 @@ static void cbc_dec(byte* iv, jsize ivlen, byte* key, jsize keylen, byte* data, 
     typename CBC_Mode<Cipher>::Decryption m;
     AlgorithmParameters params = MakeParameters
         (Name::IV(),     ConstByteArrayParameter((const byte*)iv, ivlen, false))
-        ("SerpentMode",  serpentMode);
+        ("SerpentMode",  serpentMode, /*throwIfNotUsed=*/false);
     m.SetKey((const byte*)key, keylen, params);
     m.ProcessData(data, data, len);
 }
@@ -63,7 +63,7 @@ static void ctr_xform(byte* iv, jsize ivlen, byte* key, jsize keylen, byte* data
     typename CTR_Mode<Cipher>::Encryption m;
     AlgorithmParameters params = MakeParameters
         (Name::IV(),     ConstByteArrayParameter((const byte*)iv, ivlen, false))
-        ("SerpentMode",  serpentMode);
+        ("SerpentMode",  serpentMode, /*throwIfNotUsed=*/false);
     m.SetKey((const byte*)key, keylen, params);
     m.ProcessData(data, data, len);
 }
@@ -79,7 +79,7 @@ static void eax_enc(byte* iv, jsize ivlen, byte* key, jsize keylen, byte* data, 
     typename EAX<Cipher>::Encryption e;
     AlgorithmParameters params = MakeParameters
         (Name::IV(),    ConstByteArrayParameter((const byte*)iv, ivlen, false))
-        ("SerpentMode", serpentMode);
+        ("SerpentMode", serpentMode, /*throwIfNotUsed=*/false);
     e.SetKey((const byte*)key, keylen, params);
     jsize plaintext_len = len - EAX_TAG_SIZE;
     e.SpecifyDataLengths(0, plaintext_len, 0);
@@ -92,7 +92,7 @@ static bool eax_dec(byte* iv, jsize ivlen, byte* key, jsize keylen, byte* data, 
     typename EAX<Cipher>::Decryption d;
     AlgorithmParameters params = MakeParameters
         (Name::IV(),    ConstByteArrayParameter((const byte*)iv, ivlen, false))
-        ("SerpentMode", serpentMode);
+        ("SerpentMode", serpentMode, /*throwIfNotUsed=*/false);
     d.SetKey((const byte*)key, keylen, params);
     jsize plaintext_len = len - EAX_TAG_SIZE;
     d.SpecifyDataLengths(0, plaintext_len, 0);
