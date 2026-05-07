@@ -8,7 +8,7 @@ export RUSTFLAGS="--cfg uuid_unstable"
 export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$HOME/.cargo/=/.cargo/"
 #export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$PWD/=/blake3jni/$GIT_COMMIT_HASH/"
 export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$(dirname `pwd`)/=/jni-Blake3mt/"
-export RUSTFLAGS="$RUSTFLAGS -C link-arg=-Wl,-z,max-page-size=16384"
+# 16KB max-page-size flag dropped — NDK r29 handles 16 KB pages natively.
 
 # This workaround should be removed 
 # after the https://github.com/llvm/llvm-project/commit/95dcaef00379e893dabc61cf598fe51c9d03414e change is merged into the NDK
