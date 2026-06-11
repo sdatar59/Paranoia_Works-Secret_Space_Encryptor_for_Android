@@ -4,6 +4,13 @@ LOCAL_MODULE := pwncenc
 LOCAL_C_INCLUDES := $(LOCAL_PATH)
 LOCAL_STATIC_LIBRARIES := cpufeatures
 LOCAL_SRC_FILES := $(notdir $(wildcard $(LOCAL_PATH)/*.cpp))
+# libzstd amalgamation (pure C) folded in for the NativeZstd JNI bridge (com.paranoiaworks.sse.NativeZstd).
+# Listed explicitly (the wildcard above is *.cpp only). One .so carries ciphers + zstd, so the APK keeps
+# a single native object / C++ runtime, and F-Droid builds zstd from this source (no prebuilt blob).
+LOCAL_SRC_FILES += zstd.c
+# zstd multithreading (ZSTD_compress2 + nbWorkers). Android's bionic libc provides pthreads, so no extra
+# link flag is needed (unlike glibc -pthread). Harmless define for the C++ TUs (they do not use it).
+LOCAL_CFLAGS += -DZSTD_MULTITHREAD -DNDEBUG
 
 # Per-ABI SIMD enablement.
 # x86_64: AES-NI, PCLMUL, SSSE3, SSE4.2 — universally available on x86_64

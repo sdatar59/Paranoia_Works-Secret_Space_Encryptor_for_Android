@@ -243,6 +243,11 @@
 	<string name="fe_message_wipe_file_2GBlimit"><![CDATA[Sorry - Selected file size is <1>. The wiping feature works only for files < 2GB due to OS limitations.]]></string>
 	<string name="fe_compression_on"><![CDATA[Compression <b>ON</b>]]></string>
 	<string name="fe_compression_off"><![CDATA[Compression <b>OFF</b>]]></string>
+	<string name="fe_compression_title">Compression Method</string>
+	<string name="fe_compression_disabled">Disabled</string>
+	<string name="fe_compression_auto">Auto</string>
+	<string name="fe_compression_deflate">Deflate</string>
+	<string name="fe_compression_zstandard">Zstandard</string>
 	<string name="fe_favouriteDialog_title">Custom Directories</string>
 	<string name="fe_favouriteDialog_goHome">Go to Home Dir</string>
 	<string name="fe_favouriteDialog_goToLastSAF">Last Picked SAF Directory</string>

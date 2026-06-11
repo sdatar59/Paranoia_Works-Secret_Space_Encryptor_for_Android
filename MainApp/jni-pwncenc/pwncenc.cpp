@@ -29,6 +29,8 @@
 #include "filters.h"
 #include "secblock.h"
 #include "argnames.h"
+#include "zstd.h"     // libzstd (pure C) folded into this library - Zstandard JNI bridge below
+#include <cstdlib>
 
 using namespace CryptoPP;
 typedef CryptoPP::byte byte;
@@ -375,6 +377,135 @@ JNIEXPORT jint JNICALL JNI_FN(encryptByteArrayEAX)(JNIEnv *env, jobject jobj, jb
 }
 JNIEXPORT jint JNICALL JNI_FN(decryptByteArrayEAX)(JNIEnv *env, jobject jobj, jbyteArray ivX, jbyteArray keyX, jbyteArray dataX, jint algorithmCode) {
     return JNI_FN(decryptByteArrayEAX_1v2)(env, jobj, ivX, keyX, dataX, algorithmCode, 0);
+}
+
+// --- Zstandard (libzstd) one-shot bridge for NativeZstd (static native methods) ---
+// NativeZstd is com.paranoiaworks.sse.NativeZstd (vendored in CompressLibs) on BOTH desktop and
+// Android, so the zstd JNI uses one symbol prefix on every platform (unlike the cipher JNI above).
+// libzstd is pure C, folded into this single .so so Android keeps one native object / C++ runtime.
+// Region-based JNI (no GetByteArrayElements copy-back). compress returns the frame as a new byte[];
+// decompress writes exactly originalSize bytes (the ZIP entry's uncompressed size).
+#define ZSTD_JNI_FN(name) Java_com_paranoiaworks_sse_NativeZstd_##name
+JNIEXPORT jbyteArray JNICALL ZSTD_JNI_FN(compressNative)(JNIEnv *env, jclass cls, jbyteArray input, jint level, jint workers) {
+    jsize inLen = env->GetArrayLength(input);
+    jbyte *in = (jbyte*) malloc(inLen > 0 ? (size_t)inLen : 1);
+    if (in == NULL) return NULL;
+    env->GetByteArrayRegion(input, 0, inLen, in);
+    size_t bound = ZSTD_compressBound((size_t)inLen);
+    void *out = malloc(bound);
+    if (out == NULL) { free(in); return NULL; }
+    size_t n;
+    ZSTD_CCtx *cctx = ZSTD_createCCtx();
+    if (cctx == NULL) {
+        n = ZSTD_compress(out, bound, in, (size_t)inLen, (int)level);
+    } else {
+        ZSTD_CCtx_setParameter(cctx, ZSTD_c_compressionLevel, (int)level);
+        if (workers > 0) ZSTD_CCtx_setParameter(cctx, ZSTD_c_nbWorkers, (int)workers);
+        n = ZSTD_compress2(cctx, out, bound, in, (size_t)inLen);
+        ZSTD_freeCCtx(cctx);
+    }
+    free(in);
+    jbyteArray result = NULL;
+    if (!ZSTD_isError(n)) {
+        result = env->NewByteArray((jsize)n);
+        if (result != NULL) env->SetByteArrayRegion(result, 0, (jsize)n, (const jbyte*)out);
+    }
+    free(out);
+    return result;
+}
+JNIEXPORT jbyteArray JNICALL ZSTD_JNI_FN(decompressNative)(JNIEnv *env, jclass cls, jbyteArray input, jint originalSize) {
+    jsize inLen = env->GetArrayLength(input);
+    jbyte *in = (jbyte*) malloc(inLen > 0 ? (size_t)inLen : 1);
+    if (in == NULL) return NULL;
+    env->GetByteArrayRegion(input, 0, inLen, in);
+    void *out = malloc(originalSize > 0 ? (size_t)originalSize : 1);
+    if (out == NULL) { free(in); return NULL; }
+    size_t n = ZSTD_decompress(out, (size_t)originalSize, in, (size_t)inLen);
+    free(in);
+    jbyteArray result = NULL;
+    if (!ZSTD_isError(n) && n == (size_t)originalSize) {
+        result = env->NewByteArray(originalSize);
+        if (result != NULL) env->SetByteArrayRegion(result, 0, originalSize, (const jbyte*)out);
+    }
+    free(out);
+    return result;
+}
+
+// --- Streaming zstd (constant memory; ZIP method-93 data-descriptor format) ---
+// A native ZSTD_CCtx*/ZSTD_DCtx* is held across calls via a jlong handle. The encoder feeds input
+// chunks (end=true on the last) and gets the compressed output for each; the decoder feeds compressed
+// chunks and gets BOUNDED decompressed output per call (it may expand a lot, so the caller loops),
+// plus how many input bytes were consumed and whether the zstd frame just ended (frames are
+// self-delimiting -> the reader can stop without knowing the compressed size up front).
+// Pointer<->jlong via size_t so it is correct on 32-bit (armv7) and 64-bit alike.
+
+JNIEXPORT jlong JNICALL ZSTD_JNI_FN(compressStreamCreate)(JNIEnv *env, jclass cls, jint level, jint workers) {
+    ZSTD_CCtx *c = ZSTD_createCCtx();
+    if (c == NULL) return 0;
+    ZSTD_CCtx_setParameter(c, ZSTD_c_compressionLevel, (int)level);
+    if (workers > 0) ZSTD_CCtx_setParameter(c, ZSTD_c_nbWorkers, (int)workers);
+    return (jlong)(size_t)c;
+}
+
+JNIEXPORT jbyteArray JNICALL ZSTD_JNI_FN(compressStreamUpdate)(JNIEnv *env, jclass cls, jlong handle, jbyteArray input, jint off, jint len, jboolean end) {
+    ZSTD_CCtx *c = (ZSTD_CCtx*)(size_t)handle;
+    if (c == NULL) return NULL;
+    jbyte *in = NULL;
+    if (len > 0) { in = (jbyte*) malloc((size_t)len); if (in == NULL) return NULL; env->GetByteArrayRegion(input, off, len, in); }
+    ZSTD_inBuffer inb; inb.src = in; inb.size = (size_t)(len > 0 ? len : 0); inb.pos = 0;
+    size_t chunk = ZSTD_CStreamOutSize();
+    size_t cap = chunk, outLen = 0;
+    unsigned char *out = (unsigned char*) malloc(cap);
+    if (out == NULL) { free(in); return NULL; }
+    ZSTD_EndDirective mode = end ? ZSTD_e_end : ZSTD_e_continue;
+    for (;;) {
+        if (cap - outLen < chunk) { cap = outLen + chunk; unsigned char *t = (unsigned char*) realloc(out, cap); if (t == NULL) { free(out); free(in); return NULL; } out = t; }
+        ZSTD_outBuffer outb; outb.dst = out + outLen; outb.size = cap - outLen; outb.pos = 0;
+        size_t ret = ZSTD_compressStream2(c, &outb, &inb, mode);
+        if (ZSTD_isError(ret)) { free(out); free(in); return NULL; }
+        outLen += outb.pos;
+        if (end) { if (ret == 0) break; }                 // flushed everything
+        else if (inb.pos == inb.size) break;              // all input consumed
+    }
+    free(in);
+    jbyteArray result = env->NewByteArray((jsize)outLen);
+    if (result != NULL && outLen > 0) env->SetByteArrayRegion(result, 0, (jsize)outLen, (const jbyte*)out);
+    free(out);
+    return result;
+}
+
+JNIEXPORT void JNICALL ZSTD_JNI_FN(compressStreamFree)(JNIEnv *env, jclass cls, jlong handle) {
+    if (handle != 0) ZSTD_freeCCtx((ZSTD_CCtx*)(size_t)handle);
+}
+
+JNIEXPORT jlong JNICALL ZSTD_JNI_FN(decompressStreamCreate)(JNIEnv *env, jclass cls) {
+    return (jlong)(size_t) ZSTD_createDCtx();
+}
+
+// status[0] <- input bytes consumed; status[1] <- 1 if a frame just completed, else 0.
+JNIEXPORT jbyteArray JNICALL ZSTD_JNI_FN(decompressStreamUpdate)(JNIEnv *env, jclass cls, jlong handle, jbyteArray input, jint off, jint len, jintArray status) {
+    ZSTD_DCtx *d = (ZSTD_DCtx*)(size_t)handle;
+    if (d == NULL) return NULL;
+    jbyte *in = NULL;
+    if (len > 0) { in = (jbyte*) malloc((size_t)len); if (in == NULL) return NULL; env->GetByteArrayRegion(input, off, len, in); }
+    ZSTD_inBuffer inb; inb.src = in; inb.size = (size_t)(len > 0 ? len : 0); inb.pos = 0;
+    size_t cap = ZSTD_DStreamOutSize();                   // one bounded output buffer (it may expand a lot)
+    unsigned char *out = (unsigned char*) malloc(cap);
+    if (out == NULL) { free(in); return NULL; }
+    ZSTD_outBuffer outb; outb.dst = out; outb.size = cap; outb.pos = 0;
+    size_t ret = ZSTD_decompressStream(d, &outb, &inb);
+    if (ZSTD_isError(ret)) { free(out); free(in); return NULL; }
+    jint st[2]; st[0] = (jint)inb.pos; st[1] = (ret == 0) ? 1 : 0;
+    env->SetIntArrayRegion(status, 0, 2, st);
+    free(in);
+    jbyteArray result = env->NewByteArray((jsize)outb.pos);
+    if (result != NULL && outb.pos > 0) env->SetByteArrayRegion(result, 0, (jsize)outb.pos, (const jbyte*)out);
+    free(out);
+    return result;
+}
+
+JNIEXPORT void JNICALL ZSTD_JNI_FN(decompressStreamFree)(JNIEnv *env, jclass cls, jlong handle) {
+    if (handle != 0) ZSTD_freeDCtx((ZSTD_DCtx*)(size_t)handle);
 }
 
 } // extern "C"

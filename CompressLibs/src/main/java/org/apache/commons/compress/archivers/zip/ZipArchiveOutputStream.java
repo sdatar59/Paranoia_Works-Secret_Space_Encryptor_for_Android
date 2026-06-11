@@ -103,6 +103,13 @@ public class ZipArchiveOutputStream extends ArchiveOutputStream {
     public static final int STORED = java.util.zip.ZipEntry.STORED;
 
     /**
+     * Compression method for Zstandard entries (PKWARE APPNOTE 6.3.7 method 93).
+     * Routed through the native libzstd codec (com.paranoiaworks.sse.NativeZstd):
+     * the entry is buffered and compressed one-shot at closeArchiveEntry().
+     */
+    public static final int ZSTD = 93;
+
+    /**
      * default encoding for file names and comment.
      */
     static final String DEFAULT_ENCODING = ZipEncodingHelper.UTF8;
@@ -140,6 +147,18 @@ public class ZipArchiveOutputStream extends ArchiveOutputStream {
      * Default compression method for next entry.
      */
     private int method = java.util.zip.ZipEntry.DEFLATED;
+
+    /** Zstandard compression level (1..22) used for ZSTD (method 93) entries. */
+    private int zstdLevel = 19;
+
+    /** Zstandard worker threads for ZSTD entries (0 = single-threaded). */
+    private int zstdWorkers = 0;
+
+    /** ONE shared zstd compressor reused across ALL ZSTD entries of this archive - created lazily on the
+     *  first ZSTD entry, ended (not freed) per entry, and freed once at finish()/destroy(). Reusing the
+     *  native CCtx avoids re-allocating its level-sized workspace (and re-spawning MT workers) for every
+     *  entry, which otherwise dominates a many-small-files job (mirrors the single shared Deflater 'def'). */
+    private com.paranoiaworks.sse.NativeZstd.StreamCompressor zstdStreamShared;
 
     /**
      * List of ZipArchiveEntries written so far.
@@ -423,6 +442,7 @@ public class ZipArchiveOutputStream extends ArchiveOutputStream {
         offsets.clear();
         entries.clear();
         def.end();
+        if (zstdStreamShared != null) { zstdStreamShared.close(); zstdStreamShared = null; }
         finished = true;
     }
 
@@ -447,6 +467,14 @@ public class ZipArchiveOutputStream extends ArchiveOutputStream {
             write(new byte[0], 0, 0);
         }
 
+        if (entry.entry.getMethod() == ZSTD) {
+            // END the zstd frame but KEEP the shared context for the next entry (the crc/sizes go in the data
+            // descriptor below, as for DEFLATE). The context is freed once, in finish()/destroy().
+            byte[] tail = entry.zstdStream.endFrame();
+            if (tail.length > 0) { writeOut(tail); written += tail.length; }
+            entry.zstdStream = null;   // clear the per-entry alias only; zstdStreamShared lives on
+        }
+
         flushDeflater();
 
         final Zip64Mode effectiveMode = getEffectiveZip64Mode(entry.entry);
@@ -464,6 +492,8 @@ public class ZipArchiveOutputStream extends ArchiveOutputStream {
         writeDataDescriptor(entry.entry);
         entry = null;
     }
+
+    // (closeZstdEntry removed: ZSTD now streams via the data-descriptor path - see write() / closeArchiveEntry.)
 
     /**
      * Ensures all bytes sent to the deflater are written to the stream.
@@ -496,6 +526,11 @@ public class ZipArchiveOutputStream extends ArchiveOutputStream {
             entry.entry.setCrc(crc);
 
             def.reset();
+        } else if (entry.entry.getMethod() == ZSTD) {
+            // streamed zstd: uncompressed = bytesRead, compressed = bytesWritten (the zstd frame)
+            entry.entry.setSize(entry.bytesRead);
+            entry.entry.setCompressedSize(bytesWritten);
+            entry.entry.setCrc(crc);
         } else if (raf == null) {
             if (entry.entry.getCrc() != crc) {
                 throw new ZipException("bad CRC checksum for entry "
@@ -600,6 +635,15 @@ public class ZipArchiveOutputStream extends ArchiveOutputStream {
 
         setDefaults(entry.entry);
 
+        if (entry.entry.getMethod() == ZSTD) {
+            // Reuse ONE context across entries (the engine fixes one level/workers for the whole archive);
+            // create it lazily on the first ZSTD entry. endFrame() per entry keeps it; finish()/destroy() frees it.
+            if (zstdStreamShared == null) {
+                zstdStreamShared = new com.paranoiaworks.sse.NativeZstd.StreamCompressor(zstdLevel, zstdWorkers);
+            }
+            entry.zstdStream = zstdStreamShared;
+        }
+
         final Zip64Mode effectiveMode = getEffectiveZip64Mode(entry.entry);
         validateSizeInformation(effectiveMode);
 
@@ -624,6 +668,7 @@ public class ZipArchiveOutputStream extends ArchiveOutputStream {
             def.setLevel(level);
             hasCompressionLevelChanged = false;
         }
+        // ZSTD streams like DEFLATE: write the local header now (sizes go in the data descriptor at close).
         writeLocalFileHeader(entry.entry);
     }
 
@@ -719,6 +764,16 @@ public class ZipArchiveOutputStream extends ArchiveOutputStream {
         this.level = level;
     }
 
+    /** Set the Zstandard compression level (1..22) for ZSTD (method 93) entries. */
+    public void setZstdLevel(int zstdLevel) {
+        this.zstdLevel = zstdLevel;
+    }
+
+    /** Set the Zstandard worker-thread count for ZSTD entries (0 = single-threaded). */
+    public void setZstdWorkers(int zstdWorkers) {
+        this.zstdWorkers = zstdWorkers;
+    }
+
     /**
      * Sets the default compression method for subsequent entries.
      *
@@ -757,6 +812,14 @@ public class ZipArchiveOutputStream extends ArchiveOutputStream {
         entry.hasWritten = true;
         if (entry.entry.getMethod() == DEFLATED) {
             writeDeflated(b, offset, length);
+        } else if (entry.entry.getMethod() == ZSTD) {
+            // Stream the bytes through the native zstd compressor and write its output as it comes
+            // (constant memory); crc + count happen below, the sizes go in the data descriptor at close.
+            if (length > 0) {
+                byte[] out = entry.zstdStream.update(b, offset, length);
+                if (out.length > 0) { writeOut(out); written += out.length; }
+                entry.bytesRead += length;
+            }
         } else {
             writeOut(b, offset, length);
             written += length;
@@ -901,7 +964,8 @@ public class ZipArchiveOutputStream extends ArchiveOutputStream {
         // compressed length
         // uncompressed length
         entry.localDataStart = written;
-        if (zipMethod == DEFLATED || raf != null) {
+        if (zipMethod == DEFLATED || zipMethod == ZSTD || raf != null) {
+            // ZSTD streams like DEFLATE: the crc/sizes are written in the data descriptor at close.
             writeOut(LZERO);
             if (hasZip64Extra(entry.entry)) {
                 // point to ZIP64 extended information extra field for
@@ -985,7 +1049,7 @@ public class ZipArchiveOutputStream extends ArchiveOutputStream {
      * @throws IOException on error
      */
     protected void writeDataDescriptor(ZipArchiveEntry ze) throws IOException {
-        if (ze.getMethod() != DEFLATED || raf != null) {
+        if ((ze.getMethod() != DEFLATED && ze.getMethod() != ZSTD) || raf != null) {
             return;
         }
         writeOut(DD_SIG);
@@ -1297,7 +1361,7 @@ public class ZipArchiveOutputStream extends ArchiveOutputStream {
         int versionNeededToExtract = INITIAL_VERSION;
         GeneralPurposeBit b = new GeneralPurposeBit();
         b.useUTF8ForNames(useUTF8Flag || utfFallback);
-        if (zipMethod == DEFLATED && raf == null) {
+        if ((zipMethod == DEFLATED || zipMethod == ZSTD) && raf == null) {
             // requires version 2 as we are going to store length info
             // in the data descriptor
             versionNeededToExtract = DATA_DESCRIPTOR_MIN_VERSION;
@@ -1413,6 +1477,7 @@ public class ZipArchiveOutputStream extends ArchiveOutputStream {
      * corrupt archives so they can clean up any temporary files.</p>
      */
     void destroy() throws IOException {
+        if (zstdStreamShared != null) { zstdStreamShared.close(); zstdStreamShared = null; }   // leak-safe net
         if (raf != null) {
             raf.close();
         }
@@ -1477,6 +1542,9 @@ public class ZipArchiveOutputStream extends ArchiveOutputStream {
          * Deflater#getBytesRead) when using DEFLATED.
          */
         private long bytesRead = 0;
+
+        /** Buffer holding the raw entry bytes for a ZSTD (method 93) entry. */
+        private com.paranoiaworks.sse.NativeZstd.StreamCompressor zstdStream;
         /**
          * Whether current entry was the first one using ZIP64 features.
          */

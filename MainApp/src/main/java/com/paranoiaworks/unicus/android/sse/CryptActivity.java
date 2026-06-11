@@ -34,7 +34,7 @@ import java.security.MessageDigest;
  * Base parent class for other activities
  *
  * @author Paranoia Works
- * @version 1.0.22
+ * @version 1.0.23
  */
 public abstract class CryptActivity extends Activity {
 
@@ -185,13 +185,27 @@ public abstract class CryptActivity extends Activity {
     	final int origRight  = contentRoot.getPaddingRight();
     	final int origBottom = contentRoot.getPaddingBottom();
 
+    	// Activities that resize for the soft keyboard (adjustResize) must also pad
+    	// for the IME inset under mandatory edge-to-edge (API 35+); otherwise the
+    	// keyboard is drawn over the bottom of the content - e.g. the Password Vault
+    	// editor button bar (Move to / Delete / Save). adjustPan activities pan the
+    	// window themselves and are left untouched.
+    	final boolean resizeForIme =
+    		(getWindow().getAttributes().softInputMode & LayoutParams.SOFT_INPUT_MASK_ADJUST)
+    			== LayoutParams.SOFT_INPUT_ADJUST_RESIZE;
+
     	ViewCompat.setOnApplyWindowInsetsListener(contentRoot, (v, windowInsets) -> {
     		Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+    		int bottom = insets.bottom;
+    		if (resizeForIme) {
+    			int imeBottom = windowInsets.getInsets(WindowInsetsCompat.Type.ime()).bottom;
+    			if (imeBottom > bottom) bottom = imeBottom;
+    		}
     		v.setPadding(
     			origLeft   + insets.left,
     			origTop    + insets.top,
     			origRight  + insets.right,
-    			origBottom + insets.bottom
+    			origBottom + bottom
     		);
     		return windowInsets;
     	});

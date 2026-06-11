@@ -104,6 +104,22 @@ public class ZipArchiveInputStream extends ArchiveInputStream {
      */
     private ByteArrayInputStream lastStoredEntry = null;
 
+    /** Constant-memory pure-Java streaming decoder for the current ZSTD (method 93) entry (fallback path). */
+    private com.paranoiaworks.sse.ZstdFallback.StreamDecoder zstdFallbackDec = null;
+
+    // Streaming decode state for the current ZSTD (method 93) entry. NATIVE path = constant memory: read
+    // compressed in chunks, feed the native StreamDecompressor, push back the over-read at the frame end.
+    // FALLBACK path (native absent) = the pure-Java incremental decoder, also streamed at constant memory
+    // (zstdFallbackDec; no whole-frame buffer, so multi-GB entries are fine). Both leave `in` right after
+    // the frame. The compressed size is NOT in the local header (data descriptor).
+    private static final int ZSTD_READ_CHUNK = 16384;   // native read size + the pushback headroom (constructor)
+    private boolean zstdEntryStarted = false;           // native-vs-fallback decided for this entry
+    private com.paranoiaworks.sse.NativeZstd.StreamDecompressor zstdDec = null;
+    private byte[] zstdIn = null; private int zstdInPos = 0, zstdInLen = 0;
+    private byte[] zstdOut = null; private int zstdOutPos = 0, zstdOutLen = 0;
+    private boolean zstdFrameDone = false;
+    private static final byte[] EMPTY_BYTES = new byte[0];
+
     /**
      * Whether the stream will try to read STORED entries that use a
      * data descriptor.
@@ -158,7 +174,7 @@ public class ZipArchiveInputStream extends ArchiveInputStream {
                                  boolean allowStoredEntriesWithDataDescriptor) {
         zipEncoding = ZipEncodingHelper.getZipEncoding(encoding);
         this.useUnicodeExtraFields = useUnicodeExtraFields;
-        in = new PushbackInputStream(inputStream, buf.buf.length);
+        in = new PushbackInputStream(inputStream, Math.max(buf.buf.length, ZSTD_READ_CHUNK));
         this.allowStoredEntriesWithDataDescriptor =
             allowStoredEntriesWithDataDescriptor;
     }
@@ -316,6 +332,9 @@ public class ZipArchiveInputStream extends ArchiveInputStream {
                                                          current.entry);
             }
 
+            if (current.entry.getMethod() == ZipArchiveOutputStream.ZSTD) {
+                return readZstd(buffer, start, length);
+            }
             if (current.entry.getMethod() == ZipArchiveOutputStream.STORED) {
                 return readStored(buffer, start, length);
             }
@@ -391,6 +410,73 @@ public class ZipArchiveInputStream extends ArchiveInputStream {
         }
         crc.update(buffer, start, read);
         return read;
+    }
+
+    /**
+     * Implementation of read for ZSTD (method 93) entries. The entry is a streamed zstd frame followed by
+     * a ZIP data descriptor (the compressed size is NOT in the local header). With the native codec we
+     * stream-decode at constant memory, pushing back any bytes read past the frame end; without it we fall
+     * back to the pure-Java incremental decoder, which decodes the whole frame into a buffer.
+     */
+    private int readZstd(byte[] buffer, int start, int length) throws IOException {
+        if (!zstdEntryStarted) {
+            zstdEntryStarted = true;
+            if (com.paranoiaworks.sse.NativeZstd.isNativeCodeAvailable()) {
+                zstdDec = new com.paranoiaworks.sse.NativeZstd.StreamDecompressor();
+                zstdIn = new byte[ZSTD_READ_CHUNK];
+                zstdInPos = zstdInLen = 0;
+                zstdOut = EMPTY_BYTES; zstdOutPos = zstdOutLen = 0;
+                zstdFrameDone = false;
+            } else {
+                // pure-Java fallback: stream the frame at constant memory (no whole-frame buffer, so no
+                // ~2 GB ceiling); like the native path it leaves `in` right after the frame on end.
+                zstdFallbackDec = com.paranoiaworks.sse.ZstdFallback.newStreamDecoder(in);
+                if (zstdFallbackDec == null) {
+                    throw new IOException("zstd decompression unavailable for entry " + current.entry.getName());
+                }
+            }
+        }
+        if (zstdDec == null) {                 // fallback: stream from the pure-Java decoder
+            int r = zstdFallbackDec.read(buffer, start, length);
+            // Count the compressed bytes the decoder pulled from `in`, so getBytesRead() advances and
+            // decrypt progress moves during a large fallback decode (mirrors the native branch's count()).
+            long consumed = zstdFallbackDec.takeInputConsumed();
+            if (consumed > 0) { count(consumed); current.bytesReadFromStream += consumed; }
+            if (r > 0) { crc.update(buffer, start, r); current.bytesRead += r; }
+            return r;
+        }
+        // native streaming: refill the pending decompressed-output buffer when exhausted, then serve
+        while (zstdOutPos >= zstdOutLen) {
+            if (zstdFrameDone) {
+                return -1;
+            }
+            if (zstdInPos >= zstdInLen) {
+                zstdInLen = in.read(zstdIn);
+                zstdInPos = 0;
+                if (zstdInLen <= 0) {
+                    throw new IOException("Truncated zstd entry: " + current.entry.getName());
+                }
+                count(zstdInLen);
+                current.bytesReadFromStream += zstdInLen;
+            }
+            zstdOut = zstdDec.update(zstdIn, zstdInPos, zstdInLen - zstdInPos);
+            zstdInPos += zstdDec.lastConsumed();
+            if (zstdDec.frameComplete()) {
+                zstdFrameDone = true;
+                int leftover = zstdInLen - zstdInPos;       // data descriptor + next entry
+                if (leftover > 0) {
+                    pushback(zstdIn, zstdInPos, leftover);
+                    current.bytesReadFromStream -= leftover;
+                }
+            }
+            zstdOutPos = 0; zstdOutLen = zstdOut.length;
+        }
+        int n = Math.min(length, zstdOutLen - zstdOutPos);
+        System.arraycopy(zstdOut, zstdOutPos, buffer, start, n);
+        zstdOutPos += n;
+        crc.update(buffer, start, n);
+        current.bytesRead += n;
+        return n;
     }
 
     @Override
@@ -494,10 +580,14 @@ public class ZipArchiveInputStream extends ArchiveInputStream {
         if (current.bytesReadFromStream <= current.entry.getCompressedSize()
             && !current.hasDataDescriptor) {
             drainCurrentEntryData();
+        } else if (current.entry.getMethod() == ZipArchiveOutputStream.ZSTD) {
+            // streamed zstd: read to the frame end. readZstd() already pushed back any over-read (native
+            // path) or left `in` exactly after the frame (fallback path), so there is nothing to push back.
+            skip(Long.MAX_VALUE);
         } else {
             skip(Long.MAX_VALUE);
 
-            long inB = 
+            long inB =
                 current.entry.getMethod() == ZipArchiveOutputStream.DEFLATED
                 ? getBytesInflated() : current.bytesRead;
 
@@ -520,6 +610,12 @@ public class ZipArchiveInputStream extends ArchiveInputStream {
         crc.reset();
         current = null;
         lastStoredEntry = null;
+        zstdFallbackDec = null;   // pure-Java, no native handle to free; drop the reference for the next entry
+        if (zstdDec != null) { zstdDec.close(); zstdDec = null; }
+        zstdEntryStarted = false;
+        zstdIn = null; zstdOut = null;
+        zstdInPos = zstdInLen = zstdOutPos = zstdOutLen = 0;
+        zstdFrameDone = false;
     }
 
     /**
@@ -635,7 +731,8 @@ public class ZipArchiveInputStream extends ArchiveInputStream {
     private boolean supportsDataDescriptorFor(ZipArchiveEntry entry) {
         return allowStoredEntriesWithDataDescriptor ||
             !entry.getGeneralPurposeBit().usesDataDescriptor()
-            || entry.getMethod() == ZipArchiveEntry.DEFLATED;
+            || entry.getMethod() == ZipArchiveEntry.DEFLATED
+            || entry.getMethod() == ZipArchiveOutputStream.ZSTD;
     }
 
     /**

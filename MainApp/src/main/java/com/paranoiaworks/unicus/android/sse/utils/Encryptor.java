@@ -31,6 +31,8 @@ import com.paranoiaworks.unicus.android.sse.nativecode.CipherInputStreamCTRNCV4;
 import com.paranoiaworks.unicus.android.sse.nativecode.CipherInputStreamNC;
 import com.paranoiaworks.unicus.android.sse.nativecode.CipherOutputStreamCTRNCV4;
 import com.paranoiaworks.unicus.android.sse.nativecode.EncryptorNC;
+import com.paranoiaworks.unicus.android.sse.StaticApp;
+import com.paranoiaworks.sse.NativeZstd;
 
 import org.apache.commons.compress.archivers.zip.Zip64Mode;
 import org.apache.commons.compress.archivers.zip.ZipArchiveEntry;
@@ -98,7 +100,7 @@ import sse.org.bouncycastle.crypto.digests.SHA256Digest;
 import sse.org.bouncycastle.crypto.digests.SHA3Digest;
 import sse.org.bouncycastle.crypto.digests.SHA512Digest;
 import sse.org.bouncycastle.crypto.digests.SkeinDigest;
-import sse.org.bouncycastle.crypto.engines.AESFastEngine;
+import sse.org.bouncycastle.crypto.engines.AESEngine;
 import sse.org.bouncycastle.crypto.generators.HKDFBytesGenerator;
 import sse.org.bouncycastle.crypto.generators.PKCS12ParametersGenerator;
 import sse.org.bouncycastle.crypto.modes.CBCBlockCipher;
@@ -112,7 +114,7 @@ import sse.org.bouncycastle.util.encoders.SSEBase64;
  * Main Encryptor Class 
  *
  * @author Paranoia Works
- * @version 2.1.0 Revision 4
+ * @version 2.1.0 Revision 5
  */
 public class Encryptor {
 	
@@ -1106,11 +1108,80 @@ public class Encryptor {
 		return object;
     }
 	
-    /** Compress and Encrypt File/Directory  */
-	public synchronized long zipAndEncryptFile(CryptFileWrapper inputFile, boolean compress, ProgressBarToken progressBarToken) throws Exception 
+    // --- Zstandard (ZIP method 93) encode selection (mirrors the desktop engine) ---
+    // The zstd config + the size->level/worker selection (zstdLevelForTotal/zstdWorkersForTotal) live in
+    // DynamicConfig (the build flag stays StaticApp.ENABLE_ZSTD). Only zstdTotalBytes (the I/O-coupled
+    // job-size computation) stays here, feeding DynamicConfig.zstdLevelForTotal/zstdWorkersForTotal.
+
+    /** Total bytes of the job (for the adaptive level): single file -&gt; its length; directory -&gt; its
+     *  recursive size; all-to-one -&gt; the sum of the included files. -1 if it cannot be determined. */
+    private long zstdTotalBytes(CryptFileWrapper inputFile, ProgressBarToken progressBarToken) {
+        try {
+            if(inputFile != null && inputFile.isFile()) return inputFile.length();
+            if(inputFile != null && inputFile.isDirectory()) return Helpers.getDirectorySizeWrapped(inputFile)[0];
+            long sum = 0;
+            for(CryptFileWrapper f : progressBarToken.getIncludedFiles()) {
+                sum += f.isDirectory() ? Helpers.getDirectorySizeWrapped(f)[0] : f.length();
+            }
+            return sum;
+        } catch (Throwable t) {
+            return -1;
+        }
+    }
+
+	/** Extensions whose bytes are already compressed/encrypted - AUTO stores these instead of wasting a
+	 *  no-win compression pass. Mirrors the desktop ssecore.config.uncompressible list and Apple's
+	 *  FILES_UNCOMPRESSIBLE. Pipe-delimited, lower-case, with a leading and trailing '|'. */
+	private static final String FILES_UNCOMPRESSIBLE = "|avi|mov|mpg|mpeg|mpe|svi|3gp|mp4|mkv|wmv|asf|swf|vob|divx|m1v|m2v|m4v|flv|webm|ogv|ts|m2ts|mts|f4v|rmvb|rm|h264|h265|hevc|av1|vp8|vp9|mxf|gxf|mp3|mp2|ogg|aac|flac|m4a|ape|wma|mpc|mp+|mpp|swa|opus|wv|tak|m4b|m4p|mka|spx|dsf|dff|ac3|dts|weba|jpg|jpeg|jif|jp2|jps|png|gif|webp|heic|heif|avif|jxl|jpf|j2k|j2c|jxr|wdp|hdp|rar|zip|arj|jar|tar|s7z|7z|zipx|ace|cab|gzip|bz2|arc|lzma|msi|msix|xz|zst|lz|gz|lz4|lzo|sfark|sz|tgz|tbz2|txz|tlz|lzh|lha|br|zstd|iso|enc|gpg|pgp|age|apk|dmg|pkg|deb|rpm|snap|flatpak|appimage|ipa|crx|xpi|docx|dotx|xlsx|xltx|pptx|potx|ppsx|sldx|odt|ods|odp|odg|epub|cbz|cbr|cb7|woff|woff2|mtmp|";
+
+	/** True if the file's extension is NOT in {@link #FILES_UNCOMPRESSIBLE} (i.e. worth compressing). */
+	private static boolean isCompressible(CryptFileWrapper file) {
+		String ext = Helpers.getFileExtWrapped(file);
+		if(ext == null || ext.length() == 0) return true;
+		return FILES_UNCOMPRESSIBLE.indexOf("|" + ext.toLowerCase() + "|") < 0;
+	}
+
+	/** [compressible, incompressible] byte totals for the job - the AUTO directory decision. Mirrors the
+	 *  desktop Helpers.getDirectorySize split. Metadata-only walk (length + extension; no content read). */
+	private long[] compressibilitySplit(CryptFileWrapper inputFile, ProgressBarToken progressBarToken) {
+		long[] split = new long[2];   // [0]=compressible bytes, [1]=incompressible bytes
+		try {
+			if(inputFile != null && inputFile.isFile()) {
+				if(isCompressible(inputFile)) { split[0] += inputFile.length(); } else { split[1] += inputFile.length(); }
+			} else if(inputFile != null && inputFile.isDirectory()) {
+				addCompressibilitySplit(inputFile, split);
+			} else if(progressBarToken.getIncludedFiles() != null) {
+				for(CryptFileWrapper f : progressBarToken.getIncludedFiles()) {
+					if(f.isDirectory()) { addCompressibilitySplit(f, split); }
+					else if(isCompressible(f)) { split[0] += f.length(); }
+					else { split[1] += f.length(); }
+				}
+			}
+		} catch (Throwable t) { /* on error leave zeros -> AUTO falls back to STORE */ }
+		return split;
+	}
+
+	private void addCompressibilitySplit(CryptFileWrapper dir, long[] split) {
+		CryptFileWrapper[] files = dir.listFiles();
+		if(files == null) return;
+		for(CryptFileWrapper f : files) {
+			if(f.isDirectory()) { addCompressibilitySplit(f, split); }
+			else if(isCompressible(f)) { split[0] += f.length(); }
+			else { split[1] += f.length(); }
+		}
+	}
+
+	/** Compress and Encrypt File/Directory.
+	 *  compress: 0=Store(/Disabled) 1=Deflate 2=Auto 3=Zstandard (force the size-tuned zstd level). Mirrors
+	 *  the desktop SettingsDialogFE codes and Apple's int compress. With native zstd: would-be-STORE entries
+	 *  (Disabled, or Auto that decided incompressible) use zstd LEVEL 1 (no bloat, no STORE second pass);
+	 *  Auto-compressible and Zstandard use the adaptive level; an explicit Deflate opts out of zstd.
+	 *  Without native zstd: classic Deflate/Store (decoder-first). */
+	public synchronized long zipAndEncryptFile(CryptFileWrapper inputFile, int compress, ProgressBarToken progressBarToken) throws Exception
     {
     	long processTime = Calendar.getInstance().getTimeInMillis();
     	boolean nativeCode = isEncNativeCodeAvailable() && NativeBlake3.isNativeCodeAvailable();
+		final int origCompress = compress;   // 0=STORE 1=DEFLATE 2=AUTO 3=Zstandard (captured before AUTO resolution)
 		
 		Handler progressHandler = progressBarToken.getProgressHandler();
     	
@@ -1160,10 +1231,41 @@ public class Encryptor {
 			cipherOutputStream = new CipherOutputStreamCTRPIV4(new BufferedOutputStream(fileOutputStream, BUFFER), encParams.get(1), encParams.get(0), encParams.get(2), ab);
 		}
 		
+		// AUTO (2): resolve to compress(1) vs store(0) by content - single file by extension; dir/all-to-one
+		// by the compressible-vs-incompressible byte ratio (mirrors desktop/Apple). 0/1/3 pass through.
+		if(compress == 2) {
+			if(inputFile != null && inputFile.isFile()) {
+				compress = isCompressible(inputFile) ? 1 : 0;
+			} else {
+				long[] split = compressibilitySplit(inputFile, progressBarToken);
+				compress = (split[1] / 20) < split[0] ? 1 : 0;
+			}
+		}
+
 		// ZipOutputStream
 		ZipArchiveOutputStream zipOutputStream = new ZipArchiveOutputStream(cipherOutputStream);
-		if(compress)zipOutputStream.setMethod(ZipArchiveOutputStream.DEFLATED);
-		else zipOutputStream.setMethod(ZipArchiveOutputStream.STORED);
+		// Method selection (compress already resolved 0/1 for AUTO; origCompress is the raw 0/1/2/3 choice).
+		// With native zstd (and not an explicit Deflate): NEVER STORE - a would-be-STORE entry (Disabled, or
+		// Auto that decided incompressible) uses zstd LEVEL 1 (fast single pass, no STORE second read-for-CRC,
+		// no bloat on random); Auto-compressible and Zstandard use the adaptive level (job-size tiers, RAM-
+		// capped). Explicit Deflate (origCompress==1) opts out of zstd. Without native zstd: classic
+		// DEFLATE/STORE (decoder-first). Decode auto-detects the method (ZipArchiveInputStream).
+		if(DynamicConfig.isZstdEncodeAvailable() && origCompress != 1) {
+			boolean compressible = (compress == 1) || (origCompress == 3);   // Auto-compressible, or forced Zstandard
+			zipOutputStream.setMethod(ZipArchiveOutputStream.ZSTD);
+			long zstdTotal = zstdTotalBytes(inputFile, progressBarToken);
+			zipOutputStream.setZstdLevel(compressible ? DynamicConfig.zstdLevelForTotal(zstdTotal) : 1);
+			zipOutputStream.setZstdWorkers(compressible ? DynamicConfig.zstdWorkersForTotal(zstdTotal) : 0);
+			compress = 1;   // entries take the stream's ZSTD method (skip STORED); the level already chose L1 vs adaptive
+		}
+		else if(compress == 1 || origCompress == 3) {
+			zipOutputStream.setMethod(ZipArchiveOutputStream.DEFLATED);
+			compress = 1;
+		}
+		else {
+			zipOutputStream.setMethod(ZipArchiveOutputStream.STORED);
+			compress = 0;
+		}
 		zipOutputStream.setUseZip64(Zip64Mode.AsNeeded);
 				
 		// Write File Header		
@@ -1191,15 +1293,15 @@ public class Encryptor {
 	        progressHandler.sendMessage(Message.obtain(progressHandler, 0));
 	        progressBarToken.setNotificationTextFromResource("common_encrypting_text", getEncryptAlgorithmComment());
 			progressBarToken.setNotificationProgress(0);
-			zipSingleFile(inputFile, zipOutputStream, BUFFER, compress, progressBarToken);
+			zipSingleFile(inputFile, zipOutputStream, BUFFER, compress == 1, progressBarToken);
 		}
 		else if(inputFile != null && inputFile.isDirectory()) 
 		{
-			long sizeCounter = this.zipDirInit(inputFile, zipOutputStream, BUFFER, compress, progressBarToken);
+			long sizeCounter = this.zipDirInit(inputFile, zipOutputStream, BUFFER, compress == 1, progressBarToken);
 		}
 		else // all to one file
 		{
-			this.zipDirInit(inputFile, zipOutputStream, BUFFER, compress, progressBarToken);
+			this.zipDirInit(inputFile, zipOutputStream, BUFFER, compress == 1, progressBarToken);
 		}
 		
 		//zipOutputStream.flush();
@@ -2384,7 +2486,7 @@ public class Encryptor {
 		char[] passwordChars = pw;
 		final byte[] pkcs12PasswordBytes = PBEParametersGenerator.PKCS12PasswordToBytes(passwordChars);
 		pGen.init(pkcs12PasswordBytes, shaSalt, 600);
-		CBCBlockCipher aesCBC = new CBCBlockCipher(new AESFastEngine());
+		CBCBlockCipher aesCBC = new CBCBlockCipher(new AESEngine());
 		ParametersWithIV aesCBCParams = (ParametersWithIV) pGen.generateDerivedParameters(256, 128);
 		aesCBC.init(false, aesCBCParams);
 		byte[] key = ((KeyParameter)aesCBCParams.getParameters()).getKey();
@@ -2410,7 +2512,7 @@ public class Encryptor {
 		char[] ivChars = forIV.toCharArray();
 		final byte[] pkcs12IVBytes = PBEParametersGenerator.PKCS12PasswordToBytes(ivChars);
 		pGenIV.init(pkcs12IVBytes, getMD5Hash(shaSalt).getBytes(), 100);
-		CBCBlockCipher aesCBC2 = new CBCBlockCipher(new AESFastEngine());
+		CBCBlockCipher aesCBC2 = new CBCBlockCipher(new AESEngine());
 		ParametersWithIV aesCBCParams2 = (ParametersWithIV) pGenIV.generateDerivedParameters(256, 128);
 		aesCBC2.init(false, aesCBCParams2);
 		byte[] keyIV = ((KeyParameter)aesCBCParams2.getParameters()).getKey();

@@ -1801,7 +1801,13 @@ public class Helpers {
 		{
 			public void handleMessage(Message msg)
 			{
-				if (msg.what == 1) waitDialog.show();
+				if (msg.what == 1) {
+					try {
+						waitDialog.show();
+					} catch (RuntimeException ex) {
+						//N/A (host activity finishing/destroyed -> invalid window token)
+					}
+				}
 				else {
 					if (waitDialog != null && waitDialog.isShowing()) {
 						try {

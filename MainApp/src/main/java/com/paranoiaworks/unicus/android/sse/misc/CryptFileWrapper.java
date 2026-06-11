@@ -20,7 +20,7 @@ import androidx.documentfile.provider.DocumentFile;
  * Wrapper for unifying File And DocumentFile objects  
  * 
  * @author Paranoia Works
- * @version 1.1.4
+ * @version 1.1.5
  */ 
 public class CryptFileWrapper implements Comparable<CryptFileWrapper>, Serializable {
 	
@@ -267,7 +267,9 @@ public class CryptFileWrapper implements Comparable<CryptFileWrapper>, Serializa
 		}
 		else
 		{
-			return cryptFile.isDirectory();	
+			if(isDirectoryCached != null) return isDirectoryCached;
+			isDirectoryCached = cryptFile.isDirectory();
+			return isDirectoryCached;
 		}
 	
 	}

@@ -21,7 +21,7 @@ import ove.crypto.digest.Blake2b;
  * Cipher InputStream for CTR mode - Native Code
  * 
  * @author Paranoia Works
- * @version 1.0.2
+ * @version 1.0.3
  */
 public class CipherInputStreamCTRNCV4 extends PWCipherInputStream implements WithMAC {
 
@@ -73,6 +73,7 @@ public class CipherInputStreamCTRNCV4 extends PWCipherInputStream implements Wit
     	
     	boolean ok = false;
     	final int r = in.read(b, off, len);
+		if (r <= 0) return r;
     	final int length = b.length;
 
 		if(macByteBuff == null || macByteBuff.capacity() < length) {

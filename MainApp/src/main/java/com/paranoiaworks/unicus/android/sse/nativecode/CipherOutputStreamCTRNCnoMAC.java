@@ -20,7 +20,7 @@ import io.lktk.NativeBlake3Util;
  * Cipher OuputStream for CTR mode - Native Code
  *
  * @author Paranoia Works
- * @version 1.0.0
+ * @version 1.0.1
  */
 public class CipherOutputStreamCTRNCnoMAC extends PWCipherOutputStream {
 
@@ -93,12 +93,13 @@ public class CipherOutputStreamCTRNCnoMAC extends PWCipherOutputStream {
 
 			for(int i = 0; i < ctrCounters.length; ++i) ctrCounters[i].add(blocksInBuffer);
 
-			if(len - getBufferFreeSpace() != 0) {
-				writeBuffer.put(Helpers.getSubarray(b, off + getBufferFreeSpace(), len - getBufferFreeSpace()));
-				bufferedBytesCounter = len - getBufferFreeSpace();
-			} else {
-				bufferedBytesCounter = 0;
-			}
+			int consumedIntoBuffer = getBufferFreeSpace();   // bytes the just-flushed buffer took from this call
+			bufferedBytesCounter = 0;
+			int remainderLen = len - consumedIntoBuffer;
+			// Re-enter write() for any remainder that didn't fit in the just-flushed buffer, so a single
+			// write larger than ~2*bufferSize (e.g. a high zstd level finish() tail) is chunked instead of
+			// overflowing writeBuffer (was: put the whole remainder -> BufferOverflowException).
+			if(remainderLen > 0) write(b, off + consumedIntoBuffer, remainderLen);
 		}
 		else // put data to buffer
 		{

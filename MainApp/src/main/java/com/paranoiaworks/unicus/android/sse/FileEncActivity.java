@@ -55,6 +55,7 @@ import com.paranoiaworks.unicus.android.sse.misc.CryptFileWrapper;
 import com.paranoiaworks.unicus.android.sse.misc.ProgressBarToken;
 import com.paranoiaworks.unicus.android.sse.misc.ProgressMessage;
 import com.paranoiaworks.unicus.android.sse.misc.RenderPhase;
+import com.paranoiaworks.unicus.android.sse.config.DynamicConfig;
 import com.paranoiaworks.unicus.android.sse.services.FileEncryptionService;
 import com.paranoiaworks.unicus.android.sse.utils.ComponentProvider;
 import com.paranoiaworks.unicus.android.sse.utils.Encryptor;
@@ -86,7 +87,7 @@ import ext.com.nononsenseapps.filepicker.FilePickerActivity;
  * File Encryptor activity class
  *
  * @author Paranoia Works
- * @version 1.1.15
+ * @version 1.1.16
  */
 public class FileEncActivity extends CryptActivity implements Lockable {
 
@@ -108,7 +109,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
     private boolean nativeCodeDisabled;
     private boolean replaceEncWarning;
     private boolean showRoot = false;
-    private boolean compress = false;
+    private int compress = 2;   // compression method: 0=Disabled 1=Deflate 2=Auto 3=Zstandard (parity with desktop/Mac)
     private boolean sessionPasswordActive = false;
     private boolean startFromFileSystem = false;
     private boolean sldVeto = false;
@@ -189,6 +190,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
     private static final int FEA_MESSAGE_DIALOG_FILEACTION_CREATE_FOLDER_CONFIRM = -3113;
     private static final int FEA_MESSAGE_DIALOG_CREATE_STEGANOGRAM = -3114;
     private static final int FEA_MESSAGE_DIALOG_DECRYPT_STEGANOGRAM = -3115;
+    private static final int FEA_MESSAGE_DIALOG_SELECT_COMPRESSION = -3150;
     private static final int FEA_MESSAGE_STEGO_ALGORITHM_CHOICE = -3116;
     private static final int FEA_MESSAGE_STEGO_OUTPUT_FILENAME = -3117;
     private static final int FEA_HANDLE_CARRIER_IMAGE = 4010;
@@ -320,17 +322,32 @@ public class FileEncActivity extends CryptActivity implements Lockable {
         compressButton.setOnClickListener(new OnClickListener() {
             @Override
             public void onClick(View v) {
-                compress = !compress;
-                Drawable img = null;
-                if (compress) img = getResources().getDrawable(R.drawable.compress_act);
-                else img = getResources().getDrawable(R.drawable.compress_inact);
-                compressButton.setCompoundDrawablesWithIntrinsicBounds(img, null, null, null);
-                String text = compress ? getResources().getString(R.string.fe_compression_on) : getResources().getString(R.string.fe_compression_off);
-                ImageToast it = new ImageToast(text, ImageToast.TOAST_IMAGE_INFO, FileEncActivity.this);
-                it.setDuration(Toast.LENGTH_SHORT);
-                it.show();
+                // Compression-method picker (parity with the desktop/Mac dropdown), via the app's own
+                // SelectionDialog. Offered options are gated on whether zstd encode is usable:
+                // off -> Disabled/Auto/Deflate; on -> Auto/Deflate/Zstandard (no "Disabled": in zstd mode a
+                // would-be-store entry is written as L1). The chosen method comes back as the item TAG
+                // through FEA_MESSAGE_DIALOG_SELECT_COMPRESSION in processMessage().
+                List<String> title = new ArrayList<String>();
+                List<String> comment = new ArrayList<String>();
+                List<Integer> icon = new ArrayList<Integer>();
+                List<Object> tag = new ArrayList<Object>();
+                List<Integer> itemType = new ArrayList<Integer>();
+                for (int code : offeredCompressionCodes()) {
+                    title.add(compressionMethodLabel(code));
+                    comment.add(null);
+                    icon.add(code == 0 ? R.drawable.compress_inact : R.drawable.compress_act);
+                    tag.add(Integer.valueOf(code));
+                    itemType.add(code == compress ? SelectionDialog.ITEMTYPE_HIGHLIGHTED_SELECTED : SelectionDialog.ITEMTYPE_NORMAL);
+                }
+                SelectionDialog dialog = new SelectionDialog(FileEncActivity.this, title, comment, icon, tag,
+                        getResources().getString(R.string.fe_compression_title), true);
+                dialog.setMessageCode(FEA_MESSAGE_DIALOG_SELECT_COMPRESSION);
+                dialog.setItemTypes(itemType);
+                dialog.deferredInit();
+                dialog.show();
             }
         });
+        updateCompressButton();   // initial icon for the default method (Auto)
 
         // Set Session Password Button
         sessionPasswordButton = (Button) findViewById(R.id.FE_setSessionPasswordButton);
@@ -861,6 +878,11 @@ public class FileEncActivity extends CryptActivity implements Lockable {
         int messageCode = am.getMessageCode();
         //SSElog.d("Activity Message: ", ""  + messageCode);
         switch (messageCode) {
+            case FEA_MESSAGE_DIALOG_SELECT_COMPRESSION:
+                compress = (Integer) am.getAttachement();   // selected method code (tag)
+                updateCompressButton();
+                this.resetMessage();
+                break;
             case CryptActivity.COMMON_MESSAGE_SET_ENCRYPTOR:
                 this.passwordAttributes = (PasswordAttributes) ((List) am.getAttachement()).get(0);
                 this.encryptor = (Encryptor) ((List) am.getAttachement()).get(1);
@@ -1986,6 +2008,30 @@ public class FileEncActivity extends CryptActivity implements Lockable {
     /**
      * Initialize ENC/DEC ProgressBar
      */
+    /** Compression-method codes offered in the picker, gated on whether zstd ENCODE is usable - mirrors the
+     *  desktop SettingsDialogFE and Mac CompressionMode.offered:
+     *    zstd off -> Disabled(0), Auto(2), Deflate(1);   zstd on -> Auto(2), Deflate(1), Zstandard(3). */
+    private int[] offeredCompressionCodes() {
+        return DynamicConfig.isZstdEncodeAvailable() ? new int[]{2, 1, 3} : new int[]{0, 2, 1};
+    }
+
+    private String compressionMethodLabel(int code) {
+        switch (code) {
+            case 0:  return getResources().getString(R.string.fe_compression_disabled);
+            case 1:  return getResources().getString(R.string.fe_compression_deflate);
+            case 3:  return getResources().getString(R.string.fe_compression_zstandard);
+            default: return getResources().getString(R.string.fe_compression_auto);
+        }
+    }
+
+    /** Button icon: "active" for any real compression method, "inactive" for Disabled (store). */
+    private void updateCompressButton() {
+        Drawable img = (compress == 0)
+                ? getResources().getDrawable(R.drawable.compress_inact)
+                : getResources().getDrawable(R.drawable.compress_act);
+        compressButton.setCompoundDrawablesWithIntrinsicBounds(img, null, null, null);
+    }
+
     private void initProgressBar() {
         final Dialog cancelDialog = ComponentProvider.getBaseQuestionDialog(
                 this,
@@ -2401,7 +2447,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent resultData) {
         if (requestCode == REQUEST_CODE_SAF) {
-            if (resultCode == RESULT_OK) {
+            if (resultCode == RESULT_OK && resultData != null && resultData.getData() != null) {
                 if (handleFileUpdateLock()) return;
 
                 Uri treeUri = resultData.getData();
@@ -2434,7 +2480,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                 updateCurrentFiles(ufh);
             } else sldVeto = true;
         } else if (requestCode == REQUEST_CODE_SAF_OUTPUT_ONLY_ENCRYPTION || requestCode == REQUEST_CODE_SAF_OUTPUT_ONLY_DECRYPTION) {
-            if (resultCode == RESULT_OK) {
+            if (resultCode == RESULT_OK && resultData != null && resultData.getData() != null) {
                 Uri treeUri = resultData.getData();
                 DocumentFile pickedDir = DocumentFile.fromTreeUri(this, treeUri);
                 try {
@@ -2459,7 +2505,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
             }
         } else if (requestCode == REQUEST_CODE_DIRCHOOSER_ENCRYPTION || requestCode == REQUEST_CODE_DIRCHOOSER_DECRYPTION) {
             if (resultCode == RESULT_OK || resultCode == RESULT_CANCELED) sldVeto = true;
-            if (resultCode == RESULT_OK) {
+            if (resultCode == RESULT_OK && resultData != null && resultData.getData() != null) {
                 File selectedDir = new File(resultData.getData().getPath());
                 if (selectedDir == null || !selectedDir.exists()) {
                     ComponentProvider.getImageToast(
@@ -2478,7 +2524,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
         } else if (requestCode == REQUEST_CODE_DIRCHOOSER_STEGO) {
             stegoOutputDirMode = false;
             if (resultCode == RESULT_OK || resultCode == RESULT_CANCELED) sldVeto = true;
-            if (resultCode == RESULT_OK) {
+            if (resultCode == RESULT_OK && resultData != null && resultData.getData() != null) {
                 File selectedDir = new File(resultData.getData().getPath());
                 if (selectedDir != null && selectedDir.exists()) {
                     if (stegoCreateDirMode) {

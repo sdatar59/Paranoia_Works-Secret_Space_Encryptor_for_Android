@@ -209,7 +209,8 @@ public abstract class ZipUtil {
      */
     private static boolean supportsMethodOf(ZipArchiveEntry entry) {
         return entry.getMethod() == ZipArchiveEntry.STORED
-            || entry.getMethod() == ZipArchiveEntry.DEFLATED;
+            || entry.getMethod() == ZipArchiveEntry.DEFLATED
+            || entry.getMethod() == ZipArchiveOutputStream.ZSTD;
     }
 
     /**

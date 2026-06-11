@@ -42,7 +42,7 @@ import androidx.core.app.NotificationCompat;
  * File Encryptor tasks service
  *
  * @author Paranoia Works
- * @version 1.0.4
+ * @version 1.0.5
  */
 public class FileEncryptionService extends IntentService {
 
@@ -70,7 +70,7 @@ public class FileEncryptionService extends IntentService {
     private List<CryptFileWrapper> selectedItems;
     private CryptFileWrapper currentDir;
     private List<CryptFileWrapper> currentFilesTemp;
-    private boolean compress;
+    private int compress;   // 0=Store/Disabled 1=Deflate 2=Auto 3=Zstandard (passed to Encryptor.zipAndEncryptFile)
     private boolean showRoot;
     private SharedPreferences preferences;
 
@@ -143,7 +143,7 @@ public class FileEncryptionService extends IntentService {
 
 
             if(purpose == PURPOSE_ENCDEC) {
-                compress = (boolean) intentMap.get("VAR_Compress");
+                compress = (Integer) intentMap.get("VAR_Compress");
                 progressHandler = progressBarToken.getProgressHandler();
                 startEncDec();
             }

@@ -17,7 +17,7 @@ import sse.org.bouncycastle.crypto.params.Blake3Parameters;
  * Cipher OuputStream for CTR mode - Platform Independent
  *
  * @author Paranoia Works
- * @version 1.0.0
+ * @version 1.0.1
  */
 public class CipherOutputStreamCTRPInoMAC extends PWCipherOutputStream {
 
@@ -88,12 +88,13 @@ public class CipherOutputStreamCTRPInoMAC extends PWCipherOutputStream {
 
 			ctrCounters[0].add(blocksInBuffer);
 
-			if(len - getBufferFreeSpace() != 0) {
-				writeBuffer.put(Helpers.getSubarray(b, off + getBufferFreeSpace(), len - getBufferFreeSpace()));
-				bufferedBytesCounter = len - getBufferFreeSpace();
-			} else {
-				bufferedBytesCounter = 0;
-			}
+			int consumedIntoBuffer = getBufferFreeSpace();   // bytes the just-flushed buffer took from this call
+			bufferedBytesCounter = 0;
+			int remainderLen = len - consumedIntoBuffer;
+			// Re-enter write() for any remainder that didn't fit in the just-flushed buffer, so a single
+			// write larger than ~2*bufferSize (e.g. a high zstd level finish() tail) is chunked instead of
+			// overflowing writeBuffer (was: put the whole remainder -> BufferOverflowException).
+			if(remainderLen > 0) write(b, off + consumedIntoBuffer, remainderLen);
 		}
 		else // put data to buffer
 		{

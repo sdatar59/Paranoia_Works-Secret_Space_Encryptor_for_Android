@@ -4,7 +4,7 @@ package com.paranoiaworks.unicus.android.sse.utils;
 import sse.org.bouncycastle.crypto.BlockCipher;
 import sse.org.bouncycastle.crypto.BufferedBlockCipher;
 import sse.org.bouncycastle.crypto.CipherParameters;
-import sse.org.bouncycastle.crypto.engines.AESFastEngine;
+import sse.org.bouncycastle.crypto.engines.AESEngine;
 import sse.org.bouncycastle.crypto.engines.BlowfishEngine;
 import sse.org.bouncycastle.crypto.engines.GOST28147Engine;
 import sse.org.bouncycastle.crypto.engines.RC6Engine;
@@ -27,7 +27,7 @@ import sse.org.bouncycastle.crypto.params.ParametersWithIV;
  * Cipher Provider with Bouncy Castle lightweight API
  *
  * @author Paranoia Works
- * @version 1.1.0
+ * @version 1.1.1
  */
 public class CipherProvider {
 
@@ -98,7 +98,7 @@ public class CipherProvider {
         {
         	case 0:
         	{
-        		baseCipher = new EAXBlockCipher(new AESFastEngine());
+        		baseCipher = new EAXBlockCipher(new AESEngine());
             	break;
         	}
         	case 1:
@@ -158,7 +158,7 @@ public class CipherProvider {
         {
         	case 0:
         	{
-        		baseCipher = new SICBlockCipher(new AESFastEngine());
+        		baseCipher = new SICBlockCipher(new AESEngine());
             	break;
         	}
         	case 1:
@@ -217,7 +217,7 @@ public class CipherProvider {
         {
         	case 0:
         	{
-        		baseCipher = new CBCBlockCipher(new AESFastEngine());
+        		baseCipher = new CBCBlockCipher(new AESEngine());
             	break;
         	}
         	case 1:
