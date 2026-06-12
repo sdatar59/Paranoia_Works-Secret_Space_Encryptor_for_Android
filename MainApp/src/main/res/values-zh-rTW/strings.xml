@@ -203,6 +203,7 @@
 	<string name="fe_fileactionDialog_wipeFiles">抹除檔案</string>
 	<string name="fe_fileactionDialog_renameFile">重新命名檔案</string>
 	<string name="fe_fileactionDialog_createSteganogram">建立隱寫圖</string>
+	<string name="fe_fileactionDialog_encryptAsUrl">將檔案加密為URL</string>
 	<string name="fe_fileactionDialog_decryptSteganogram">解密隱寫圖</string>
 	<string name="fe_fileactionDialog_renameFolder">重新命名資料夾</string>
 	<string name="fe_fileactionDialog_noFileSelected">沒有選定檔案。</string>
@@ -312,6 +313,8 @@
 	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
 	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
 	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Warning:</b> The resulting link is quite long (%d characters). This may lead to problems with some browsers.</small>]]></string>
+	<string name="me_urlContainsFile">此連結包含一個加密檔案：</string>
+	<string name="me_urlFileSafetyWarning"><![CDATA[<b>警告：</b>請僅儲存和開啟來自您信任的連結的檔案。解密後的檔案可能包含任何內容 &#8212; 請像對待任何來自網際網路的下載一樣對待它。]]></string>
 	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
 	
 	<!-- PasswordVault Activity -->
@@ -593,4 +596,16 @@
 	<string name="SI_AppLanguage">應用語言</string>
 	<string name="SI_AppLanguageComment">變更後需要重新啟動應用</string>
 	<string name="SIV_SystemDefault">系統預設</string>
+	<!-- ===== filled from default (en); pending translation ===== -->
+	<string name="common_url_text" translatable="false">URL</string>
+	<string name="common_imagesizeunits_px" translatable="false">\u0020px\u0020</string>
+	<string name="fe_compression_title">壓縮方式</string>
+	<string name="fe_compression_disabled">停用</string>
+	<string name="fe_compression_auto">自動</string>
+	<string name="fe_compression_deflate">Deflate</string>
+	<string name="fe_compression_zstandard">Zstandard</string>
+	<string name="pwv_data_extended_item_01_account" translatable="false">Paranoia Works</string>
+	<string name="pwv_data_extended_item_01_url" translatable="false">https://paranoiaworks.mobi</string>
+	<string name="SIV_Base62" translatable="false">Base62 (a-Z + 0-9)</string>
+	<string name="SIV_Base32EAM" translatable="false">Base32 (RFC 4648)</string>
 </resources>

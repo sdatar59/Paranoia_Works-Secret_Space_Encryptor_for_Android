@@ -17,7 +17,8 @@
 	<color name="yellow_full">#ffff00</color>
 	<color name="turquoise">#40e0d0</color>
 	<color name="transparent">#00000000</color>
-	
+	<color name="splash_bg">#FF2C0000</color>
+
 	
 	<color name="ButtonA_StartColor">#BBBBBB</color>
     <color name="ButtonA_EndColor">#777777</color>

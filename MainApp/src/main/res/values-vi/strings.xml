@@ -202,6 +202,7 @@
     <string name="fe_fileactionDialog_wipeFiles">Xóa sạch tệp</string>
     <string name="fe_fileactionDialog_renameFile">Đổi tên tệp</string>
 	<string name="fe_fileactionDialog_createSteganogram">Tạo steganogram</string>
+	<string name="fe_fileactionDialog_encryptAsUrl">Mã hóa tệp thành URL</string>
 	<string name="fe_fileactionDialog_decryptSteganogram">Giải mã steganogram</string>
     <string name="fe_fileactionDialog_renameFolder">Đổi tên thư mục</string>
     <string name="fe_fileactionDialog_noFileSelected">không có tệp nào được chọn</string>
@@ -310,6 +311,8 @@
     <string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
     <string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
 	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Warning:</b> The resulting link is quite long (%d characters). This may lead to problems with some browsers.</small>]]></string>
+	<string name="me_urlContainsFile">Liên kết này chứa một tệp đã mã hóa:</string>
+	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Cảnh báo:</b> Chỉ lưu và mở tệp từ những liên kết mà bạn tin tưởng. Một tệp đã giải mã có thể chứa bất cứ thứ gì &#8212; hãy xem nó như mọi tệp tải xuống từ Internet.]]></string>
     <string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
 
     <string name="pwv_start_helpMe">Giúp tôi vào!</string>
@@ -588,4 +591,11 @@
 	<string name="SI_AppLanguage">Ngôn ngữ ứng dụng</string>
 	<string name="SI_AppLanguageComment">cần khởi động lại ứng dụng sau khi thay đổi</string>
 	<string name="SIV_SystemDefault">Mặc định hệ thống</string>
+	<!-- ===== filled from default (en); pending translation ===== -->
+	<string name="fe_compression_title">Phương thức nén</string>
+	<string name="fe_compression_disabled">Tắt</string>
+	<string name="fe_compression_auto">Tự động</string>
+	<string name="fe_compression_deflate">Deflate</string>
+	<string name="fe_compression_zstandard">Zstandard</string>
+	<string name="SIV_Base62" translatable="false">Base62 (a-Z + 0-9)</string>
 </resources>

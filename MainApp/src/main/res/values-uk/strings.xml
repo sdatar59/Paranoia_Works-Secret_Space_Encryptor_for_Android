@@ -187,6 +187,7 @@
   <string name="fe_fileactionDialog_wipeFiles">Зачистити файли</string>
   <string name="fe_fileactionDialog_renameFile">Перейменувати файл</string>
 	<string name="fe_fileactionDialog_createSteganogram">Створити стеганограму</string>
+	<string name="fe_fileactionDialog_encryptAsUrl">Зашифрувати файл як URL</string>
 	<string name="fe_fileactionDialog_decryptSteganogram">Розшифрувати стеганограму</string>
   <string name="fe_fileactionDialog_renameFolder">Перейменувати папку</string>
   <string name="fe_fileactionDialog_noFileSelected">Немає обраний файлів.</string>
@@ -555,6 +556,8 @@
   <string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
   <string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
 	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Warning:</b> The resulting link is quite long (%d characters). This may lead to problems with some browsers.</small>]]></string>
+	<string name="me_urlContainsFile">Це посилання містить зашифрований файл:</string>
+	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Увага:</b> Зберігайте та відкривайте файли лише з посилань, яким довіряєте. Розшифрований файл може містити будь-що &#8212; ставтеся до нього як до будь-якого завантаження з інтернету.]]></string>
   <string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
   <string name="common_import_text">Імпорт</string>
   <string name="common_export_text">Експорт</string>
@@ -566,4 +569,15 @@
 	<string name="SI_AppLanguage">Мова додатку</string>
 	<string name="SI_AppLanguageComment">після зміни необхідний перезапуск додатку</string>
 	<string name="SIV_SystemDefault">Системне за замовчуванням</string>
+	<!-- ===== filled from default (en); pending translation ===== -->
+	<string name="common_url_text" translatable="false">URL</string>
+	<string name="fe_compression_title">Метод стиснення</string>
+	<string name="fe_compression_disabled">Вимкнено</string>
+	<string name="fe_compression_auto">Авто</string>
+	<string name="fe_compression_deflate">Deflate</string>
+	<string name="fe_compression_zstandard">Zstandard</string>
+	<string name="pwv_data_extended_item_01_account" translatable="false">Paranoia Works</string>
+	<string name="pwv_data_extended_item_01_url" translatable="false">https://paranoiaworks.mobi</string>
+	<string name="SIV_Base62" translatable="false">Base62 (a-Z + 0-9)</string>
+	<string name="SIV_Base32EAM" translatable="false">Base32 (RFC 4648)</string>
 </resources>

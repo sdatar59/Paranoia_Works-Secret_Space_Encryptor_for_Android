@@ -202,6 +202,7 @@
 	<string name="fe_fileactionDialog_wipeFiles">파일 완전 삭제</string>
 	<string name="fe_fileactionDialog_renameFile">파일 이름 바꾸기</string>
 	<string name="fe_fileactionDialog_createSteganogram">스테가노그램 생성</string>
+	<string name="fe_fileactionDialog_encryptAsUrl">파일을 URL로 암호화</string>
 	<string name="fe_fileactionDialog_decryptSteganogram">스테가노그램 복호화</string>
 	<string name="fe_fileactionDialog_renameFolder">폴더 이름 바꾸기</string>
 	<string name="fe_fileactionDialog_noFileSelected">선택된 파일 없음</string>
@@ -310,6 +311,8 @@
 	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
 	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
 	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Warning:</b> The resulting link is quite long (%d characters). This may lead to problems with some browsers.</small>]]></string>
+	<string name="me_urlContainsFile">이 링크에는 암호화된 파일이 포함되어 있습니다:</string>
+	<string name="me_urlFileSafetyWarning"><![CDATA[<b>경고:</b> 신뢰할 수 있는 링크에서만 파일을 저장하고 여십시오. 복호화된 파일에는 무엇이든 들어 있을 수 있습니다 &#8212; 인터넷에서 받은 다운로드와 동일하게 취급하십시오.]]></string>
 	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
 
 	<string name="pwv_start_helpMe">도와주세요!</string>
@@ -588,4 +591,11 @@
 	<string name="SI_AppLanguage">애플리케이션 언어</string>
 	<string name="SI_AppLanguageComment">변경 후 애플리케이션 재시작이 필요합니다</string>
 	<string name="SIV_SystemDefault">시스템 기본값</string>
+	<!-- ===== filled from default (en); pending translation ===== -->
+	<string name="fe_compression_title">압축 방식</string>
+	<string name="fe_compression_disabled">사용 안 함</string>
+	<string name="fe_compression_auto">자동</string>
+	<string name="fe_compression_deflate">Deflate</string>
+	<string name="fe_compression_zstandard">Zstandard</string>
+	<string name="SIV_Base62" translatable="false">Base62 (a-Z + 0-9)</string>
 </resources>

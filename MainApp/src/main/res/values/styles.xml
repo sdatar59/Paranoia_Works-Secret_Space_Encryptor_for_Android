@@ -14,7 +14,13 @@
 		<item name="android:windowBackground">@drawable/background_x</item>
 		<item name="android:windowTitleBackgroundStyle">@style/Application_Title_Background</item>
     </style>
-    
+
+    <!-- Launcher activity theme. Identical to AppTheme on API < 31; the
+         Android 12+ system splash (dedicated medallion icon + solid red
+         background, no adaptive-icon gray halo) is layered on in
+         res/values-v31/styles.xml. -->
+    <style name="AppTheme.Splash" parent="AppTheme" />
+
     <style name="GreenText">
         <item name="android:textColor">#00FF00</item>
     </style>

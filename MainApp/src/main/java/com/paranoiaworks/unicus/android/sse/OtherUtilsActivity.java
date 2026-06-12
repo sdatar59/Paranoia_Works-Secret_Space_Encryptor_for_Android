@@ -218,7 +218,9 @@ public class OtherUtilsActivity extends CryptActivity {
 				new ProDownloadDialog(v).show();
 			}
 		});
-		if(settingDataHolder.getLicenceLevel() > 1)
+		// >= 1 so F-flavor key-activated users (level 1), not just historic Google Play
+		// PRO (level > 1), can view/copy their PC/desktop activation code.
+		if(settingDataHolder.getLicenceLevel() >= 1)
 			proDownloadsButton.setVisibility(View.VISIBLE);
         
 	    // Help Button
@@ -404,7 +406,8 @@ public class OtherUtilsActivity extends CryptActivity {
     		if(proDownloadsButton != null) proDownloadsButton.setVisibility(View.VISIBLE);
     	} else if (settingDataHolder.getLicenceLevel() == 1) {
 			if(upgradeToProButton != null) upgradeToProButton.setVisibility(View.GONE);
-			if(proDownloadsButton != null) proDownloadsButton.setVisibility(View.GONE);
+			// F-flavor key-activated PRO (level 1): also expose the PC/desktop activation code
+			if(proDownloadsButton != null) proDownloadsButton.setVisibility(View.VISIBLE);
 		}
     	
     	if(upgradeToProButton != null && upgradeToProButton.getVisibility() == View.VISIBLE || proDownloadsButton != null && proDownloadsButton.getVisibility() == View.VISIBLE)

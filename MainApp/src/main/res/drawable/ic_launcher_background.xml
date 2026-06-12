@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive-icon background: vertical linear silver gradient, top #D2D2D2
+     (210,210,210) -> bottom #646464 (100,100,100), matching the iOS app's gray
+     backdrop. A neutral backdrop keeps the Omega medallion reading as a
+     contained, centered badge under ANY launcher mask - including Samsung One
+     UI's squarish mask, where a full-bleed colored background would otherwise
+     look "stretched to the edges with weird corners". Full 108dp bleed. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="54"
+                android:startY="0"
+                android:endX="54"
+                android:endY="108"
+                android:startColor="#D2D2D2"
+                android:endColor="#646464" />
+        </aapt:attr>
+    </path>
+</vector>

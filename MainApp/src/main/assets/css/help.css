@@ -343,47 +343,47 @@ span.outer25 span {
 }
 
 span.outer span.mainIconSafe {
-	background-image: url('../~sse/img/icons/main_safe@2x.png'); 
+	background-image: url('../~sse/img/icons/main_safe@2x.webp'); 
 }
 
 span.outer span.mainIconText {
-	background-image: url('../~sse/img/icons/main_text@2x.png'); 
+	background-image: url('../~sse/img/icons/main_text@2x.webp'); 
 }
 
 span.outer span.mainIconFile {
-	background-image: url('../~sse/img/icons/main_file@2x.png'); 
+	background-image: url('../~sse/img/icons/main_file@2x.webp'); 
 }
 
 span.outer span.mainIconUtils {
-	background-image: url('../~sse/img/icons/main_utils@2x.png'); 
+	background-image: url('../~sse/img/icons/main_utils@2x.webp'); 
 }
 
 span.outer span.mainIconSettings {
-	background-image: url('../~sse/img/icons/main_settings@2x.png'); 
+	background-image: url('../~sse/img/icons/main_settings@2x.webp'); 
 }
 
 span.outer span.mainIconFAQ {
-	background-image: url('../~sse/img/icons/main_faq@2x.png'); 
+	background-image: url('../~sse/img/icons/main_faq@2x.webp'); 
 }
 
 span.outer span.mainIconSSEProSmall{
-	background-image: url('../~sse/img/icons/main_ssepro_small@2x.png'); 
+	background-image: url('../~sse/img/icons/main_ssepro_small@2x.webp'); 
 }
 
 span.outer25 span.iconOnline{
-	background-image: url('../~sse/img/icons/icon_online_50x50.png'); 
+	background-image: url('../~sse/img/icons/icon_online_50x50.webp'); 
 }
 
 span.outer25 span.iconRelatedSettings{
-	background-image: url('../~sse/img/icons/icon_setting_50x50.png'); 
+	background-image: url('../~sse/img/icons/icon_setting_50x50.webp'); 
 }
 
 span.outer25 span.iconVideoTutorial{
-	background-image: url('../~sse/img/icons/icon_video_50x50.png'); 
+	background-image: url('../~sse/img/icons/icon_video_50x50.webp'); 
 }
 
 span.outer span.mainIconBlank{
-	background-image: url('../~sse/img/icons/blank_100x100.png'); 
+	background-image: url('../~sse/img/icons/blank_100x100.webp'); 
 }
 
 span.outerB span { 	
@@ -401,13 +401,13 @@ pre.blueBold b {
 }
 
 span.outerB span.mainIconSSE{
-	background-image: url('../~sse/img/icons/main_sse@2x.png'); 
+	background-image: url('../~sse/img/icons/main_sse@2x.webp'); 
 }
 
 span.outerB span.mainIconSSEPro{
-	background-image: url('../~sse/img/icons/main_ssepro@2x.png'); 
+	background-image: url('../~sse/img/icons/main_ssepro@2x.webp'); 
 }
 
 span.outerB span.mainIconBlank{
-	background-image: url('../~sse/img/icons/blank_120x120.png'); 
+	background-image: url('../~sse/img/icons/blank_120x120.webp'); 
 }

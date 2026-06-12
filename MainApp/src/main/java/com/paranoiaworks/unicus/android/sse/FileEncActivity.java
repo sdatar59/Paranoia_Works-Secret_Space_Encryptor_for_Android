@@ -87,7 +87,7 @@ import ext.com.nononsenseapps.filepicker.FilePickerActivity;
  * File Encryptor activity class
  *
  * @author Paranoia Works
- * @version 1.1.16
+ * @version 1.1.17
  */
 public class FileEncActivity extends CryptActivity implements Lockable {
 
@@ -98,6 +98,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
     private Encryptor steganoEncryptor;
     private CryptFileWrapper pendingStegoSourceFile;
     private CryptFileWrapper pendingStegoDecryptFile;
+    private CryptFileWrapper pendingUrlSourceFile;
     private int pendingStegoAction = PENDING_STEGO_NONE;
     private Encryptor.SteganogramResult pendingStegoExtractResult;
     private CryptFileWrapper pendingStegoExtractSourceFile;
@@ -202,6 +203,9 @@ public class FileEncActivity extends CryptActivity implements Lockable {
     private static final int PENDING_STEGO_NONE = 0;
     private static final int PENDING_STEGO_CREATE = 1;
     private static final int PENDING_STEGO_DECRYPT = 2;
+    private static final int PENDING_URL_CREATE = 3;
+    // Files larger than this are excluded from "Encrypt as URL" and steganogram (both produce in-memory payloads)
+    private static final long MAX_URL_STEGO_FILE_SIZE = 10L * 1024 * 1024; // 10 MB
 
     public static final int FEA_MESSAGE_DIALOG_ENCDECCHOICE = -3120;
 
@@ -228,6 +232,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         this.setContentView(R.layout.la_fileenc);
+        this.launchFESpecials();
         encryptAlgorithmCode = settingDataHolder.getItemAsInt("SC_FileEnc", "SI_Algorithm");
         stegoAlgorithm = settingDataHolder.getItemAsInt("SC_FileEnc", "SI_StegoAlgorithm");
         multiSelection = settingDataHolder.getItemAsBoolean("SC_FileEnc", "SI_MultiSelection");
@@ -787,11 +792,25 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                             commentList.add(null);
                             keyList.add("fe_fileactionDialog_openFile");
                             itemType.add(SelectionDialog.ITEMTYPE_NORMAL);
+                        }
+                        itemList.add(getResources().getString(R.string.fe_fileactionDialog_sendFile));
+                        commentList.add(null);
+                        keyList.add("fe_fileactionDialog_sendFile");
+                        itemType.add(SelectionDialog.ITEMTYPE_NORMAL);
 
-                            // Create Steganogram - available for all non-encrypted files
+                        // --- Steganogram + URL export: kept at the END of the menu, with icons ---
+                        // Create Steganogram + Encrypt as URL - any file (encrypted or not) up to 10 MB.
+                        // Allowed for .enc too: lets the user wrap a file already encrypted with a stronger
+                        // algorithm inside the AES-256 URL/steganogram layer.
+                        if (clickedFile.length() <= MAX_URL_STEGO_FILE_SIZE) {
                             itemList.add(getResources().getString(R.string.fe_fileactionDialog_createSteganogram));
                             commentList.add(null);
                             keyList.add("fe_fileactionDialog_createSteganogram");
+                            itemType.add(SelectionDialog.ITEMTYPE_NORMAL);
+
+                            itemList.add(getResources().getString(R.string.fe_fileactionDialog_encryptAsUrl));
+                            commentList.add(null);
+                            keyList.add("fe_fileactionDialog_encryptAsUrl");
                             itemType.add(SelectionDialog.ITEMTYPE_NORMAL);
                         }
                         // Decrypt Steganogram - available for .jpg/.jpeg files
@@ -804,14 +823,12 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                                 itemType.add(SelectionDialog.ITEMTYPE_NORMAL);
                             }
                         }
-                        itemList.add(getResources().getString(R.string.fe_fileactionDialog_sendFile));
-                        commentList.add(null);
-                        keyList.add("fe_fileactionDialog_sendFile");
-                        itemType.add(SelectionDialog.ITEMTYPE_NORMAL);
+
+                        List<Integer> iconList = buildFileActionIconList(keyList);
 
                         SelectionDialog fileActionDialog = new SelectionDialog(FileEncActivity.this,
                                 itemList,
-                                commentList, null,
+                                commentList, iconList,
                                 keyList,
                                 getResources().getString(R.string.fe_file_dialogTitle),
                                 true);
@@ -911,6 +928,15 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                     }
                     deactivateButtonsLock();
                     launchCarrierImagePicker();
+                } else if (pendingStegoAction == PENDING_URL_CREATE) {
+                    pendingStegoAction = PENDING_STEGO_NONE;
+                    if (progressBarToken != null && progressBarToken.getDialog() != null) {
+                        try { progressBarToken.getDialog().cancel(); } catch (Exception e) {}
+                    }
+                    deactivateButtonsLock();
+                    CryptFileWrapper urlFile = pendingUrlSourceFile;
+                    pendingUrlSourceFile = null;
+                    performUrlEncrypt(urlFile);
                 } else if (pendingStegoAction == PENDING_STEGO_DECRYPT) {
                     pendingStegoAction = PENDING_STEGO_NONE;
                     if (progressBarToken != null && progressBarToken.getDialog() != null) {
@@ -1067,6 +1093,16 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                             showPasswordDialogForStego(PasswordDialog.PD_MODE_SET_PASSWORD);
                         } else {
                             launchCarrierImagePicker();
+                        }
+                    }
+                } else if (am.getMainMessage().equals("fe_fileactionDialog_encryptAsUrl")) {
+                    if (singleFile != null) {
+                        pendingUrlSourceFile = singleFile;
+                        if (encryptor == null && !sessionPasswordActive) {
+                            pendingStegoAction = PENDING_URL_CREATE;
+                            showPasswordDialogForStego(PasswordDialog.PD_MODE_SET_PASSWORD);
+                        } else {
+                            performUrlEncrypt(singleFile);
                         }
                     }
                 } else if (am.getMainMessage().equals("fe_fileactionDialog_decryptSteganogram")) {
@@ -3031,6 +3067,75 @@ public class FileEncActivity extends CryptActivity implements Lockable {
         }).start();
     }
 
+    // Encrypt a single file as a shareable Base62 URL and copy it to the clipboard.
+    // Mirrors the Text Encryptor's "Copy as URL": forces AES-256, frames the file
+    // (0xFF marker + name) so the URL is cross-platform decodable, then copies it.
+    private void performUrlEncrypt(final CryptFileWrapper sourceFile) {
+        if (sourceFile == null) return;
+        waitDialog = new SimpleWaitDialog(this);
+        new Thread(new Runnable() {
+            public void run() {
+                PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+                PowerManager.WakeLock wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "FE_ENCRYPT_AS_URL");
+                wakeLock.acquire();
+                universalHandler.sendMessage(Message.obtain(universalHandler, FEA_UNIVERSALHANDLER_SHOW_WAITDIALOG));
+
+                try {
+                    // Read source file (menu gates this to <= 10 MB)
+                    java.io.InputStream fis = sourceFile.getInputStream();
+                    java.io.ByteArrayOutputStream bos = new java.io.ByteArrayOutputStream();
+                    byte[] buf = new byte[16384];
+                    int len;
+                    while ((len = fis.read(buf)) != -1) bos.write(buf, 0, len);
+                    fis.close();
+                    byte[] fileBytes = bos.toByteArray();
+
+                    final String url = getSteganoEncryptor().encryptFileToBase62Url(sourceFile.getName(), fileBytes, true);
+
+                    runOnUiThread(new Runnable() {
+                        public void run() {
+                            if (setToSystemClipboard(url)) {
+                                String message = getResources().getString(R.string.me_urlCopiedToClipboard);
+                                if (url.length() > 32000)
+                                    message += String.format(getResources().getString(R.string.me_urlTooLong), url.length());
+                                ComponentProvider.getShowMessageDialog(FileEncActivity.this, null, message,
+                                        ComponentProvider.DRAWABLE_ICON_OK).show();
+                            }
+                        }
+                    });
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    universalHandler.sendMessage(Message.obtain(universalHandler, FEA_UNIVERSALHANDLER_SHOW_ERROR_DIALOG,
+                            Helpers.getShortenedStackTrace(e, 1)));
+                } catch (Throwable t) {
+                    universalHandler.sendMessage(Message.obtain(universalHandler, FEA_UNIVERSALHANDLER_SHOW_ERROR_DIALOG,
+                            getResources().getString(R.string.common_insufficientMemory)));
+                } finally {
+                    if (!sessionPasswordActive) {
+                        encryptor = null;
+                        if (steganoEncryptor != null) { steganoEncryptor.wipeMasterKeys(); steganoEncryptor = null; }
+                    }
+                    System.gc();
+                }
+
+                universalHandler.sendMessage(Message.obtain(universalHandler, FEA_UNIVERSALHANDLER_HIDE_WAITDIALOG));
+                wakeLock.release();
+            }
+        }).start();
+    }
+
+    @SuppressWarnings("deprecation")
+    private boolean setToSystemClipboard(String text) {
+        try {
+            android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            cm.setPrimaryClip(android.content.ClipData.newPlainText("SSE", text));
+            return true;
+        } catch (Exception e) {
+            ComponentProvider.getImageToastKO(e.getLocalizedMessage(), FileEncActivity.this).show();
+            return false;
+        }
+    }
+
     // Show Password dialog (Set Password Mode - for Session Password)
     private void showPasswordDialogSetMode(char[] predefinedPassword) {
         if (isButtonsLockActivated()) return;
@@ -3324,6 +3429,21 @@ public class FileEncActivity extends CryptActivity implements Lockable {
         }
     }
 
+    // Build the per-item icon list (parallel to keyList) for the file-action menus.
+    // Only the steganogram + URL items carry an icon; every other item gets null,
+    // which IconListAdapter renders as no icon (the ImageView is set GONE).
+    private List<Integer> buildFileActionIconList(List<Object> keyList) {
+        List<Integer> icons = new ArrayList<Integer>();
+        for (Object k : keyList) {
+            String key = (k instanceof String) ? (String) k : "";
+            if (key.equals("fe_fileactionDialog_createSteganogram")) icons.add(R.drawable.steganography_icon);
+            else if (key.equals("fe_fileactionDialog_encryptAsUrl")) icons.add(R.drawable.link_icon);
+            else if (key.equals("fe_fileactionDialog_decryptSteganogram")) icons.add(R.drawable.steganography_decrypt);
+            else icons.add(null);
+        }
+        return icons;
+    }
+
     // Show FileAction (More) dialog
     private void showFileActionDialog() {
         if (dirSizeThread != null) dirSizeThread.interrupt();
@@ -3425,22 +3545,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                 itemType.add(SelectionDialog.ITEMTYPE_NORMAL);
             }
 
-            // Steganogram options - single file only
-            if (selectedItemsMap.size() < 2 && firstItem.isFile()) {
-                if (!firstItem.isEncrypted()) {
-                    itemList.add(getResources().getString(R.string.fe_fileactionDialog_createSteganogram));
-                    commentList.add(null);
-                    keyList.add("fe_fileactionDialog_createSteganogram");
-                    itemType.add(SelectionDialog.ITEMTYPE_NORMAL);
-                }
-                String ext = Helpers.getFileExtWrapped(firstItem).toLowerCase();
-                if (ext.equals("jpg") || ext.equals("jpeg")) {
-                    itemList.add(getResources().getString(R.string.fe_fileactionDialog_decryptSteganogram));
-                    commentList.add(null);
-                    keyList.add("fe_fileactionDialog_decryptSteganogram");
-                    itemType.add(SelectionDialog.ITEMTYPE_NORMAL);
-                }
-            }
+            // (Steganogram + URL export are appended at the END of the menu, below.)
         }
 
         if (currentDir.getWritePermissionLevelForDir() > 0) {
@@ -3450,10 +3555,38 @@ public class FileEncActivity extends CryptActivity implements Lockable {
             itemType.add(SelectionDialog.ITEMTYPE_NORMAL);
         }
 
+        // --- Steganogram + URL export: kept at the END of the menu, with icons ---
+        // Single file only, up to 10 MB, encrypted or not (.enc allowed: wraps a
+        // stronger-cipher file inside the AES-256 URL/steganogram layer).
+        if (selectedItemsMap.size() == 1) {
+            CryptFileWrapper stegoItem = selectedItemsMap.get(selectedItemsMap.firstKey());
+            if (stegoItem.isFile()) {
+                if (stegoItem.length() <= MAX_URL_STEGO_FILE_SIZE) {
+                    itemList.add(getResources().getString(R.string.fe_fileactionDialog_createSteganogram));
+                    commentList.add(null);
+                    keyList.add("fe_fileactionDialog_createSteganogram");
+                    itemType.add(SelectionDialog.ITEMTYPE_NORMAL);
+
+                    itemList.add(getResources().getString(R.string.fe_fileactionDialog_encryptAsUrl));
+                    commentList.add(null);
+                    keyList.add("fe_fileactionDialog_encryptAsUrl");
+                    itemType.add(SelectionDialog.ITEMTYPE_NORMAL);
+                }
+                String ext = Helpers.getFileExtWrapped(stegoItem).toLowerCase();
+                if (ext.equals("jpg") || ext.equals("jpeg")) {
+                    itemList.add(getResources().getString(R.string.fe_fileactionDialog_decryptSteganogram));
+                    commentList.add(null);
+                    keyList.add("fe_fileactionDialog_decryptSteganogram");
+                    itemType.add(SelectionDialog.ITEMTYPE_NORMAL);
+                }
+            }
+        }
+
         if (keyList.size() > 0) {
+            List<Integer> iconList = buildFileActionIconList(keyList);
             SelectionDialog fileActionDialog = new SelectionDialog(this,
                     itemList,
-                    commentList, null,
+                    commentList, iconList,
                     keyList,
                     titleText,
                     true);
@@ -3673,6 +3806,11 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                 null,
                 COMMON_MESSAGE_CONFIRM_EXIT
         ).show();
+    }
+
+    private void launchFESpecials()
+    {
+        if(settingDataHolder.getItemAsBoolean("SC_Common", "SpecialCommand:Temp-Zstd")) StaticApp.ENABLE_ZSTD = true;
     }
 
     private void terminateRunningTasks() {

@@ -202,6 +202,7 @@
 	<string name="fe_fileactionDialog_wipeFiles">ファイルを消去</string>
 	<string name="fe_fileactionDialog_renameFile">ファイル名を変更</string>
 	<string name="fe_fileactionDialog_createSteganogram">ステガノグラムを作成</string>
+	<string name="fe_fileactionDialog_encryptAsUrl">ファイルをURLとして暗号化</string>
 	<string name="fe_fileactionDialog_decryptSteganogram">ステガノグラムを復号</string>
 	<string name="fe_fileactionDialog_renameFolder">フォルダー名を変更</string>
 	<string name="fe_fileactionDialog_noFileSelected">ファイルが選択されていません</string>
@@ -310,6 +311,8 @@
 	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
 	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
 	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Warning:</b> The resulting link is quite long (%d characters). This may lead to problems with some browsers.</small>]]></string>
+	<string name="me_urlContainsFile">このリンクには暗号化されたファイルが含まれています:</string>
+	<string name="me_urlFileSafetyWarning"><![CDATA[<b>警告:</b> 信頼できるリンクからのみファイルを保存・展開してください。復号されたファイルには何でも含まれている可能性があります &#8212; インターネットからのダウンロードと同様に扱ってください。]]></string>
 	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
 
 	<string name="pwv_start_helpMe">助けて！</string>
@@ -587,4 +590,11 @@
 	<string name="SI_AppLanguage">アプリケーション言語</string>
 	<string name="SI_AppLanguageComment">変更後にアプリの再起動が必要です</string>
 	<string name="SIV_SystemDefault">システムデフォルト</string>
+	<!-- ===== filled from default (en); pending translation ===== -->
+	<string name="fe_compression_title">圧縮方式</string>
+	<string name="fe_compression_disabled">無効</string>
+	<string name="fe_compression_auto">自動</string>
+	<string name="fe_compression_deflate">Deflate</string>
+	<string name="fe_compression_zstandard">Zstandard</string>
+	<string name="SIV_Base62" translatable="false">Base62 (a-Z + 0-9)</string>
 </resources>

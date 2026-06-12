@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Android 12+ (API 31) system splash. Overrides AppTheme.Splash (declared
+         in res/values/styles.xml) so the splash gets its OWN icon + background,
+         decoupled from the adaptive launcher icon.
+
+         Without this the system splash reuses @mipmap/ic_launcher and displays
+         its gray adaptive *background* as a halo around the medallion (because
+         that gray contrasts with the dark-red splash window). Here the splash
+         icon is the full gold medallion on transparency (no gray) and the
+         splash window is solid app-red, so there is no halo and the medallion
+         fills the splash circle (its outer edge is cropped slightly, by design).
+
+         Inherits everything else from AppTheme, so the activity keeps its normal
+         appearance after the splash dismisses (no androidx splashscreen lib or
+         code change needed). -->
+    <style name="AppTheme.Splash" parent="AppTheme">
+        <item name="android:windowSplashScreenBackground">@color/splash_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
+    </style>
+
+</resources>

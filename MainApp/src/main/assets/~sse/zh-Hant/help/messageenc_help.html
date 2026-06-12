@@ -8,7 +8,7 @@
 	<script language="JavaScript" src="/android_asset/js/help.js"></script>
 	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
 	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
-	<link rel="icon" type="image/png" href="/sse/img/sse_icon.png"/>
+	<link rel="icon" type="image/png" href="/sse/img/sse_icon.webp"/>
 </head>
 <body>
 	<h1 class="smallPad" id="anchor_main">
@@ -17,7 +17,7 @@
 	</h1>
 	
 	<div class="screenShot">
-		<img src="../../img/messageencryptor_SSB.png" usemap="#ScreenShotMap" style="width:400px; max-width: 100%;"/>
+		<img src="../../img/messageencryptor_SSB.webp" usemap="#ScreenShotMap" style="width:400px; max-width: 100%;"/>
 	</div>
 	
 	<map name="ScreenShotMap" id="map_ID">
@@ -63,6 +63,45 @@
 			<li>將已解密的文字複製到<a href="javascript:scrollToElement('pasteboard')">系統剪貼簿</a>中，可隨意使用。</li>
 		</ul>
 		</ul>	
+	</div>
+	
+	<div class="anchor" id="steganography">
+		<h2>隱寫術</h2>
+		<ul>
+			<li>本應用包含隱寫術功能（在圖像中隱藏文字或檔案 - JPG）。隱寫術演算法與所選的對稱式加密演算法結合使用，以建立最終的隱寫圖（JPEG 圖像）。提供兩種隱寫術演算法：</li>
+				<ul>
+					<li><b>J-UNIWARD</b> (default) — 對統計隱寫分析有更好的抵抗力（更難被偵測）。</li>
+					<li><b>F5</b> — 處理速度更快，成熟演算法，適合較小的資料。</li>
+				</ul>
+				<li>可在 <b>設定：文字加密 → 隱寫術演算法</b>（或 <b>檔案加密 → 隱寫術演算法</b>）中選擇演算法。</li>
+				<li><b>檔案加密</b>中也提供隱寫術功能，可在圖像中隱藏檔案。</li>
+			<li><font color="red"><b>IMPORTANT NOTE:</b> <i>某些通訊應用（如WhatsApp、Viber、Messenger等）可能會調整大小或重新壓縮圖像。隱藏資料會在此過程中損壞（JPG使用有損壓縮）。</i> => <i>請測試所有預期的工作流程與使用情境以驗證流程。</i></font></li>
+		</ul>
+		<br/>
+		<ul>
+			<b>製作隱寫圖</b>
+			<ul>
+				<li>為當前工作階段設定一個<a href="javascript:scrollToElement('session_password')">密碼</a>。</li>
+				<li>在「<a href="javascript:scrollToElement('anchor_c')">未加密文字</a>」區域（<a href="javascript:scrollToElement('anchor_main')">上圖</a>中的 <b>C</b> 區）寫入或貼入您想要加密（並隱藏）的文字。</li>
+				<li>點按「更多...」按鈕（右下角 - <b>F</b>）。</li>
+				<li>選擇「加密和製作隱寫檔案」。</li>
+				<li>選擇載體圖像（JPG、PNG、BMP）。</li>
+				<li>點按「繼續」按鈕。</li>
+				<li>隱寫圖將被建立並儲存（請耐心等待，這可能需要一些時間）。</li>
+			</ul>
+			<br/>
+			<b>從隱寫圖解密</b>
+			<ul>
+				<li>為當前工作階段設定一個<a href="javascript:scrollToElement('session_password')">密碼</a>。</li>
+				<li>點按「更多...」按鈕（右下角 - <b>F</b>）。</li>
+				<li>選擇「從隱寫檔案中解密」。</li>
+				<li>選擇一個隱寫圖。</li>
+				<li>解密後的文字將出現在「<a href="javascript:scrollToElement('anchor_c')">未加密文字</a>」區域（<a href="javascript:scrollToElement('anchor_main')">上圖</a>中的 <b>C</b> 區）。</li>
+				<li>將未加密文字複製到<a href="javascript:scrollToElement('pasteboard')">系統剪貼簿</a>，可隨意使用。</li>
+			</ul>
+			<hr>
+			<a class="xlarge" href="https://pteo.paranoiaworks.mobi/image-steganography/" target="_blank"><img style="vertical-align: middle; padding-right:0.3em" width="35px" height="32px" src="../../img/icons/steganography.webp" />相容的網頁應用程式 (AES)</a>
+		</ul>
 	</div>
 	
 	<div class="anchor" id="session_password">

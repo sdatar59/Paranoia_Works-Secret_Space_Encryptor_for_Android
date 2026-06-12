@@ -114,7 +114,7 @@ import sse.org.bouncycastle.util.encoders.SSEBase64;
  * Main Encryptor Class 
  *
  * @author Paranoia Works
- * @version 2.1.0 Revision 5
+ * @version 2.1.0 Revision 6
  */
 public class Encryptor {
 	
@@ -320,6 +320,44 @@ public class Encryptor {
 		return encryptPayloadVer3(charEnc, compress);
 	}
 
+	/**
+	 * Encrypt a file as a shareable Base62 URL (cross-platform with PC/Mac/iOS).
+	 * Forces AES-256 (algorithm 0) for portability, frames the file with a 0xFF
+	 * marker + 2-byte little-endian filename length + filename so the decoder can
+	 * tell files from text and recover the name, encrypts the framed bytes as a
+	 * standard Version-3 payload, Base62-encodes it, and wraps it in the shared
+	 * URL form ("https://pteo.paranoiaworks.mobi/#" + base62, a '-' every 50
+	 * chars, trailing '~'). Mirrors the desktop Encryptor.encryptFileToBase62Url.
+	 */
+	public synchronized String encryptFileToBase62Url(String filename, byte[] fileData, boolean compress) throws Exception
+	{
+		setTemporaryEncryptionAlgorithm(0); // AES-256 for cross-platform URLs
+		try {
+			byte[] nameBytes = filename.getBytes("UTF-8");
+			int nameLen = nameBytes.length;
+			byte[] framed = new byte[1 + 2 + nameLen + fileData.length];
+			framed[0] = (byte) 0xFF;                    // FILE marker (UTF-8 text never starts with 0xFF)
+			framed[1] = (byte) (nameLen & 0xFF);        // length low byte (LE)
+			framed[2] = (byte) ((nameLen >> 8) & 0xFF); // length high byte (LE)
+			System.arraycopy(nameBytes, 0, framed, 3, nameLen);
+			System.arraycopy(fileData, 0, framed, 3 + nameLen, fileData.length);
+
+			byte[] encrypted = encryptPayloadVer3(framed, compress);
+			String base62 = HybridBase62.encode(encrypted);
+
+			String raw = "https://pteo.paranoiaworks.mobi/#" + base62;
+			StringBuilder sb = new StringBuilder(raw.length() + raw.length() / 50 + 1);
+			for (int i = 0; i < raw.length(); i++) {
+				sb.append(raw.charAt(i));
+				if ((i + 1) % 50 == 0 && (i + 1) < raw.length()) sb.append('-');
+			}
+			sb.append('~');
+			return sb.toString();
+		} finally {
+			removeTemporaryEncryptionAlgorithm();
+		}
+	}
+
 	/** Encrypt raw byte payload - Version 3 (LZMA compress + Argon2+EAX encrypt) */
 	private synchronized byte[] encryptPayloadVer3(byte[] data) throws Exception
 	{
@@ -375,6 +413,48 @@ public class Encryptor {
 			output = decryptStringVerAlt(text);
 
 		return output;
+	}
+
+	/**
+	 * Decrypt a shareable URL (or raw Base62) Version-3 payload, splitting it into a
+	 * file or text result. A file is recognised by the 0xFF marker that
+	 * encryptFileToBase62Url writes (followed by a 2-byte LE name length + UTF-8
+	 * name). Returns null when the input is not a clean Base62 Version-3 payload, so
+	 * the caller can fall back to decryptString() for other encodings/versions.
+	 * Throws (wrong password / corrupt data) exactly like decryptString.
+	 */
+	public synchronized SteganogramResult decryptToPayload(String input) throws Exception
+	{
+		if(input == null) return null;
+		String body = input.trim().replaceAll("\\s+", "");
+		int hash = body.lastIndexOf('#');
+		if(hash >= 0) body = body.substring(hash + 1);           // strip URL prefix
+		if(body.endsWith("~")) body = body.substring(0, body.length() - 1);
+		body = body.replace("-", "");                            // strip chunk separators
+		if(body.length() == 0 || !body.matches(HybridBase62.getAlphabetRegex()))
+			return null;                                         // not Base62 -> let decryptString handle it
+
+		byte[] enc;
+		try { enc = HybridBase62.decode(body); }
+		catch (Exception e) { return null; }
+		if(enc == null || enc.length < 2) return null;
+
+		byte configByte = enc[enc.length - 1];
+		int version = 4 * ((configByte >> 6) & 1) + 2 * ((configByte >> 5) & 1) + ((configByte >> 4) & 1);
+		if(version != 3) return null;                            // only Version 3 carries the file marker
+
+		byte[] raw = decryptPayloadVer3(enc, configByte);        // throws on wrong password / bad data
+		String algComment = getDecryptAlgorithmComment();
+
+		if(raw.length >= 3 && (raw[0] & 0xFF) == 0xFF) {
+			int nameLen = (raw[1] & 0xFF) | ((raw[2] & 0xFF) << 8);
+			if(3 + nameLen <= raw.length) {
+				String filename = new String(raw, 3, nameLen, "UTF-8");
+				byte[] fileData = Arrays.copyOfRange(raw, 3 + nameLen, raw.length);
+				return SteganogramResult.file(filename, fileData, algComment, null);
+			}
+		}
+		return SteganogramResult.text(new String(raw, "UTF-8"), algComment, null);
 	}
 
 	/** Decrypt Text (from String) - Version Alternative */
@@ -1129,16 +1209,11 @@ public class Encryptor {
         }
     }
 
-	/** Extensions whose bytes are already compressed/encrypted - AUTO stores these instead of wasting a
-	 *  no-win compression pass. Mirrors the desktop ssecore.config.uncompressible list and Apple's
-	 *  FILES_UNCOMPRESSIBLE. Pipe-delimited, lower-case, with a leading and trailing '|'. */
-	private static final String FILES_UNCOMPRESSIBLE = "|avi|mov|mpg|mpeg|mpe|svi|3gp|mp4|mkv|wmv|asf|swf|vob|divx|m1v|m2v|m4v|flv|webm|ogv|ts|m2ts|mts|f4v|rmvb|rm|h264|h265|hevc|av1|vp8|vp9|mxf|gxf|mp3|mp2|ogg|aac|flac|m4a|ape|wma|mpc|mp+|mpp|swa|opus|wv|tak|m4b|m4p|mka|spx|dsf|dff|ac3|dts|weba|jpg|jpeg|jif|jp2|jps|png|gif|webp|heic|heif|avif|jxl|jpf|j2k|j2c|jxr|wdp|hdp|rar|zip|arj|jar|tar|s7z|7z|zipx|ace|cab|gzip|bz2|arc|lzma|msi|msix|xz|zst|lz|gz|lz4|lzo|sfark|sz|tgz|tbz2|txz|tlz|lzh|lha|br|zstd|iso|enc|gpg|pgp|age|apk|dmg|pkg|deb|rpm|snap|flatpak|appimage|ipa|crx|xpi|docx|dotx|xlsx|xltx|pptx|potx|ppsx|sldx|odt|ods|odp|odg|epub|cbz|cbr|cb7|woff|woff2|mtmp|";
-
-	/** True if the file's extension is NOT in {@link #FILES_UNCOMPRESSIBLE} (i.e. worth compressing). */
+	/** True if the file's extension is NOT in {StaticApp.FILES_UNCOMPRESSIBLE} (i.e. worth compressing). */
 	private static boolean isCompressible(CryptFileWrapper file) {
 		String ext = Helpers.getFileExtWrapped(file);
 		if(ext == null || ext.length() == 0) return true;
-		return FILES_UNCOMPRESSIBLE.indexOf("|" + ext.toLowerCase() + "|") < 0;
+		return StaticApp.FILES_UNCOMPRESSIBLE.indexOf("|" + ext.toLowerCase() + "|") < 0;
 	}
 
 	/** [compressible, incompressible] byte totals for the job - the AUTO directory decision. Mirrors the
@@ -1687,7 +1762,33 @@ public class Encryptor {
 			
 			if(onlyOneFileArchive)
 			{
-				newFile = outputMainFile;
+				// Single-file-archive mode: the main entry writes to
+				// outputMainFile, but if a SUBSEQUENT entry has a separator in
+				// its name — in practice the AppleDouble sidecar
+				// "__MACOSX/._<file>" that a macOS encrypt with
+				// preserveMacMetadata=true emits — write it to its OWN path
+				// under parentDir so it doesn't share (and silently overwrite)
+				// the main file's data. Without this the sidecar's content
+				// clobbers the main file. Android has no macOS sidecar-detection
+				// branch, so the sidecar is written at its own path rather than
+				// applied as xattrs — but at least the main file is preserved.
+				String entryName = ze.getName();
+				if(entryName != null && entryName.indexOf(File.separator) > -1)
+				{
+					if(entryName.endsWith(File.separator)) // directory
+					{
+						parentDir.createDirectories(entryName);
+						ze = zipArchiveInputStream.getNextZipEntry();
+						++dirCounter;
+						continue;
+					}
+					newFile = parentDir.createDirectories(entryName.substring(0, entryName.lastIndexOf(File.separator)));
+					newFile = newFile.createFile(entryName.substring(entryName.lastIndexOf(File.separator) + 1, entryName.length()));
+				}
+				else
+				{
+					newFile = outputMainFile;
+				}
 			}
 			else
 			{				
@@ -2668,7 +2769,33 @@ public class Encryptor {
 			
 			if(onlyOneFileArchive)
 			{
-				newFile = outputMainFile;
+				// Single-file-archive mode: the main entry writes to
+				// outputMainFile, but if a SUBSEQUENT entry has a separator in
+				// its name — in practice the AppleDouble sidecar
+				// "__MACOSX/._<file>" that a macOS encrypt with
+				// preserveMacMetadata=true emits — write it to its OWN path
+				// under parentDir so it doesn't share (and silently overwrite)
+				// the main file's data. Without this the sidecar's content
+				// clobbers the main file. Android has no macOS sidecar-detection
+				// branch, so the sidecar is written at its own path rather than
+				// applied as xattrs — but at least the main file is preserved.
+				String entryName = ze.getName();
+				if(entryName != null && entryName.indexOf(File.separator) > -1)
+				{
+					if(entryName.endsWith(File.separator)) // directory
+					{
+						parentDir.createDirectories(entryName);
+						ze = zipArchiveInputStream.getNextZipEntry();
+						++dirCounter;
+						continue;
+					}
+					newFile = parentDir.createDirectories(entryName.substring(0, entryName.lastIndexOf(File.separator)));
+					newFile = newFile.createFile(entryName.substring(entryName.lastIndexOf(File.separator) + 1, entryName.length()));
+				}
+				else
+				{
+					newFile = outputMainFile;
+				}
 			}
 			else
 			{				

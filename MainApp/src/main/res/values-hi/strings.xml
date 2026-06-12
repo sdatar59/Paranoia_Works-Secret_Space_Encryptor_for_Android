@@ -202,6 +202,7 @@
 	<string name="fe_fileactionDialog_wipeFiles">फ़ाइलें वाइप करें</string>
 	<string name="fe_fileactionDialog_renameFile">फ़ाइल का नाम बदलें</string>
 	<string name="fe_fileactionDialog_createSteganogram">स्टेगनोग्राम बनाएं</string>
+	<string name="fe_fileactionDialog_encryptAsUrl">फ़ाइल को URL के रूप में एन्क्रिप्ट करें</string>
 	<string name="fe_fileactionDialog_decryptSteganogram">स्टेगनोग्राम डिक्रिप्ट करें</string>
 	<string name="fe_fileactionDialog_renameFolder">फ़ोल्डर का नाम बदलें</string>
 	<string name="fe_fileactionDialog_noFileSelected">कोई फ़ाइल चयनित नहीं है</string>
@@ -310,6 +311,8 @@
 	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
 	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
 	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Warning:</b> The resulting link is quite long (%d characters). This may lead to problems with some browsers.</small>]]></string>
+	<string name="me_urlContainsFile">इस लिंक में एक एन्क्रिप्टेड फ़ाइल है:</string>
+	<string name="me_urlFileSafetyWarning"><![CDATA[<b>चेतावनी:</b> केवल उन्हीं लिंक से फ़ाइलें सहेजें और खोलें जिन पर आप भरोसा करते हैं। डिक्रिप्ट की गई फ़ाइल में कुछ भी हो सकता है &#8212; इसे इंटरनेट से किसी भी डाउनलोड की तरह ही समझें।]]></string>
 	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
 
 	<string name="pwv_start_helpMe">अंदर आने में मेरी मदद करें!</string>
@@ -588,4 +591,11 @@
 	<string name="SI_AppLanguage">अनुप्रयोग भाषा</string>
 	<string name="SI_AppLanguageComment">परिवर्तन के बाद अनुप्रयोग पुनर्स्टार्ट आवश्यक</string>
 	<string name="SIV_SystemDefault">सिस्टम डिफ़ॉल्ट</string>
+	<!-- ===== filled from default (en); pending translation ===== -->
+	<string name="fe_compression_title">संपीड़न विधि</string>
+	<string name="fe_compression_disabled">अक्षम</string>
+	<string name="fe_compression_auto">स्वतः</string>
+	<string name="fe_compression_deflate">Deflate</string>
+	<string name="fe_compression_zstandard">Zstandard</string>
+	<string name="SIV_Base62" translatable="false">Base62 (a-Z + 0-9)</string>
 </resources>

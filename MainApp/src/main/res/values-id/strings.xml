@@ -202,6 +202,7 @@
 	<string name="fe_fileactionDialog_wipeFiles">Hapus Permanen Berkas</string>
 	<string name="fe_fileactionDialog_renameFile">Ganti Nama Berkas</string>
 	<string name="fe_fileactionDialog_createSteganogram">Buat Steganogram</string>
+	<string name="fe_fileactionDialog_encryptAsUrl">Enkripsi berkas sebagai URL</string>
 	<string name="fe_fileactionDialog_decryptSteganogram">Dekripsi Steganogram</string>
 	<string name="fe_fileactionDialog_renameFolder">Ganti Nama Folder</string>
 	<string name="fe_fileactionDialog_noFileSelected">tidak ada berkas yang dipilih</string>
@@ -310,6 +311,8 @@
 	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
 	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
 	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Warning:</b> The resulting link is quite long (%d characters). This may lead to problems with some browsers.</small>]]></string>
+	<string name="me_urlContainsFile">Tautan ini berisi berkas terenkripsi:</string>
+	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Peringatan:</b> Simpan dan buka berkas hanya dari tautan yang Anda percaya. Berkas yang didekripsi dapat berisi apa saja &#8212; perlakukan seperti unduhan apa pun dari internet.]]></string>
 	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
 
 	<string name="pwv_start_helpMe">Bantu saya masuk!</string>
@@ -588,4 +591,11 @@
 	<string name="SI_AppLanguage">Bahasa Aplikasi</string>
 	<string name="SI_AppLanguageComment">diperlukan restart aplikasi setelah perubahan</string>
 	<string name="SIV_SystemDefault">Default Sistem</string>
+	<!-- ===== filled from default (en); pending translation ===== -->
+	<string name="fe_compression_title">Metode kompresi</string>
+	<string name="fe_compression_disabled">Nonaktif</string>
+	<string name="fe_compression_auto">Otomatis</string>
+	<string name="fe_compression_deflate">Deflate</string>
+	<string name="fe_compression_zstandard">Zstandard</string>
+	<string name="SIV_Base62" translatable="false">Base62 (a-Z + 0-9)</string>
 </resources>

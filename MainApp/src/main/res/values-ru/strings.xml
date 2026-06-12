@@ -289,6 +289,7 @@
     <string name="fe_fileactionDialog_openFile">Открыть файл</string>
     <string name="fe_fileactionDialog_renameFile">Переименовать файл</string>
 	<string name="fe_fileactionDialog_createSteganogram">Создать стеганограмму</string>
+	<string name="fe_fileactionDialog_encryptAsUrl">Зашифровать файл как URL</string>
 	<string name="fe_fileactionDialog_decryptSteganogram">Расшифровать стеганограмму</string>
     <string name="fe_fileactionDialog_renameFolder">Переименовать папку</string>
     <string name="fe_fileactionDialog_selectAll">Выбрать все</string>
@@ -424,6 +425,8 @@
     <string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
     <string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
 	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Warning:</b> The resulting link is quite long (%d characters). This may lead to problems with some browsers.</small>]]></string>
+	<string name="me_urlContainsFile">Эта ссылка содержит зашифрованный файл:</string>
+	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Внимание:</b> Сохраняйте и открывайте файлы только по ссылкам, которым доверяете. Расшифрованный файл может содержать что угодно &#8212; относитесь к нему как к любой загрузке из интернета.]]></string>
     <string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
     <string name="me_pasteFromClipboard">Вставить из буфера обмена</string>
     <string name="me_redTextWarning">Зашифрованный текст, возможно, не совпадает (выделенный красным текст) с текущим незашифрованным текстом. Продолжить?</string>
@@ -566,4 +569,15 @@
 	<string name="SI_AppLanguage">Язык приложения</string>
 	<string name="SI_AppLanguageComment">после изменения необходим перезапуск приложения</string>
 	<string name="SIV_SystemDefault">Системный по умолчанию</string>
+	<!-- ===== filled from default (en); pending translation ===== -->
+	<string name="common_url_text" translatable="false">URL</string>
+	<string name="fe_compression_title">Метод сжатия</string>
+	<string name="fe_compression_disabled">Отключено</string>
+	<string name="fe_compression_auto">Авто</string>
+	<string name="fe_compression_deflate">Deflate</string>
+	<string name="fe_compression_zstandard">Zstandard</string>
+	<string name="pwv_data_extended_item_01_account" translatable="false">Paranoia Works</string>
+	<string name="pwv_data_extended_item_01_url" translatable="false">https://paranoiaworks.mobi</string>
+	<string name="SIV_Base62" translatable="false">Base62 (a-Z + 0-9)</string>
+	<string name="SIV_Base32EAM" translatable="false">Base32 (RFC 4648)</string>
 </resources>

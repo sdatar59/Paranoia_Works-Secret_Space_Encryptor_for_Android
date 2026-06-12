@@ -94,6 +94,10 @@ public class UpgradeToProActivity extends CryptActivity {
                 if(checkAndroid(key)) {
                     getSettingDataHolder().addOrReplacePersistentDataObject(StaticApp.LICENSE_LEVEL_TAG, 1);
                     getSettingDataHolder().addOrReplaceItem("SC_FileEnc", "SI_MultiSelection", "true");
+                    // Persist the entered key (normalized hex) under the same tag ProDownloadDialog
+                    // reads, so F-flavor users can later re-display it under
+                    // Other Utilities -> Activate PRO Desktop (PC) Versions.
+                    getSettingDataHolder().addOrReplacePersistentDataObject("PRO_VERSION_FULL_CODE", key.replaceAll("\\s+", ""));
                     getSettingDataHolder().save();
                     ComponentProvider.getShowMessageDialog(UpgradeToProActivity.this, getResources().getString(R.string.common_pro_upgrade),
                             getResources().getString(R.string.activation_thankYou), ComponentProvider.DRAWABLE_ICON_SPEC_PRO).show();

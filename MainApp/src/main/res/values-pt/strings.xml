@@ -202,6 +202,7 @@
 	<string name="fe_fileactionDialog_wipeFiles">Limpar Arquivos</string>
 	<string name="fe_fileactionDialog_renameFile">Renomear Arquivo</string>
 	<string name="fe_fileactionDialog_createSteganogram">Criar Esteganograma</string>
+	<string name="fe_fileactionDialog_encryptAsUrl">Criptografar arquivo como URL</string>
 	<string name="fe_fileactionDialog_decryptSteganogram">Descriptografar Esteganograma</string>
 	<string name="fe_fileactionDialog_renameFolder">Renomear Pasta</string>
 	<string name="fe_fileactionDialog_noFileSelected">nenhum arquivo selecionado</string>
@@ -310,6 +311,8 @@
 	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
 	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
 	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Warning:</b> The resulting link is quite long (%d characters). This may lead to problems with some browsers.</small>]]></string>
+	<string name="me_urlContainsFile">Este link contém um arquivo criptografado:</string>
+	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Aviso:</b> Salve e abra arquivos apenas de links em que você confia. Um arquivo descriptografado pode conter qualquer coisa &#8212; trate-o como qualquer download da internet.]]></string>
 	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
 
 	<string name="pwv_start_helpMe">Ajude-me a entrar!</string>
@@ -588,4 +591,11 @@
 	<string name="SI_AppLanguage">Idioma do Aplicativo</string>
 	<string name="SI_AppLanguageComment">é necessário reiniciar o aplicativo após a alteração</string>
 	<string name="SIV_SystemDefault">Padrão do Sistema</string>
+	<!-- ===== filled from default (en); pending translation ===== -->
+	<string name="fe_compression_title">Método de compressão</string>
+	<string name="fe_compression_disabled">Desativado</string>
+	<string name="fe_compression_auto">Auto</string>
+	<string name="fe_compression_deflate">Deflate</string>
+	<string name="fe_compression_zstandard">Zstandard</string>
+	<string name="SIV_Base62" translatable="false">Base62 (a-Z + 0-9)</string>
 </resources>

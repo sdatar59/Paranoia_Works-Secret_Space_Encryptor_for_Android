@@ -202,6 +202,7 @@
 	<string name="fe_fileactionDialog_wipeFiles">Effacer les Fichiers</string>
 	<string name="fe_fileactionDialog_renameFile">Renommer le Fichier</string>
 	<string name="fe_fileactionDialog_createSteganogram">Créer un stéganogramme</string>
+	<string name="fe_fileactionDialog_encryptAsUrl">Chiffrer le fichier en URL</string>
 	<string name="fe_fileactionDialog_decryptSteganogram">Déchiffrer le stéganogramme</string>
 	<string name="fe_fileactionDialog_renameFolder">Renommer le Dossier</string>
 	<string name="fe_fileactionDialog_noFileSelected">aucun fichier sélectionné</string>
@@ -310,6 +311,8 @@
 	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
 	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
 	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Warning:</b> The resulting link is quite long (%d characters). This may lead to problems with some browsers.</small>]]></string>
+	<string name="me_urlContainsFile">Ce lien contient un fichier chiffré :</string>
+	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Avertissement :</b> N\'enregistrez et n\'ouvrez des fichiers qu\'à partir de liens de confiance. Un fichier déchiffré peut contenir n\'importe quoi &#8212; traitez-le comme tout téléchargement provenant d\'Internet.]]></string>
 	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
 
 	<string name="pwv_start_helpMe">Aidez-moi à entrer !</string>
@@ -585,4 +588,11 @@
 	<string name="SI_AppLanguage">Langue de l\'application</string>
 	<string name="SI_AppLanguageComment">un redémarrage de l\'application est nécessaire après le changement</string>
 	<string name="SIV_SystemDefault">Par défaut du système</string>
+	<!-- ===== filled from default (en); pending translation ===== -->
+	<string name="fe_compression_title">Méthode de compression</string>
+	<string name="fe_compression_disabled">Désactivé</string>
+	<string name="fe_compression_auto">Auto</string>
+	<string name="fe_compression_deflate">Deflate</string>
+	<string name="fe_compression_zstandard">Zstandard</string>
+	<string name="SIV_Base62" translatable="false">Base62 (a-Z + 0-9)</string>
 </resources>

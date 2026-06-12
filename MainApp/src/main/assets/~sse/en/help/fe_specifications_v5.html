@@ -15,7 +15,7 @@
 	</h1>
 	<img src="../../img/fileenc_format_v5.svg" style="width:500px; max-width: 100%;" alt="File Encryption Format"/>
 	<br/><br/>
-	<b>*A - Compression: </b>TAR archive; Chosen algorithm (*H) or "store only"; 256 bits BLAKE3 integrity check for each file within archive;<br/>
+	<b>*A - Compression: </b>ZIP archive; Chosen algorithm (*H); 256 bits BLAKE3 integrity check for each file within archive;<br/>
 	<b>*B - Encryption: </b>Chosen algorithm in CTR mode;<br/>
 	<b>*C - Random data block: </b>Random characters ("a-z" and "0-9" only); Quick password verification;<br/>
 	<b>*D - MAC: </b>BLAKE3 in authentication mode; 256 bits; Encrypt-then-Authenticate;<br/>
@@ -26,7 +26,7 @@
 	<div style="margin-left: 1.35em;">
 		• 0 = No Compression<br/>
 		• 1 = DEFLATE<br/> 
-		• 2 = Kanzi (level 1-9)<br/>
+		• 2 = Zstandard (auto level)<br/>
 	</div>	
 	<b>*I - Encryption Algorithm Codes: </b><br/>
 	<div style="margin-left: 1.35em;">

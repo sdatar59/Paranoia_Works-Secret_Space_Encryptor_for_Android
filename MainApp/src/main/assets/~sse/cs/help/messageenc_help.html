@@ -8,7 +8,7 @@
 	<script language="JavaScript" src="/android_asset/js/help.js"></script>
 	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
 	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
-	<link rel="shortcut icon" href="/android_asset/img/sse_favicon.png"></link>
+	<link rel="shortcut icon" href="/android_asset/img/sse_favicon.webp"></link>
 </head>
 <body>
 	<h1 class="smallPad" id="anchor_main">
@@ -17,7 +17,7 @@
 	</h1>
 	
 	<div class="screenShot">
-		<img src="../../img/messageencryptor_SSB.png" usemap="#ScreenShotMap" style="width:400px; max-width: 100%;"/>
+		<img src="../../img/messageencryptor_SSB.webp" usemap="#ScreenShotMap" style="width:400px; max-width: 100%;"/>
 	</div>
 	
 	<map name="ScreenShotMap" id="map_ID">
@@ -100,6 +100,45 @@
 					<li>data jsou šifrována za použití zadaného hesla a nelze je dešifrovat jinak, než použitím správného hesla</li>
 				</ul>
 			</li>		
+		</ul>
+	</div>
+	
+	<div class="anchor" id="steganography">
+		<h2>Steganografie</h2>
+		<ul>
+			<li>Aplikace obsahuje steganografickou funkci (ukrývání textu nebo souborů v obrázku - JPG). Steganografický algoritmus se používá v kombinaci se zvoleným symetrickým šifrovacím algoritmem pro vytvoření výsledného steganogramu (obrázek JPEG). K dispozici jsou dva steganografické algoritmy:</li>
+				<ul>
+					<li><b>J-UNIWARD</b> (default) — lepší odolnost proti statistické steganalýze (hůře detekovatelný).</li>
+					<li><b>F5</b> — rychlejší zpracování, osvědčený algoritmus, vhodný pro menší data.</li>
+				</ul>
+				<li>Algoritmus lze vybrat v <b>Nastavení: Šifrátor textu → Steganografický algoritmus</b> (nebo <b>Šifrátor souborů → Steganografický algoritmus</b>).</li>
+				<li>Steganografické funkce jsou dostupné také v <b>Šifrátoru souborů</b> pro ukrývání souborů v obrázcích.</li>
+			<li><font color="red"><b>IMPORTANT NOTE:</b> <i>Některé komunikační aplikace (např. WhatsApp, Viber, Messenger atd.) mohou změnit velikost nebo znovu komprimovat obrázky. Skrytá data se tímto procesem poškodí (JPG používá ztrátovou kompresi).</i> => <i>Prosím otestujte všechny zamýšlené pracovní postupy a případy použití.</i></font></li>
+		</ul>
+		<br/>
+		<ul>
+			<b>Vytvořit steganogram</b>
+			<ul>
+				<li>Nastavte <b>heslo</b> pro aktuální relaci.</li>
+				<li>Napište nebo vložte text, který chcete zašifrovat (a skrýt), do oblasti "<a href="javascript:scrollToElement('anchor_c')">Nešifrovaný text</a>" (Oblast <b>C</b> na <a href="javascript:scrollToElement('anchor_main')">obrázku</a>).</li>
+				<li>Klepněte na tlačítko "Více..." (pravý dolní roh - <b>F</b>).</li>
+				<li>Zvolte "Šifrovat a vytvořit steganogram".</li>
+				<li>Vyberte nosný obrázek (JPG, PNG, BMP).</li>
+				<li>Klepněte na tlačítko "Pokračovat".</li>
+				<li>Steganogram bude vytvořen a uložen (buďte trpěliví, může to chvíli trvat).</li>
+			</ul>
+			<br/>
+			<b>Dešifrovat steganogram</b>
+			<ul>
+				<li>Nastavte <b>heslo</b> pro aktuální relaci.</li>
+				<li>Klepněte na tlačítko "Více..." (pravý dolní roh - <b>F</b>).</li>
+				<li>Zvolte "Dešifrovat steganogram".</li>
+				<li>Vyberte steganogram.</li>
+				<li>Dešifrovaný text se zobrazí v oblasti "<a href="javascript:scrollToElement('anchor_c')">Nešifrovaný text</a>" (Oblast <b>C</b> na <a href="javascript:scrollToElement('anchor_main')">obrázku</a>).</li>
+				<li>Zkopírujte nešifrovaný text do systémové <b>schránky</b> a použijte ho kdekoli chcete.</li>
+			</ul>
+			<hr>
+			<a class="xlarge" href="https://pteo.paranoiaworks.mobi/image-steganography/" target="_blank"><img style="vertical-align: middle; padding-right:0.3em" width="35px" height="32px" src="../../img/icons/steganography.webp" />Kompatibilní webová aplikace (AES)</a>
 		</ul>
 	</div>
 	

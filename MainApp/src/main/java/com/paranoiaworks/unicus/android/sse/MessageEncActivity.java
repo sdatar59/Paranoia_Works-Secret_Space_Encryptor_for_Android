@@ -70,7 +70,7 @@ import sse.org.bouncycastle.crypto.InvalidCipherTextException;
  * Message Encryptor activity class
  *
  * @author Paranoia Works
- * @version 1.2.1
+ * @version 1.2.2
  */
 public class MessageEncActivity extends CryptActivity implements Lockable {
 
@@ -1514,10 +1514,48 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
         }).start();
     }
 
+    // Safety dialog shown before saving a file decoded from a URL. Files arrive from
+    // potentially untrusted links, so we warn the user before writing anything to disk.
+    // Reuses the steganogram file-save path (pendingStegoFileResult + MEA_HANDLE_SAVE_STEGO_FILE).
+    private void showUrlFileSafetyDialog(final Encryptor.SteganogramResult result) {
+        pendingStegoFileResult = result;
+        int n = result.fileData.length;
+        String sizeStr = n < 1024 ? n + " B" : (n / 1024) + " KB";
+        StringBuffer info = new StringBuffer();
+        info.append(getResources().getString(R.string.common_algorithm_text) + ": <b>" + result.algorithmComment + "</b><br/><br/>");
+        info.append(getResources().getString(R.string.me_urlContainsFile) + "<br/><br/>");
+        info.append(getResources().getString(R.string.common_file_text) + ": <b>" + result.filename + "</b> (" + sizeStr + ")<br/><br/>");
+        info.append("<small>" + getResources().getString(R.string.me_urlFileSafetyWarning) + "</small>");
+
+        android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(MessageEncActivity.this);
+        builder.setTitle(getResources().getString(R.string.common_decryption_text));
+        builder.setMessage(android.text.Html.fromHtml(info.toString()));
+        builder.setNegativeButton(getResources().getString(R.string.common_save_text), new android.content.DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(android.content.DialogInterface dialog, int which) {
+                Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+                saveStateReason = 3;
+                startActivityForResult(intent, MEA_HANDLE_SAVE_STEGO_FILE);
+            }
+        });
+        builder.setPositiveButton(getResources().getString(R.string.common_cancel_text), null);
+        builder.setIcon(android.R.drawable.ic_dialog_alert);
+        builder.show();
+    }
+
     private void decryptText(String text) {
         Toast toast;
         try {
-            String decryptedText = encryptor.decryptString(text);
+            // A shareable URL / Base62 payload may carry a FILE (encryptFileToBase62Url).
+            // Detect that first; non-file / non-Base62 inputs fall back to plain text decrypt.
+            Encryptor.SteganogramResult urlPayload = encryptor.decryptToPayload(text);
+            if (urlPayload != null && urlPayload.isFile) {
+                showUrlFileSafetyDialog(urlPayload);
+                setEncTextColorBlackOrBlue();
+                setStatusBarText(getResources().getString(R.string.common_decryption_text) + " : " + urlPayload.algorithmComment + " : OK");
+                return;
+            }
+            String decryptedText = (urlPayload != null) ? urlPayload.text : encryptor.decryptString(text);
             decryptedEditText.setText(decryptedText);
             decryptedEditText.setSelection(decryptedEditText.length());
             changeResolver.setLastProcessed(decryptedEditText.getText().toString(), encryptedEditText.getText().toString());

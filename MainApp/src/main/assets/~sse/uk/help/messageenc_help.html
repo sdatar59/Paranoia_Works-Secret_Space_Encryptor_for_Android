@@ -8,7 +8,7 @@
 	<script language="JavaScript" src="/android_asset/js/help.js"></script>
 	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
 	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
-	<link rel="shortcut icon" href="/sse/img/sse_icon.png"></link>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.webp"></link>
 </head>
 <body>
 	<h1 class="smallPad" id="anchor_main">
@@ -17,7 +17,7 @@
 	</h1>
 	
 	<div class="screenShot">
-		<img src="../../img/messageencryptor_SSB.png" usemap="#ScreenShotMap" style="width:400px; max-width: 100%;"/>
+		<img src="../../img/messageencryptor_SSB.webp" usemap="#ScreenShotMap" style="width:400px; max-width: 100%;"/>
 	</div>
 	
 	<map name="ScreenShotMap" id="map_ID">
@@ -64,6 +64,45 @@
 			<li>Скопіюйте розшифрований текст в системний <a href="javascript:scrollToElement('pasteboard')">буфер обміну</a> та використовуйте його де забажаєте.</li>
 		</ul>
 		</ul>	
+	</div>
+	
+	<div class="anchor" id="steganography">
+		<h2>Стеганографія</h2>
+		<ul>
+			<li>Додаток містить стеганографічну функцію (приховування тексту або файлів у зображенні - JPG). Стеганографічний алгоритм використовується в поєднанні з обраним симетричним алгоритмом шифрування для створення підсумкової стеганограми (зображення JPEG). Доступні два стеганографічні алгоритми:</li>
+				<ul>
+					<li><b>J-UNIWARD</b> (default) — краща стійкість до статистичного стеганоаналізу (важче виявити).</li>
+					<li><b>F5</b> — швидша обробка, перевірений алгоритм, підходить для невеликих даних.</li>
+				</ul>
+				<li>Алгоритм можна вибрати в <b>Налаштування: Шифратор тексту → Стеганографічний алгоритм</b> (або <b>Шифрування файлів → Стеганографічний алгоритм</b>).</li>
+				<li>Стеганографічні функції також доступні в <b>Шифруванні файлів</b> для приховування файлів у зображеннях.</li>
+			<li><font color="red"><b>IMPORTANT NOTE:</b> <i>Деякі комунікаційні додатки (WhatsApp, Viber, Messenger тощо) можуть змінювати розмір або перестискати зображення. Приховані дані пошкоджуються при цьому (JPG використовує стиснення з втратами).</i> => <i>Будь ласка, протестуйте всі плановані сценарії використання.</i></font></li>
+		</ul>
+		<br/>
+		<ul>
+			<b>Створити стеганограму</b>
+			<ul>
+				<li>Задайте <a href="javascript:scrollToElement('session_password')">пароль</a> для поточної сесії.</li>
+				<li>Наберіть або вставте текст, який хочете зашифрувати (та приховати), у поле "<a href="javascript:scrollToElement('anchor_c')">Розшифрований текст</a>" (секція <b>C</b> на <a href="javascript:scrollToElement('anchor_main')">малюнку</a>).</li>
+				<li>Натисніть кнопку "Ще..." (правий нижній кут - <b>F</b>).</li>
+				<li>Виберіть "Зашифрувати та створити Стеганограму".</li>
+				<li>Виберіть зображення-носій (JPG, PNG, BMP).</li>
+				<li>Натисніть кнопку "Продовжити".</li>
+				<li>Стеганограма буде створена та збережена (зачекайте, це може зайняти деякий час).</li>
+			</ul>
+			<br/>
+			<b>Розшифрувати стеганограму</b>
+			<ul>
+				<li>Задайте <a href="javascript:scrollToElement('session_password')">пароль</a> для поточної сесії.</li>
+				<li>Натисніть кнопку "Ще..." (правий нижній кут - <b>F</b>).</li>
+				<li>Виберіть "Розшифрувати зі Стеганограми".</li>
+				<li>Виберіть стеганограму.</li>
+				<li>Розшифрований текст з&#39;явиться в полі "<a href="javascript:scrollToElement('anchor_c')">Розшифрований текст</a>" (секція <b>C</b> на <a href="javascript:scrollToElement('anchor_main')">малюнку</a>).</li>
+				<li>Скопіюйте розшифрований текст у системний <a href="javascript:scrollToElement('pasteboard')">буфер обміну</a> та використовуйте його де забажаєте.</li>
+			</ul>
+			<hr>
+			<a class="xlarge" href="https://pteo.paranoiaworks.mobi/image-steganography/" target="_blank"><img style="vertical-align: middle; padding-right:0.3em" width="35px" height="32px" src="../../img/icons/steganography.webp" />Сумісний вебдодаток (AES)</a>
+		</ul>
 	</div>
 	
 	<div class="anchor" id="session_password">
