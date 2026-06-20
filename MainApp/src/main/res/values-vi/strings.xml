@@ -598,4 +598,12 @@
 	<string name="fe_compression_deflate">Deflate</string>
 	<string name="fe_compression_zstandard">Zstandard</string>
 	<string name="SIV_Base62" translatable="false">Base62 (a-Z + 0-9)</string>
+	<string name="phantom_title">Ký tự bất thường trong mật khẩu</string>
+	<string name="phantom_message">Mật khẩu của bạn chứa &lt;1&gt; ký tự vô hình / không chuẩn [&lt;2&gt;].\nChúng thường được chèn bởi phương thức nhập (IME) hoặc bàn phím không phải Latinh.\n\nGiữ lại nếu chúng là cố ý (hoặc để khớp với mật khẩu đã đặt trước đó), hoặc loại bỏ để có giá trị sạch.</string>
+	<string name="phantom_keep">Giữ nguyên</string>
+	<string name="phantom_strip">Loại bỏ</string>
+	<string name="phantom_emptyAfterStrip">Mật khẩu trống sau khi loại bỏ</string>
+	<string name="ssd_capacityLabel">Kích thước nhúng tối đa</string>
+	<string name="ssd_capacityDataLabel">dữ liệu của bạn</string>
+	<string name="ssd_capacityTooLarge">không vừa — dùng ảnh lớn hơn hoặc chất lượng JPEG cao hơn</string>
 </resources>

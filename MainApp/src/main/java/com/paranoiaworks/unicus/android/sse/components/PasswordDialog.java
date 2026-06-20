@@ -1,7 +1,9 @@
 package com.paranoiaworks.unicus.android.sse.components;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.Dialog;
+import android.content.DialogInterface;
 import android.content.res.Resources;
 import android.os.Handler;
 import android.os.Message;
@@ -83,6 +85,13 @@ public class PasswordDialog extends SecureDialog {
 	public final static int PD_HANDLER_TOASTMESSAGE_OK = -1001;
 	public final static int PD_HANDLER_TOASTMESSAGE_KO = -1002;
 	public final static int PD_HANDLER_UNICODE_ENABLE = -2001;
+
+	// Phantom-character check (Keep as is / Strip / Cancel) — parity with the PC/iOS/Mac apps.
+	private final static int PHANTOM_KEEP = 0;
+	private final static int PHANTOM_STRIP = 1;
+	private final static int PHANTOM_CANCEL = 2;
+	private final java.util.concurrent.ArrayBlockingQueue<Integer> phantomChoiceQueue =
+			new java.util.concurrent.ArrayBlockingQueue<Integer>(1);
 	
 	public PasswordDialog(View v, int dialogMode, int encryptorPurpose)
 	{
@@ -407,6 +416,11 @@ public class PasswordDialog extends SecureDialog {
 				throw new IllegalArgumentException();
 			}
 
+			// Phantom-character check (IME / paste injection) — Keep as is / Strip / Cancel, parity with PC/iOS/Mac.
+			char[] checked = applyPhantomCheck(P1);
+			if (checked == null) throw new IllegalArgumentException(); // cancelled or empty-after-strip; dialog stays open
+			if (checked != P1) { Arrays.fill(P1, ' '); P1 = checked; } // stripped → use the cleaned password
+
 			okButtonExecuteHandler.sendMessage(Message.obtain(okButtonExecuteHandler, -200, null));
 			if (dialogMode == PD_MODE_CHANGE_PASSWORD)
 			{
@@ -444,8 +458,71 @@ public class PasswordDialog extends SecureDialog {
 		if(returnList != null && returnList.size() >= 2) return new ActivityMessage(CryptActivity.COMMON_MESSAGE_SET_ENCRYPTOR, parentMessage, returnList, attachment);
 		else return null;
 	}
-	
-	Handler miscHandler = new Handler() 
+
+	/**
+	 * Phantom-character check on the entered password (parity with PC/iOS/Mac). Runs on the OK worker
+	 * thread: if the password contains invisible / non-standard characters it posts a
+	 * <b>Keep&nbsp;as&nbsp;is / Strip / Cancel</b> dialog to the UI thread and blocks until the user chooses.
+	 *
+	 * @return the password to use — the SAME array on <i>Keep</i> (or when nothing was found), a fresh
+	 *         stripped array on <i>Strip</i> (caller wipes the original), or {@code null} to abort
+	 *         (Cancel, or empty-after-strip — a KO toast is shown in the latter case).
+	 */
+	private char[] applyPhantomCheck(char[] password) throws InterruptedException
+	{
+		int count = Helpers.countPhantomChars(password);
+		if (count == 0) return password;
+
+		final int fCount = count;
+		final String fDesc = Helpers.describePhantomChars(password);
+		phantomChoiceQueue.clear();
+		context.runOnUiThread(new Runnable() {
+			public void run() { showPhantomChoiceDialog(fCount, fDesc); }
+		});
+		int choice = phantomChoiceQueue.take(); // block the worker thread for the user's decision
+
+		if (choice == PHANTOM_STRIP)
+		{
+			char[] stripped = Helpers.stripPhantomChars(password);
+			if (stripped.length == 0)
+			{
+				Arrays.fill(stripped, ' ');
+				okButtonExecuteHandler.sendMessage(Message.obtain(okButtonExecuteHandler,
+						PD_HANDLER_TOASTMESSAGE_KO, R.string.phantom_emptyAfterStrip));
+				return null; // treat empty-after-strip as cancel
+			}
+			return stripped;
+		}
+		if (choice == PHANTOM_KEEP) return password;
+		return null; // cancel / dialog dismissed
+	}
+
+	/** Build and show the three-choice phantom-character dialog; each outcome feeds {@link #phantomChoiceQueue}. */
+	private void showPhantomChoiceDialog(int count, String desc)
+	{
+		String msg = context.getResources().getString(R.string.phantom_message)
+				.replace("<1>", Integer.toString(count))
+				.replace("<2>", desc);
+		AlertDialog.Builder b = new AlertDialog.Builder(context);
+		b.setTitle(context.getResources().getString(R.string.phantom_title));
+		b.setMessage(msg);
+		b.setCancelable(true);
+		b.setOnCancelListener(new DialogInterface.OnCancelListener() {
+			public void onCancel(DialogInterface d) { phantomChoiceQueue.offer(PHANTOM_CANCEL); }
+		});
+		b.setPositiveButton(context.getResources().getString(R.string.phantom_strip), new DialogInterface.OnClickListener() {
+			public void onClick(DialogInterface d, int w) { phantomChoiceQueue.offer(PHANTOM_STRIP); }
+		});
+		b.setNeutralButton(context.getResources().getString(R.string.phantom_keep), new DialogInterface.OnClickListener() {
+			public void onClick(DialogInterface d, int w) { phantomChoiceQueue.offer(PHANTOM_KEEP); }
+		});
+		b.setNegativeButton(context.getResources().getString(R.string.common_cancel_text), new DialogInterface.OnClickListener() {
+			public void onClick(DialogInterface d, int w) { phantomChoiceQueue.offer(PHANTOM_CANCEL); }
+		});
+		b.show();
+	}
+
+	Handler miscHandler = new Handler()
     {
         public void handleMessage(Message msg)  
         {

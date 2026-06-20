@@ -6,6 +6,8 @@ import java.util.List;
 import android.app.Activity;
 import android.app.Dialog;
 import android.graphics.Bitmap;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.Editable;
 import android.text.Html;
 import android.text.TextWatcher;
@@ -25,6 +27,7 @@ import com.paranoiaworks.unicus.android.sse.StaticApp;
 import com.paranoiaworks.unicus.android.sse.dao.ActivityMessage;
 import com.paranoiaworks.unicus.android.sse.misc.CryptFile;
 import com.paranoiaworks.unicus.android.sse.misc.CryptFileWrapper;
+import com.paranoiaworks.unicus.android.sse.utils.Encryptor;
 import com.paranoiaworks.unicus.android.sse.utils.Helpers;
 
 /** Steganogram Parameters Settings Dialog
@@ -54,20 +57,51 @@ public class SteganogramSettingsDialog extends SecureDialog {
 	private EditText outputImagePercET;
 	private LinearLayout memoryWarningontainer;
 	private CryptFileWrapper carrierImage;
-	
-	
-	public SteganogramSettingsDialog(View v, CryptFileWrapper carrierImage, int parentMessage) throws Exception 
+
+	// --- "Maximum embeddable size" live readout (ported from the PC SteganogramDetailEditor) ---
+	private TextView capacityTV;
+	private LinearLayout capacityContainer;
+	private int stegoAlgorithm = -1;                 // <0 => capacity readout disabled
+	private Encryptor stegoEncryptor;                // keyed encryptor used to size the payload
+	private CryptFileWrapper payloadFile;            // FE: file being hidden (null for TE)
+	private String payloadText;                      // TE: text being hidden (null for FE)
+	private volatile int encryptedPayloadSize = -1;  // cached; -1 = unknown
+	private volatile boolean payloadSizeComputed = false;
+	private final Handler uiHandler = new Handler(Looper.getMainLooper());
+	private Runnable pendingCapacityRunnable;
+	private int capacityGen = 0;                      // guards against stale async results
+
+
+	public SteganogramSettingsDialog(View v, CryptFileWrapper carrierImage, int parentMessage) throws Exception
 	{
 		this(getActivityFromContext(v.getContext()), carrierImage, parentMessage);
-	}	
-	
-	public SteganogramSettingsDialog(Activity context, CryptFileWrapper carrierImage, int parentMessage) throws Exception 
+	}
+
+	public SteganogramSettingsDialog(Activity context, CryptFileWrapper carrierImage, int parentMessage) throws Exception
 	{
 		super(context);
 		System.gc();
 		this.context = context;
 		this.carrierImage = carrierImage;
 		this.parentMessage = parentMessage;
+		this.init();
+	}
+
+	/** Full constructor with the live "maximum embeddable size" readout enabled.
+	 *  Pass {@code payloadFile} (File Encryptor) or {@code payloadText} (Text Encryptor) — the other null —
+	 *  together with the keyed {@code stegoEncryptor} so the dialog can size the payload and gate "Continue". */
+	public SteganogramSettingsDialog(Activity context, CryptFileWrapper carrierImage, int parentMessage,
+			int stegoAlgorithm, Encryptor stegoEncryptor, CryptFileWrapper payloadFile, String payloadText) throws Exception
+	{
+		super(context);
+		System.gc();
+		this.context = context;
+		this.carrierImage = carrierImage;
+		this.parentMessage = parentMessage;
+		this.stegoAlgorithm = stegoAlgorithm;
+		this.stegoEncryptor = stegoEncryptor;
+		this.payloadFile = payloadFile;
+		this.payloadText = payloadText;
 		this.init();
 	}
 	
@@ -88,7 +122,9 @@ public class SteganogramSettingsDialog extends SecureDialog {
 		outputImageHeightET = (EditText)this.findViewById(R.id.SSD_outputImageHeight);
 		outputImagePercET = (EditText)this.findViewById(R.id.SSD_outputImagePerc);
 		memoryWarningontainer = (LinearLayout)this.findViewById(R.id.SSD_memoryWarningContainer);
-		
+		capacityTV = (TextView)this.findViewById(R.id.SSD_capacityTV);
+		capacityContainer = (LinearLayout)this.findViewById(R.id.SSD_capacityContainer);
+
 		List<Integer> imageDimension = Helpers.getImageDimension(carrierImage);
 		
 		carrierImageOriginalWidth = imageDimension.get(0);
@@ -101,21 +137,28 @@ public class SteganogramSettingsDialog extends SecureDialog {
 		
 		setInitialSizes();
 		renderOutputSizes(true);
-		
+
+		if (stegoAlgorithm < 0) {
+			capacityContainer.setVisibility(LinearLayout.GONE);
+		} else {
+			scheduleCapacityRecompute();
+		}
+
 		qualityTV.setText(context.getResources().getString(R.string.common_jpegQuality) + " (" + getJpegQuality() + ")");
-		
+
 		qualitySB.setOnSeekBarChangeListener(new OnSeekBarChangeListener(){
 			@Override
 			public void onProgressChanged(SeekBar arg0, int arg1, boolean arg2) {
-				qualityTV.setText(context.getResources().getString(R.string.common_jpegQuality) + " (" + getJpegQuality() + ")"); 
+				qualityTV.setText(context.getResources().getString(R.string.common_jpegQuality) + " (" + getJpegQuality() + ")");
 			}
 
 			@Override
-			public void onStartTrackingTouch(SeekBar seekBar) {		
+			public void onStartTrackingTouch(SeekBar seekBar) {
 			}
 
 			@Override
 			public void onStopTrackingTouch(SeekBar seekBar) {
+				scheduleCapacityRecompute();
 			}
 		});
 		
@@ -272,8 +315,10 @@ public class SteganogramSettingsDialog extends SecureDialog {
 			memoryWarningontainer.setVisibility(LinearLayout.VISIBLE);
 		else
 			memoryWarningontainer.setVisibility(LinearLayout.GONE);
-		
+
 		blockOnChangedListener = false;
+
+		scheduleCapacityRecompute();
 	}
 	
 	private void setOutputSizesToMax() {
@@ -290,7 +335,128 @@ public class SteganogramSettingsDialog extends SecureDialog {
 	{
 		return qualitySB.getProgress() + 50;
 	}
-	
+
+	// ---- "Maximum embeddable size" live readout (ported from PC SteganogramDetailEditor) ----------
+
+	/** Debounced trigger: recompute the readout shortly after the user stops changing quality/dimensions. */
+	private void scheduleCapacityRecompute() {
+		if (stegoAlgorithm < 0 || capacityTV == null) return;
+		if (pendingCapacityRunnable != null) uiHandler.removeCallbacks(pendingCapacityRunnable);
+		final int gen = ++capacityGen;
+		capacityTV.setTextColor(0xFF888888);
+		capacityTV.setText(context.getResources().getString(R.string.ssd_capacityLabel) + ": …");
+		if (continueButton != null) continueButton.setEnabled(true); // don't trap the user while (re)computing
+		pendingCapacityRunnable = new Runnable() {
+			public void run() { runCapacityComputation(gen); }
+		};
+		uiHandler.postDelayed(pendingCapacityRunnable, 350);
+	}
+
+	/** Snapshot inputs on the UI thread, then probe capacity (and, once, the payload size) off-thread. */
+	private void runCapacityComputation(final int gen) {
+		if (outputImageWidth < 1 || outputImageHeight < 1) return;
+		final double scale;
+		if (carrierImageOriginalWidth > carrierImageOriginalHeight)
+			scale = outputImageWidth / (double) carrierImageOriginalWidth;
+		else
+			scale = outputImageHeight / (double) carrierImageOriginalHeight;
+		final int quality = getJpegQuality();
+
+		new Thread(new Runnable() {
+			public void run() {
+				int capacity;
+				try {
+					capacity = Encryptor.probeSteganogramCapacity(carrierImage, scale, quality, stegoAlgorithm);
+				} catch (Throwable t) {
+					capacity = -2; // probe failed (e.g. OOM / unreadable) -> show dash
+				}
+
+				if (!payloadSizeComputed) {
+					try {
+						if (stegoEncryptor != null && payloadFile != null)
+							encryptedPayloadSize = stegoEncryptor.getEncryptedSteganogramPayloadSize(null, payloadFile.getName(), readAllBytes(payloadFile));
+						else if (stegoEncryptor != null && payloadText != null)
+							encryptedPayloadSize = stegoEncryptor.getEncryptedSteganogramPayloadSize(payloadText, null, null);
+					} catch (Throwable t) {
+						encryptedPayloadSize = -1;
+					}
+					payloadSizeComputed = true;
+				}
+
+				final int fCapacity = capacity;
+				final int fPayload = encryptedPayloadSize;
+				uiHandler.post(new Runnable() {
+					public void run() {
+						if (gen != capacityGen) return; // a newer request superseded this one
+						updateCapacityReadout(fCapacity, fPayload);
+					}
+				});
+			}
+		}).start();
+	}
+
+	/** Render the readout and gate "Continue": green when the data fits, red (and disabled) when it does not. */
+	private void updateCapacityReadout(int capacityBytes, int payloadBytes) {
+		String label = context.getResources().getString(R.string.ssd_capacityLabel);
+
+		if (capacityBytes == -2) { // probe failed
+			capacityTV.setTextColor(0xFF888888);
+			capacityTV.setText(label + ": —");
+			continueButton.setEnabled(true);
+			return;
+		}
+
+		String capStr = humanReadableSize(capacityBytes);
+
+		if (payloadBytes < 0) { // payload size unknown -> show capacity only, do not gate
+			capacityTV.setTextColor(0xFF888888);
+			capacityTV.setText(Html.fromHtml(label + ": <b>" + capStr + "</b>"));
+			continueButton.setEnabled(true);
+			return;
+		}
+
+		boolean fits = payloadBytes <= capacityBytes;
+		String dataLabel = context.getResources().getString(R.string.ssd_capacityDataLabel);
+		String payStr = humanReadableSize(payloadBytes);
+		StringBuilder sb = new StringBuilder();
+		sb.append(label).append(": <b>").append(capStr).append("</b>");
+		sb.append("&#160;&#8226;&#160;").append(dataLabel).append(": ").append(payStr);
+		if (!fits) sb.append(" (").append(context.getResources().getString(R.string.ssd_capacityTooLarge)).append(")");
+
+		capacityTV.setTextColor(fits ? 0xFF2E7D32 : 0xFFD32F2F);
+		capacityTV.setText(Html.fromHtml(sb.toString()));
+		continueButton.setEnabled(fits);
+	}
+
+	private static byte[] readAllBytes(CryptFileWrapper file) throws Exception {
+		java.io.InputStream is = null;
+		try {
+			is = file.getInputStream();
+			java.io.ByteArrayOutputStream bos = new java.io.ByteArrayOutputStream();
+			byte[] buf = new byte[16384];
+			int len;
+			while ((len = is.read(buf)) != -1) bos.write(buf, 0, len);
+			return bos.toByteArray();
+		} finally {
+			if (is != null) try { is.close(); } catch (Exception ignore) {}
+		}
+	}
+
+	static String humanReadableSize(long bytes) {
+		if (bytes < 1024) return bytes + " B";
+		int exp = (int) (Math.log(bytes) / Math.log(1024));
+		if (exp > 4) exp = 4;
+		char unit = "KMGT".charAt(exp - 1);
+		return String.format(java.util.Locale.US, "%.1f %sB", bytes / Math.pow(1024, exp), unit);
+	}
+
+	@Override
+	public void dismiss() {
+		if (pendingCapacityRunnable != null) uiHandler.removeCallbacks(pendingCapacityRunnable);
+		capacityGen++; // invalidate any in-flight async post
+		super.dismiss();
+	}
+
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         if (keyCode == KeyEvent.KEYCODE_SEARCH) {           

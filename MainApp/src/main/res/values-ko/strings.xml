@@ -598,4 +598,12 @@
 	<string name="fe_compression_deflate">Deflate</string>
 	<string name="fe_compression_zstandard">Zstandard</string>
 	<string name="SIV_Base62" translatable="false">Base62 (a-Z + 0-9)</string>
+	<string name="phantom_title">비밀번호에 비정상 문자</string>
+	<string name="phantom_message">비밀번호에 &lt;1&gt;개의 보이지 않는/비표준 문자가 있습니다 [&lt;2&gt;].\n이러한 문자는 보통 입력기(IME)나 비라틴 키보드에 의해 삽입됩니다.\n\n의도한 것이라면(또는 이전에 설정한 비밀번호와 일치시키려면) 그대로 두고, 깨끗한 값을 원하면 제거하십시오.</string>
+	<string name="phantom_keep">그대로 두기</string>
+	<string name="phantom_strip">제거</string>
+	<string name="phantom_emptyAfterStrip">제거 후 비밀번호가 비어 있습니다</string>
+	<string name="ssd_capacityLabel">최대 삽입 가능 크기</string>
+	<string name="ssd_capacityDataLabel">내 데이터</string>
+	<string name="ssd_capacityTooLarge">맞지 않음 — 더 큰 이미지나 더 높은 JPEG 품질을 사용하세요</string>
 </resources>

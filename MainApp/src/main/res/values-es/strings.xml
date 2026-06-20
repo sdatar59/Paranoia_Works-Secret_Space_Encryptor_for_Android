@@ -598,4 +598,12 @@
 	<string name="fe_compression_deflate">Deflate</string>
 	<string name="fe_compression_zstandard">Zstandard</string>
 	<string name="SIV_Base62" translatable="false">Base62 (a-Z + 0-9)</string>
+	<string name="phantom_title">Caracteres inusuales en la contraseña</string>
+	<string name="phantom_message">Tu contraseña contiene &lt;1&gt; carácter(es) invisible(s) / no estándar [&lt;2&gt;].\nNormalmente los inserta un método de entrada (IME) o un teclado no latino.\n\nConsérvalos si fueron intencionales (o para coincidir con una contraseña establecida previamente), o elimínalos para obtener un valor limpio.</string>
+	<string name="phantom_keep">Conservar</string>
+	<string name="phantom_strip">Eliminar</string>
+	<string name="phantom_emptyAfterStrip">La contraseña queda vacía tras eliminarlos</string>
+	<string name="ssd_capacityLabel">Tamaño máx. incrustable</string>
+	<string name="ssd_capacityDataLabel">tus datos</string>
+	<string name="ssd_capacityTooLarge">no cabe — usa una imagen más grande o mayor calidad JPEG</string>
 </resources>

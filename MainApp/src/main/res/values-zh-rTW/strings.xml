@@ -608,4 +608,12 @@
 	<string name="pwv_data_extended_item_01_url" translatable="false">https://paranoiaworks.mobi</string>
 	<string name="SIV_Base62" translatable="false">Base62 (a-Z + 0-9)</string>
 	<string name="SIV_Base32EAM" translatable="false">Base32 (RFC 4648)</string>
+	<string name="phantom_title">密碼中有異常字元</string>
+	<string name="phantom_message">您的密碼包含 &lt;1&gt; 個不可見/非標準字元 [&lt;2&gt;]。\n這些字元通常由輸入法（IME）或非拉丁鍵盤插入。\n\n如果是有意為之（或為了與先前設定的密碼相符），請保留它們；若需要乾淨的值，請刪除它們。</string>
+	<string name="phantom_keep">保持原樣</string>
+	<string name="phantom_strip">刪除</string>
+	<string name="phantom_emptyAfterStrip">刪除後密碼為空</string>
+	<string name="ssd_capacityLabel">最大可嵌入大小</string>
+	<string name="ssd_capacityDataLabel">您的資料</string>
+	<string name="ssd_capacityTooLarge">無法容納 — 請使用更大的影像或更高的 JPEG 品質</string>
 </resources>

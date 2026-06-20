@@ -1649,6 +1649,96 @@ public class Helpers {
 		else return input;
 	}
 
+	// ---- Phantom-character detection (IME / paste injection) — ported verbatim from the PC version ----
+
+	/** @return true if {@code cp} is a phantom (invisible / non-standard) code point, i.e. NOT a
+	 *  visible letter / mark / decimal-digit / punctuation / symbol nor an ASCII whitespace. */
+	public static boolean isPhantomCodePoint(int cp)
+	{
+		if(cp == ' ' || cp == '\t' || cp == '\r' || cp == '\n') return false; // ASCII whitespace only
+		// Invisible Hangul "filler" code points are category Lo (Letter) but render to nothing and are
+		// a classic Korean-IME injection. The category rule below would pass them as letters, so flag
+		// them explicitly — a deliberate superset of the category-only set.
+		if(cp == 0x115F || cp == 0x1160 || cp == 0x3164 || cp == 0xFFA0) return true;
+		switch(Character.getType(cp))
+		{
+			case Character.UPPERCASE_LETTER:
+			case Character.LOWERCASE_LETTER:
+			case Character.TITLECASE_LETTER:
+			case Character.MODIFIER_LETTER:
+			case Character.OTHER_LETTER:            // L*
+			case Character.NON_SPACING_MARK:
+			case Character.COMBINING_SPACING_MARK:
+			case Character.ENCLOSING_MARK:          // M*
+			case Character.DECIMAL_DIGIT_NUMBER:    // Nd
+			case Character.CONNECTOR_PUNCTUATION:
+			case Character.DASH_PUNCTUATION:
+			case Character.START_PUNCTUATION:
+			case Character.END_PUNCTUATION:
+			case Character.INITIAL_QUOTE_PUNCTUATION:
+			case Character.FINAL_QUOTE_PUNCTUATION:
+			case Character.OTHER_PUNCTUATION:       // P*
+			case Character.MATH_SYMBOL:
+			case Character.CURRENCY_SYMBOL:
+			case Character.MODIFIER_SYMBOL:
+			case Character.OTHER_SYMBOL:            // S*
+				return false;
+			default:
+				return true; // Cc, Cf, Cs, Co, Cn (unassigned), Zs(non-ASCII), Zl, Zp, Nl, No
+		}
+	}
+
+	/** Count phantom code points in a password (iterates by code point). */
+	public static int countPhantomChars(char[] s)
+	{
+		if(s == null) return 0;
+		int count = 0;
+		for(int i = 0; i < s.length; )
+		{
+			int cp = Character.codePointAt(s, i);
+			if(isPhantomCodePoint(cp)) count++;
+			i += Character.charCount(cp);
+		}
+		return count;
+	}
+
+	/** Return a new array with all phantom code points removed (caller wipes the result). */
+	public static char[] stripPhantomChars(char[] s)
+	{
+		if(s == null) return new char[0];
+		char[] buf = new char[s.length];
+		int w = 0;
+		for(int i = 0; i < s.length; )
+		{
+			int cp = Character.codePointAt(s, i);
+			int n = Character.charCount(cp);
+			if(!isPhantomCodePoint(cp)) for(int k = 0; k < n; k++) buf[w++] = s[i + k];
+			i += n;
+		}
+		char[] out = Arrays.copyOf(buf, w);
+		Arrays.fill(buf, ' ');
+		return out;
+	}
+
+	/** Comma-separated distinct {@code U+XXXX} list of the phantom code points, for display. */
+	public static String describePhantomChars(char[] s)
+	{
+		LinkedHashSet<Integer> distinct = new LinkedHashSet<Integer>();
+		for(int i = 0; s != null && i < s.length; )
+		{
+			int cp = Character.codePointAt(s, i);
+			if(isPhantomCodePoint(cp)) distinct.add(cp);
+			i += Character.charCount(cp);
+		}
+		StringBuilder sb = new StringBuilder();
+		for(Integer cp : distinct)
+		{
+			if(sb.length() > 0) sb.append(", ");
+			sb.append(String.format("U+%04X", cp));
+		}
+		return sb.toString();
+	}
+
 	public static char[] intToChars(int input)
 	{
 		if(input < 0) throw new IllegalArgumentException("Cannot be < 0");
@@ -1900,11 +1990,30 @@ public class Helpers {
 			else if (isDownloadsDocument(uri)) {
 
 				final String id = DocumentsContract.getDocumentId(uri);
-				final Uri contentUri = ContentUris.withAppendedId(
-						Uri.parse("content://downloads/public_downloads"),
-						Long.valueOf(id));
 
-				return getDataColumn(context, contentUri, null, null);
+				// Newer DocumentsUI returns non-numeric document IDs for the Downloads
+				// provider, e.g. "raw:/storage/emulated/0/Download/foo.jpg" or "msf:123".
+				// A "raw:" id IS the absolute file path; anything else is tried as a
+				// numeric download id against the legacy content://downloads providers.
+				if (id != null && id.startsWith("raw:")) {
+					return id.substring(4);
+				}
+
+				final String[] downloadUriPrefixes = {
+						"content://downloads/public_downloads",
+						"content://downloads/my_downloads",
+						"content://downloads/all_downloads"
+				};
+				for (String prefix : downloadUriPrefixes) {
+					try {
+						final Uri contentUri = ContentUris.withAppendedId(Uri.parse(prefix), Long.valueOf(id));
+						String path = getDataColumn(context, contentUri, null, null);
+						if (path != null) return path;
+					} catch (Exception e) {
+						// not a numeric id for this provider — try the next prefix
+					}
+				}
+				return null;
 			}
 
 			else if (isMediaDocument(uri)) {
