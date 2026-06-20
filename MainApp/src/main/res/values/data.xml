@@ -23,7 +23,7 @@
 		<!-- MessageEnc -->
 		<item>SC_MessageEnc||SI_Algorithm||1||Selector||AES (256 bit)::0|RC6 (256 bit)::1|Serpent (256 bit)::2|Twofish (256 bit)::4|Blowfish (448 bit)::6|~Threefish (1024 bit)::7|~SHACAL-2 (512 bit)::8|~Paranoia C4 (2048 bit)::9||6</item>
 		<item>SC_MessageEnc||SI_FinalEncoding||2||Selector||SIV_Base64SSE::0|SIV_Base62::1|SIV_Base32EAM::2|SIV_Base10Num::3||0</item>
-		<item>SC_MessageEnc||SI_Compression||3||Selector||SIV_Disabled::0|LZMA::1||1</item>
+		<item>SC_MessageEnc||SI_Compression||3||Selector||SIV_Disabled::0|LZMA::1|Kanzi (experimental)::2||1</item>
 		<item>SC_MessageEnc||SI_StegoAlgorithm||4||Selector||J-UNIWARD::1|F5::0||1</item>
 		<item>SC_MessageEnc||SI_AddWhiteSpace||5||Selector||SIV_Disabled::0|1::1|2::2|3::3|4::4|5::5|6::6|7::7|8::8|9::9|10::10||0</item>
 		<item>SC_MessageEnc||SI_FontSizeME||6||Selector||60::0|80::1|100::2|130::3|160::4||2</item>
@@ -67,7 +67,7 @@
 		<!-- MessageEnc -->
 		<item>SC_MessageEnc||SI_Algorithm||1||Selector||AES (256 bit)::0|RC6 (256 bit)::1|Serpent (256 bit)::2|Twofish (256 bit)::4|Blowfish (448 bit)::6|Threefish (1024 bit)::7|SHACAL-2 (512 bit)::8|Paranoia C4 (2048 bit)::9||6</item>
 		<item>SC_MessageEnc||SI_FinalEncoding||2||Selector||SIV_Base64SSE::0|SIV_Base62::1|SIV_Base32EAM::2|SIV_Base10Num::3||0</item>
-		<item>SC_MessageEnc||SI_Compression||3||Selector||SIV_Disabled::0|LZMA::1||1</item>
+		<item>SC_MessageEnc||SI_Compression||3||Selector||SIV_Disabled::0|LZMA::1|Kanzi (experimental)::2||1</item>
 		<item>SC_MessageEnc||SI_StegoAlgorithm||4||Selector||J-UNIWARD::1|F5::0||1</item>
 		<item>SC_MessageEnc||SI_AddWhiteSpace||5||Selector||SIV_Disabled::0|1::1|2::2|3::3|4::4|5::5|6::6|7::7|8::8|9::9|10::10||0</item>
 		<item>SC_MessageEnc||SI_FontSizeME||6||Selector||60::0|80::1|100::2|130::3|160::4||2</item>

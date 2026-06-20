@@ -606,4 +606,12 @@
 	<string name="pwv_data_extended_item_01_url" translatable="false">https://paranoiaworks.mobi</string>
 	<string name="SIV_Base62" translatable="false">Base62 (a-Z + 0-9)</string>
 	<string name="SIV_Base32EAM" translatable="false">Base32 (RFC 4648)</string>
+	<string name="phantom_title">Neobvyklé znaky v hesle</string>
+	<string name="phantom_message">Vaše heslo obsahuje &lt;1&gt; neviditelný / nestandardní znak [&lt;2&gt;].\nTyto znaky obvykle vkládá metoda zadávání (IME) nebo nelatinková klávesnice.\n\nPonechte je, pokud byly úmyslné (nebo aby odpovídaly dříve nastavenému heslu), nebo je odstraňte pro čistou hodnotu.</string>
+	<string name="phantom_keep">Ponechat</string>
+	<string name="phantom_strip">Odstranit</string>
+	<string name="phantom_emptyAfterStrip">Heslo je po odstranění prázdné</string>
+	<string name="ssd_capacityLabel">Max. velikost pro vložení</string>
+	<string name="ssd_capacityDataLabel">vaše data</string>
+	<string name="ssd_capacityTooLarge">se nevejde — použijte větší obrázek nebo vyšší kvalitu JPEG</string>
 </resources>
