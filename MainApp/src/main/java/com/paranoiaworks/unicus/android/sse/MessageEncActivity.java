@@ -130,7 +130,6 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
     private static final int MEA_UNIVERSALHANDLER_STEGANOGRAM_MAKE_OUTPUTREPORT = -2404;
     private static final int MEA_UNIVERSALHANDLER_STEGANOGRAM_DECRYPT_SETOUTPUT = -2405;
     private static final int MEA_UNIVERSALHANDLER_STEGO_EXTRACT_FILE_DONE = -2406;
-    private static final int MEA_UNIVERSALHANDLER_TEXT_ENCRYPT_SETOUTPUT = -2407;
     private static final int MEA_MESSAGE_EXPORT_ENCRYPTED_DIALOG = -2501;
     private static final int MEA_MESSAGE_EXPORT_UNENCRYPTED_DIALOG = -2502;
     private static final int MEA_MESSAGE_IMPORT_ENCRYPTED_DIALOG = -2503;
@@ -299,7 +298,17 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
 
                     return;
                 }
-                performEncryptText(text);
+                try {
+                    encryptedEditText.setText(encryptor.encryptString(text, finalEncoding, addWhiteSpace, compression == 1 ? true : false));
+                    encryptedEditText.setSelection(encryptedEditText.length());
+                    changeResolver.setLastProcessed(decryptedEditText.getText().toString(), encryptedEditText.getText().toString());
+                    currentEncTextUsed = false;
+                    setEncTextColorBlackOrBlue();
+                    setStatusBarText(getResources().getString(R.string.common_encryption_text) + " : " + encryptor.getEncryptAlgorithmComment() + " : OK");
+                } catch (Exception e) {
+                    setStatusBarText(getResources().getString(R.string.common_encryption_text) + " : " + e.getLocalizedMessage());
+                    e.printStackTrace();
+                }
             }
         });
 
@@ -661,8 +670,7 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
                     }
 
                     try {
-                        SteganogramSettingsDialog ssd = new SteganogramSettingsDialog(this, chosenFile, MEA_MESSAGE_MOREDIALOG_MAKE_STEGANOGRAM,
-                                stegoAlgorithm, encryptor, null, decryptedEditText.getText().toString().trim());
+                        SteganogramSettingsDialog ssd = new SteganogramSettingsDialog(this, chosenFile, MEA_MESSAGE_MOREDIALOG_MAKE_STEGANOGRAM);
                         ssd.show();
                     } catch (IllegalStateException e) {
                         showErrorDialog(getResources().getString(R.string.common_invalidImageFile));
@@ -1382,48 +1390,6 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
         algoDialog.show();
     }
 
-    /** Encrypt the message text on a background thread (Kanzi/TPAQX can be slow). The modal wait dialog
-     *  blocks UI interaction for the duration — i.e. the action buttons are disabled — mirroring the
-     *  steganogram tasks. Mirrors the desktop's worker-thread encrypt. */
-    private void performEncryptText(final String text) {
-        waitDialog = new SimpleWaitDialog(this);
-        new Thread(new Runnable() {
-            public void run() {
-                PowerManager.WakeLock wakeLock;
-                PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
-                wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ME_ENCRYPT_TEXT");
-
-                wakeLock.acquire();
-                universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_SHOW_WAITDIALOG));
-
-                //+ Process
-                try {
-                    // SI_Compression: 0=off, 1=LZMA, 2=Kanzi (experimental). altCompressionEnabled is set
-                    // transiently so ONLY this text encrypt may use Kanzi; URL/other encrypts stay on LZMA.
-                    Encryptor.altCompressionEnabled = (compression == 2);
-                    String encOut;
-                    try {
-                        encOut = encryptor.encryptString(text, finalEncoding, addWhiteSpace, compression >= 1);
-                    } finally {
-                        Encryptor.altCompressionEnabled = false;
-                    }
-                    universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_TEXT_ENCRYPT_SETOUTPUT, encOut));
-                } catch (Throwable t) {
-                    String msg = t.getMessage() != null ? t.getMessage() : "";
-                    if (msg.startsWith("MKE")) throw new Error(msg);
-                    universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_SHOW_ERRORDIALOG, Helpers.getShortenedStackTrace(t, 1)));
-                    t.printStackTrace();
-                } finally {
-                    System.gc();
-                }
-                //- Process
-
-                universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_HIDE_WAITDIALOG));
-                wakeLock.release();
-            }
-        }).start();
-    }
-
     private void performDecryptSteganogram(final CryptFileWrapper stegFile, final int selectedAlgorithm) {
         waitDialog = new SimpleWaitDialog(this);
         new Thread(new Runnable() {
@@ -2105,16 +2071,6 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
                 encryptedEditText.setText("");
                 setStatusBarText(getResources().getString(R.string.common_decryption_text) + " : " + decAlgComment + " + " + stegoAlgComment + " : " + iFileName + " : OK");
 
-                return;
-            }
-            if (msg.what == MEA_UNIVERSALHANDLER_TEXT_ENCRYPT_SETOUTPUT) {
-                String encOut = (String) msg.obj;
-                encryptedEditText.setText(encOut);
-                encryptedEditText.setSelection(encryptedEditText.length());
-                changeResolver.setLastProcessed(decryptedEditText.getText().toString(), encryptedEditText.getText().toString());
-                currentEncTextUsed = false;
-                setEncTextColorBlackOrBlue();
-                setStatusBarText(getResources().getString(R.string.common_encryption_text) + " : " + encryptor.getEncryptAlgorithmComment() + " : OK");
                 return;
             }
             if (msg.what == MEA_UNIVERSALHANDLER_STEGO_EXTRACT_FILE_DONE) {

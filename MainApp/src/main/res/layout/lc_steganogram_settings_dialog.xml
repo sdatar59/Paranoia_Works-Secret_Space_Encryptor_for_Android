@@ -142,29 +142,7 @@
 					android:max="50"
 					/>
 			</LinearLayout>
-
-			<LinearLayout
-				android:id="@+id/SSD_capacityContainer"
-				android:layout_height="wrap_content"
-				android:layout_width="fill_parent"
-				android:orientation="vertical"
-				>
-				<FrameLayout
-					android:layout_width="fill_parent"
-					android:layout_height="1.0px"
-					android:minHeight="1.0px"
-					android:layout_marginTop="8.0dp"
-					android:layout_marginBottom="8.0dp"
-					android:background="@color/grey"
-				/>
-				<TextView
-					android:id="@+id/SSD_capacityTV"
-					android:text="@string/ssd_capacityLabel"
-					android:layout_width="fill_parent"
-					android:layout_height="wrap_content"
-				></TextView>
-			</LinearLayout>
-
+			
 			<LinearLayout
 				android:id="@+id/SSD_memoryWarningContainer"
 				android:layout_width="fill_parent"

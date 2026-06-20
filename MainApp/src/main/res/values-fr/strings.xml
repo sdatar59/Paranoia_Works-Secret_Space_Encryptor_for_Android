@@ -595,12 +595,4 @@
 	<string name="fe_compression_deflate">Deflate</string>
 	<string name="fe_compression_zstandard">Zstandard</string>
 	<string name="SIV_Base62" translatable="false">Base62 (a-Z + 0-9)</string>
-	<string name="phantom_title">Caractères inhabituels dans le mot de passe</string>
-	<string name="phantom_message">Votre mot de passe contient &lt;1&gt; caractère(s) invisible(s) / non standard [&lt;2&gt;].\nIls sont généralement insérés par une méthode de saisie (IME) ou un clavier non latin.\n\nConservez-les s\'ils étaient intentionnels (ou pour correspondre à un mot de passe défini précédemment), ou supprimez-les pour une valeur propre.</string>
-	<string name="phantom_keep">Conserver</string>
-	<string name="phantom_strip">Supprimer</string>
-	<string name="phantom_emptyAfterStrip">Le mot de passe est vide après suppression</string>
-	<string name="ssd_capacityLabel">Taille intégrable max.</string>
-	<string name="ssd_capacityDataLabel">vos données</string>
-	<string name="ssd_capacityTooLarge">ne tient pas — utilisez une image plus grande ou une qualité JPEG supérieure</string>
 </resources>

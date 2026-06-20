@@ -597,12 +597,4 @@
 	<string name="fe_compression_deflate">Deflate</string>
 	<string name="fe_compression_zstandard">Zstandard</string>
 	<string name="SIV_Base62" translatable="false">Base62 (a-Z + 0-9)</string>
-	<string name="phantom_title">パスワードに異常な文字</string>
-	<string name="phantom_message">パスワードに &lt;1&gt; 個の不可視／非標準文字が含まれています [&lt;2&gt;]。\nこれらは通常、入力方式（IME）または非ラテン系キーボードによって挿入されます。\n\n意図的なものであれば（または以前に設定したパスワードと一致させるため）そのまま残すか、クリーンな値にするには削除してください。</string>
-	<string name="phantom_keep">そのままにする</string>
-	<string name="phantom_strip">削除</string>
-	<string name="phantom_emptyAfterStrip">削除後にパスワードが空です</string>
-	<string name="ssd_capacityLabel">埋め込み可能な最大サイズ</string>
-	<string name="ssd_capacityDataLabel">あなたのデータ</string>
-	<string name="ssd_capacityTooLarge">収まりません — より大きな画像か高い JPEG 品質を使用してください</string>
 </resources>

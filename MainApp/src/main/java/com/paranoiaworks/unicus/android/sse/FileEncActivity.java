@@ -87,7 +87,7 @@ import ext.com.nononsenseapps.filepicker.FilePickerActivity;
  * File Encryptor activity class
  *
  * @author Paranoia Works
- * @version 1.1.18
+ * @version 1.1.17
  */
 public class FileEncActivity extends CryptActivity implements Lockable {
 
@@ -2048,8 +2048,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
      *  desktop SettingsDialogFE and Mac CompressionMode.offered:
      *    zstd off -> Disabled(0), Auto(2), Deflate(1);   zstd on -> Auto(2), Deflate(1), Zstandard(3). */
     private int[] offeredCompressionCodes() {
-        //return DynamicConfig.isZstdEncodeAvailable() ? new int[]{2, 1, 3} : new int[]{0, 2, 1};
-        return new int[]{0, 2, 1, 3};
+        return DynamicConfig.isZstdEncodeAvailable() ? new int[]{2, 1, 3} : new int[]{0, 2, 1};
     }
 
     private String compressionMethodLabel(int code) {
@@ -2632,8 +2631,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
 
                 if (chosenFile != null) {
                     try {
-                        SteganogramSettingsDialog ssd = new SteganogramSettingsDialog(this, chosenFile, FEA_MESSAGE_DIALOG_CREATE_STEGANOGRAM,
-                                stegoAlgorithm, getSteganoEncryptor(), pendingStegoSourceFile, null);
+                        SteganogramSettingsDialog ssd = new SteganogramSettingsDialog(this, chosenFile, FEA_MESSAGE_DIALOG_CREATE_STEGANOGRAM);
                         ssd.show();
                     } catch (IllegalStateException e) {
                         ComponentProvider.getImageToast(getResources().getString(R.string.common_invalidImageFile),
@@ -3812,7 +3810,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
 
     private void launchFESpecials()
     {
-        //if(settingDataHolder.getItemAsBoolean("SC_Common", "SpecialCommand:Temp-Zstd")) StaticApp.ENABLE_ZSTD = true;
+        if(settingDataHolder.getItemAsBoolean("SC_Common", "SpecialCommand:Temp-Zstd")) StaticApp.ENABLE_ZSTD = true;
     }
 
     private void terminateRunningTasks() {

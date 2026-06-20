@@ -580,12 +580,4 @@
 	<string name="pwv_data_extended_item_01_url" translatable="false">https://paranoiaworks.mobi</string>
 	<string name="SIV_Base62" translatable="false">Base62 (a-Z + 0-9)</string>
 	<string name="SIV_Base32EAM" translatable="false">Base32 (RFC 4648)</string>
-	<string name="phantom_title">Необычные символы в пароле</string>
-	<string name="phantom_message">Ваш пароль содержит &lt;1&gt; невидимый / нестандартный символ [&lt;2&gt;].\nОбычно они вставляются методом ввода (IME) или нелатинской клавиатурой.\n\nОставьте их, если они были намеренными (или для соответствия ранее заданному паролю), либо удалите для чистого значения.</string>
-	<string name="phantom_keep">Оставить</string>
-	<string name="phantom_strip">Удалить</string>
-	<string name="phantom_emptyAfterStrip">После удаления пароль пуст</string>
-	<string name="ssd_capacityLabel">Макс. размер для встраивания</string>
-	<string name="ssd_capacityDataLabel">ваши данные</string>
-	<string name="ssd_capacityTooLarge">не помещается — используйте изображение большего размера или более высокое качество JPEG</string>
 </resources>

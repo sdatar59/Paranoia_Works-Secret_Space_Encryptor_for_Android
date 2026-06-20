@@ -598,12 +598,4 @@
 	<string name="fe_compression_deflate">Deflate</string>
 	<string name="fe_compression_zstandard">Zstandard</string>
 	<string name="SIV_Base62" translatable="false">Base62 (a-Z + 0-9)</string>
-	<string name="phantom_title">Karakter tidak biasa dalam kata sandi</string>
-	<string name="phantom_message">Kata sandi Anda berisi &lt;1&gt; karakter tak terlihat / non-standar [&lt;2&gt;].\nKarakter ini biasanya disisipkan oleh metode masukan (IME) atau papan ketik non-Latin.\n\nPertahankan jika memang disengaja (atau agar cocok dengan kata sandi yang ditetapkan sebelumnya), atau hapus untuk nilai yang bersih.</string>
-	<string name="phantom_keep">Pertahankan</string>
-	<string name="phantom_strip">Hapus</string>
-	<string name="phantom_emptyAfterStrip">Kata sandi kosong setelah dihapus</string>
-	<string name="ssd_capacityLabel">Ukuran sematan maks.</string>
-	<string name="ssd_capacityDataLabel">data Anda</string>
-	<string name="ssd_capacityTooLarge">tidak muat — gunakan gambar lebih besar atau kualitas JPEG lebih tinggi</string>
 </resources>

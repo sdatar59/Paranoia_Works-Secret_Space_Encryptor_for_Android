@@ -598,12 +598,4 @@
 	<string name="fe_compression_deflate">Deflate</string>
 	<string name="fe_compression_zstandard">Zstandard</string>
 	<string name="SIV_Base62" translatable="false">Base62 (a-Z + 0-9)</string>
-	<string name="phantom_title">Caracteres incomuns na senha</string>
-	<string name="phantom_message">Sua senha contém &lt;1&gt; caractere(s) invisível(is) / não padrão [&lt;2&gt;].\nNormalmente são inseridos por um método de entrada (IME) ou um teclado não latino.\n\nMantenha-os se foram intencionais (ou para corresponder a uma senha definida anteriormente), ou remova-os para um valor limpo.</string>
-	<string name="phantom_keep">Manter</string>
-	<string name="phantom_strip">Remover</string>
-	<string name="phantom_emptyAfterStrip">A senha fica vazia após a remoção</string>
-	<string name="ssd_capacityLabel">Tamanho máx. incorporável</string>
-	<string name="ssd_capacityDataLabel">seus dados</string>
-	<string name="ssd_capacityTooLarge">não cabe — use uma imagem maior ou maior qualidade JPEG</string>
 </resources>

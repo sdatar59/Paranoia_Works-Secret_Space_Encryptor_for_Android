@@ -598,12 +598,4 @@
 	<string name="fe_compression_deflate">Deflate</string>
 	<string name="fe_compression_zstandard">Zstandard</string>
 	<string name="SIV_Base62" translatable="false">Base62 (a-Z + 0-9)</string>
-	<string name="phantom_title">पासवर्ड में असामान्य वर्ण</string>
-	<string name="phantom_message">आपके पासवर्ड में &lt;1&gt; अदृश्य / गैर-मानक वर्ण हैं [&lt;2&gt;]।\nये आमतौर पर किसी इनपुट विधि (IME) या गैर-लैटिन कीबोर्ड द्वारा डाले जाते हैं।\n\nयदि वे जानबूझकर थे (या पहले सेट किए गए पासवर्ड से मिलान के लिए) तो उन्हें रखें, या साफ़ मान के लिए उन्हें हटा दें।</string>
-	<string name="phantom_keep">वैसे ही रखें</string>
-	<string name="phantom_strip">हटाएँ</string>
-	<string name="phantom_emptyAfterStrip">हटाने के बाद पासवर्ड खाली है</string>
-	<string name="ssd_capacityLabel">अधिकतम एम्बेड करने योग्य आकार</string>
-	<string name="ssd_capacityDataLabel">आपका डेटा</string>
-	<string name="ssd_capacityTooLarge">फ़िट नहीं होता — बड़ी छवि या उच्च JPEG गुणवत्ता का उपयोग करें</string>
 </resources>

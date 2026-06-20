@@ -90,7 +90,6 @@ import com.paranoiaworks.steganography.stego.F5Algorithm;
 import com.paranoiaworks.steganography.stego.JuniwardAlgorithm;
 import com.paranoiaworks.steganography.stego.EmbedContext;
 import com.paranoiaworks.steganography.stego.PayloadHelper;
-import com.paranoiaworks.steganography.stego.StegoCapacity;
 import io.lktk.NativeBlake3;
 import sse.org.bouncycastle.crypto.BufferedBlockCipher;
 import sse.org.bouncycastle.crypto.InvalidCipherTextException;
@@ -110,13 +109,12 @@ import sse.org.bouncycastle.crypto.params.KeyParameter;
 import sse.org.bouncycastle.crypto.params.ParametersWithIV;
 import sse.org.bouncycastle.crypto.prng.ThreadedSeedGenerator;
 import sse.org.bouncycastle.util.encoders.SSEBase64;
-import com.paranoiaworks.sse.CompressionPlugin;
 
 /**
  * Main Encryptor Class 
  *
  * @author Paranoia Works
- * @version 2.1.1 Revision 0
+ * @version 2.1.0 Revision 6
  */
 public class Encryptor {
 	
@@ -138,11 +136,6 @@ public class Encryptor {
 	
 	public static final int STEGO_ALGORITHM_F5 = 0;
 	public static final int STEGO_ALGORITHM_JUNIWARD = 1;
-
-	/** Conservative payload overhead (bytes) added by encryption framing (salt + tag + config byte).
-	 *  Mirrors the PC/macOS figure; kept for parity. The live readout uses the exact
-	 *  {@link #getEncryptedSteganogramPayloadSize} instead. */
-	public static final int PAYLOAD_OVERHEAD_BYTES = 96;
 
 	private static final int BASE_ALGORITHM_CODE = 0;
 	private static final double CRC_TIMECOEF = 0.3;
@@ -383,16 +376,7 @@ public class Encryptor {
 
 		byte[] outputBytes = null;
 		if(compress) {
-			if(altCompressionEnabled && altCompression != null) {
-				// EXPERIMENTAL: compress with the installed plugin (Kanzi) instead of LZMA. Use it only if it
-				// actually shrinks the payload, otherwise store raw — exactly like the LZMA checkLength path.
-				byte[] alt = altCompression.compress(data);
-				if(alt != null && alt.length < data.length) { outputBytes = alt; lastEncZipped = true; }
-				else { outputBytes = data; lastEncZipped = false; }
-			}
-			else {
-				outputBytes = compressByteArrayLZMA(data, true);
-			}
+			outputBytes = compressByteArrayLZMA(data, true);
 		}
 		else {
 			outputBytes = data;
@@ -606,7 +590,7 @@ public class Encryptor {
 		input = Helpers.getSubarray(input, saltSize / 8, input.length - 1 - saltSize / 8);
 
 		List<byte[]> encParams = deriveParamsArgon2id(salt, null, ab.keySize / 8, ab.blockSize / 8, null, Argon2Params.APP_CODE_TEXT_ENCRYPTOR, 3);
-		byte[] outputBytes = decompressAuto(decryptEAX(input, encParams.get(0), encParams.get(1), Helpers.concat(salt, new byte[]{configByte})), true);
+		byte[] outputBytes = decompressByteArrayLZMA(decryptEAX(input, encParams.get(0), encParams.get(1), Helpers.concat(salt, new byte[]{configByte})), true);
 
 		Arrays.fill(encParams.get(0), (byte) 0);
 		Arrays.fill(encParams.get(1), (byte) 0);
@@ -641,77 +625,6 @@ public class Encryptor {
 	public static String getStegoAlgorithmComment(int algorithmCode) {
 		if (algorithmCode == STEGO_ALGORITHM_JUNIWARD) return "J-UNIWARD";
 		return "F5";
-	}
-
-	/**
-	 * Probe the maximum number of <b>encrypted</b> payload bytes the given carrier can hold,
-	 * for the live "maximum embeddable size" readout in the steganogram settings dialog.
-	 *
-	 * <p>Loads the carrier through the SAME scaling path the embed uses
-	 * ({@link Helpers#loadToRawImage}), runs one JPEG DCT/quantization pass at the target
-	 * quality to capture the quantized coefficients, then applies the algorithm-specific
-	 * capacity formula ({@link StegoCapacity}). The {@code imageScale} and {@code quality}
-	 * MUST match the eventual {@link #exportSteganogram} call for the value to be exact.
-	 *
-	 * @param carrier        carrier image
-	 * @param imageScale     scale applied before embedding (1.0 = none)
-	 * @param quality        JPEG quality
-	 * @param stegoAlgorithm {@link #STEGO_ALGORITHM_F5} or {@link #STEGO_ALGORITHM_JUNIWARD}
-	 * @return max embeddable encrypted bytes (raw ceiling; no payload overhead subtracted)
-	 */
-	public static int probeSteganogramCapacity(CryptFileWrapper carrier, double imageScale, int quality, int stegoAlgorithm) throws Exception
-	{
-		return capacityFromRawImage(Helpers.loadToRawImage(carrier, imageScale), quality, stegoAlgorithm);
-	}
-
-	/** Probe capacity for an already-loaded/scaled carrier (lets the caller cache the costly resize). */
-	public static int probeSteganogramCapacity(RawImage rawImage, int quality, int stegoAlgorithm) throws Exception
-	{
-		return capacityFromRawImage(rawImage, quality, stegoAlgorithm);
-	}
-
-	private static int capacityFromRawImage(RawImage rawImage, int quality, int stegoAlgorithm) throws Exception
-	{
-		int[] pixels = rawImage.getPixels();
-		int w = rawImage.getWidth(), h = rawImage.getHeight();
-
-		final int[][] grab = new int[1][];
-		final int[] grabCount = new int[1];
-		JpegEncoder encoder = new JpegEncoder(w, h, quality);
-		// Discarding stream: we only need the captured coefficients, not the JPEG bytes.
-		java.io.OutputStream nullOut = new java.io.OutputStream() {
-			public void write(int b) {}
-			public void write(byte[] b, int off, int len) {}
-		};
-		encoder.encode(pixels, nullOut, (coeff, count) -> {
-			grab[0] = coeff;
-			grabCount[0] = count;
-		});
-
-		if (grab[0] == null) return 0;
-		if (stegoAlgorithm == STEGO_ALGORITHM_F5)
-			return StegoCapacity.f5MaxBytes(grab[0], grabCount[0]);
-		return StegoCapacity.juniwardMaxBytes(grab[0], grabCount[0]);
-	}
-
-	/**
-	 * Encrypted size (bytes) of a steganogram payload, for the live capacity readout.
-	 *
-	 * <p>Builds the same framed payload {@link #exportSteganogram} uses (file when
-	 * {@code filename != null}, else trimmed UTF-8 text) and runs the exact same encrypt
-	 * pipeline, so the value is byte-exact against {@link #probeSteganogramCapacity}. The
-	 * encryptor must be initialized (password set). Returns the ciphertext length.
-	 */
-	public synchronized int getEncryptedSteganogramPayloadSize(String text, String filename, byte[] fileData) throws Exception
-	{
-		byte[] payload;
-		if (filename != null) {
-			payload = PayloadHelper.encodeFile(filename, fileData);
-		} else {
-			payload = text.trim().getBytes("UTF-8");
-		}
-		// clone to protect `payload` from in-place mutation by cascade CTR layers (matches exportSteganogram)
-		return encryptPayloadVer3(payload.clone()).length;
 	}
 
 	/** Derive steganographic key based on algorithm - F5 uses scrypt, J-UNIWARD uses Argon2id */
@@ -1090,35 +1003,6 @@ public class Encryptor {
 		return compressedData;
 	}
 
-	// ===== Experimental Kanzi (cross-platform) compression — decode always available, encode gated =====
-	// The decode-capable plugin is installed unconditionally below, so any LZMA- or Kanzi-compressed V3
-	// payload made by the desktop/Android can be read back here; altCompressionEnabled is the user's
-	// experimental ENCODE toggle. The codec is NOT stored in the format: decompressAuto sniffs the
-	// (already EAX-authenticated) bytes — LZMA marker 0x5D vs a Kanzi config-id blob. The on-disk format
-	// is byte-identical to the desktop KanziCompressionPlugin, so PC <-> Android payloads interoperate.
-	public static volatile CompressionPlugin altCompression = null;
-	public static volatile boolean altCompressionEnabled = false;
-	static {
-		try { altCompression = new com.paranoiaworks.sse.compress.KanziCompressionPlugin(); }
-		catch (Throwable t) { altCompression = null; } // decode gracefully falls back to LZMA-only
-	}
-
-	/** True iff {@code b} looks like an LZMA-alone stream (properties byte 0x5D; lc=3/lp=0/pb=2 on every
-	 *  platform). The dictionary-size bytes that follow differ per platform, so only byte 0 is matched. */
-	private static boolean isLzmaStream(byte[] b)
-	{
-		return b != null && b.length >= 1 && (b[0] & 0xFF) == 0x5D;
-	}
-
-	/** Decompress an (already EAX-authenticated) payload, auto-detecting LZMA vs the installed Kanzi plugin. */
-	private byte[] decompressAuto(byte[] input, boolean checkLength) throws Exception
-	{
-		if(!lastDecZipped && checkLength) return input;                 // payload was stored uncompressed
-		if(isLzmaStream(input)) return decompressByteArrayLZMA(input, false);
-		if(altCompression != null) return altCompression.decompress(input);
-		return decompressByteArrayLZMA(input, false);                  // no plugin installed: best effort
-	}
-
 	/** Decompress Byte Array LZMA */
 	public synchronized byte[] decompressByteArrayLZMA(byte[] input)
 	{
@@ -1441,8 +1325,7 @@ public class Encryptor {
 		// no bloat on random); Auto-compressible and Zstandard use the adaptive level (job-size tiers, RAM-
 		// capped). Explicit Deflate (origCompress==1) opts out of zstd. Without native zstd: classic
 		// DEFLATE/STORE (decoder-first). Decode auto-detects the method (ZipArchiveInputStream).
-		//if(DynamicConfig.isZstdEncodeAvailable() && origCompress != 1) {
-		if(NativeZstd.isNativeCodeAvailable() && origCompress == 3) {
+		if(DynamicConfig.isZstdEncodeAvailable() && origCompress != 1) {
 			boolean compressible = (compress == 1) || (origCompress == 3);   // Auto-compressible, or forced Zstandard
 			zipOutputStream.setMethod(ZipArchiveOutputStream.ZSTD);
 			long zstdTotal = zstdTotalBytes(inputFile, progressBarToken);

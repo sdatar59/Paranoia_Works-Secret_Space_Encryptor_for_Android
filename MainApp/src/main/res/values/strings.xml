@@ -114,9 +114,6 @@
 	<string name="common_outputImageSize">Output Image Size (width x height)</string>
 	<string name="common_jpegQuality">JPEG Quality</string>
 	<string name="common_steganogramParameters">Steganogram Parameters</string>
-	<string name="ssd_capacityLabel">Max. embeddable size</string>
-	<string name="ssd_capacityDataLabel">your data</string>
-	<string name="ssd_capacityTooLarge">does not fit — use a larger image or higher JPEG quality</string>
 	<string name="common_invalidImageFile">Invalid image file</string>
 	<string name="common_insufficientMemory">Insufficient memory to complete current operation:</string>
 	<string name="common_insufficientMemoryMaybe"><![CDATA[<b>Warning:</b><br/>There is a possibility of insufficient memory for this operation.]]></string>
@@ -451,11 +448,6 @@
 	<string name="passwordDialog_showPassword">  Show Password</string>
 	<string name="passwordDialog_passwordNotMatch">password ≠ confirm password</string>
 	<string name="passwordDialog_noPassword">enter password</string>
-	<string name="phantom_title">Unusual characters in password</string>
-	<string name="phantom_message">Your password contains &lt;1&gt; invisible / non-standard character(s) [&lt;2&gt;].\nThese are usually inserted by an input method (IME) or a non-Latin keyboard.\n\nKeep them if they were intentional (or to match a previously set password), or strip them for a clean value.</string>
-	<string name="phantom_keep">Keep as is</string>
-	<string name="phantom_strip">Strip</string>
-	<string name="phantom_emptyAfterStrip">Password is empty after stripping</string>
 	<string name="passwordDialog_passwordShort">Short</string>
 	<string name="passwordDialog_passwordWeak">Weak</string>
 	<string name="passwordDialog_passwordFair">Fair</string>

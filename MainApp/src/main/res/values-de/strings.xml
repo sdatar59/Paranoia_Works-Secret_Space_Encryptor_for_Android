@@ -598,12 +598,4 @@
 	<string name="fe_compression_deflate">Deflate</string>
 	<string name="fe_compression_zstandard">Zstandard</string>
 	<string name="SIV_Base62" translatable="false">Base62 (a-Z + 0-9)</string>
-	<string name="phantom_title">Ungewöhnliche Zeichen im Passwort</string>
-	<string name="phantom_message">Ihr Passwort enthält &lt;1&gt; unsichtbare / nicht standardmäßige Zeichen [&lt;2&gt;].\nDiese werden normalerweise durch eine Eingabemethode (IME) oder eine nicht-lateinische Tastatur eingefügt.\n\nBehalten Sie sie, wenn sie beabsichtigt waren (oder um einem zuvor festgelegten Passwort zu entsprechen), oder entfernen Sie sie für einen sauberen Wert.</string>
-	<string name="phantom_keep">Beibehalten</string>
-	<string name="phantom_strip">Entfernen</string>
-	<string name="phantom_emptyAfterStrip">Passwort ist nach dem Entfernen leer</string>
-	<string name="ssd_capacityLabel">Max. einbettbare Größe</string>
-	<string name="ssd_capacityDataLabel">Ihre Daten</string>
-	<string name="ssd_capacityTooLarge">passt nicht — verwenden Sie ein größeres Bild oder höhere JPEG-Qualität</string>
 </resources>

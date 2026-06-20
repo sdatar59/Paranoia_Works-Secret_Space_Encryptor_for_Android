@@ -4,9 +4,5 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 }
 
-// Raised 1.8 -> 11 for the vendored kanzi-java 2.5 source (Java 11). MainApp is Java 17 and
-// minSdk 21; D8 dexes class-file v55 fine and kanzi uses no Java 9+ stdlib APIs, so no
-// core-library desugaring is required. The rest of CompressLibs (tukaani xz, aircompressor,
-// commons-compress) is Java 8 source and compiles unchanged at 11.
-sourceCompatibility = "11"
-targetCompatibility = "11"
+sourceCompatibility = "1.8"
+targetCompatibility = "1.8"
