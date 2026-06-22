@@ -314,6 +314,9 @@
 	<string name="me_urlContainsFile">Dieser Link enthält eine verschlüsselte Datei:</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Achtung:</b> Speichern und öffnen Sie Dateien nur über Links, denen Sie vertrauen. Eine entschlüsselte Datei kann beliebige Inhalte enthalten &#8212; behandeln Sie sie wie jeden Download aus dem Internet.]]></string>
 	<string name="me_urlRequiresDecryptedText"><![CDATA[Dieser Vorgang erfordert verfügbaren unverschlüsselten Text (er wird mit AES + Base62 neu verschlüsselt).]]></string>
+	<string name="me_encEdit_confirmTitle">Verschlüsselten Text bearbeiten?</string>
+	<string name="me_encEdit_confirmMsg">Die Bearbeitung des Verschlüsselungsfelds ist gesperrt, damit lange Nachrichten flüssig bleiben. Bearbeitung entsperren?</string>
+	<string name="me_encEdit_slowWarning">Dieser Text ist lang, daher kann die Bearbeitung langsam sein, bis Sie das Feld verlassen.</string>
 
 	<string name="pwv_start_helpMe">Hilf mir reinzukommen!</string>
 	<string name="pwv_folder_text">Ordner</string>

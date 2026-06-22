@@ -314,6 +314,9 @@
 	<string name="me_urlContainsFile">Liên kết này chứa một tệp đã mã hóa:</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Cảnh báo:</b> Chỉ lưu và mở tệp từ những liên kết mà bạn tin tưởng. Một tệp đã giải mã có thể chứa bất cứ thứ gì &#8212; hãy xem nó như mọi tệp tải xuống từ Internet.]]></string>
     <string name="me_urlRequiresDecryptedText"><![CDATA[Thao tác này yêu cầu có sẵn văn bản chưa mã hóa (nó sẽ được mã hóa lại bằng AES + Base62).]]></string>
+	<string name="me_encEdit_confirmTitle">Chỉnh sửa văn bản đã mã hóa?</string>
+	<string name="me_encEdit_confirmMsg">Việc chỉnh sửa trường đã mã hóa bị khóa để các tin nhắn dài luôn mượt mà. Mở khóa chỉnh sửa?</string>
+	<string name="me_encEdit_slowWarning">Văn bản này dài, vì vậy việc chỉnh sửa có thể bị chậm cho đến khi bạn rời khỏi trường.</string>
 
     <string name="pwv_start_helpMe">Giúp tôi vào!</string>
     <string name="pwv_folder_text">Thư mục</string>

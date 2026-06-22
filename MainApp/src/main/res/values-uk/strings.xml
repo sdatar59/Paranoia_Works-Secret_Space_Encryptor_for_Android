@@ -559,6 +559,9 @@
 	<string name="me_urlContainsFile">Це посилання містить зашифрований файл:</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Увага:</b> Зберігайте та відкривайте файли лише з посилань, яким довіряєте. Розшифрований файл може містити будь-що &#8212; ставтеся до нього як до будь-якого завантаження з інтернету.]]></string>
   <string name="me_urlRequiresDecryptedText"><![CDATA[Для цієї операції потрібен доступний незашифрований текст (його буде повторно зашифровано за допомогою AES + Base62).]]></string>
+	<string name="me_encEdit_confirmTitle">Редагувати зашифрований текст?</string>
+	<string name="me_encEdit_confirmMsg">Редагування зашифрованого поля заблоковано, щоб довгі повідомлення залишалися чутливими. Розблокувати редагування?</string>
+	<string name="me_encEdit_slowWarning">Цей текст довгий, тому редагування може бути повільним, доки ви не залишите поле.</string>
   <string name="common_import_text">Імпорт</string>
   <string name="common_export_text">Експорт</string>
   <string name="common_confirm_text">Підтвердити</string>

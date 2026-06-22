@@ -315,6 +315,9 @@
 	<string name="me_urlContainsFile">Tento odkaz obsahuje zašifrovaný soubor:</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Upozornění:</b> Ukládejte a otevírejte soubory pouze z odkazů, kterým důvěřujete. Dešifrovaný soubor může obsahovat cokoli &#8212; zacházejte s ním jako s jakýmkoli stahováním z internetu.]]></string>
 	<string name="me_urlRequiresDecryptedText"><![CDATA[Tato operace vyžaduje dostupný nezašifrovaný text (bude znovu zašifrován pomocí AES + Base62).]]></string>
+	<string name="me_encEdit_confirmTitle">Upravit šifrovaný text?</string>
+	<string name="me_encEdit_confirmMsg">Úpravy šifrovaného pole jsou uzamčeny, aby dlouhé zprávy zůstaly svižné. Odemknout úpravy?</string>
+	<string name="me_encEdit_slowWarning">Tento text je dlouhý, takže úpravy mohou být pomalé, dokud pole neopustíte.</string>
 	
 	<!-- PasswordVault Activity -->
 	<string name="pwv_start_helpMe">Pokračovat do správce hesel!</string>

@@ -316,6 +316,9 @@
 	<string name="me_urlContainsFile">此連結包含一個加密檔案：</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>警告：</b>請僅儲存和開啟來自您信任的連結的檔案。解密後的檔案可能包含任何內容 &#8212; 請像對待任何來自網際網路的下載一樣對待它。]]></string>
 	<string name="me_urlRequiresDecryptedText"><![CDATA[此操作需要有可用的未加密文字（將使用 AES + Base62 重新加密）。]]></string>
+	<string name="me_encEdit_confirmTitle">編輯加密文字？</string>
+	<string name="me_encEdit_confirmMsg">加密欄位的編輯已鎖定，以便長訊息保持流暢。要解鎖編輯嗎？</string>
+	<string name="me_encEdit_slowWarning">此文字很長，因此在您離開該欄位之前，編輯可能會變慢。</string>
 	
 	<!-- PasswordVault Activity -->
 	<string name="pwv_start_helpMe">幫我登入！</string>

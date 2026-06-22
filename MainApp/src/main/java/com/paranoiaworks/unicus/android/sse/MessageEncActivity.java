@@ -13,17 +13,27 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
+import android.os.Looper;
 import android.os.Message;
 import android.os.PowerManager;
 import android.text.ClipboardManager;
 import android.text.Editable;
+import android.text.TextPaint;
 import android.text.TextWatcher;
+import android.text.method.ArrowKeyMovementMethod;
+import android.text.method.KeyListener;
+import android.text.method.ScrollingMovementMethod;
+import android.text.method.TransformationMethod;
 import android.util.TypedValue;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.View.OnClickListener;
+import android.view.View.OnFocusChangeListener;
 import android.view.ViewGroup;
 import android.view.ViewGroup.LayoutParams;
 import android.view.WindowManager;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RelativeLayout;
@@ -31,6 +41,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.paranoiaworks.android.sse.interfaces.Lockable;
+import com.paranoiaworks.unicus.android.sse.components.DisplayLineWrapTransformation;
 import com.paranoiaworks.unicus.android.sse.components.ImageToast;
 import com.paranoiaworks.unicus.android.sse.components.PasswordDialog;
 import com.paranoiaworks.unicus.android.sse.components.ScreenLockDialog;
@@ -102,6 +113,13 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
     private ViewGroup topContainer;
     private ViewGroup centralContainer;
     private ViewGroup bottomContainer;
+
+    // --- Encrypted field: fast display-only wrapping + tap-to-edit gate (see enterEncDisplayMode/enterEncEditMode) ---
+    private boolean encEditMode = false;            // false = fast wrapped display (locked); true = real editing
+    private KeyListener encKeyListener;             // the field's original (editable) key listener, restored in edit mode
+    private TransformationMethod encWrapTM;         // display-only newline wrapper
+    private int encCharsPerLine = 64;               // wrap width in chars, derived from the monospace metrics
+    private static final int ENC_EDIT_SLOW_WARN_CHARS = 20000; // warn that editing may be slow above this length
 
     private PasswordDialog passwordDialog;
     private SelectionDialog moreDialog;
@@ -215,6 +233,40 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
         decryptedEditText.setTextSize(TypedValue.COMPLEX_UNIT_PX, (float) (decryptedEditText.getTextSize() * textSizeMultiplier));
         encryptedEditText.setTextSize(TypedValue.COMPLEX_UNIT_PX, (float) (encryptedEditText.getTextSize() * textSizeMultiplier));
         encryptedEditText.setTypeface(Typeface.MONOSPACE);
+
+        // Encrypted field starts locked in fast wrapped-display mode; a tap (after confirmation) unlocks editing.
+        encKeyListener = encryptedEditText.getKeyListener();
+        final GestureDetector encTapDetector = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
+            @Override
+            public boolean onSingleTapUp(MotionEvent e) {
+                if (!encEditMode) showEncEditConfirm();
+                return false;
+            }
+        });
+        encryptedEditText.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+                encTapDetector.onTouchEvent(event); // observe taps; never consume so scroll/edit still work
+                return false;
+            }
+        });
+        encryptedEditText.setOnFocusChangeListener(new OnFocusChangeListener() {
+            @Override
+            public void onFocusChange(View v, boolean hasFocus) {
+                if (!hasFocus && encEditMode) enterEncDisplayMode(); // leaving the field re-locks + re-wraps (fast)
+            }
+        });
+        encryptedEditText.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override
+            public void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int or, int ob) {
+                int n = computeEncCharsPerLine();
+                if (n > 0 && n != encCharsPerLine) {
+                    encCharsPerLine = n;
+                    if (!encEditMode) refreshEncWrap(); // width changed (e.g. rotation) -> re-fill the line
+                }
+            }
+        });
+        enterEncDisplayMode();
 
         // Button - Copy Decrypted Message to system clipboard
         toClipBoardDecButton = (View) findViewById(R.id.ME_toClipBoardDecButton);
@@ -592,13 +644,8 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
         passwordDialog.setCustomTitle(getResources().getString(R.string.passwordDialog_title_set_session));
         passwordDialog.show();
 
-        // OnClick on EncryptedEditText
-        encryptedEditText.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                //encryptedEditText.setSelection(encryptedEditText.length());
-            }
-        });
+        // Taps on the encrypted field are handled by encTapDetector (set up above): in locked
+        // display mode a tap opens the "unlock editing?" confirmation.
     }
 
     /**
@@ -1361,6 +1408,66 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
             encryptedEditText.setTextColor(Color.BLUE);
     }
 
+    // ---- Encrypted field: fast display-only wrapping + tap-to-edit gate ------------------------------
+
+    /** How many monospace chars fit one line of the encrypted field (minus 1 so a wrapped line never
+     *  itself soft-wraps, which would reintroduce the slow break-less layout path). */
+    private int computeEncCharsPerLine() {
+        TextPaint p = encryptedEditText.getPaint();
+        float cw = (p != null) ? p.measureText("0") : 0f;
+        int avail = encryptedEditText.getWidth() - encryptedEditText.getPaddingLeft() - encryptedEditText.getPaddingRight();
+        if (cw <= 0f || avail <= 0) return encCharsPerLine; // not measured yet -> keep previous/fallback
+        return Math.max(8, (int) (avail / cw) - 1);
+    }
+
+    /** Re-apply the display-only wrap at the current width (forces a re-transform + relayout). */
+    private void refreshEncWrap() {
+        encWrapTM = new DisplayLineWrapTransformation(encCharsPerLine);
+        encryptedEditText.setTransformationMethod(encWrapTM);
+    }
+
+    /** Locked, fast mode: the full text is shown wrapped (data untouched) and the field is scroll-only. */
+    private void enterEncDisplayMode() {
+        encEditMode = false;
+        encryptedEditText.setShowSoftInputOnFocus(false);
+        encryptedEditText.setCursorVisible(false);
+        encryptedEditText.setKeyListener(null);                       // not editable by keyboard
+        encryptedEditText.setMovementMethod(ScrollingMovementMethod.getInstance()); // keep it touch-scrollable
+        refreshEncWrap();                                             // display-only newlines -> fast layout
+        InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        if (imm != null) imm.hideSoftInputFromWindow(encryptedEditText.getWindowToken(), 0);
+    }
+
+    /** Unlocked editing: real text shown (no display newlines) so the caret/selection map 1:1. */
+    private void enterEncEditMode() {
+        encEditMode = true;
+        encryptedEditText.setTransformationMethod(null);             // show the real, un-wrapped text
+        encryptedEditText.setKeyListener(encKeyListener);
+        encryptedEditText.setMovementMethod(ArrowKeyMovementMethod.getInstance());
+        encryptedEditText.setCursorVisible(true);
+        encryptedEditText.setShowSoftInputOnFocus(true);
+        encryptedEditText.requestFocus();
+        encryptedEditText.setSelection(encryptedEditText.length());
+        InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        if (imm != null) imm.showSoftInput(encryptedEditText, InputMethodManager.SHOW_IMPLICIT);
+    }
+
+    /** Confirm before unlocking editing (with a slowness warning for very long text). */
+    private void showEncEditConfirm() {
+        String title = getResources().getString(R.string.me_encEdit_confirmTitle);
+        String q = getResources().getString(R.string.me_encEdit_confirmMsg);
+        if (encryptedEditText.getText().length() > ENC_EDIT_SLOW_WARN_CHARS)
+            q += "\n\n" + getResources().getString(R.string.me_encEdit_slowWarning);
+        final Handler h = new Handler(Looper.getMainLooper(), new Handler.Callback() {
+            @Override
+            public boolean handleMessage(Message m) {
+                if (m.what == 1) enterEncEditMode();
+                return true;
+            }
+        });
+        ComponentProvider.getBaseQuestionDialog(this, title, q, h, false).show();
+    }
+
     private void decryptSteganogram(String stegName, CryptFileWrapper stegCFW) {
         final CryptFileWrapper stegFile = stegCFW != null ? stegCFW : new CryptFileWrapper(new CryptFile(steganogramsDir + File.separator + stegName));
 
@@ -2112,6 +2219,7 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
             if (msg.what == MEA_UNIVERSALHANDLER_TEXT_ENCRYPT_SETOUTPUT) {
                 String encOut = (String) msg.obj;
                 encryptedEditText.setText(encOut);
+                if (encEditMode) enterEncDisplayMode(); // show new output fast & locked
                 encryptedEditText.setSelection(encryptedEditText.length());
                 changeResolver.setLastProcessed(decryptedEditText.getText().toString(), encryptedEditText.getText().toString());
                 currentEncTextUsed = false;

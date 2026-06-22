@@ -314,6 +314,9 @@
 	<string name="me_urlContainsFile">Ce lien contient un fichier chiffré :</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Avertissement :</b> N\'enregistrez et n\'ouvrez des fichiers qu\'à partir de liens de confiance. Un fichier déchiffré peut contenir n\'importe quoi &#8212; traitez-le comme tout téléchargement provenant d\'Internet.]]></string>
 	<string name="me_urlRequiresDecryptedText"><![CDATA[Cette opération nécessite la disponibilité d\'un texte non chiffré (il sera rechiffré avec AES + Base62).]]></string>
+	<string name="me_encEdit_confirmTitle">Modifier le texte chiffré ?</string>
+	<string name="me_encEdit_confirmMsg">La modification du champ chiffré est verrouillée pour que les longs messages restent fluides. Déverrouiller la modification ?</string>
+	<string name="me_encEdit_slowWarning">Ce texte est long, la modification peut donc devenir lente jusqu\'à ce que vous quittiez le champ.</string>
 
 	<string name="pwv_start_helpMe">Aidez-moi à entrer !</string>
 	<string name="pwv_folder_text">Dossier</string>

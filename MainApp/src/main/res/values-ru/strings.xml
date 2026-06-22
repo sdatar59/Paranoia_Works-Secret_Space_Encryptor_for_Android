@@ -428,6 +428,9 @@
 	<string name="me_urlContainsFile">Эта ссылка содержит зашифрованный файл:</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Внимание:</b> Сохраняйте и открывайте файлы только по ссылкам, которым доверяете. Расшифрованный файл может содержать что угодно &#8212; относитесь к нему как к любой загрузке из интернета.]]></string>
     <string name="me_urlRequiresDecryptedText"><![CDATA[Для этой операции требуется наличие незашифрованного текста (он будет повторно зашифрован с помощью AES + Base62).]]></string>
+	<string name="me_encEdit_confirmTitle">Редактировать зашифрованный текст?</string>
+	<string name="me_encEdit_confirmMsg">Редактирование зашифрованного поля заблокировано, чтобы длинные сообщения оставались отзывчивыми. Разблокировать редактирование?</string>
+	<string name="me_encEdit_slowWarning">Этот текст длинный, поэтому редактирование может работать медленно, пока вы не покинете поле.</string>
     <string name="me_pasteFromClipboard">Вставить из буфера обмена</string>
     <string name="me_redTextWarning">Зашифрованный текст, возможно, не совпадает (выделенный красным текст) с текущим незашифрованным текстом. Продолжить?</string>
     <string name="me_saveToFile">Сохранить в файл</string>

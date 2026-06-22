@@ -314,6 +314,9 @@
 	<string name="me_urlContainsFile">Tautan ini berisi berkas terenkripsi:</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Peringatan:</b> Simpan dan buka berkas hanya dari tautan yang Anda percaya. Berkas yang didekripsi dapat berisi apa saja &#8212; perlakukan seperti unduhan apa pun dari internet.]]></string>
 	<string name="me_urlRequiresDecryptedText"><![CDATA[Operasi ini memerlukan teks tidak terenkripsi yang tersedia (akan dienkripsi ulang menggunakan AES + Base62).]]></string>
+	<string name="me_encEdit_confirmTitle">Edit teks terenkripsi?</string>
+	<string name="me_encEdit_confirmMsg">Pengeditan kolom terenkripsi dikunci agar pesan panjang tetap responsif. Buka kunci pengeditan?</string>
+	<string name="me_encEdit_slowWarning">Teks ini panjang, jadi pengeditan mungkin menjadi lambat sampai Anda meninggalkan kolom.</string>
 
 	<string name="pwv_start_helpMe">Bantu saya masuk!</string>
 	<string name="pwv_folder_text">Folder</string>

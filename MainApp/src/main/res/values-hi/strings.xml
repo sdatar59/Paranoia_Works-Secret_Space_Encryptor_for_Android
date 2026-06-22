@@ -314,6 +314,9 @@
 	<string name="me_urlContainsFile">इस लिंक में एक एन्क्रिप्टेड फ़ाइल है:</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>चेतावनी:</b> केवल उन्हीं लिंक से फ़ाइलें सहेजें और खोलें जिन पर आप भरोसा करते हैं। डिक्रिप्ट की गई फ़ाइल में कुछ भी हो सकता है &#8212; इसे इंटरनेट से किसी भी डाउनलोड की तरह ही समझें।]]></string>
 	<string name="me_urlRequiresDecryptedText"><![CDATA[इस ऑपरेशन के लिए अनएन्क्रिप्टेड टेक्स्ट का उपलब्ध होना आवश्यक है (इसे AES + Base62 का उपयोग करके फिर से एन्क्रिप्ट किया जाएगा)।]]></string>
+	<string name="me_encEdit_confirmTitle">एन्क्रिप्टेड टेक्स्ट संपादित करें?</string>
+	<string name="me_encEdit_confirmMsg">एन्क्रिप्टेड फ़ील्ड का संपादन लॉक है ताकि लंबे संदेश तेज़ बने रहें। संपादन अनलॉक करें?</string>
+	<string name="me_encEdit_slowWarning">यह टेक्स्ट लंबा है, इसलिए जब तक आप फ़ील्ड से बाहर नहीं निकलते, संपादन धीमा हो सकता है।</string>
 
 	<string name="pwv_start_helpMe">अंदर आने में मेरी मदद करें!</string>
 	<string name="pwv_folder_text">फ़ोल्डर</string>

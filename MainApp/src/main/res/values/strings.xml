@@ -326,6 +326,9 @@
 	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
 	<string name="me_urlContainsFile">This link contains an encrypted file:</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Warning:</b> Save and open files only from links you trust. A decrypted file can contain anything &#8212; treat it like any download from the internet.]]></string>
+	<string name="me_encEdit_confirmTitle">Edit encrypted text?</string>
+	<string name="me_encEdit_confirmMsg">Editing of the encrypted field is locked so long messages stay responsive. Unlock editing?</string>
+	<string name="me_encEdit_slowWarning">This text is long, so editing may become slow until you leave the field.</string>
 
 	<!-- PasswordVault Activity -->
 	<string name="pwv_start_helpMe">Help me get in!</string>

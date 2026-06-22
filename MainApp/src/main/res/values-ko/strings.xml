@@ -314,6 +314,9 @@
 	<string name="me_urlContainsFile">이 링크에는 암호화된 파일이 포함되어 있습니다:</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>경고:</b> 신뢰할 수 있는 링크에서만 파일을 저장하고 여십시오. 복호화된 파일에는 무엇이든 들어 있을 수 있습니다 &#8212; 인터넷에서 받은 다운로드와 동일하게 취급하십시오.]]></string>
 	<string name="me_urlRequiresDecryptedText"><![CDATA[이 작업에는 암호화되지 않은 텍스트가 필요합니다 (AES + Base62를 사용하여 다시 암호화됩니다).]]></string>
+	<string name="me_encEdit_confirmTitle">암호화된 텍스트를 편집하시겠습니까?</string>
+	<string name="me_encEdit_confirmMsg">긴 메시지에서도 빠르게 동작하도록 암호화 필드의 편집이 잠겨 있습니다. 편집 잠금을 해제하시겠습니까?</string>
+	<string name="me_encEdit_slowWarning">이 텍스트는 길어서 필드를 벗어날 때까지 편집이 느려질 수 있습니다.</string>
 
 	<string name="pwv_start_helpMe">도와주세요!</string>
 	<string name="pwv_folder_text">폴더</string>

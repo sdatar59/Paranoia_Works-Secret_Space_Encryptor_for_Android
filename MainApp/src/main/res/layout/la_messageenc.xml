@@ -93,6 +93,8 @@
 		android:hint="@string/me_decHint"
 		android:textColor="#000"
 		android:saveEnabled="false"
+		android:breakStrategy="simple"
+		android:hyphenationFrequency="none"
 		></com.paranoiaworks.unicus.android.sse.components.FastScrollEditText>
 	<FrameLayout
 		android:layout_height="4.5dp"
@@ -175,6 +177,8 @@
 		android:textColor="#000"
 		android:layout_margin="0dp"
 		android:saveEnabled="false"
+		android:breakStrategy="simple"
+		android:hyphenationFrequency="none"
 		></com.paranoiaworks.unicus.android.sse.components.FastScrollEditText>
 	<LinearLayout
 		android:id="@+id/ME_bottomContainer"

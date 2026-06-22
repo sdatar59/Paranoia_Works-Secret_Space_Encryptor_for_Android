@@ -314,6 +314,9 @@
 	<string name="me_urlContainsFile">Este enlace contiene un archivo cifrado:</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Advertencia:</b> Guarda y abre archivos solo desde enlaces en los que confíes. Un archivo descifrado puede contener cualquier cosa &#8212; trátalo como cualquier descarga de Internet.]]></string>
 	<string name="me_urlRequiresDecryptedText"><![CDATA[Esta operación requiere que haya texto sin cifrar disponible (se volverá a cifrar con AES + Base62).]]></string>
+	<string name="me_encEdit_confirmTitle">¿Editar el texto cifrado?</string>
+	<string name="me_encEdit_confirmMsg">La edición del campo cifrado está bloqueada para que los mensajes largos sigan siendo fluidos. ¿Desbloquear la edición?</string>
+	<string name="me_encEdit_slowWarning">Este texto es largo, por lo que la edición puede volverse lenta hasta que salga del campo.</string>
 
 	<string name="pwv_start_helpMe">¡Ayúdame a entrar!</string>
 	<string name="pwv_folder_text">Carpeta</string>

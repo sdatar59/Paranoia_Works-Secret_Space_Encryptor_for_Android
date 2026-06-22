@@ -33,7 +33,6 @@ import com.paranoiaworks.unicus.android.sse.utils.Helpers;
 /** Steganogram Parameters Settings Dialog
  * 
  * @author Paranoia Works
- * @version 1.0.4
  */ 
 public class SteganogramSettingsDialog extends SecureDialog {
 	
@@ -71,6 +70,10 @@ public class SteganogramSettingsDialog extends SecureDialog {
 	private final Handler uiHandler = new Handler(Looper.getMainLooper());
 	private Runnable pendingCapacityRunnable;
 	private int capacityGen = 0;                      // guards against stale async results
+	// Animated "working" indicator while the readout (re)computes: an hourglass tipped back and forth.
+	private static final String[] CAPACITY_SPINNER_FRAMES = {"⏳", "⌛"}; // ⏳ ⌛
+	private Runnable capacitySpinner;
+	private int spinnerFrame = 0;
 
 
 	public SteganogramSettingsDialog(View v, CryptFileWrapper carrierImage, int parentMessage) throws Exception
@@ -345,12 +348,34 @@ public class SteganogramSettingsDialog extends SecureDialog {
 		if (pendingCapacityRunnable != null) uiHandler.removeCallbacks(pendingCapacityRunnable);
 		final int gen = ++capacityGen;
 		capacityTV.setTextColor(0xFF888888);
-		capacityTV.setText(context.getResources().getString(R.string.ssd_capacityLabel) + ": …");
+		startCapacitySpinner(context.getResources().getString(R.string.ssd_capacityLabel));
 		if (continueButton != null) continueButton.setEnabled(true); // don't trap the user while (re)computing
 		pendingCapacityRunnable = new Runnable() {
 			public void run() { runCapacityComputation(gen); }
 		};
 		uiHandler.postDelayed(pendingCapacityRunnable, 350);
+	}
+
+	/** Start tipping the hourglass (⏳ ⌛) next to the label to signal that the readout is being computed. */
+	private void startCapacitySpinner(final String label) {
+		stopCapacitySpinner();
+		spinnerFrame = 0;
+		capacitySpinner = new Runnable() {
+			public void run() {
+				capacityTV.setText(label + ": " + CAPACITY_SPINNER_FRAMES[spinnerFrame % CAPACITY_SPINNER_FRAMES.length]);
+				spinnerFrame++;
+				uiHandler.postDelayed(this, 450);
+			}
+		};
+		uiHandler.post(capacitySpinner);
+	}
+
+	/** Stop the hourglass animation (called when the result arrives or the dialog goes away). */
+	private void stopCapacitySpinner() {
+		if (capacitySpinner != null) {
+			uiHandler.removeCallbacks(capacitySpinner);
+			capacitySpinner = null;
+		}
 	}
 
 	/** Snapshot inputs on the UI thread, then probe capacity (and, once, the payload size) off-thread. */
@@ -400,6 +425,7 @@ public class SteganogramSettingsDialog extends SecureDialog {
 
 	/** Render the readout and gate "Continue": green when the data fits, red (and disabled) when it does not. */
 	private void updateCapacityReadout(int capacityBytes, int payloadBytes) {
+		stopCapacitySpinner();
 		String label = context.getResources().getString(R.string.ssd_capacityLabel);
 
 		if (capacityBytes == -2) { // probe failed
@@ -459,6 +485,7 @@ public class SteganogramSettingsDialog extends SecureDialog {
 	@Override
 	public void dismiss() {
 		if (pendingCapacityRunnable != null) uiHandler.removeCallbacks(pendingCapacityRunnable);
+		stopCapacitySpinner();
 		capacityGen++; // invalidate any in-flight async post
 		super.dismiss();
 	}

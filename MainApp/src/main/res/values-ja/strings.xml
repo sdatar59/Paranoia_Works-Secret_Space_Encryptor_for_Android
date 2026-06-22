@@ -314,6 +314,9 @@
 	<string name="me_urlContainsFile">このリンクには暗号化されたファイルが含まれています:</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>警告:</b> 信頼できるリンクからのみファイルを保存・展開してください。復号されたファイルには何でも含まれている可能性があります &#8212; インターネットからのダウンロードと同様に扱ってください。]]></string>
 	<string name="me_urlRequiresDecryptedText"><![CDATA[この操作には未暗号化のテキストが必要です（AES + Base62 を使用して再暗号化されます）。]]></string>
+	<string name="me_encEdit_confirmTitle">暗号化されたテキストを編集しますか？</string>
+	<string name="me_encEdit_confirmMsg">長いメッセージでも快適に動作するよう、暗号化フィールドの編集はロックされています。編集のロックを解除しますか？</string>
+	<string name="me_encEdit_slowWarning">このテキストは長いため、フィールドから出るまで編集の動作が遅くなることがあります。</string>
 
 	<string name="pwv_start_helpMe">助けて！</string>
 	<string name="pwv_folder_text">フォルダー</string>
