@@ -249,7 +249,7 @@
 	<string name="fe_favouriteDialog_homeDir">Direktori Beranda</string>
 	<string name="fe_favouriteDialog_encFileDir">Direktori Berkas Terenkripsi</string>
 	<string name="fe_favouriteDialog_decFileDir">Direktori Berkas Terdekripsi</string>
-	<string name="fe_steganogramsDir">Steganograms Directory</string>
+	<string name="fe_steganogramsDir">Direktori Steganogram</string>
 	<string name="fe_favouriteDialog_setHome_confirmTitle">Tetapkan Beranda</string>
 	<string name="fe_favouriteDialog_setHome_confirmQuestion"><![CDATA[Tetapkan dir saat ini sebagai Beranda?<br/><small>(<1>)</small>]]></string>
 	<string name="fe_favouriteDialog_setHome_confirm"><![CDATA[Dir Beranda Baru:<br/><small><1></small>]]></string>
@@ -308,12 +308,12 @@
 	<string name="me_loadFromFile">Muat dari Berkas</string>
 	<string name="me_pasteFromClipboard">Tempel dari Papan Klip</string>
 	<string name="me_noTextToExport">tidak ada teks untuk diekspor</string>
-	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
-	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
-	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Warning:</b> The resulting link is quite long (%d characters). This may lead to problems with some browsers.</small>]]></string>
+	<string name="me_copyToClipboardAsUrl">Salin ke Papan Klip sebagai URL</string>
+	<string name="me_urlCopiedToClipboard"><![CDATA[URL disalin ke papan klip sistem.<br/><br/><small><b>Catatan:</b> URL menggunakan enkode AES-256 + Base62 terlepas dari pengaturan enkripsi saat ini.</small>]]></string>
+	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Peringatan:</b> Tautan yang dihasilkan cukup panjang (%d karakter). Ini dapat menyebabkan masalah pada beberapa peramban.</small>]]></string>
 	<string name="me_urlContainsFile">Tautan ini berisi berkas terenkripsi:</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Peringatan:</b> Simpan dan buka berkas hanya dari tautan yang Anda percaya. Berkas yang didekripsi dapat berisi apa saja &#8212; perlakukan seperti unduhan apa pun dari internet.]]></string>
-	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
+	<string name="me_urlRequiresDecryptedText"><![CDATA[Operasi ini memerlukan teks tidak terenkripsi yang tersedia (akan dienkripsi ulang menggunakan AES + Base62).]]></string>
 
 	<string name="pwv_start_helpMe">Bantu saya masuk!</string>
 	<string name="pwv_folder_text">Folder</string>

@@ -264,7 +264,7 @@
     <string name="fe_emptyDir_text">Пустая папка</string>
     <string name="fe_encFilesAlreadyExistsWarning">&lt;b>&lt;small>Следующий(-е) .enc файл(-ы) уже существует(-ют):&lt;/b>&lt;/small></string>
     <string name="fe_favouriteDialog_decFileDir">Папка расшифрованных файлов</string>
-    <string name="fe_steganogramsDir">Steganograms Directory</string>
+    <string name="fe_steganogramsDir">Папка стеганограмм</string>
     <string name="fe_favouriteDialog_encFileDir">Папка зашифрованных файлов</string>
     <string name="fe_favouriteDialog_goHome">Перейти в домашнюю папку</string>
     <string name="fe_favouriteDialog_goToLastSAF">Перейти в последнюю выбранную SAF-папку</string>
@@ -422,12 +422,12 @@
     <string name="me_moreDialog_saveMessage_Saved">Текст &lt;b>&lt;1>&lt;/b> успешно сохранен.</string>
     <string name="me_moreDialog_saveMessage_SetNameTitle">Введите имя текста</string>
     <string name="me_noTextToExport">нет текста для экспорта</string>
-    <string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
-    <string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
-	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Warning:</b> The resulting link is quite long (%d characters). This may lead to problems with some browsers.</small>]]></string>
+    <string name="me_copyToClipboardAsUrl">Скопировать в буфер обмена как URL</string>
+    <string name="me_urlCopiedToClipboard"><![CDATA[URL скопирован в системный буфер обмена.<br/><br/><small><b>Примечание:</b> URL использует кодирование AES-256 + Base62 независимо от текущих настроек шифрования.</small>]]></string>
+	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Предупреждение:</b> Полученная ссылка довольно длинная (%d символов). Это может привести к проблемам с некоторыми браузерами.</small>]]></string>
 	<string name="me_urlContainsFile">Эта ссылка содержит зашифрованный файл:</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Внимание:</b> Сохраняйте и открывайте файлы только по ссылкам, которым доверяете. Расшифрованный файл может содержать что угодно &#8212; относитесь к нему как к любой загрузке из интернета.]]></string>
-    <string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
+    <string name="me_urlRequiresDecryptedText"><![CDATA[Для этой операции требуется наличие незашифрованного текста (он будет повторно зашифрован с помощью AES + Base62).]]></string>
     <string name="me_pasteFromClipboard">Вставить из буфера обмена</string>
     <string name="me_redTextWarning">Зашифрованный текст, возможно, не совпадает (выделенный красным текст) с текущим незашифрованным текстом. Продолжить?</string>
     <string name="me_saveToFile">Сохранить в файл</string>

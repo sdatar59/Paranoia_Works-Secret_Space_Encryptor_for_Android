@@ -36,7 +36,15 @@ public final class KanziCompressionPlugin implements CompressionPlugin {
     private static final int BS_VERSION = 6;
     /** Kanzi minimum block size. */
     private static final int MIN_BLOCK = 1024;
-    private static final int MAX_BLOCK = 1024 * 1024 * 1024;
+    /**
+     * Maximum block size. Capped at 32 MB — comfortably above the app's file-payload limits (e.g. the
+     * Android GUI caps payloads at 10 MB) — so a single Kanzi block never exceeds what a memory-constrained
+     * decoder can hold: the web build runs on wasm32 (4 GB linear-memory ceiling) and the BWT-based configs
+     * need ~6-7x the block size in RAM. The cap is part of the on-disk contract (encoder and decoder both
+     * derive the block size from it via {@link #blockSizeFor}), so a larger input simply splits into
+     * multiple &le;32 MB blocks that every platform decodes identically.
+     */
+    private static final int MAX_BLOCK = 32 * 1024 * 1024;
 
     /**
      * Candidate {@code {transform, entropy}} pipelines, strongest-for-text first. Index == configId,

@@ -502,7 +502,7 @@
   <string name="fe_favouriteDialog_homeDir">Домашня папка</string>
   <string name="fe_favouriteDialog_encFileDir">Папка зашифрованих файлів</string>
   <string name="fe_favouriteDialog_decFileDir">Папка розшифрованих файлів</string>
-  <string name="fe_steganogramsDir">Steganograms Directory</string>
+  <string name="fe_steganogramsDir">Папка стеганограм</string>
   <string name="fe_select_destination">Вибрати кінцеву папку</string>
   <string name="fe_report_outputFilePath">Шлях виводу</string>
   <string name="fe_encFilesAlreadyExistsWarning"><![CDATA[<b><small>Наступний(-і) файл(-и) .enc вже існує(-ють):</b></small>]]></string>
@@ -553,12 +553,12 @@
   <string name="me_loadFromFile">Завантажити з файлу</string>
   <string name="me_pasteFromClipboard">Вставити з буфера</string>
   <string name="me_noTextToExport">відсутній текст для експортування</string>
-  <string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
-  <string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
-	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Warning:</b> The resulting link is quite long (%d characters). This may lead to problems with some browsers.</small>]]></string>
+  <string name="me_copyToClipboardAsUrl">Копіювати в буфер як URL</string>
+  <string name="me_urlCopiedToClipboard"><![CDATA[URL скопійовано в системний буфер обміну.<br/><br/><small><b>Примітка:</b> URL використовує кодування AES-256 + Base62 незалежно від поточних налаштувань шифрування.</small>]]></string>
+	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Попередження:</b> Отримане посилання досить довге (%d символів). Це може призвести до проблем з деякими браузерами.</small>]]></string>
 	<string name="me_urlContainsFile">Це посилання містить зашифрований файл:</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Увага:</b> Зберігайте та відкривайте файли лише з посилань, яким довіряєте. Розшифрований файл може містити будь-що &#8212; ставтеся до нього як до будь-якого завантаження з інтернету.]]></string>
-  <string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
+  <string name="me_urlRequiresDecryptedText"><![CDATA[Для цієї операції потрібен доступний незашифрований текст (його буде повторно зашифровано за допомогою AES + Base62).]]></string>
   <string name="common_import_text">Імпорт</string>
   <string name="common_export_text">Експорт</string>
   <string name="common_confirm_text">Підтвердити</string>

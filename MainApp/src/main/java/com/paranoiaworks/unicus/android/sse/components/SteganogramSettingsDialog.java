@@ -67,6 +67,7 @@ public class SteganogramSettingsDialog extends SecureDialog {
 	private String payloadText;                      // TE: text being hidden (null for FE)
 	private volatile int encryptedPayloadSize = -1;  // cached; -1 = unknown
 	private volatile boolean payloadSizeComputed = false;
+	private volatile String payloadCompressionMethod = null; // codec that produced encryptedPayloadSize (display only)
 	private final Handler uiHandler = new Handler(Looper.getMainLooper());
 	private Runnable pendingCapacityRunnable;
 	private int capacityGen = 0;                      // guards against stale async results
@@ -377,8 +378,10 @@ public class SteganogramSettingsDialog extends SecureDialog {
 							encryptedPayloadSize = stegoEncryptor.getEncryptedSteganogramPayloadSize(null, payloadFile.getName(), readAllBytes(payloadFile));
 						else if (stegoEncryptor != null && payloadText != null)
 							encryptedPayloadSize = stegoEncryptor.getEncryptedSteganogramPayloadSize(payloadText, null, null);
+						payloadCompressionMethod = Encryptor.lastTextCompressionMethod; // winner, captured right after sizing
 					} catch (Throwable t) {
 						encryptedPayloadSize = -1;
+						payloadCompressionMethod = null;
 					}
 					payloadSizeComputed = true;
 				}
@@ -418,6 +421,9 @@ public class SteganogramSettingsDialog extends SecureDialog {
 		boolean fits = payloadBytes <= capacityBytes;
 		String dataLabel = context.getResources().getString(R.string.ssd_capacityDataLabel);
 		String payStr = humanReadableSize(payloadBytes);
+		// Show the winning compression method beside the payload size (for Auto, the smallest of LZMA/Kanzi).
+		String m = payloadCompressionMethod;
+		if (Encryptor.METHOD_LZMA.equals(m) || Encryptor.METHOD_KANZI.equals(m)) payStr += " (" + m + ")";
 		StringBuilder sb = new StringBuilder();
 		sb.append(label).append(": <b>").append(capStr).append("</b>");
 		sb.append("&#160;&#8226;&#160;").append(dataLabel).append(": ").append(payStr);

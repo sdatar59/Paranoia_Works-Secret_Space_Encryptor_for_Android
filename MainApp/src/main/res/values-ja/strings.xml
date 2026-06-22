@@ -249,7 +249,7 @@
 	<string name="fe_favouriteDialog_homeDir">ホームディレクトリ</string>
 	<string name="fe_favouriteDialog_encFileDir">暗号化ファイルディレクトリ</string>
 	<string name="fe_favouriteDialog_decFileDir">復号ファイルディレクトリ</string>
-	<string name="fe_steganogramsDir">Steganograms Directory</string>
+	<string name="fe_steganogramsDir">ステガノグラムのフォルダ</string>
 	<string name="fe_favouriteDialog_setHome_confirmTitle">ホームを設定</string>
 	<string name="fe_favouriteDialog_setHome_confirmQuestion"><![CDATA[現在のディレクトリをホームに設定しますか？<br/><small>(<1>)</small>]]></string>
 	<string name="fe_favouriteDialog_setHome_confirm"><![CDATA[新しいホームディレクトリ:<br/><small><1></small>]]></string>
@@ -308,12 +308,12 @@
 	<string name="me_loadFromFile">ファイルから読み込む</string>
 	<string name="me_pasteFromClipboard">クリップボードから貼り付け</string>
 	<string name="me_noTextToExport">エクスポートするテキストがありません</string>
-	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
-	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
-	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Warning:</b> The resulting link is quite long (%d characters). This may lead to problems with some browsers.</small>]]></string>
+	<string name="me_copyToClipboardAsUrl">URLとしてクリップボードにコピー</string>
+	<string name="me_urlCopiedToClipboard"><![CDATA[URL をシステムのクリップボードにコピーしました。<br/><br/><small><b>注意:</b> URL は現在の暗号化設定に関係なく AES-256 + Base62 エンコードを使用します。</small>]]></string>
+	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>警告:</b> 生成されたリンクはかなり長いです（%d 文字）。一部のブラウザで問題が発生する可能性があります。</small>]]></string>
 	<string name="me_urlContainsFile">このリンクには暗号化されたファイルが含まれています:</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>警告:</b> 信頼できるリンクからのみファイルを保存・展開してください。復号されたファイルには何でも含まれている可能性があります &#8212; インターネットからのダウンロードと同様に扱ってください。]]></string>
-	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
+	<string name="me_urlRequiresDecryptedText"><![CDATA[この操作には未暗号化のテキストが必要です（AES + Base62 を使用して再暗号化されます）。]]></string>
 
 	<string name="pwv_start_helpMe">助けて！</string>
 	<string name="pwv_folder_text">フォルダー</string>

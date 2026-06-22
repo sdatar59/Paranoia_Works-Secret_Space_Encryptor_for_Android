@@ -249,7 +249,7 @@
 	<string name="fe_favouriteDialog_homeDir">Cartella Home</string>
 	<string name="fe_favouriteDialog_encFileDir">Cartella File Cifrati</string>
 	<string name="fe_favouriteDialog_decFileDir">Cartella File Decifrati</string>
-	<string name="fe_steganogramsDir">Steganograms Directory</string>
+	<string name="fe_steganogramsDir">Cartella steganogrammi</string>
 	<string name="fe_favouriteDialog_setHome_confirmTitle">Imposta Home</string>
 	<string name="fe_favouriteDialog_setHome_confirmQuestion"><![CDATA[Impostare la cartella corrente come Home?<br/><small>({1})</small>]]></string>
 	<string name="fe_favouriteDialog_setHome_confirm"><![CDATA[Nuova Cartella Home:<br/><small>{1}</small>]]></string>
@@ -308,12 +308,12 @@
 	<string name="me_loadFromFile">Carica da File</string>
 	<string name="me_pasteFromClipboard">Incolla da Appunti</string>
 	<string name="me_noTextToExport">nessun testo da esportare</string>
-	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
-	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
-	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Warning:</b> The resulting link is quite long (%d characters). This may lead to problems with some browsers.</small>]]></string>
+	<string name="me_copyToClipboardAsUrl">Copia negli Appunti come URL</string>
+	<string name="me_urlCopiedToClipboard"><![CDATA[URL copiato negli appunti di sistema.<br/><br/><small><b>Nota:</b> L'URL usa la codifica AES-256 + Base62 indipendentemente dalle impostazioni di cifratura correnti.</small>]]></string>
+	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Avviso:</b> Il link risultante è piuttosto lungo (%d caratteri). Questo potrebbe causare problemi con alcuni browser.</small>]]></string>
 	<string name="me_urlContainsFile">Questo link contiene un file cifrato:</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Attenzione:</b> Salva e apri i file solo da link di cui ti fidi. Un file decifrato può contenere qualsiasi cosa &#8212; trattalo come un qualsiasi download da Internet.]]></string>
-	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
+	<string name="me_urlRequiresDecryptedText"><![CDATA[Questa operazione richiede la disponibilità di testo non cifrato (verrà cifrato nuovamente con AES + Base62).]]></string>
 
 	<string name="pwv_start_helpMe">Aiutami ad entrare!</string>
 	<string name="pwv_folder_text">Cartella</string>

@@ -359,7 +359,18 @@ public class Encryptor {
 				if ((i + 1) % 50 == 0 && (i + 1) < raw.length()) sb.append('-');
 			}
 			sb.append('~');
-			return sb.toString();
+			String url = sb.toString();
+
+			// Verification - little paranoid, but can be useful in case of some hardware failure.
+			// Decode the produced URL back through the SAME path the recipient uses (decryptToPayload ->
+			// decryptPayloadVer3 -> decompressAuto) and confirm the file round-trips. Compression runs
+			// BELOW EAX, so the MAC cannot detect a silent (de)compression bug - only a full
+			// decode-and-compare against the original can. Mirrors the desktop CODE URLV32 check.
+			SteganogramResult check = decryptToPayload(url);
+			if(check == null || !check.isFile || !filename.equals(check.filename) || !Arrays.equals(check.fileData, fileData))
+				throw new Exception("Unexpected error during URL encryption process - CODE URLV32.");
+
+			return url;
 		} finally {
 			removeTemporaryEncryptionAlgorithm();
 		}
@@ -383,20 +394,12 @@ public class Encryptor {
 
 		byte[] outputBytes = null;
 		if(compress) {
-			if(altCompressionEnabled && altCompression != null) {
-				// EXPERIMENTAL: compress with the installed plugin (Kanzi) instead of LZMA. Use it only if it
-				// actually shrinks the payload, otherwise store raw — exactly like the LZMA checkLength path.
-				byte[] alt = altCompression.compress(data);
-				if(alt != null && alt.length < data.length) { outputBytes = alt; lastEncZipped = true; }
-				else { outputBytes = data; lastEncZipped = false; }
-			}
-			else {
-				outputBytes = compressByteArrayLZMA(data, true);
-			}
+			outputBytes = compressTextPayload(data); // honours textCompressionCodec; sets lastEncZipped + method
 		}
 		else {
 			outputBytes = data;
 			lastEncZipped = false;
+			lastTextCompressionMethod = METHOD_NONE;
 		}
 
 		String compressionBString = lastEncZipped ? "1" : "0";
@@ -1042,6 +1045,60 @@ public class Encryptor {
 	}
 
 	/** Compress Byte Array */
+	/**
+	 * Compress a Version-3 text payload per {@link #textCompressionCodec}, setting {@link #lastEncZipped} and
+	 * {@link #lastTextCompressionMethod}. Used for the main text, shareable URLs and steganograms (all route
+	 * through {@link #encryptPayloadVer3}). Mirrors the desktop Encryptor.compressTextPayload:
+	 *  AUTO = LZMA-if-smaller (ENABLE_KANZI off) or min(LZMA,Kanzi,raw) (on); LZMA/KANZI = force that codec,
+	 *  kept only if it shrinks the payload (KANZI falls back to LZMA when the plugin is unavailable).
+	 */
+	private byte[] compressTextPayload(byte[] data) throws Exception
+	{
+		final boolean kanziAvail = altCompression != null;
+		int codec = textCompressionCodec;
+
+		if(codec == TEXT_CODEC_AUTO) {
+			if(StaticApp.ENABLE_KANZI && kanziAvail) return compressTextBest(data); // min(LZMA, Kanzi, raw); sets method
+			byte[] r = compressByteArrayLZMA(data, true);                           // LZMA-if-smaller (Kanzi off/absent)
+			lastTextCompressionMethod = lastEncZipped ? METHOD_LZMA : METHOD_NONE;
+			return r;
+		}
+
+		if(codec == TEXT_CODEC_KANZI && kanziAvail) {
+			byte[] alt = null;
+			try { alt = altCompression.compress(data); }
+			catch (Throwable t) { alt = null; } // plugin failed on this input -> fall through to LZMA
+			if(alt != null && alt.length < data.length) { lastEncZipped = true; lastTextCompressionMethod = METHOD_KANZI; return alt; }
+			if(alt != null) { lastEncZipped = false; lastTextCompressionMethod = METHOD_NONE; return data; } // ran but didn't help -> raw
+		}
+
+		// TEXT_CODEC_LZMA, or KANZI when the plugin is unavailable / errored.
+		byte[] r = compressByteArrayLZMA(data, true);
+		lastTextCompressionMethod = lastEncZipped ? METHOD_LZMA : METHOD_NONE;
+		return r;
+	}
+
+	/** AUTO (ENABLE_KANZI): keep the smallest of LZMA, Kanzi and the raw input. Sets {@link #lastEncZipped} and
+	 *  {@link #lastTextCompressionMethod} to the winner. */
+	private byte[] compressTextBest(byte[] data) throws Exception
+	{
+		byte[] best = data; boolean zipped = false; String method = METHOD_NONE;
+
+		byte[] lzma = compressByteArrayLZMA(data, false); // unconditional LZMA bytes (length compared here)
+		if(lzma != null && lzma.length < best.length) { best = lzma; zipped = true; method = METHOD_LZMA; }
+
+		try {
+			byte[] kanzi = altCompression.compress(data);
+			if(kanzi != null && kanzi.length < best.length) { best = kanzi; zipped = true; method = METHOD_KANZI; }
+		} catch (Throwable t) {
+			// Kanzi failed on this input — LZMA / raw still stand.
+		}
+
+		lastEncZipped = zipped;
+		lastTextCompressionMethod = method;
+		return best;
+	}
+
 	public synchronized byte[] compressByteArrayLZMA(byte[] input)
 	{
 		return compressByteArrayLZMA(input, false);
@@ -1090,14 +1147,30 @@ public class Encryptor {
 		return compressedData;
 	}
 
-	// ===== Experimental Kanzi (cross-platform) compression — decode always available, encode gated =====
+	// ===== Kanzi (cross-platform) compression — decode always available, encode selected by textCompressionCodec =====
 	// The decode-capable plugin is installed unconditionally below, so any LZMA- or Kanzi-compressed V3
-	// payload made by the desktop/Android can be read back here; altCompressionEnabled is the user's
-	// experimental ENCODE toggle. The codec is NOT stored in the format: decompressAuto sniffs the
+	// payload made by the desktop/Android can be read back here; {@link #textCompressionCodec} is the user's
+	// ENCODE codec selection. The codec is NOT stored in the format: decompressAuto sniffs the
 	// (already EAX-authenticated) bytes — LZMA marker 0x5D vs a Kanzi config-id blob. The on-disk format
 	// is byte-identical to the desktop KanziCompressionPlugin, so PC <-> Android payloads interoperate.
 	public static volatile CompressionPlugin altCompression = null;
-	public static volatile boolean altCompressionEnabled = false;
+
+	/** Text-payload codec selection (the "Compression" setting), applied uniformly to text, shareable URLs and
+	 *  steganograms — they all route through {@link #encryptPayloadVer3}. "Disabled" is the caller passing
+	 *  {@code compress=false}; these constants pick WHICH codec when {@code compress=true}. Mirrors the desktop
+	 *  Encryptor.textCompressionCodec; the on-disk format is byte-identical so PC <-> Android interoperate. */
+	public static final int TEXT_CODEC_AUTO  = 0; // best available: LZMA, or min(LZMA, Kanzi, raw) when ENABLE_KANZI
+	public static final int TEXT_CODEC_LZMA  = 1; // force LZMA  (kept only if it shrinks the payload)
+	public static final int TEXT_CODEC_KANZI = 2; // force Kanzi (kept only if it shrinks the payload; LZMA fallback if absent)
+	public static volatile int textCompressionCodec = TEXT_CODEC_AUTO;
+
+	/** Display-only record of which codec produced the bytes of the most recent text-payload compression (set
+	 *  by {@link #compressTextPayload}); used by the steganogram capacity readout. Never affects decode. */
+	public static final String METHOD_NONE  = "None";
+	public static final String METHOD_LZMA  = "LZMA";
+	public static final String METHOD_KANZI = "Kanzi";
+	public static volatile String lastTextCompressionMethod = METHOD_NONE;
+
 	static {
 		try { altCompression = new com.paranoiaworks.sse.compress.KanziCompressionPlugin(); }
 		catch (Throwable t) { altCompression = null; } // decode gracefully falls back to LZMA-only
@@ -1441,8 +1514,18 @@ public class Encryptor {
 		// no bloat on random); Auto-compressible and Zstandard use the adaptive level (job-size tiers, RAM-
 		// capped). Explicit Deflate (origCompress==1) opts out of zstd. Without native zstd: classic
 		// DEFLATE/STORE (decoder-first). Decode auto-detects the method (ZipArchiveInputStream).
-		//if(DynamicConfig.isZstdEncodeAvailable() && origCompress != 1) {
-		if(NativeZstd.isNativeCodeAvailable() && origCompress == 3) {
+		// Method from the 0/1/2/3 choice (origCompress; `compress` already resolved 0/1 for AUTO): Disabled(0) ->
+		// STORE always; Deflate(1) -> DEFLATE; Zstandard(3) -> zstd when the native encoder is present (else an
+		// honest DEFLATE fallback); Auto(2) -> zstd when ENABLE_ZSTD+native (L1 incompressible / adaptive
+		// compressible), otherwise classic STORE/DEFLATE by compressibility. Mirrors the desktop/Mac engine.
+		// Decode auto-detects the method (ZipArchiveInputStream).
+		boolean useZstd = (origCompress == 3 && NativeZstd.isNativeCodeAvailable())
+		               || (origCompress == 2 && DynamicConfig.isZstdEncodeAvailable());
+		if(origCompress == 0) {
+			zipOutputStream.setMethod(ZipArchiveOutputStream.STORED);
+			compress = 0;
+		}
+		else if(useZstd) {
 			boolean compressible = (compress == 1) || (origCompress == 3);   // Auto-compressible, or forced Zstandard
 			zipOutputStream.setMethod(ZipArchiveOutputStream.ZSTD);
 			long zstdTotal = zstdTotalBytes(inputFile, progressBarToken);
@@ -1450,7 +1533,7 @@ public class Encryptor {
 			zipOutputStream.setZstdWorkers(compressible ? DynamicConfig.zstdWorkersForTotal(zstdTotal) : 0);
 			compress = 1;   // entries take the stream's ZSTD method (skip STORED); the level already chose L1 vs adaptive
 		}
-		else if(compress == 1 || origCompress == 3) {
+		else if(compress == 1 || origCompress == 3) {   // Deflate, Auto-compressible (non-zstd), or Zstandard w/o native
 			zipOutputStream.setMethod(ZipArchiveOutputStream.DEFLATED);
 			compress = 1;
 		}

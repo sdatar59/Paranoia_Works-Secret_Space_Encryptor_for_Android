@@ -249,7 +249,7 @@
 	<string name="fe_favouriteDialog_homeDir">Directorio de Inicio</string>
 	<string name="fe_favouriteDialog_encFileDir">Directorio de Archivos Cifrados</string>
 	<string name="fe_favouriteDialog_decFileDir">Directorio de Archivos Descifrados</string>
-	<string name="fe_steganogramsDir">Steganograms Directory</string>
+	<string name="fe_steganogramsDir">Directorio de esteganogramas</string>
 	<string name="fe_favouriteDialog_setHome_confirmTitle">Establecer Inicio</string>
 	<string name="fe_favouriteDialog_setHome_confirmQuestion"><![CDATA[¿Establecer el dir actual como Inicio?<br/><small>(<1>)</small>]]></string>
 	<string name="fe_favouriteDialog_setHome_confirm"><![CDATA[Nuevo Dir de Inicio:<br/><small><1></small>]]></string>
@@ -308,12 +308,12 @@
 	<string name="me_loadFromFile">Cargar desde Archivo</string>
 	<string name="me_pasteFromClipboard">Pegar desde Portapapeles</string>
 	<string name="me_noTextToExport">no hay texto para exportar</string>
-	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
-	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
-	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Warning:</b> The resulting link is quite long (%d characters). This may lead to problems with some browsers.</small>]]></string>
+	<string name="me_copyToClipboardAsUrl">Copiar al Portapapeles como URL</string>
+	<string name="me_urlCopiedToClipboard"><![CDATA[URL copiada al portapapeles del sistema.<br/><br/><small><b>Nota:</b> La URL usa codificación AES-256 + Base62 independientemente de la configuración de cifrado actual.</small>]]></string>
+	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Advertencia:</b> El enlace resultante es bastante largo (%d caracteres). Esto puede causar problemas con algunos navegadores.</small>]]></string>
 	<string name="me_urlContainsFile">Este enlace contiene un archivo cifrado:</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Advertencia:</b> Guarda y abre archivos solo desde enlaces en los que confíes. Un archivo descifrado puede contener cualquier cosa &#8212; trátalo como cualquier descarga de Internet.]]></string>
-	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
+	<string name="me_urlRequiresDecryptedText"><![CDATA[Esta operación requiere que haya texto sin cifrar disponible (se volverá a cifrar con AES + Base62).]]></string>
 
 	<string name="pwv_start_helpMe">¡Ayúdame a entrar!</string>
 	<string name="pwv_folder_text">Carpeta</string>

@@ -24,7 +24,6 @@ import java.util.ArrayList;
  * Various tools for working with "Special Commands"
  *
  * @author Paranoia Works
- * @version 1.0.4
  */
 
 public class SpecialCommands {
@@ -119,13 +118,6 @@ public class SpecialCommands {
 
                                 showStandardOkDialogAndCancel(c, dialog);
                             }
-							else if(commandParsed[1].equals("zstd"))
-                            {
-                                sdh.addOrReplaceItem("SC_Common","SpecialCommand:Temp-Zstd", "true");
-                                sdh.save();
-
-                                showStandardOkDialogAndCancel(c, dialog);
-                            }
                             else throw new IllegalArgumentException();
                         }
                         else if(commandParsed[0].equals("disable"))
@@ -140,13 +132,6 @@ public class SpecialCommands {
                             else if(commandParsed[1].equals("debuginfo"))
                             {
                                 sdh.addOrReplacePersistentDataObject("SpecialCommand:DebugInfo", false);
-                                sdh.save();
-
-                                showStandardOkDialogAndCancel(c, dialog);
-                            }
-							else if(commandParsed[1].equals("zstd"))
-                            {
-                                sdh.addOrReplaceItem("SC_Common","SpecialCommand:Temp-Zstd", "false");
                                 sdh.save();
 
                                 showStandardOkDialogAndCancel(c, dialog);

@@ -105,7 +105,6 @@ import ext.os.misc.AutoResizeTextView;
  * Password Vault activity class
  *
  * @author Paranoia Works
- * @version 2.1.1
  */
 public class PasswordVaultActivity extends CryptActivity implements Lockable {
 

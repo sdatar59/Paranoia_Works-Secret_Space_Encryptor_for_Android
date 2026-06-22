@@ -249,7 +249,7 @@
 	<string name="fe_favouriteDialog_homeDir">होम डायरेक्टरी</string>
 	<string name="fe_favouriteDialog_encFileDir">एन्क्रिप्टेड फ़ाइल डायरेक्टरी</string>
 	<string name="fe_favouriteDialog_decFileDir">डिक्रिप्टेड फ़ाइल डायरेक्टरी</string>
-	<string name="fe_steganogramsDir">Steganograms Directory</string>
+	<string name="fe_steganogramsDir">स्टेगनोग्राम निर्देशिका</string>
 	<string name="fe_favouriteDialog_setHome_confirmTitle">होम सेट करें</string>
 	<string name="fe_favouriteDialog_setHome_confirmQuestion"><![CDATA[वर्तमान डायरेक्टरी को होम के रूप में सेट करें?<br/><small>(<1>)</small>]]></string>
 	<string name="fe_favouriteDialog_setHome_confirm"><![CDATA[नई होम डायरेक्टरी:<br/><small><1></small>]]></string>
@@ -308,12 +308,12 @@
 	<string name="me_loadFromFile">फ़ाइल से लोड करें</string>
 	<string name="me_pasteFromClipboard">क्लिपबोर्ड से पेस्ट करें</string>
 	<string name="me_noTextToExport">निर्यात करने के लिए कोई टेक्स्ट नहीं</string>
-	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
-	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
-	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Warning:</b> The resulting link is quite long (%d characters). This may lead to problems with some browsers.</small>]]></string>
+	<string name="me_copyToClipboardAsUrl">URL के रूप में क्लिपबोर्ड पर कॉपी करें</string>
+	<string name="me_urlCopiedToClipboard"><![CDATA[URL सिस्टम क्लिपबोर्ड पर कॉपी की गई।<br/><br/><small><b>नोट:</b> वर्तमान एन्क्रिप्शन सेटिंग्स की परवाह किए बिना URL, AES-256 + Base62 एन्कोडिंग का उपयोग करता है।</small>]]></string>
+	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>चेतावनी:</b> परिणामी लिंक काफी लंबा है (%d वर्ण)। इससे कुछ ब्राउज़रों में समस्याएँ हो सकती हैं।</small>]]></string>
 	<string name="me_urlContainsFile">इस लिंक में एक एन्क्रिप्टेड फ़ाइल है:</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>चेतावनी:</b> केवल उन्हीं लिंक से फ़ाइलें सहेजें और खोलें जिन पर आप भरोसा करते हैं। डिक्रिप्ट की गई फ़ाइल में कुछ भी हो सकता है &#8212; इसे इंटरनेट से किसी भी डाउनलोड की तरह ही समझें।]]></string>
-	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
+	<string name="me_urlRequiresDecryptedText"><![CDATA[इस ऑपरेशन के लिए अनएन्क्रिप्टेड टेक्स्ट का उपलब्ध होना आवश्यक है (इसे AES + Base62 का उपयोग करके फिर से एन्क्रिप्ट किया जाएगा)।]]></string>
 
 	<string name="pwv_start_helpMe">अंदर आने में मेरी मदद करें!</string>
 	<string name="pwv_folder_text">फ़ोल्डर</string>

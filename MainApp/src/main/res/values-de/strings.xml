@@ -249,7 +249,7 @@
 	<string name="fe_favouriteDialog_homeDir">Home-Verzeichnis</string>
 	<string name="fe_favouriteDialog_encFileDir">Verzeichnis für verschlüsselte Dateien</string>
 	<string name="fe_favouriteDialog_decFileDir">Verzeichnis für entschlüsselte Dateien</string>
-	<string name="fe_steganogramsDir">Steganograms Directory</string>
+	<string name="fe_steganogramsDir">Steganogramm-Verzeichnis</string>
 	<string name="fe_favouriteDialog_setHome_confirmTitle">Home festlegen</string>
 	<string name="fe_favouriteDialog_setHome_confirmQuestion"><![CDATA[Aktuelles Verzeichnis als Home festlegen?<br/><small>(<1>)</small>]]></string>
 	<string name="fe_favouriteDialog_setHome_confirm"><![CDATA[Neues Home-Verzeichnis:<br/><small><1></small>]]></string>
@@ -308,12 +308,12 @@
 	<string name="me_loadFromFile">Aus Datei laden</string>
 	<string name="me_pasteFromClipboard">Aus Zwischenablage einfügen</string>
 	<string name="me_noTextToExport">Kein Text zum Exportieren</string>
-	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
-	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
-	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Warning:</b> The resulting link is quite long (%d characters). This may lead to problems with some browsers.</small>]]></string>
+	<string name="me_copyToClipboardAsUrl">Als URL in Zwischenablage kopieren</string>
+	<string name="me_urlCopiedToClipboard"><![CDATA[URL in die Systemzwischenablage kopiert.<br/><br/><small><b>Hinweis:</b> Die URL verwendet AES-256 + Base62-Kodierung unabhängig von den aktuellen Verschlüsselungseinstellungen.</small>]]></string>
+	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Warnung:</b> Der resultierende Link ist ziemlich lang (%d Zeichen). Dies kann zu Problemen mit einigen Browsern führen.</small>]]></string>
 	<string name="me_urlContainsFile">Dieser Link enthält eine verschlüsselte Datei:</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Achtung:</b> Speichern und öffnen Sie Dateien nur über Links, denen Sie vertrauen. Eine entschlüsselte Datei kann beliebige Inhalte enthalten &#8212; behandeln Sie sie wie jeden Download aus dem Internet.]]></string>
-	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
+	<string name="me_urlRequiresDecryptedText"><![CDATA[Dieser Vorgang erfordert verfügbaren unverschlüsselten Text (er wird mit AES + Base62 neu verschlüsselt).]]></string>
 
 	<string name="pwv_start_helpMe">Hilf mir reinzukommen!</string>
 	<string name="pwv_folder_text">Ordner</string>

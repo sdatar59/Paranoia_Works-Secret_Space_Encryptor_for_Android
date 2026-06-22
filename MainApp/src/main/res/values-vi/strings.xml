@@ -249,7 +249,7 @@
     <string name="fe_favouriteDialog_homeDir">Thư mục chính</string>
     <string name="fe_favouriteDialog_encFileDir">Thư mục tệp mã hóa</string>
     <string name="fe_favouriteDialog_decFileDir">Thư mục tệp giải mã</string>
-    <string name="fe_steganogramsDir">Steganograms Directory</string>
+    <string name="fe_steganogramsDir">Thư mục Steganogram</string>
     <string name="fe_favouriteDialog_setHome_confirmTitle">Đặt thư mục chính</string>
     <string name="fe_favouriteDialog_setHome_confirmQuestion"><![CDATA[Đặt thư mục hiện tại làm thư mục chính?<br/><small>(<1>)</small>]]></string>
     <string name="fe_favouriteDialog_setHome_confirm"><![CDATA[Thư mục chính mới:<br/><small><1></small>]]></string>
@@ -308,12 +308,12 @@
     <string name="me_loadFromFile">Tải từ Tệp</string>
     <string name="me_pasteFromClipboard">Dán từ Clipboard</string>
     <string name="me_noTextToExport">không có văn bản để xuất</string>
-    <string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
-    <string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
-	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Warning:</b> The resulting link is quite long (%d characters). This may lead to problems with some browsers.</small>]]></string>
+    <string name="me_copyToClipboardAsUrl">Sao chép vào Clipboard dưới dạng URL</string>
+    <string name="me_urlCopiedToClipboard"><![CDATA[Đã sao chép URL vào bộ nhớ tạm hệ thống.<br/><br/><small><b>Lưu ý:</b> URL sử dụng mã hóa AES-256 + Base62 bất kể cài đặt mã hóa hiện tại.</small>]]></string>
+	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Cảnh báo:</b> Liên kết tạo ra khá dài (%d ký tự). Điều này có thể gây ra sự cố với một số trình duyệt.</small>]]></string>
 	<string name="me_urlContainsFile">Liên kết này chứa một tệp đã mã hóa:</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Cảnh báo:</b> Chỉ lưu và mở tệp từ những liên kết mà bạn tin tưởng. Một tệp đã giải mã có thể chứa bất cứ thứ gì &#8212; hãy xem nó như mọi tệp tải xuống từ Internet.]]></string>
-    <string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
+    <string name="me_urlRequiresDecryptedText"><![CDATA[Thao tác này yêu cầu có sẵn văn bản chưa mã hóa (nó sẽ được mã hóa lại bằng AES + Base62).]]></string>
 
     <string name="pwv_start_helpMe">Giúp tôi vào!</string>
     <string name="pwv_folder_text">Thư mục</string>

@@ -251,7 +251,7 @@
 	<string name="fe_favouriteDialog_homeDir">主目录</string>
 	<string name="fe_favouriteDialog_encFileDir">加密文件目录</string>
 	<string name="fe_favouriteDialog_decFileDir">解密文件目录</string>
-	<string name="fe_steganogramsDir">Steganograms Directory</string>
+	<string name="fe_steganogramsDir">隐写图目录</string>
 	<string name="fe_favouriteDialog_setHome_confirmTitle">设置主目录</string>
 	<string name="fe_favouriteDialog_setHome_confirmQuestion"><![CDATA[将当前目录设置为主目录？<br/><small>(<1>)</small>]]></string>
 	<string name="fe_favouriteDialog_setHome_confirm"><![CDATA[新的主目录：<br/><small><1></small>]]></string>
@@ -310,12 +310,12 @@
 	<string name="me_loadFromFile">从文件加载</string>
 	<string name="me_pasteFromClipboard">从剪贴板粘贴</string>
 	<string name="me_noTextToExport">没有要导出的文本</string>
-	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
-	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
-	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Warning:</b> The resulting link is quite long (%d characters). This may lead to problems with some browsers.</small>]]></string>
+	<string name="me_copyToClipboardAsUrl">复制为 URL 到剪贴板</string>
+	<string name="me_urlCopiedToClipboard"><![CDATA[URL 已复制到系统剪贴板。<br/><br/><small><b>注意:</b> 无论当前加密设置如何，该 URL 均使用 AES-256 + Base62 编码。</small>]]></string>
+	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>警告:</b> 生成的链接相当长（%d 个字符）。这可能会导致某些浏览器出现问题。</small>]]></string>
 	<string name="me_urlContainsFile">此链接包含一个加密文件：</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>警告：</b>请仅保存和打开来自您信任的链接的文件。解密后的文件可能包含任何内容 &#8212; 请像对待任何来自互联网的下载一样对待它。]]></string>
-	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
+	<string name="me_urlRequiresDecryptedText"><![CDATA[此操作需要有可用的未加密文本（将使用 AES + Base62 重新加密）。]]></string>
 	
 	<!-- PasswordVault Activity -->
 	<string name="pwv_start_helpMe">帮我登录！</string>

@@ -249,7 +249,7 @@
 	<string name="fe_favouriteDialog_homeDir">홈 디렉터리</string>
 	<string name="fe_favouriteDialog_encFileDir">암호화된 파일 디렉터리</string>
 	<string name="fe_favouriteDialog_decFileDir">복호화된 파일 디렉터리</string>
-	<string name="fe_steganogramsDir">Steganograms Directory</string>
+	<string name="fe_steganogramsDir">스테가노그램 폴더</string>
 	<string name="fe_favouriteDialog_setHome_confirmTitle">홈 설정</string>
 	<string name="fe_favouriteDialog_setHome_confirmQuestion"><![CDATA[현재 디렉터리를 홈으로 설정하시겠습니까?<br/><small>(<1>)</small>]]></string>
 	<string name="fe_favouriteDialog_setHome_confirm"><![CDATA[새 홈 디렉터리:<br/><small><1></small>]]></string>
@@ -308,12 +308,12 @@
 	<string name="me_loadFromFile">파일에서 로드</string>
 	<string name="me_pasteFromClipboard">클립보드에서 붙여넣기</string>
 	<string name="me_noTextToExport">내보낼 텍스트가 없습니다</string>
-	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
-	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
-	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Warning:</b> The resulting link is quite long (%d characters). This may lead to problems with some browsers.</small>]]></string>
+	<string name="me_copyToClipboardAsUrl">URL로 클립보드에 복사</string>
+	<string name="me_urlCopiedToClipboard"><![CDATA[URL을 시스템 클립보드에 복사했습니다.<br/><br/><small><b>참고:</b> URL은 현재 암호화 설정과 관계없이 AES-256 + Base62 인코딩을 사용합니다.</small>]]></string>
+	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>경고:</b> 생성된 링크가 상당히 깁니다 (%d자). 일부 브라우저에서 문제가 발생할 수 있습니다.</small>]]></string>
 	<string name="me_urlContainsFile">이 링크에는 암호화된 파일이 포함되어 있습니다:</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>경고:</b> 신뢰할 수 있는 링크에서만 파일을 저장하고 여십시오. 복호화된 파일에는 무엇이든 들어 있을 수 있습니다 &#8212; 인터넷에서 받은 다운로드와 동일하게 취급하십시오.]]></string>
-	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
+	<string name="me_urlRequiresDecryptedText"><![CDATA[이 작업에는 암호화되지 않은 텍스트가 필요합니다 (AES + Base62를 사용하여 다시 암호화됩니다).]]></string>
 
 	<string name="pwv_start_helpMe">도와주세요!</string>
 	<string name="pwv_folder_text">폴더</string>

@@ -250,7 +250,7 @@
 	<string name="fe_favouriteDialog_homeDir">Domovský adresář</string>
 	<string name="fe_favouriteDialog_encFileDir">Adresář pro šifrované soubory</string>
 	<string name="fe_favouriteDialog_decFileDir">Adresář pro dešifrované soubory</string>
-	<string name="fe_steganogramsDir">Steganograms Directory</string>
+	<string name="fe_steganogramsDir">Adresář steganogramů</string>
 	<string name="fe_readOnlyWarningTitle">Pouze pro čtení</string>
 	<string name="fe_fileaction_itemsFragment">položek</string>
 	<string name="fe_kitkatIssue"><![CDATA[<br/><hr/><br/><small>Poznámka:<br/> Pravděpodobně &quot;KitKat (Android 4.4) readonly external SD card limitation&quot;.</small>]]></string>
@@ -309,12 +309,12 @@
 	<string name="me_loadFromFile">Načíst ze souboru</string>
 	<string name="me_pasteFromClipboard">Vložit ze schránky</string>
 	<string name="me_noTextToExport">žádný text k exportu</string>
-	<string name="me_copyToClipboardAsUrl">Copy to Clipboard as URL</string>
-	<string name="me_urlCopiedToClipboard"><![CDATA[URL copied to system clipboard.<br/><br/><small><b>Note:</b> The URL uses AES-256 + Base62 encoding regardless of the current encryption settings.</small>]]></string>
-	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Warning:</b> The resulting link is quite long (%d characters). This may lead to problems with some browsers.</small>]]></string>
+	<string name="me_copyToClipboardAsUrl">Kopírovat do schránky jako URL</string>
+	<string name="me_urlCopiedToClipboard"><![CDATA[URL zkopírována do systémové schránky.<br/><br/><small><b>Poznámka:</b> URL používá kódování AES-256 + Base62 bez ohledu na aktuální nastavení šifrování.</small>]]></string>
+	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Upozornění:</b> Výsledný odkaz je poměrně dlouhý (%d znaků). To může způsobit problémy s některými prohlížeči.</small>]]></string>
 	<string name="me_urlContainsFile">Tento odkaz obsahuje zašifrovaný soubor:</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Upozornění:</b> Ukládejte a otevírejte soubory pouze z odkazů, kterým důvěřujete. Dešifrovaný soubor může obsahovat cokoli &#8212; zacházejte s ním jako s jakýmkoli stahováním z internetu.]]></string>
-	<string name="me_urlRequiresDecryptedText"><![CDATA[This operation requires unencrypted text to be available (it will be re-encrypted using AES + Base62).]]></string>
+	<string name="me_urlRequiresDecryptedText"><![CDATA[Tato operace vyžaduje dostupný nezašifrovaný text (bude znovu zašifrován pomocí AES + Base62).]]></string>
 	
 	<!-- PasswordVault Activity -->
 	<string name="pwv_start_helpMe">Pokračovat do správce hesel!</string>

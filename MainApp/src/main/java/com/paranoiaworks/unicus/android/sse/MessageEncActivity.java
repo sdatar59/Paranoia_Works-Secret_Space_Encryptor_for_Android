@@ -70,7 +70,6 @@ import sse.org.bouncycastle.crypto.InvalidCipherTextException;
  * Message Encryptor activity class
  *
  * @author Paranoia Works
- * @version 1.2.3
  */
 public class MessageEncActivity extends CryptActivity implements Lockable {
 
@@ -168,6 +167,10 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
         hideInfoMessages = settingDataHolder.getItemAsBoolean("SC_MessageEnc", "SI_HideInfoMessage");
         finalEncoding = settingDataHolder.getItemAsInt("SC_MessageEnc", "SI_FinalEncoding");
         compression = settingDataHolder.getItemAsInt("SC_MessageEnc", "SI_Compression");
+        // SI_Compression: 0=Disabled, 1=Auto, 2=LZMA, 3=Kanzi. Set the engine codec globally so it governs
+        // text, shareable URLs AND steganograms (all route through Encryptor.encryptPayloadVer3). 'compression
+        // >= 1' is the per-call compress flag (Disabled -> no compression). Decode sniffs LZMA vs Kanzi.
+        Encryptor.textCompressionCodec = Math.max(0, compression - 1); // 1->AUTO, 2->LZMA, 3->KANZI
         addWhiteSpace = settingDataHolder.getItemAsInt("SC_MessageEnc", "SI_AddWhiteSpace");
         lockOnPause = settingDataHolder.getItemAsInt("SC_MessageEnc", "SI_LockScreenTimeTE");
         askOnLeave = settingDataHolder.getItemAsBoolean("SC_Common", "SI_AskIfReturnToMainPage");
@@ -354,21 +357,26 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
                 }
 
                 List<String> title = new ArrayList<String>();
+                List<Integer> icon = new ArrayList<Integer>();
                 List<Object> tag = new ArrayList<Object>();
 
                 title.add(getResources().getString(R.string.me_copyToClipboard));
+                icon.add(null);
                 tag.add("me_copyToClipboard_Enc");
                 if (android.os.Build.VERSION.SDK_INT >= 21) {
                     title.add(getResources().getString(R.string.me_saveToFile));
+                    icon.add(null);
                     tag.add("me_saveToFile_Enc");
                 }
 
                 title.add(getResources().getString(R.string.me_sendToApp));
+                icon.add(null);
                 tag.add("me_sendToApp_Enc");
                 title.add(getResources().getString(R.string.me_copyToClipboardAsUrl));
+                icon.add(R.drawable.link_icon);   // URL export icon (parity with FE fileactionDialog_encryptAsUrl)
                 tag.add("me_copyToClipboardAsUrl_Enc");
 
-                SelectionDialog exportEncryptedDialog = new SelectionDialog(v, title, null, null, tag,
+                SelectionDialog exportEncryptedDialog = new SelectionDialog(v, title, null, icon, tag,
                         Helpers.capitalizeAllFirstLetters(getResources().getString(R.string.me_encHint)));
                 exportEncryptedDialog.setMessageCode(MEA_MESSAGE_EXPORT_ENCRYPTED_DIALOG);
                 if (exportEncryptedDialog != null) exportEncryptedDialog.show();
@@ -1398,15 +1406,9 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
 
                 //+ Process
                 try {
-                    // SI_Compression: 0=off, 1=LZMA, 2=Kanzi (experimental). altCompressionEnabled is set
-                    // transiently so ONLY this text encrypt may use Kanzi; URL/other encrypts stay on LZMA.
-                    Encryptor.altCompressionEnabled = (compression == 2);
-                    String encOut;
-                    try {
-                        encOut = encryptor.encryptString(text, finalEncoding, addWhiteSpace, compression >= 1);
-                    } finally {
-                        Encryptor.altCompressionEnabled = false;
-                    }
+                    // The codec was applied globally from SI_Compression (see onCreate); it governs text, URL
+                    // and steg uniformly. 'compression >= 1' disables compression only for the "Disabled" option.
+                    String encOut = encryptor.encryptString(text, finalEncoding, addWhiteSpace, compression >= 1);
                     universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_TEXT_ENCRYPT_SETOUTPUT, encOut));
                 } catch (Throwable t) {
                     String msg = t.getMessage() != null ? t.getMessage() : "";

@@ -87,7 +87,6 @@ import ext.com.nononsenseapps.filepicker.FilePickerActivity;
  * File Encryptor activity class
  *
  * @author Paranoia Works
- * @version 1.1.18
  */
 public class FileEncActivity extends CryptActivity implements Lockable {
 
@@ -328,10 +327,10 @@ public class FileEncActivity extends CryptActivity implements Lockable {
             @Override
             public void onClick(View v) {
                 // Compression-method picker (parity with the desktop/Mac dropdown), via the app's own
-                // SelectionDialog. Offered options are gated on whether zstd encode is usable:
-                // off -> Disabled/Auto/Deflate; on -> Auto/Deflate/Zstandard (no "Disabled": in zstd mode a
-                // would-be-store entry is written as L1). The chosen method comes back as the item TAG
-                // through FEA_MESSAGE_DIALOG_SELECT_COMPRESSION in processMessage().
+                // SelectionDialog. ALL FOUR options are always offered (Disabled/Auto/Deflate/Zstandard);
+                // only "Auto" changes behaviour with the ENABLE_ZSTD build flag (the engine decides the actual
+                // ZIP method). The chosen method comes back as the item TAG through
+                // FEA_MESSAGE_DIALOG_SELECT_COMPRESSION in processMessage().
                 List<String> title = new ArrayList<String>();
                 List<String> comment = new ArrayList<String>();
                 List<Integer> icon = new ArrayList<Integer>();
@@ -2044,11 +2043,10 @@ public class FileEncActivity extends CryptActivity implements Lockable {
     /**
      * Initialize ENC/DEC ProgressBar
      */
-    /** Compression-method codes offered in the picker, gated on whether zstd ENCODE is usable - mirrors the
-     *  desktop SettingsDialogFE and Mac CompressionMode.offered:
-     *    zstd off -> Disabled(0), Auto(2), Deflate(1);   zstd on -> Auto(2), Deflate(1), Zstandard(3). */
+    /** Compression-method codes ALWAYS offered in the picker (parity with the desktop SettingsDialogFE and Mac):
+     *  Disabled(0), Auto(2), Deflate(1), Zstandard(3). Only "Auto" changes behaviour with the ENABLE_ZSTD build
+     *  flag; the engine (zipAndEncryptFile) decides the actual ZIP method. */
     private int[] offeredCompressionCodes() {
-        //return DynamicConfig.isZstdEncodeAvailable() ? new int[]{2, 1, 3} : new int[]{0, 2, 1};
         return new int[]{0, 2, 1, 3};
     }
 
@@ -2056,7 +2054,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
         switch (code) {
             case 0:  return getResources().getString(R.string.fe_compression_disabled);
             case 1:  return getResources().getString(R.string.fe_compression_deflate);
-            case 3:  return getResources().getString(R.string.fe_compression_zstandard);
+            case 3:  return getResources().getString(R.string.fe_compression_zstandard) + " (experimental)";
             default: return getResources().getString(R.string.fe_compression_auto);
         }
     }
@@ -2632,6 +2630,12 @@ public class FileEncActivity extends CryptActivity implements Lockable {
 
                 if (chosenFile != null) {
                     try {
+                        // Steganograms compress on the TEXT codec axis (Encryptor.textCompressionCodec), NOT the FE
+                        // zstd picker. Honor the Text Encryptor's SI_Compression choice here too, like the URL path
+                        // above + MessageEncActivity. Steg ALWAYS compresses (engine forces compress=true), so
+                        // Disabled/Auto both map to AUTO via Math.max — i.e. "Disabled -> Auto" for steg.
+                        int teComp = settingDataHolder.getItemAsInt("SC_MessageEnc", "SI_Compression");
+                        Encryptor.textCompressionCodec = Math.max(0, teComp - 1); // 0/1->AUTO, 2->LZMA, 3->KANZI
                         SteganogramSettingsDialog ssd = new SteganogramSettingsDialog(this, chosenFile, FEA_MESSAGE_DIALOG_CREATE_STEGANOGRAM,
                                 stegoAlgorithm, getSteganoEncryptor(), pendingStegoSourceFile, null);
                         ssd.show();
@@ -3092,7 +3096,11 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                     fis.close();
                     byte[] fileBytes = bos.toByteArray();
 
-                    final String url = getSteganoEncryptor().encryptFileToBase62Url(sourceFile.getName(), fileBytes, true);
+                    // Apply the Text-Encryptor "Compression" setting (SI_Compression: 0=Disabled,1=Auto,2=LZMA,
+                    // 3=Kanzi) so a shareable file-URL uses the same codec as the TE; Disabled -> no compression.
+                    int teComp = settingDataHolder.getItemAsInt("SC_MessageEnc", "SI_Compression");
+                    Encryptor.textCompressionCodec = Math.max(0, teComp - 1); // 1->AUTO, 2->LZMA, 3->KANZI
+                    final String url = getSteganoEncryptor().encryptFileToBase62Url(sourceFile.getName(), fileBytes, teComp >= 1);
 
                     runOnUiThread(new Runnable() {
                         public void run() {
