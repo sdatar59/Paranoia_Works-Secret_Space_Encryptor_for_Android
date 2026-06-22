@@ -309,11 +309,11 @@
 	<string name="me_pasteFromClipboard">Coller depuis le Presse-papiers</string>
 	<string name="me_noTextToExport">aucun texte à exporter</string>
 	<string name="me_copyToClipboardAsUrl">Copier dans le Presse-papiers comme URL</string>
-	<string name="me_urlCopiedToClipboard"><![CDATA[URL copiée dans le presse-papiers du système.<br/><br/><small><b>Remarque :</b> L'URL utilise l'encodage AES-256 + Base62 quels que soient les paramètres de chiffrement actuels.</small>]]></string>
+	<string name="me_urlCopiedToClipboard"><![CDATA[URL copiée dans le presse-papiers du système.<br/><br/><small><b>Remarque :</b> L\'URL utilise l\'encodage AES-256 + Base62 quels que soient les paramètres de chiffrement actuels.</small>]]></string>
 	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Avertissement :</b> Le lien résultant est assez long (%d caractères). Cela peut entraîner des problèmes avec certains navigateurs.</small>]]></string>
 	<string name="me_urlContainsFile">Ce lien contient un fichier chiffré :</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Avertissement :</b> N\'enregistrez et n\'ouvrez des fichiers qu\'à partir de liens de confiance. Un fichier déchiffré peut contenir n\'importe quoi &#8212; traitez-le comme tout téléchargement provenant d\'Internet.]]></string>
-	<string name="me_urlRequiresDecryptedText"><![CDATA[Cette opération nécessite la disponibilité d'un texte non chiffré (il sera rechiffré avec AES + Base62).]]></string>
+	<string name="me_urlRequiresDecryptedText"><![CDATA[Cette opération nécessite la disponibilité d\'un texte non chiffré (il sera rechiffré avec AES + Base62).]]></string>
 
 	<string name="pwv_start_helpMe">Aidez-moi à entrer !</string>
 	<string name="pwv_folder_text">Dossier</string>

@@ -309,7 +309,7 @@
 	<string name="me_pasteFromClipboard">Incolla da Appunti</string>
 	<string name="me_noTextToExport">nessun testo da esportare</string>
 	<string name="me_copyToClipboardAsUrl">Copia negli Appunti come URL</string>
-	<string name="me_urlCopiedToClipboard"><![CDATA[URL copiato negli appunti di sistema.<br/><br/><small><b>Nota:</b> L'URL usa la codifica AES-256 + Base62 indipendentemente dalle impostazioni di cifratura correnti.</small>]]></string>
+	<string name="me_urlCopiedToClipboard"><![CDATA[URL copiato negli appunti di sistema.<br/><br/><small><b>Nota:</b> L\'URL usa la codifica AES-256 + Base62 indipendentemente dalle impostazioni di cifratura correnti.</small>]]></string>
 	<string name="me_urlTooLong"><![CDATA[<br/><br/><small><b>Avviso:</b> Il link risultante è piuttosto lungo (%d caratteri). Questo potrebbe causare problemi con alcuni browser.</small>]]></string>
 	<string name="me_urlContainsFile">Questo link contiene un file cifrato:</string>
 	<string name="me_urlFileSafetyWarning"><![CDATA[<b>Attenzione:</b> Salva e apri i file solo da link di cui ti fidi. Un file decifrato può contenere qualsiasi cosa &#8212; trattalo come un qualsiasi download da Internet.]]></string>
