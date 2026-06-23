@@ -17,7 +17,7 @@
 		>
 		<TableLayout
 			android:layout_height="wrap_content"
-			android:layout_width="400dp"
+			android:layout_width="wrap_content"
 			>
 			<FrameLayout
 				android:layout_width="fill_parent"
@@ -157,6 +157,15 @@
 					android:layout_marginBottom="8.0dp"
 					android:background="@color/grey"
 				/>
+				<!-- Width pin: a wide, 0-height spacer that forces the (content-sized) dialog window to a
+				     stable width, so the live capacity/warning readout can't make the dialog "dance". -->
+				<FrameLayout
+					android:id="@+id/SSD_widthExpander"
+					android:layout_width="1000dp"
+					android:layout_height="1dp"
+					android:layout_marginTop="0.0dp"
+					android:layout_marginBottom="0.0dp"
+					></FrameLayout>
 				<TextView
 					android:id="@+id/SSD_capacityTV"
 					android:text="@string/ssd_capacityLabel"

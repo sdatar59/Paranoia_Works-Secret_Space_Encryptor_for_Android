@@ -100,3 +100,27 @@ function showHand(element)
 	element.style.cursor='hand'; 
 	element.style.cursor='pointer';
 }
+
+async function showSource(url) {
+    try {
+        const response = await fetch(url);
+        
+        if (!response.ok) {
+            throw new Error(`Error: ${response.status}`);
+        }
+        
+        let source = await response.text();
+        
+        source = source.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        source = "<pre>" + source + "</pre>";
+		
+        const sourceWindow = window.open('', 'Source of page', 'height=800,width=800,scrollbars=1,resizable=1');
+        sourceWindow.document.write(source);
+        sourceWindow.document.close();
+        
+        if (window.focus) sourceWindow.focus();
+        
+    } catch (error) {
+        alert("Error: " + error.message);
+    }
+}

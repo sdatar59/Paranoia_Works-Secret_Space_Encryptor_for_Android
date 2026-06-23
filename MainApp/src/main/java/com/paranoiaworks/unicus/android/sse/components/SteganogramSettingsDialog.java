@@ -11,6 +11,7 @@ import android.os.Looper;
 import android.text.Editable;
 import android.text.Html;
 import android.text.TextWatcher;
+import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
 import android.widget.Button;
@@ -83,7 +84,7 @@ public class SteganogramSettingsDialog extends SecureDialog {
 
 	public SteganogramSettingsDialog(Activity context, CryptFileWrapper carrierImage, int parentMessage) throws Exception
 	{
-		super(context);
+		super(context, R.style.Dialog_CustomAlert); // dialog theme used by the app's other custom dialogs
 		System.gc();
 		this.context = context;
 		this.carrierImage = carrierImage;
@@ -97,7 +98,7 @@ public class SteganogramSettingsDialog extends SecureDialog {
 	public SteganogramSettingsDialog(Activity context, CryptFileWrapper carrierImage, int parentMessage,
 			int stegoAlgorithm, Encryptor stegoEncryptor, CryptFileWrapper payloadFile, String payloadText) throws Exception
 	{
-		super(context);
+		super(context, R.style.Dialog_CustomAlert); // dialog theme used by the app's other custom dialogs
 		System.gc();
 		this.context = context;
 		this.carrierImage = carrierImage;
@@ -489,6 +490,16 @@ public class SteganogramSettingsDialog extends SecureDialog {
 		capacityGen++; // invalidate any in-flight async post
 		super.dismiss();
 	}
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        // Width is pinned by the SSD_widthExpander strut in the layout (a wide, 0-height spacer) — the only
+        // approach that reliably holds the width on this app's content-sized dialog window. Here we only
+        // anchor to the top so the live readout's height changes grow downward instead of re-centering the
+        // dialog vertically.
+        getWindow().setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+    }
 
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {

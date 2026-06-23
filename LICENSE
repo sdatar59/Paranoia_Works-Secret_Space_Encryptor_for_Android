@@ -11,7 +11,7 @@ These licences tree is listed below.
 \
 ├── MainApp | MIT License with exceptions (see subdirs) | https://paranoiaworks.mobi
 │   │
-│   ├── jni-pwncenc\cryptopp\ | Public Domain | http://www.cryptopp.com
+│   ├── jni-pwncenc\ | Public Domain + BSD | http://www.cryptopp.com + Meta Platforms (Zstandard)
 │   │
 │   ├── src\main\java\ext\com\andraskindler\quickscroll\ | Apache License Version 2.0 | https://github.com/andraskindler/quickscroll
 │   │
