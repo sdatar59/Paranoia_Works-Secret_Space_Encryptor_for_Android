@@ -10,12 +10,14 @@ export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$HOME/.cargo/=/.cargo/"
 export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$(dirname `pwd`)/=/jni-Blake3mt/"
 # 16KB max-page-size flag dropped — NDK r29 handles 16 KB pages natively.
 
-# This workaround should be removed 
-# after the https://github.com/llvm/llvm-project/commit/95dcaef00379e893dabc61cf598fe51c9d03414e change is merged into the NDK
-OS_RELEASE_ID=$(grep -oP '(?<=^ID=).+' /etc/os-release | tr -d '"')
-if [ "$OS_RELEASE_ID" = "debian" ]; then
-    export RUSTFLAGS="$RUSTFLAGS -C link-args=-Wl,--hash-style=gnu"
-fi
+# blake3mt is built for android-21 (app minSdk 21), but Android's dynamic linker only
+# supports GNU-hash for dlopen() from API 23 (Android 6.0). A gnu-ONLY .so therefore fails
+# to load on API 21-22, silently degrading to the slow pure-Java MAC there. --hash-style=both
+# emits BOTH the sysv .hash (used by API 21-22) and the .gnu.hash (used by API 23+), so the
+# lib loads across the full minSdk-21 range. This is host-independent and deterministic, so it
+# stays byte-reproducible against the F-Droid (Debian) buildserver. (Was previously forced to
+# gnu-only on Debian; that was valid only while this lib targeted API >= 23.)
+export RUSTFLAGS="$RUSTFLAGS -C link-args=-Wl,--hash-style=both"
 
 echo "RUSTFLAGS: $RUSTFLAGS"
 # https://github.com/briansmith/ring/issues/715 ?
