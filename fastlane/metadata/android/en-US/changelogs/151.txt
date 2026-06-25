@@ -1,0 +1,7 @@
+- FIX (3.2.1.1): The native version of the BLAKE3 library causes application crashes on API levels 23 and 24 (Android 6.0 and 7.0).
+- Encrypt File as URL: Encrypts a file and produces a self-contained link.
+- File Encryptor: Experimental support for the Zstandard compression algorithm has been added to FE.
+- Text Encryptor / Steganography: Experimental support for the Kanzi compression algorithm.
+- New compatible web apps are available at: https://pteo.paranoiaworks.mobi
+
+more: https://paranoiaworks.mobi/sse/ssechangelog.htm
