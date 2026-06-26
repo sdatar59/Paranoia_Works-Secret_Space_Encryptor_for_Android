@@ -195,6 +195,25 @@ public class LauncherActivity extends CryptActivity  {
 				// swallow
 			}
 		}
+		else if(settingDataHolder.getItem("SC_Common", "SI_ImportExportPath").equals("???"))
+		{
+			// Path was never successfully resolved on this device (e.g. too few external
+			// directories at first launch on some pre-Android-11 devices). Persist a
+			// guaranteed-writable app-specific fallback so the setting is not stuck on the
+			// "???" sentinel — which made getImportExportDir() return null and crashed every
+			// file/text operation. A real user-chosen path that is merely temporarily
+			// unavailable is intentionally NOT overwritten here (handled at runtime instead).
+			try {
+				File fallback = Helpers.getFallbackImportExportDir(settingDataHolder);
+				if(fallback != null)
+				{
+					settingDataHolder.addOrReplaceItem("SC_Common", "SI_ImportExportPath", fallback.getAbsolutePath());
+					settingDataHolder.save();
+				}
+			} catch (Exception e) {
+				// swallow
+			}
+		}
 
 	}
 

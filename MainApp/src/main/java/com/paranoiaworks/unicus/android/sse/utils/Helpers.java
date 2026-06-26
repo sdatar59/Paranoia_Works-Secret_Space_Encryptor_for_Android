@@ -504,7 +504,50 @@ public class Helpers {
 		} catch (Exception e) {
 			//swallow
 		}
+
+		// Fallback: the configured import/export path can be unusable — missing storage
+		// permission, a custom destination on a removed SD card, or the unresolved "???"
+		// sentinel. Previously this method then returned null, and every caller doing
+		// getImportExportDir(...).getAbsolutePath() crashed with an NPE (e.g. on the common
+		// post-password "set encryptor" path, which breaks ALL file/text operations). Fall
+		// back to a guaranteed-writable app-specific directory so callers never get null.
+		if(importExportDir == null) importExportDir = getFallbackImportExportDir(settingDataHolder);
+
 		return importExportDir;
+	}
+
+	/**
+	 * Guaranteed-writable app-specific fallback directory (no storage permission required),
+	 * used only when the configured import/export path is unavailable. Prefers the
+	 * user-visible external media dir, then the external files dir, then internal storage.
+	 */
+	public static File getFallbackImportExportDir(SettingDataHolder settingDataHolder)
+	{
+		try {
+			Context context = settingDataHolder.getDBHelper().getContext();
+			File base = null;
+
+			File[] mediaDirs = context.getExternalMediaDirs();
+			if(mediaDirs != null && mediaDirs.length > 0 && mediaDirs[0] != null) base = mediaDirs[0];
+			if(base == null) base = context.getExternalFilesDir(null);
+			if(base == null) base = context.getFilesDir(); // internal, always available
+
+			if(base == null) return null;
+			if(!base.exists()) base.mkdirs();
+			if(!(base.exists() && base.canRead())) return null;
+
+			try {
+				new CryptFileWrapper(new CryptFile(base)).createDirectory(context.getResources().getString(R.string.filesSubdir));
+				new CryptFileWrapper(new CryptFile(base)).createDirectory(context.getResources().getString(R.string.textsSubdir));
+				new CryptFileWrapper(new CryptFile(base)).createDirectory(context.getResources().getString(R.string.steganogramsSubDir));
+			} catch (Exception e) {
+				//swallow
+			}
+
+			return base;
+		} catch (Exception e) {
+			return null;
+		}
 	}
 
 	public static boolean isImportExportDirWritable(SettingDataHolder sdh)
