@@ -154,6 +154,14 @@ public class ZipArchiveOutputStream extends ArchiveOutputStream {
     /** Zstandard worker threads for ZSTD entries (0 = single-threaded). */
     private int zstdWorkers = 0;
 
+    /** STREAMED (non-seekable) DEFLATED/ZSTD entries whose known uncompressed size is within this
+     *  margin below 4 GiB could still EXPAND past 4 GiB compressed (worst case: ~3 B per 128 KiB
+     *  block for zstd, ~5 B per 64 KiB block for deflate, on incompressible data). Streamed output
+     *  cannot add a ZIP64 extra after the fact, and without one the data descriptor only has 4-byte
+     *  size fields - so give those entries the ZIP64 treatment preemptively (costs a 20-byte LFH
+     *  extra + 8-byte-sizes data descriptor). 8 MiB is ~25x the worst-case expansion at 4 GiB. */
+    private static final long ZIP64_STREAM_EXPANSION_MARGIN = 8L * 1024 * 1024;
+
     /** ONE shared zstd compressor reused across ALL ZSTD entries of this archive - created lazily on the
      *  first ZSTD entry, ended (not freed) per entry, and freed once at finish()/destroy(). Reusing the
      *  native CCtx avoids re-allocating its level-sized workspace (and re-spawning MT workers) for every
@@ -560,6 +568,13 @@ public class ZipArchiveOutputStream extends ArchiveOutputStream {
             throw new Zip64RequiredException(Zip64RequiredException
                                              .getEntryTooBigMessage(entry.entry));
         }
+        // Streamed output cannot go back and add a ZIP64 extra; without one the data descriptor
+        // has 4-byte size fields and a >= 4 GiB size would be silently TRUNCATED (mod 2^32).
+        // Should be unreachable (see ZIP64_STREAM_EXPANSION_MARGIN) - fail loudly, never corrupt.
+        if (actuallyNeedsZip64 && raf == null && !hasZip64Extra(entry.entry)) {
+            throw new Zip64RequiredException(Zip64RequiredException
+                                             .getEntryTooBigMessage(entry.entry));
+        }
         return actuallyNeedsZip64;
     }
 
@@ -735,7 +750,13 @@ public class ZipArchiveOutputStream extends ArchiveOutputStream {
             || entry.getSize() >= ZIP64_MAGIC
             || entry.getCompressedSize() >= ZIP64_MAGIC
             || (entry.getSize() == ArchiveEntry.SIZE_UNKNOWN
-                && raf != null && mode != Zip64Mode.Never);
+                && raf != null && mode != Zip64Mode.Never)
+            // streamed compressed entry close enough to 4 GiB that worst-case expansion could push
+            // its COMPRESSED size past the 4-byte data-descriptor limit -> reserve ZIP64 up front
+            || (raf == null && mode != Zip64Mode.Never
+                && (entry.getMethod() == DEFLATED || entry.getMethod() == ZSTD)
+                && entry.getSize() != ArchiveEntry.SIZE_UNKNOWN
+                && entry.getSize() >= ZIP64_MAGIC - ZIP64_STREAM_EXPANSION_MARGIN);
     }
 
     /**
@@ -1452,7 +1473,7 @@ public class ZipArchiveOutputStream extends ArchiveOutputStream {
     private Zip64Mode getEffectiveZip64Mode(ZipArchiveEntry ze) {
         if (zip64Mode != Zip64Mode.AsNeeded
             || raf != null
-            || ze.getMethod() != DEFLATED
+            || (ze.getMethod() != DEFLATED && ze.getMethod() != ZSTD)
             || ze.getSize() != ArchiveEntry.SIZE_UNKNOWN) {
             return zip64Mode;
         }

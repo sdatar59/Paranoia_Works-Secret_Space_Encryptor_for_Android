@@ -1,0 +1,159 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>BSD License Texts</title>
+    <script src="/android_asset/js/help.js"></script>
+    <link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+</head>
+<body>
+    <span id="anchor_top"></span>
+    <h1 class="smallPad"><div class="normalLabelCenter">BSD License Texts</div></h1>
+    <p><a href="javascript:gotoRootAndRoll('/android_asset/~sse/en/help/license.html', 'anchor_top')"><b>&#171;&nbsp;Back to License</b></a></p>
+    <pre>===============================================================================
+Secret Space Encryptor (SSE) for Android  (project: GPL v3)
+BSD LICENSE TEXTS (binary-distribution compliance)
+===============================================================================
+
+The BSD licenses require that binary redistributions reproduce the copyright
+notice, the list of conditions, and the disclaimer. This file collects the
+verbatim copyright notices and license texts of every BSD-licensed third-party
+component bundled in this product. See LICENSE for the full component list and
+the project's own license.
+
+Components covered:
+  1. Zstandard (libzstd)      native, in the jni-pwncenc library   BSD-3-Clause
+  2. Java Image Scaling       ext.com.mortennobel.imagescaling    BSD-3-Clause
+  3. JPEG Encoder             com.paranoiaworks.steganography.jpeg BSD-2-Clause
+  4. CRYPTOGAMS (in Crypto++) native ARM assembly, in jni-pwncenc  BSD-style
+     Crypto++ (Boost-1.0, files public domain) bundles CRYPTOGAMS assembly for
+     32-bit ARM (aes_armv4.S, sha1_armv4.S, sha256_armv4.S). Android ships an
+     armeabi-v7a build, so this code is actually compiled in. Reproduced from
+     MainApp/jni-pwncenc/License.txt.
+
+
+-------------------------------------------------------------------------------
+1. Zstandard (libzstd)  —  ZIP method-93 (de)compression, folded into jni-pwncenc
+-------------------------------------------------------------------------------
+
+BSD License
+
+For Zstandard software
+
+Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+ * Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+ * Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+ * Neither the name Facebook, nor Meta, nor the names of its contributors may
+   be used to endorse or promote products derived from this software without
+   specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+-------------------------------------------------------------------------------
+2. Java Image Scaling  —  ext.com.mortennobel.imagescaling (Lanczos3 resampler)
+-------------------------------------------------------------------------------
+
+Copyright 2013, Morten Nobel-Joergensen
+License: The BSD 3-Clause License  (http://opensource.org/licenses/BSD-3-Clause)
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors
+   may be used to endorse or promote products derived from this software
+   without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+-------------------------------------------------------------------------------
+3. JPEG Encoder  —  com.paranoiaworks.steganography.jpeg.JpegEncoder
+-------------------------------------------------------------------------------
+
+Copyright (c) 1998, James R. Weeks and BioElectroMech.
+License: BSD-2-Clause (per the SPDX-License-Identifier header in JpegEncoder.java)
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+-------------------------------------------------------------------------------
+4. CRYPTOGAMS  —  bundled in Crypto++ (native, in jni-pwncenc; 32-bit ARM)
+-------------------------------------------------------------------------------
+
+CRYPTOGAMS License
+
+Copyright (c) 2006-2017, CRYPTOGAMS by &lt;appro@openssl.org&gt;
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+* Redistributions of source code must retain copyright notices,
+  this list of conditions and the following disclaimer.
+* Redistributions in binary form must reproduce the above
+  copyright notice, this list of conditions and the following
+  disclaimer in the documentation and/or other materials
+  provided with the distribution.
+* Neither the name of the CRYPTOGAMS nor the names of its copyright
+  holder and contributors may be used to endorse or promote products
+  derived from this software without specific prior written permission.
+</pre>
+    <script>formatPage();</script>
+</body>
+</html>

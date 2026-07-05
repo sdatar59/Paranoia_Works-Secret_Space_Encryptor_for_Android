@@ -2370,6 +2370,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
         super.onResume();
 
         if (sldVeto) {
+            doOnUnlock(); // onPause hid the UI (doOnLock) - restore it, otherwise only the window background stays visible
             sldVeto = false;
             return;
         }

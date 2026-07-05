@@ -333,7 +333,7 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
             @Override
             public void onClick(View v) {
                 decryptedEditText.setText("");
-                encryptedEditText.setText("");
+                setEncryptedTextRefreshed("");
                 changeResolver.resetLastProcessed();
                 currentEncTextUsed = true;
             }
@@ -950,7 +950,7 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
                         showKemBlockDetectedDialog();
                     }
                     currentEncTextUsed = true;
-                    encryptedEditText.setText(text);
+                    setEncryptedTextRefreshed(text);
                     encryptedEditText.setSelection(encryptedEditText.length());
                 } else if (mainMessage.equals("me_loadFromFile_Enc")) {
                     try {
@@ -1259,7 +1259,7 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
                 try {
                     currentEncTextUsed = true;
                     List messageData = new ArrayList<Object>();
-                    encryptedEditText.setText(dbHelper.getMessage(am.getMainMessage(), messageData));
+                    setEncryptedTextRefreshed(dbHelper.getMessage(am.getMainMessage(), messageData));
                     lastLoadedFileName = am.getMainMessage();
                     setStatusBarText(Helpers.capitalizeFirstLetter(getResources().getString(R.string.me_moreDialog_loadMessage).toLowerCase()) + " : " + am.getMainMessage() + " : OK");
                 } catch (UnsupportedEncodingException e) {
@@ -1286,7 +1286,7 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
                                 getResources().getString(R.string.textsSubdir) + File.separator + mm);
                         String text = Helpers.loadStringFromFile(file);
                         currentEncTextUsed = true;
-                        encryptedEditText.setText(text);
+                        setEncryptedTextRefreshed(text);
                         lastLoadedFileName = Helpers.removeExt(mm, MEA_FILE_EXT);
                         setStatusBarText(Helpers.capitalizeFirstLetter(getResources().getString(R.string.me_moreDialog_loadMessageFile).toLowerCase()) + " : " + mm + " : OK");
                     }
@@ -1424,6 +1424,14 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
     private void refreshEncWrap() {
         encWrapTM = new DisplayLineWrapTransformation(encCharsPerLine);
         encryptedEditText.setTransformationMethod(encWrapTM);
+    }
+
+    /** Programmatic fill of the encrypted field. In the locked display mode ScrollingMovementMethod keeps
+     *  the previous scroll offset over setText (the editable ArrowKey mode resets it via the caret), so
+     *  loading new text into a scrolled field would show as blank/truncated - reset the scroll explicitly. */
+    private void setEncryptedTextRefreshed(CharSequence text) {
+        encryptedEditText.setText(text);
+        if (!encEditMode) encryptedEditText.scrollTo(0, 0);
     }
 
     /** Locked, fast mode: the full text is shown wrapped (data untouched) and the field is scroll-only. */
@@ -1844,7 +1852,7 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
             PasswordAttributes tempPasswordAttributes = null;
 
             decryptedEditText.setText((String) stateMap.get("UNENCRYPTED_TEXT"));
-            encryptedEditText.setText((String) stateMap.get("ENCRYPTED_TEXT"));
+            setEncryptedTextRefreshed((String) stateMap.get("ENCRYPTED_TEXT"));
             tempPasswordAttributes = (PasswordAttributes) stateMap.get("PASSWORD_ATTRIBUTES");
             tempEncryptor = (Encryptor) stateMap.get("ENCRYPTOR");
 
@@ -1912,6 +1920,7 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
         ObjectKeeperDummyService.removeTemporaryObject(ObjectKeeperDummyService.APP_ID_TE);
 
         if (sldVeto) {
+            doOnUnlock(); // onPause hid the UI (doOnLock) - restore it, otherwise only the window background stays visible
             sldVeto = false;
             return;
         }
@@ -2003,7 +2012,7 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
                         }
                         if (requestCode == MEA_HANDLE_BROWSE_FOR_TEXTFILE) {
                             currentEncTextUsed = true;
-                            encryptedEditText.setText(text);
+                            setEncryptedTextRefreshed(text);
                         } else decryptedEditText.setText(text);
 
                         setStatusBarText(Helpers.capitalizeFirstLetter(getResources().getString(R.string.me_moreDialog_loadMessageFile).toLowerCase()) + " : " + chosenFile.getName() + " : OK");
@@ -2211,15 +2220,15 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
 
                 decryptedEditText.setText((String) outputReport.get(0));
 
-                encryptedEditText.setText("");
+                setEncryptedTextRefreshed("");
                 setStatusBarText(getResources().getString(R.string.common_decryption_text) + " : " + decAlgComment + " + " + stegoAlgComment + " : " + iFileName + " : OK");
 
                 return;
             }
             if (msg.what == MEA_UNIVERSALHANDLER_TEXT_ENCRYPT_SETOUTPUT) {
                 String encOut = (String) msg.obj;
-                encryptedEditText.setText(encOut);
-                if (encEditMode) enterEncDisplayMode(); // show new output fast & locked
+                setEncryptedTextRefreshed(encOut);
+                if (encEditMode) { enterEncDisplayMode(); encryptedEditText.scrollTo(0, 0); } // show new output fast & locked
                 encryptedEditText.setSelection(encryptedEditText.length());
                 changeResolver.setLastProcessed(decryptedEditText.getText().toString(), encryptedEditText.getText().toString());
                 currentEncTextUsed = false;

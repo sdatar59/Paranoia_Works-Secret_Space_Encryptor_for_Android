@@ -695,6 +695,19 @@ public class ZipArchiveInputStream extends ArchiveInputStream {
         }
         current.entry.setCrc(val.getValue());
 
+        // When the local header carried a ZIP64 extra field the sizes are ALWAYS eight bytes each
+        // (APPNOTE 4.3.9.2; our own writer always pairs them) - read them deterministically. The
+        // signature-peek heuristic below could otherwise (~1 in 2^31 per entry) mistake a >= 4 GiB
+        // uncompressed size whose low 32 bits equal a record signature for 4-byte fields and derail
+        // the whole stream on the next getNextZipEntry().
+        if (current.usesZip64) {
+            b = new byte[2 * DWORD];
+            readFully(b);
+            current.entry.setCompressedSize(ZipEightByteInteger.getLongValue(b));
+            current.entry.setSize(ZipEightByteInteger.getLongValue(b, DWORD));
+            return;
+        }
+
         // if there is a ZIP64 extra field, sizes are eight bytes
         // each, otherwise four bytes each.  Unfortunately some
         // implementations - namely Java7 - use eight bytes without

@@ -17,6 +17,8 @@ These licences tree is listed below.
 │   │
 │   ├── src\main\java\ext\com\mixiaoxiao\fastscroll\ | Apache License Version 2.0 | https://github.com/Mixiaoxiao/FastScroll-Everywhere
 │   │
+│   ├── src\main\java\ext\com\mortennobel\imagescaling\ | BSD 3-Clause License | https://github.com/mortennobel/java-image-scaling
+│   │
 │   ├── src\main\java\ext\com\nononsenseapps\filepicker\ | Mozilla Public License Version 2.0 | https://github.com/spacecowboy/NoNonsense-FilePicker
 │   │
 │   └── src\main\res\**.png | Public Domain, MIT, GNU GPL v3, GNU LGPL and free WTFPL type licences | see Graphical_Elements_License.txt
@@ -28,6 +30,8 @@ These licences tree is listed below.
 │   ├── src\main\java\org\apache\ | Apache License Version 2.0
 │   │
 │   ├── src\main\java\org\tukaani\ | Public Domain | http://tukaani.org/xz/
+│   │
+│   ├── src\main\java\io\airlift\compress\zstd\ | Apache License Version 2.0 | https://github.com/airlift/aircompressor
 │   │
 │   └── src\main\java\io\github\flanglet\kanzi\ | Apache License Version 2.0 | https://github.com/flanglet/kanzi
 │
@@ -53,3 +57,7 @@ These licences tree is listed below.
     │
     └── src\main\java\com\paranoiaworks\steganography\ | BSD-2 + MIT License | https://paranoiaworks.mobi
 
+
+Full verbatim BSD license texts (Zstandard/libzstd, Java Image Scaling, the JPEG Encoder
+in com.paranoiaworks.steganography.jpeg, and the CRYPTOGAMS portion of Crypto++) are
+reproduced in BSD-LICENSES.txt, distributed with this file.
