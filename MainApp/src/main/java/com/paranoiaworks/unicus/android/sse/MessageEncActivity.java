@@ -74,7 +74,6 @@ import java.util.zip.DataFormatException;
 import androidx.annotation.RequiresApi;
 import androidx.documentfile.provider.DocumentFile;
 
-import ext.com.nononsenseapps.filepicker.FilePickerActivity;
 import sse.org.bouncycastle.crypto.InvalidCipherTextException;
 
 /**
@@ -1745,39 +1744,20 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
     }
 
     private void pickCarrierImage() {
-        if (android.os.Build.VERSION.SDK_INT < 12) {
-            Dialog enterFilePath = ComponentProvider.getTextSetDialog(this,
-                    getResources().getString(R.string.me_selectCarrierImage),
-                    carrierImagesDir.getAbsolutePath(),
-                    MEA_HANDLE_CARRIER_PATH,
-                    null
-            );
-            enterFilePath.show();
-        } else if (android.os.Build.VERSION.SDK_INT < 19) {
-            Intent intent = new Intent(this, FilePickerActivity.class);
-            intent.putExtra(FilePickerActivity.EXTRA_MODE, FilePickerActivity.MODE_FILE);
-            intent.putExtra(FilePickerActivity.EXTRA_START_PATH, carrierImagesDir.getAbsolutePath());
-            intent.putExtra(FilePickerActivity.EXTRA_EXTENSIONS_FILTER, "png;jpg;bmp;");
-            intent.putExtra(FilePickerActivity.EXTRA_CUSTOM_TITLE, this.getResources().getString(R.string.me_selectCarrierImage));
+        // Modern system picker (minSdk 21). The old SDK<12 text-path and SDK<19 bundled
+        // file-picker fallbacks were unreachable dead code and have been removed.
+        ComponentProvider.getImageToast(
+                this.getResources().getString(R.string.me_selectCarrierImage),
+                ImageToast.TOAST_IMAGE_INFO, this).show();
 
-            saveStateReason = 2;
+        Intent intent = new Intent();
+        intent.setType("image/*");
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setAction(Intent.ACTION_GET_CONTENT);
 
-            startActivityForResult(intent, MEA_HANDLE_CARRIER_PATH);
-        } else {
-            ComponentProvider.getImageToast(
-                    this.getResources().getString(R.string.me_selectCarrierImage),
-                    ImageToast.TOAST_IMAGE_INFO, this).show();
+        saveStateReason = 2;
 
-            Intent intent = new Intent();
-            intent.setType("image/*");
-            intent.addCategory(Intent.CATEGORY_OPENABLE);
-            intent.setAction(Intent.ACTION_GET_CONTENT);
-
-            saveStateReason = 2;
-
-            startActivityForResult(Intent.createChooser(intent, this.getResources().getString(R.string.me_selectCarrierImage)), MEA_HANDLE_CARRIER_PATH);
-
-        }
+        startActivityForResult(Intent.createChooser(intent, this.getResources().getString(R.string.me_selectCarrierImage)), MEA_HANDLE_CARRIER_PATH);
     }
 
     private void blinkEncrypted() {

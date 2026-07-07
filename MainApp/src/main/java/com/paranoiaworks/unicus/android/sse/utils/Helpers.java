@@ -2099,6 +2099,82 @@ public class Helpers {
 		return null;
 	}
 
+	/**
+	 * Launch the system directory picker (Storage Access Framework tree picker,
+	 * {@code ACTION_OPEN_DOCUMENT_TREE} — available from API&nbsp;21). This replaces
+	 * the old bundled file-picker. The returned tree URI is converted back to a real
+	 * filesystem path with {@link #getRealPathFromTreeUri}; the app holds
+	 * MANAGE_EXTERNAL_STORAGE / legacy external storage, so it operates on plain
+	 * {@link java.io.File} paths. On API&nbsp;26+ the picker is opened at
+	 * {@code initialPath} when that maps to primary external storage.
+	 */
+	public static void launchSystemDirPicker(Activity activity, int requestCode, String initialPath)
+	{
+		Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && initialPath != null) {
+			try {
+				String base = Environment.getExternalStorageDirectory().getAbsolutePath();
+				if (initialPath.startsWith(base)) {
+					String rel = initialPath.substring(base.length());
+					while (rel.startsWith("/")) rel = rel.substring(1);
+					Uri initialUri = Uri.parse(
+							"content://com.android.externalstorage.documents/document/primary%3A"
+									+ Uri.encode(rel));
+					intent.putExtra(DocumentsContract.EXTRA_INITIAL_URI, initialUri);
+				}
+			} catch (Exception e) {
+				// initial-location is only a hint — ignore any failure
+			}
+		}
+		try {
+			activity.startActivityForResult(intent, requestCode);
+		} catch (android.content.ActivityNotFoundException e) {
+			// No documents UI present (extremely rare on API 21+); nothing to open.
+			e.printStackTrace();
+		}
+	}
+
+	/**
+	 * Convert an {@code ACTION_OPEN_DOCUMENT_TREE} result URI into a real filesystem
+	 * path. Handles primary emulated storage ({@code primary:...}) and removable
+	 * volumes ({@code XXXX-XXXX:...}). Returns {@code null} when the chosen location
+	 * has no real path (e.g. a cloud / virtual provider) so the caller can reject it.
+	 */
+	public static String getRealPathFromTreeUri(final Context context, final Uri treeUri)
+	{
+		if (treeUri == null || !isExternalStorageDocument(treeUri)) return null;
+		try {
+			final String docId = DocumentsContract.getTreeDocumentId(treeUri);
+			final String[] split = docId.split(":");
+			final String volume = split[0];
+			final String relative = split.length > 1 ? split[1] : "";
+
+			String base = null;
+			if ("primary".equalsIgnoreCase(volume)) {
+				base = Environment.getExternalStorageDirectory().getAbsolutePath();
+			} else {
+				// Removable volume: standard mount point first, then enumerated roots.
+				String candidate = "/storage/" + volume;
+				if (new File(candidate).exists()) {
+					base = candidate;
+				} else {
+					for (String root : getStorageDirectories()) {
+						if (root != null && root.endsWith(volume) && new File(root).exists()) {
+							base = root;
+							break;
+						}
+					}
+				}
+			}
+			if (base == null) return null;
+
+			File dir = relative.isEmpty() ? new File(base) : new File(base, relative);
+			return dir.isDirectory() ? dir.getAbsolutePath() : null;
+		} catch (Exception e) {
+			return null;
+		}
+	}
+
 	public static String getDataColumn(Context context, Uri uri,
 			String selection, String[] selectionArgs) {
 

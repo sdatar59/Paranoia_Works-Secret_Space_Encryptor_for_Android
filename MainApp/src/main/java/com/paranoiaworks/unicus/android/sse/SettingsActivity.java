@@ -38,7 +38,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import ext.com.nononsenseapps.filepicker.FilePickerActivity;
 
 /**
  * Settings activity class
@@ -177,7 +176,7 @@ public class SettingsActivity extends CryptActivity {
 
                 if (mm.equals("set")) {
                     if (lastClickedView != null)
-                        startActivityForResult(getDirPickerIntent(si.itemValue), S_HANDLE_TEXT_PATH);
+                        Helpers.launchSystemDirPicker(this, S_HANDLE_TEXT_PATH, si.itemValue);
                 } else if (mm.equals("disable")) {
                     si.itemValue = PATH_DISABLED;
                     currentValueTextView.setText(getResources().getString(R.string.common_disabled_text));
@@ -386,13 +385,13 @@ public class SettingsActivity extends CryptActivity {
                         if (specials[1].equals("path")) {
                             lastClickedView = v;
                             if (lastClickedView != null)
-                                startActivityForResult(getDirPickerIntent(si.itemValue), S_HANDLE_TEXT_PATH);
+                                Helpers.launchSystemDirPicker(SettingsActivity.this, S_HANDLE_TEXT_PATH, si.itemValue);
                         } else if (specials[1].equals("pathornull")) {
                             lastClickedView = v;
                             if (si.itemValue.equals(PATH_DISABLED)) // disabled
                             {
                                 if (lastClickedView != null)
-                                    startActivityForResult(getDirPickerIntent(Helpers.getImportExportPath(settingDataHolder)), S_HANDLE_TEXT_PATH);
+                                    Helpers.launchSystemDirPicker(SettingsActivity.this, S_HANDLE_TEXT_PATH, Helpers.getImportExportPath(settingDataHolder));
                             } else {
                                 List<String> title = new ArrayList<String>();
                                 List<Object> tag = new ArrayList<Object>();
@@ -632,15 +631,6 @@ public class SettingsActivity extends CryptActivity {
         return "<font color='#FFFFC0'>" + text + "</font>";
     }
 
-    private Intent getDirPickerIntent(String startDir) {
-        Intent intent = new Intent(context, FilePickerActivity.class);
-        intent.putExtra(FilePickerActivity.EXTRA_ALLOW_CREATE_DIR, true);
-        intent.putExtra(FilePickerActivity.EXTRA_MODE, FilePickerActivity.MODE_DIR);
-        intent.putExtra(FilePickerActivity.EXTRA_START_PATH, startDir);
-
-        return intent;
-    }
-
     private int getSelectorItemPosition(SettingItem si) {
         for (int i = 0; i < si.itemValueNames.length; ++i) {
             if (si.itemValueNames[i].endsWith("::" + si.itemValue))
@@ -680,8 +670,13 @@ public class SettingsActivity extends CryptActivity {
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent resultData) {
         if (requestCode == S_HANDLE_TEXT_PATH) {
-            if (resultCode == RESULT_OK) {
-                CryptFileWrapper selectedDir = new CryptFileWrapper(new CryptFile(resultData.getData().getPath()));
+            if (resultCode == RESULT_OK && resultData != null && resultData.getData() != null) {
+                String realPath = Helpers.getRealPathFromTreeUri(this, resultData.getData());
+                if (realPath == null) {
+                    ComponentProvider.getImageToast(getResources().getString(R.string.fe_directoryCannotBeSelected), ComponentProvider.DRAWABLE_ICON_CANCEL, this).show();
+                    return;
+                }
+                CryptFileWrapper selectedDir = new CryptFileWrapper(new CryptFile(realPath));
                 if (selectedDir.getWritePermissionLevelForDir() < 2) {
                     ComponentProvider.getShowMessageDialog(this, getResources().getString(R.string.fe_readOnlyWarningTitle), getResources().getString(R.string.fe_directoryReadOnly), ComponentProvider.DRAWABLE_ICON_CANCEL).show();
                     return;

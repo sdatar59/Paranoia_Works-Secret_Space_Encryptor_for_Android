@@ -81,7 +81,6 @@ import androidx.core.content.FileProvider;
 import androidx.documentfile.provider.DocumentFile;
 
 import ext.com.andraskindler.quickscroll.QuickScroll;
-import ext.com.nononsenseapps.filepicker.FilePickerActivity;
 
 /**
  * File Encryptor activity class
@@ -1647,13 +1646,9 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                                 createOutDir = currentDir.getFile();
                             }
                         } else if (am.getMainMessage().equals("fe_outputDir_selectDir")) {
-                            Intent intent = new Intent(context, FilePickerActivity.class);
-                            intent.putExtra(FilePickerActivity.EXTRA_ALLOW_CREATE_DIR, true);
-                            intent.putExtra(FilePickerActivity.EXTRA_MODE, FilePickerActivity.MODE_DIR);
-                            intent.putExtra(FilePickerActivity.EXTRA_START_PATH, currentDir.getAbsolutePath());
                             stegoOutputDirMode = true;
                             stegoCreateDirMode = true;
-                            startActivityForResult(intent, REQUEST_CODE_DIRCHOOSER_STEGO);
+                            Helpers.launchSystemDirPicker(this, REQUEST_CODE_DIRCHOOSER_STEGO, currentDir.getAbsolutePath());
                             this.resetMessage();
                             return;
                         } else if (am.getMainMessage().equals("fe_outputDir_selectDirSAF")) {
@@ -1689,12 +1684,8 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                         CryptFileWrapper decDir = getDecFilesDir();
                         if (decDir != null && decDir.getFile() != null) stegoOutDir = decDir.getFile();
                     } else if (am.getMainMessage().equals("fe_outputDir_selectDir")) {
-                        Intent intent = new Intent(context, FilePickerActivity.class);
-                        intent.putExtra(FilePickerActivity.EXTRA_ALLOW_CREATE_DIR, true);
-                        intent.putExtra(FilePickerActivity.EXTRA_MODE, FilePickerActivity.MODE_DIR);
-                        intent.putExtra(FilePickerActivity.EXTRA_START_PATH, currentDir.getAbsolutePath());
                         stegoOutputDirMode = true;
-                        startActivityForResult(intent, REQUEST_CODE_DIRCHOOSER_STEGO);
+                        Helpers.launchSystemDirPicker(this, REQUEST_CODE_DIRCHOOSER_STEGO, currentDir.getAbsolutePath());
                         this.resetMessage();
                         return;
                     } else if (am.getMainMessage().equals("fe_outputDir_selectDirSAF")) {
@@ -1725,12 +1716,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                 } else if (am.getMainMessage().equals("fe_outputDir_decFilesDir")) {
                     outputParameters.outputDirectoryDecrypted = getDecFilesDir();
                 } else if (am.getMainMessage().equals("fe_outputDir_selectDir")) {
-                    Intent intent = new Intent(context, FilePickerActivity.class);
-                    intent.putExtra(FilePickerActivity.EXTRA_ALLOW_CREATE_DIR, true);
-                    intent.putExtra(FilePickerActivity.EXTRA_MODE, FilePickerActivity.MODE_DIR);
-                    intent.putExtra(FilePickerActivity.EXTRA_START_PATH, currentDir.getAbsolutePath());
-
-                    startActivityForResult(intent, encryption ? REQUEST_CODE_DIRCHOOSER_ENCRYPTION : REQUEST_CODE_DIRCHOOSER_DECRYPTION);
+                    Helpers.launchSystemDirPicker(this, encryption ? REQUEST_CODE_DIRCHOOSER_ENCRYPTION : REQUEST_CODE_DIRCHOOSER_DECRYPTION, currentDir.getAbsolutePath());
                     this.resetMessage();
                     return;
                 } else if (am.getMainMessage().equals("fe_outputDir_selectDirSAF")) {
@@ -2542,7 +2528,8 @@ public class FileEncActivity extends CryptActivity implements Lockable {
         } else if (requestCode == REQUEST_CODE_DIRCHOOSER_ENCRYPTION || requestCode == REQUEST_CODE_DIRCHOOSER_DECRYPTION) {
             if (resultCode == RESULT_OK || resultCode == RESULT_CANCELED) sldVeto = true;
             if (resultCode == RESULT_OK && resultData != null && resultData.getData() != null) {
-                File selectedDir = new File(resultData.getData().getPath());
+                String realPath = Helpers.getRealPathFromTreeUri(this, resultData.getData());
+                File selectedDir = realPath != null ? new File(realPath) : null;
                 if (selectedDir == null || !selectedDir.exists()) {
                     ComponentProvider.getImageToast(
                             getResources().getString(R.string.fe_directoryCannotBeSelected),
@@ -2561,7 +2548,8 @@ public class FileEncActivity extends CryptActivity implements Lockable {
             stegoOutputDirMode = false;
             if (resultCode == RESULT_OK || resultCode == RESULT_CANCELED) sldVeto = true;
             if (resultCode == RESULT_OK && resultData != null && resultData.getData() != null) {
-                File selectedDir = new File(resultData.getData().getPath());
+                String realPath = Helpers.getRealPathFromTreeUri(this, resultData.getData());
+                File selectedDir = realPath != null ? new File(realPath) : null;
                 if (selectedDir != null && selectedDir.exists()) {
                     if (stegoCreateDirMode) {
                         stegoCreateDirMode = false;
@@ -2620,13 +2608,35 @@ public class FileEncActivity extends CryptActivity implements Lockable {
             if (resultCode == RESULT_OK && resultData != null) {
                 sldVeto = true;
                 CryptFileWrapper chosenFile = null;
-                try {
-                    String path = Helpers.getRealPathFromUriExtended(this, resultData.getData());
-                    if (path != null) {
-                        chosenFile = new CryptFileWrapper(new CryptFile(new File(path)));
+
+                // Resolve the picked carrier the same robust way the Text Encryptor does: prefer a SAF
+                // DocumentFile (works with every provider - Photos, Downloads, Drive, ...), and only fall
+                // back to a resolved real filesystem path. The old code tried the real path alone, which
+                // returns null for most modern SAF providers and produced a spurious "Invalid image file".
+                final List<Uri> uris = Helpers.extractUriFromIntent(resultData);
+                if (!uris.isEmpty() && uris.get(0) != null) {
+                    Uri uri = uris.get(0);
+                    try {
+                        DocumentFile dFile = DocumentFile.fromSingleUri(this, uri);
+                        if (dFile != null && dFile.exists() && dFile.length() > 0) {
+                            chosenFile = new CryptFileWrapper(dFile, this);
+                        }
+                    } catch (Exception e) {
+                        //e.printStackTrace();
                     }
-                } catch (Exception e) {
-                    e.printStackTrace();
+                    if (chosenFile == null) {
+                        try {
+                            String path = Helpers.getRealPathFromUriExtended(this, uri);
+                            if (path != null) {
+                                CryptFile testFile = new CryptFile(new File(path));
+                                if (testFile.exists() && testFile.isFile() && testFile.length() > 0) {
+                                    chosenFile = new CryptFileWrapper(testFile);
+                                }
+                            }
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                    }
                 }
 
                 if (chosenFile != null) {
@@ -2949,7 +2959,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
             comment.add(null);
         }
 
-        // Select Directory (FilePickerActivity)
+        // Select Directory (system directory picker)
         if (currentDir.getMode() == CryptFileWrapper.MODE_FILE && (android.os.Build.VERSION.SDK_INT >= 12)) {
             title.add(getResources().getString(R.string.fe_select_destination));
             tag.add("fe_outputDir_selectDir");

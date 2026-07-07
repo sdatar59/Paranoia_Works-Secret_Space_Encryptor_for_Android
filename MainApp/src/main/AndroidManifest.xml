@@ -109,16 +109,6 @@
 			android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|density|fontScale|layoutDirection|locale|uiMode|mcc|mnc|touchscreen|navigation"
 			>
         </activity>
-		<activity
-			android:name="ext.com.nononsenseapps.filepicker.FilePickerActivity"
-			android:label="@string/app_name"
-			android:exported="false"
-			android:theme="@style/FilePicker.Theme">
-			<intent-filter>
-				<action android:name="android.intent.action.GET_CONTENT" />
-				<category android:name="android.intent.category.DEFAULT" />
-			</intent-filter>
-		</activity>
 		<service
 			android:name="com.paranoiaworks.unicus.android.sse.services.FileEncryptionService"
 			android:foregroundServiceType="specialUse">

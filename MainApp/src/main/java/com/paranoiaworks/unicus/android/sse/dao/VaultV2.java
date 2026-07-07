@@ -92,7 +92,11 @@ public final class VaultV2 implements Serializable {
 			for(int i = 0; i < rootNodeList.getLength(); ++i)
 			{
 				tempNode = rootNodeList.item(i);
-				if(isWhiteSpaceTextNode(tempNode)) continue;
+				// Find the <Vault> root, skipping any preceding non-element siblings: whitespace text
+				// and the xml-stylesheet PI added for the client-side XSLT viewer (comments are already
+				// dropped via setIgnoringComments). A PI is not a Text node, so the old whitespace-only
+				// check would have stopped on it.
+				if(tempNode.getNodeType() != Node.ELEMENT_NODE) continue;
 				break;
 			}
 			
@@ -394,6 +398,20 @@ public final class VaultV2 implements Serializable {
 		StringBuilder xml = new StringBuilder();
 		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
 		xml.append("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n");
+		// Client-side XSLT viewer: browsers won't apply a stylesheet to a local (file://) XML, so this
+		// PI points at the hosted renderer's stylesheet (pteo.paranoiaworks.mobi/xslt-viewer) which fetches
+		// it. Ignored on import (getInstance skips non-element nodes before <Vault>).
+		xml.append("<?xml-stylesheet type=\"text/xsl\" href=\"https://pteo.paranoiaworks.mobi/xslt-viewer/0-xsl/ssevault.xsl\"?>\n");
+		// Human-visible note in the exported file (dropped on import - setIgnoringComments). Must contain no "--".
+		xml.append("<!--\n");
+		xml.append("  S.S.E. Password Vault export. To view it as a searchable page (with\n");
+		xml.append("  click-to-reveal passwords), open it in a browser with the free, fully\n");
+		xml.append("  client-side viewer - nothing is uploaded:\n");
+		xml.append("\n");
+		xml.append("      https://pteo.paranoiaworks.mobi/xslt-viewer/\n");
+		xml.append("\n");
+		xml.append("  SECURITY: this file holds your passwords in plain text - keep it safe.\n");
+		xml.append("-->\n");
 		xml.append("<Vault xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"https://paranoiaworks.mobi/sse/xsd/ssevault.xsd\">\n");
 		
 		for(int i = 0; i < this.getFolderCount(); ++i)
