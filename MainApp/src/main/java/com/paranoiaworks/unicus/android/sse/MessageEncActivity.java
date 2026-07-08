@@ -18,6 +18,7 @@ import android.os.Message;
 import android.os.PowerManager;
 import android.text.ClipboardManager;
 import android.text.Editable;
+import android.text.Layout;
 import android.text.TextPaint;
 import android.text.TextWatcher;
 import android.text.method.ArrowKeyMovementMethod;
@@ -32,6 +33,7 @@ import android.view.View.OnClickListener;
 import android.view.View.OnFocusChangeListener;
 import android.view.ViewGroup;
 import android.view.ViewGroup.LayoutParams;
+import android.view.ViewTreeObserver;
 import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
@@ -263,6 +265,13 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
                     encCharsPerLine = n;
                     if (!encEditMode) refreshEncWrap(); // width changed (e.g. rotation) -> re-fill the line
                 }
+            }
+        });
+        encryptedEditText.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+            @Override
+            public boolean onPreDraw() {
+                ensureEncLayoutComplete(); // pre-Android-10 wrapped-display tail fix, see the method doc
+                return true;
             }
         });
         enterEncDisplayMode();
@@ -1427,10 +1436,50 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
 
     /** Programmatic fill of the encrypted field. In the locked display mode ScrollingMovementMethod keeps
      *  the previous scroll offset over setText (the editable ArrowKey mode resets it via the caret), so
-     *  loading new text into a scrolled field would show as blank/truncated - reset the scroll explicitly. */
+     *  loading new text into a scrolled field would show as blank/truncated - reset the scroll explicitly.
+     *  (Re-applying the wrap transformation keeps its line width current; the pre-Android-10 hidden-tail
+     *  problem is NOT fixable here - see ensureEncLayoutComplete.) */
     private void setEncryptedTextRefreshed(CharSequence text) {
         encryptedEditText.setText(text);
-        if (!encEditMode) encryptedEditText.scrollTo(0, 0);
+        if (!encEditMode) {
+            refreshEncWrap();
+            encryptedEditText.scrollTo(0, 0);
+        }
+    }
+
+    /** WORKAROUND for a pre-Android-10 framework bug: DynamicLayout advances its end-of-text sentinel by
+     *  BASE text length deltas, so with the length-changing wrap transformation installed every layout it
+     *  builds ends at getText().length() and the last (transformed - base length) shown characters are
+     *  never drawn - one hidden tail character per inserted display newline (e.g. an encrypted blob lost
+     *  its trailing "...!" terminator). This affects every construction path (fresh setText, re-applied
+     *  transformation, rotation), detectable as layout.getLineEnd(last) < layout.getText().length().
+     *  Correction: the layout's own ChangeWatcher span on the Editable (reached via its public TextWatcher
+     *  interface, no reflection) is fed a synthetic "missing chars appended at the end" event - its reflow
+     *  then re-lays the tail paragraph and moves the sentinel by exactly the missing amount. Called from
+     *  an OnPreDrawListener so it covers every layout rebuild; when the layout is already complete (always
+     *  on Android 10+) it exits on a single comparison. If the nudge ever failed to complete the layout,
+     *  the wrap transformation is dropped for that text (slower layout, but nothing hidden). */
+    private void ensureEncLayoutComplete() {
+        if (encEditMode || encWrapTM == null) return;
+        if (encryptedEditText.getTransformationMethod() != encWrapTM) return;
+        Layout layout = encryptedEditText.getLayout();
+        if (layout == null || layout.getLineCount() <= 0) return;
+        int lastEnd = layout.getLineEnd(layout.getLineCount() - 1);
+        int displayLen = layout.getText().length();
+        if (lastEnd >= displayLen) return; // layout complete - the usual case, nothing to do
+
+        Editable base = encryptedEditText.getText();
+        TextWatcher[] watchers = base.getSpans(0, base.length(), TextWatcher.class);
+        for (TextWatcher w : watchers) { // find the DynamicLayout's own reflow hook
+            if ("android.text.DynamicLayout$ChangeWatcher".equals(w.getClass().getName()))
+                w.onTextChanged(base, lastEnd, 0, displayLen - lastEnd);
+        }
+
+        Layout fixed = encryptedEditText.getLayout();
+        boolean complete = fixed != null && fixed.getLineCount() > 0
+                && fixed.getLineEnd(fixed.getLineCount() - 1) >= fixed.getText().length();
+        if (!complete) encryptedEditText.setTransformationMethod(null); // never hide data - drop the fast wrap
+        encryptedEditText.invalidate();
     }
 
     /** Locked, fast mode: the full text is shown wrapped (data untouched) and the field is scroll-only. */
