@@ -44,7 +44,7 @@
 
 
 		<!-- Common parameters -->
-		<item>SC_Common||SI_AppLanguage||0||Selector||SIV_SystemDefault::system|English::en|Čeština::cs|Deutsch::de|Español::es|Français::fr|हिन्दी::hi|Bahasa Indonesia::id|Italiano::it|日本語::ja|한국어::ko|Português::pt|Русский::ru|Українська::uk|Tiếng Việt::vi|简体中文::zh-CN|繁體中文::zh-TW||system</item>
+		<item>SC_Common||SI_AppLanguage||0||Selector||SIV_SystemDefault::system|العربية::ar|English::en|Čeština::cs|Deutsch::de|Español::es|Français::fr|हिन्दी::hi|Bahasa Indonesia::id|Italiano::it|日本語::ja|한국어::ko|Português::pt|Русский::ru|Українська::uk|Tiếng Việt::vi|简体中文::zh-CN|繁體中文::zh-TW||system</item>
 		<item>SC_Common||SI_ImportExportPath||1||Text:Path||---||???</item>
 		<item>SC_Common||SI_AppStartProtection||2||CheckBoxCustom:SettingsAppStartProtectionDialog||---||false</item>
 		<item>SC_Common||SI_PreventScreenshots||3||CheckBox||---||false!!apiversion|19</item>
@@ -88,7 +88,7 @@
 
 
 		<!-- Common parameters -->
-		<item>SC_Common||SI_AppLanguage||0||Selector||SIV_SystemDefault::system|English::en|Čeština::cs|Deutsch::de|Español::es|Français::fr|हिन्दी::hi|Bahasa Indonesia::id|Italiano::it|日本語::ja|한국어::ko|Português::pt|Русский::ru|Українська::uk|Tiếng Việt::vi|简体中文::zh-CN|繁體中文::zh-TW||system</item>
+		<item>SC_Common||SI_AppLanguage||0||Selector||SIV_SystemDefault::system|العربية::ar|English::en|Čeština::cs|Deutsch::de|Español::es|Français::fr|हिन्दी::hi|Bahasa Indonesia::id|Italiano::it|日本語::ja|한국어::ko|Português::pt|Русский::ru|Українська::uk|Tiếng Việt::vi|简体中文::zh-CN|繁體中文::zh-TW||system</item>
 		<item>SC_Common||SI_ImportExportPath||1||Text:Path||---||???</item>
 		<item>SC_Common||SI_AppStartProtection||2||CheckBoxCustom:SettingsAppStartProtectionDialog||---||false</item>
 		<item>SC_Common||SI_PreventScreenshots||3||CheckBox||---||false!!apiversion|19</item>
