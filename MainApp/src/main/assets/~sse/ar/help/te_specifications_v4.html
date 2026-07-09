@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>Paranoia Text Encryption</title>
+    <script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+</head>
+<body>
+	<h1 id="anchor_main" class="smallPadB">
+		<div id="hpTitle">Paranoia Text Encryption</div>
+		<div class="smallerFont">(إصدار التنسيق 4) <font color="red">مسودة</font></div>
+	</h1>
+	<img src="../../img/pte_format_v4.svg" style="width:650px; max-width: 100%;" alt="تنسيق تشفير النصوص"/>
+	<br/><br/>
+	<b>*أ - الضغط: </b>خوارزمية LZMA؛ تُستخدم فقط إذا لم يتم تعطيلها وإذا كان حجم البيانات المضغوطة أصغر من غير المضغوطة؛<br/>
+	<b>*ب - التشفير: </b>الخوارزمية المختارة في وضع EAX؛ حجم الوسم - حجم كتلة blockcipher المختار أو 256 بت كحد أقصى؛<br/>
+	<b>*ج - الملح </b><br/>
+	<b>*د - BASE64: </b>ترميز BASE64 بدون حشو؛ يتم استبدال رمز "+" بـ ")" و "/" بـ "]"؛ يتم إرفاق رمز "!" كآخر حرف؛ ترميزات بديلة: Base62، Base32 (RFC 4648)، أرقام فقط (0-9)؛<br/>
+	<b>*هـ - التكوين:</b> 1b - علامة معلمات KDF المخصصة (غير مستخدمة حاليًا)؛ 3b - الإصدار الرئيسي؛ 2b - الإصدار الثانوي؛ 2b - حجم الملح: مضاعف، حيث ينطبق على الحجم بالبت: <b>الحجم = 64 * 2^multiplier</b> (حجم كتلة blockcipher المختار أو 256 بت كحد أقصى)؛<br/>
+	<b>*و - التكوين المشفر:</b> XORed مع مفتاح 1B تم إنشاؤه لهذا الغرض؛<br/>
+	<b>*ز - رموز خوارزميات الضغط: </b><br/>
+	<div style="margin-left: 1.35em;">
+		• ستتم إضافتها لاحقًا 
+	</div>
+	<b>*ح - رموز خوارزميات التشفير: </b><br/>
+	<div style="margin-left: 1.35em;">
+		• 0 = AES (256 بت)<br/> 
+		• 1 = RC6 (256 بت)<br/>
+		• 2 = Serpent (256 بت)<br/>
+		• 4 = Twofish (256 بت)<br/>
+		• 6 = Blowfish (448 بت)<br/>
+		• 7 = Threefish (1024 بت) : <small>(للإصدار الاحترافي)</small><br/>
+		• 8 = SHACAL-2 (512 بت) : <small>(للإصدار الاحترافي)</small><br/>
+		• 9 = Paranoia C4 (2048 بت) : <small>(للإصدار الاحترافي - سلسلة Threefish–Serpent–AES–SHACAL2)</small>
+	</div><hr/>
+	<b>ملاحظات:</b><br/>
+	• بالنسبة للخوارزميات المتتالية - تتم معالجة الطبقة الأخيرة في وضع EAX، والطبقات الأخرى في CTR.<br/>
+	<br/>
+	<h2 id="anchor_kdf">دالة اشتقاق المفتاح</h2>
+	• الخطوة 1: <code style="font-size: 140%;">HKDF(كلمة المرور)</code><br/>
+	(HKDF قائم على SHA3-512؛ مخزن في ذاكرة RAM للجهاز أثناء الجلسة؛ 2048 بت؛)<br/>
+	• الخطوة 2: <code style="font-size: 140%;">Argon2id(الخطوة 1, الملح)</code><br/>
+	(تشغيل جديد (ملح جديد) لكل عملية تشفير؛ 2048 بت؛)<br/>
+	• الخطوة 3: <code style="font-size: 140%;">3 × HKDF(الخطوة 2)</code><br/>
+	(HKDF قائم على SHA3-512؛ لمفتاح التشفير، nonce، مفتاح 1B للتكوين؛)<br/>
+	<hr/>
+	<b>ملاحظات:</b><br/>
+	• بالنسبة للخوارزميات المتتالية، يتم إنشاء مفتاح و nonce أطول في الخطوة 3، ثم يتم تقسيمهما للحصول على مفتاح و nonce فريدين لكل خوارزمية.<br/>
+	• يتم تحويل الأحرف غير الموجودة في نطاق ASCII 32-126 إلى أرقام نقاط الرموز الأحادية (مثال: كلمة المرور "contraseña" تساوي "contrase241a").<br/>
+	<hr/>
+	<b>معلمات Argon2id:</b><br/>
+	t = 3<br/>
+	m = 30720 كيلوبايت<br/>
+	h = 4<br/>
+	<br/>
+	<h2>إخفاء المعلومات (F5 / J-UNIWARD - JPEG)</h2>
+	<img src="../../img/pte_steganogram_v3.svg" style="width:600px; max-width: 100%;" alt="تنسيق تشفير النصوص"/>
+	<br/><br/>
+	<b>*أ - إخفاء المعلومات: </b>خوارزمية F5 أو J-UNIWARD؛ مولد شبه عشوائي قائم على دالة التجزئة BLAKE2؛<br/>
+	<b>*ب - التشفير: </b>نفس العملية والتنسيق تمامًا كما <a href="#anchor_main">أعلاه</a> - فقط ترميز BASE64 مستبعد؛<br/>
+	<b>*ج - المفتاح الإخفائي: </b>بذرة المولد شبه العشوائي؛<br/>
+	<b>• معلمات Argon2: </b>نفس العملية والمعلمات تمامًا كما <a href="#anchor_kdf">KDF أعلاه</a>؛<br/>
+	<b>• معلمات scrypt: </b>N = 2048, r = 8, p = 5؛<br/>	
+	<br/>
+	<!--
+	<h2>التطبيقات</h2>
+	<ul>
+		<li><a href="https://paranoiaworks.mobi/sse/" target="_blank">Secret Space Encryptor لنظام Android</a></li>
+		<li><a href="https://paranoiaworks.mobi/pte/" target="_blank">Paranoia Text Encryption لنظام iOS</a></li>
+		<li><a href="https://paranoiaworks.mobi/ptepc/" target="_blank">Paranoia Text Encryption للحاسوب</a></li>
+		<li><a href="https://pteo.paranoiaworks.mobi/" target="_blank">Paranoia Text Encryption عبر الإنترنت (PTEO)</a></li>
+		<li><a href="https://linkenc.net" target="_blank">Link Encryptor عبر الإنترنت (قائم على PTEO)</a></li>
+	</ul>
+	
+	<br/>
+	
+	<div id="toMainMenu" class="gradient">
+		<span class="floatLeft"><a href="https://paranoiaworks.mobi/sse//android_asset/~sse/en/help/formats_specifications.html">&lt;&lt; مواصفات أخرى</a></span>
+		<div class="textToRight" style="margin-top: 0.0em; margin-bottom: -0.7em;" id='signHere'></div>		
+	</div>
+	<script language="JavaScript">setSignElement('signHere', 'paranoiaworks.monitor', 'gmail.com');</script>
+	-->
+</body>
+</html>
