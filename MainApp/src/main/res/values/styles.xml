@@ -367,6 +367,14 @@
 		<item name="android:windowBackground">@drawable/d_transparent</item>
 		<item name="android:gravity">center</item>
 	</style>
+
+	<!-- Translucent host for AutofillUnlockActivity: only the reused PasswordDialog is visible. -->
+	<style name="AutofillUnlockTheme" parent="@android:style/Theme.Translucent.NoTitleBar">
+		<item name="android:windowIsTranslucent">true</item>
+		<item name="android:windowBackground">@android:color/transparent</item>
+		<item name="android:windowContentOverlay">@null</item>
+		<item name="android:backgroundDimEnabled">true</item>
+	</style>
 	
 	<style name="TextViewSingleLine">
         <item name="android:singleLine">true</item>

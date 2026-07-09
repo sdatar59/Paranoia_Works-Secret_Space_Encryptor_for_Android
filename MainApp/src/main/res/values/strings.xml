@@ -518,6 +518,15 @@
 	<string name="SI_AutoBackupComment">export password vault data on every content change</string>
 	<string name="SI_DisableAutoLinks">Disable Auto Links</string>
 	<string name="SI_DisableAutoLinksComment">disable automatic links in notes</string>
+	<string name="SI_EnableAutofill">Password Autofill</string>
+	<string name="SI_EnableAutofillComment">fill logins in other apps and websites from the vault</string>
+	<string name="SI_AutofillLockTime">Autofill Auto-Lock</string>
+	<string name="SI_AutofillLockTimeComment">how long autofill stays unlocked after the vault password is entered</string>
+	<string name="SIV_UntilAppCloses">Until App Closes</string>
+	<string name="autofill_unlock_prompt">Unlock SSE Password Vault</string>
+	<string name="autofill_no_match">No matching vault entry</string>
+	<string name="autofill_enable_question">Fill logins in other apps and websites directly from your Password Vault?\n\nYou will be asked to select SSE as your autofill service. You can turn it off here at any time.</string>
+	<string name="autofill_requires_android8">Password Autofill requires Android 8.0 or newer.</string>
 	<string name="SI_HideInfoMessage">Hide Info Messages</string>
 	<string name="SI_HideInfoMessageComment">hide less important pop-up messages</string>
 	<string name="SI_ShowRoot">Show Root Directory</string>

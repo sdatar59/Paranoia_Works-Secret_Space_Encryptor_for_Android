@@ -109,6 +109,29 @@
 			android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|density|fontScale|layoutDirection|locale|uiMode|mcc|mnc|touchscreen|navigation"
 			>
         </activity>
+		<activity
+			android:name="AutofillUnlockActivity"
+			android:exported="false"
+			android:theme="@style/AutofillUnlockTheme"
+			android:excludeFromRecents="true"
+			android:windowSoftInputMode="adjustResize"
+			android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|density|fontScale|layoutDirection|locale|uiMode|mcc|mnc|touchscreen|navigation"
+			>
+        </activity>
+
+		<!-- Password Vault Autofill provider (Android Autofill Framework, API 26+).
+		     Harmless on older devices: the system never binds an AutofillService below API 26. -->
+		<service
+			android:name="com.paranoiaworks.unicus.android.sse.autofill.SSEAutofillService"
+			android:exported="true"
+			android:permission="android.permission.BIND_AUTOFILL_SERVICE">
+			<intent-filter>
+				<action android:name="android.service.autofill.AutofillService" />
+			</intent-filter>
+			<meta-data
+				android:name="android.autofill"
+				android:resource="@xml/autofill_service" />
+		</service>
 		<service
 			android:name="com.paranoiaworks.unicus.android.sse.services.FileEncryptionService"
 			android:foregroundServiceType="specialUse">

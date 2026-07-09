@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Autofill service metadata. settingsActivity opens the app's Settings screen from the system
+     autofill-provider chooser. Compatibility mode / package allow-lists are intentionally not set:
+     modern browsers support native third-party autofill, and compat mode is left to the user/OS. -->
+<autofill-service
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:settingsActivity="com.paranoiaworks.unicus.android.sse.SettingsActivity" />
