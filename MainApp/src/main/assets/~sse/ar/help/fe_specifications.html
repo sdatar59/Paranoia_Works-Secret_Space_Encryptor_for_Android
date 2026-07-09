@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>S.S.E. مشفر الملفات - مواصفات التنسيق</title>
+    <script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+</head>
+<body>
+	<h1 id="anchor_main" class="textToCenter smallPad">
+		مشفر الملفات
+		<div class="smallerFont">(مواصفات التنسيق)</div>
+	</h1>
+	
+	<img src="../../img/fileenc_format_v3.svg" style="width:500px; max-width: 100%;" alt="تنسيق تشفير الملفات"/>
+	<br/><br/>
+	<b>*أ - الضغط: </b>أرشيف Zip64؛ DEFLATE أو "تخزين فقط"؛ CRC32 لكل ملف داخل الأرشيف؛<br/>
+	<b>*ب - التشفير: </b>الخوارزمية المختارة في وضع CTR؛<br/>
+	<b>*ج - كتلة البيانات العشوائية: </b>أحرف عشوائية ("a-z" و "0-9" فقط)؛ التحقق السريع من كلمة المرور؛<br/>
+	<b>*د - MAC: </b>Blake3 في وضع المصادقة؛ 256 بت؛ تشفير ثم مصادقة؛<br/>
+	<b>*هـ - الإصدار: </b>إصدار التنسيق = 4؛<br/>
+	<b>*و - رموز الخوارزميات: </b><br/>
+	<div style="margin-left: 1.35em;">
+		• 0 = AES (256 بت)<br/> 
+		• 1 = RC6 (256 بت)<br/>
+		• 2 = Serpent (256 بت) : <small>(تنفيذ Bouncy Castle "Tnepres")</small><br/>
+		• 3 = Blowfish (256 بت)<br/> 
+		• 4 = Twofish (256 بت)<br/>
+		• 5 = GOST28147 (256 بت)<br/>
+		• 6 = Blowfish (448 بت)<br/>
+		• 7 = Threefish (1024 بت) : <small>(للإصدار الاحترافي)</small><br/> 
+		• 8 = SHACAL-2 (512 بت) : <small>(للإصدار الاحترافي)</small><br/> 
+		• 9 = Paranoia C4 (2048 بت) : <small>(للإصدار الاحترافي - سلسلة Threefish–Serpent–AES–SHACAL2)</small>
+	</div>	
+	<b>*ز - معلمات KDF المخصصة: </b>مرتبطة بـ Argon2id؛ 4 بتات السفلى لمضاعف معامل <i><b>t</b></i>؛ 4 بتات العليا لـ <i><b>m</b></i>؛ <i><b>t = t<span style="vertical-align: sup; font-size: 60%;">base</span> * 2^multiplier</b></i>؛<br/>
+	<br/>
+	<h2>دالة اشتقاق المفتاح</h2>
+	• الخطوة 1: <code style="font-size: 140%;">HKDF(كلمة المرور)</code><br/>
+	(HKDF قائم على Skein-1024؛ مخزن في ذاكرة RAM للجهاز أثناء الجلسة؛ 2048 بت؛)<br/>
+	• الخطوة 2: <code style="font-size: 140%;">Argon2id(الخطوة 1, الملح)</code><br/>
+	(تشغيل جديد (ملح جديد) لكل عملية تشفير؛ 2048 بت؛)<br/>
+	• الخطوة 3: <code style="font-size: 140%;">3 × HKDF(الخطوة 2)</code><br/>
+	(HKDF قائم على SHA3-512؛ لمفتاح التشفير، مفتاح المصادقة (256 بت)، و nonce؛)<br/>
+	<hr/>
+	<b>ملاحظات:</b><br/>
+	• بالنسبة للخوارزميات المتتالية، يتم إنشاء مفتاح و nonce أطول في الخطوة 3، ثم يتم تقسيمهما للحصول على مفتاح و nonce فريدين لكل خوارزمية.<br/>
+	• يتم تحويل الأحرف غير الموجودة في نطاق ASCII 32-126 إلى أرقام نقاط الرموز الأحادية (مثال: كلمة المرور "contraseña" تساوي "contrase241a").<br/>
+	<hr/>
+	<b>المعلمات الأساسية لـ Argon2id:</b><br/>
+	t = 10<br/>
+	m = 10240 كيلوبايت<br/>
+	h = 4<br/>
+	<br/>
+	<b>معدلات معلمات Argon2id في S.S.E. 1.8.0+:</b><br/>
+	<i>t:<span style="vertical-align: sup; font-size: 60%;"></span> 0001b ⇒ t = 10 * 2^1 = <b>20</b></i><br/>
+	<i>m:<span style="vertical-align: sup; font-size: 60%;"></span> 0001b ⇒ m = 10240 * 2^1 = <b>20480 كيلوبايت</b></i><br/>	
+	<br/>
+	<h2>التطبيقات</h2>
+	<ul>
+		<li><a href="https://paranoiaworks.mobi/sse/" target="_blank">Secret Space Encryptor لنظام Android</a></li>
+		<li><a href="https://paranoiaworks.mobi/ssefepc/" target="_blank">S.S.E. مشفر الملفات للحاسوب</a></li>
+	</ul>
+	
+	<br/>
+</body>
+</html>
