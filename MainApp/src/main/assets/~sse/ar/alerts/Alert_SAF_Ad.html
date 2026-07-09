@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+</head>
+<body>
+	<b>وضع SAF</b><br/>
+	<span style="font-size: 80%;">هذا الدليل للقراءة فقط في وضع الوصول المباشر. للحصول على وصول كامل إلى هذا المجلد، جرب استخدام وضع <b>SAF</b>.</span><br/>
+	<br/>
+	<h2>أين؟</h2>
+	<img src="../../img/saf_button.webp" style="width:300px; max-width: 100%;"/><br/>
+	<span id="SAF01">
+		<br/>
+		<ul><li>الزر <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.webp"/> أو <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.webp"/></li></ul>
+	</span>
+	<br/>
+	<span style="font-size: 80%;" id="DEST01">
+		بدلاً من ذلك، يمكن استخدامه لعمليات الإخراج فقط (إذا تم تفعيل المجلدات الوجهة المخصصة في إعدادات التطبيق - <i><b>الإعدادات: مشفر الملفات ← وجهة الملفات المشفرة/غير المشفرة</b></i>).<br/>
+		إذا قمت بتعيين الوجهة (الوجهات) إلى <b>"اسأل"</b>، سيظهر الحوار التالي لجميع مهام التشفير/فك التشفير:<br/><br/>
+	</span>
+	<span style="font-size: 80%;" id="DEST02">
+		بدلاً من ذلك، بعد الضغط على زر "تشفير / فك تشفير"، استخدم الخيار التالي:<br/><br/>
+	</span>
+	<img src="../../img/saf_dest.webp" style="width:300px; max-width: 100%;"/><br/>
+	<br/><br/>
+	<h2>ملاحظات وقيود</h2>
+	<span style="font-size: 80%;">
+		<ul>
+			<li>بشكل عام، <span class="strokeYellow">بطاقات SD الخارجية عادة ما تكون أقل موثوقية بكثير</span> (خاصة بعض مجموعات الجهاز/بطاقة SD) من الذاكرة الداخلية.</li>
+			<li>واجهة برمجة تطبيقات SAF تقدم أداءً أقل بكثير من وضع الوصول المباشر إلى الملفات القياسي (<span class="strokeYellow">خاصة مع الأدلة التي تحتوي على العديد من الملفات/الأدلة الفرعية</span>).</li>
+			<li>لا يمكن تعيين أدلة البداية/المخصصة في SAF؛ ومع ذلك، يتم حفظ URI SAF المختار آخر مرة تلقائيًا: <b>زر البداية ← اذهب إلى آخر دليل SAF تم اختياره</b>.</li>
+			<li>ميزة المسح لا تعمل. إذا كان خيار "المسح بعد التشفير" محددًا في الإعدادات، فسيتم حذف الملفات فقط.</li>
+		</ul>
+	</span>
+	<script language="JavaScript">
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+			}
+			if(getValue("FILE_DESTINATIONS") == 22) {
+				document.getElementById("DEST01").style.display = 'none';
+			}
+			else {
+				document.getElementById("DEST02").style.display = 'none';
+			}
+			
+		}catch(err){} 
+	</script>
+
+</body>
+</html>
