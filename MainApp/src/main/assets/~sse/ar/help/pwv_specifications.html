@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	
+	<title>S.S.E. خزنة كلمات المرور - مواصفات التنسيق</title>
+    <script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+</head>
+<body>
+	<h1 id="anchor_main" class="textToCenter smallPad">
+		خزنة كلمات المرور
+		<div class="smallerFont">(مواصفات التنسيق)</div>
+	</h1>
+	<img src="../../img/pwv_format_v4.svg" style="width:700px; max-width: 100%;" alt="تنسيق خزنة كلمات المرور"/>
+	<br/><br/>
+	<b>*أ - الضغط: </b><a href="http://tukaani.org/xz/xz-file-format.txt" target="_blank">تنسيق XZ</a> (ضغط LZMA2)؛<br/>
+	<b>*ب - التشفير: </b>الخوارزمية المختارة في وضع EAX؛ حجم الوسم - حجم كتلة blockcipher المختار أو 256 بت كحد أقصى؛<br/>
+	<b>*ج - رموز الخوارزميات (بايت التكوين المشفر): </b><br/>
+	<div style="margin-left: 1.35em;">
+		• 0 = AES (256 بت)<br/> 
+		• 1 = RC6 (256 بت)<br/>
+		• 2 = Serpent (256 بت)</br>
+		• 4 = Twofish (256 بت)<br/>
+		• 6 = Blowfish (448 بت)<br/>
+		• 7 = Threefish (1024 بت) : <small>(للإصدار الاحترافي)</small><br/>
+		• 8 = SHACAL-2 (512 بت) : <small>(للإصدار الاحترافي)</small><br/>
+		• 9 = Paranoia C4 (2048 بت) : <small>(للإصدار الاحترافي - سلسلة Threefish–Serpent–AES–SHACAL2)</small>
+	</div>
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- XORed مع مفتاح 1B تم إنشاؤه لهذا الغرض؛<br/>
+	<b>*د - معلمات KDF المخصصة: </b>مرتبطة بـ Argon2id؛ 4 بتات السفلى لمضاعف معامل <b>t</b>؛ 4 بتات العليا لـ <b>m</b>؛ <b>t = t<span style="vertical-align: sup; font-size: 60%;">base</span> * 2^multiplier</b>؛<br/>
+	<b>*هـ - حجم الملح: </b>مضاعف، حيث ينطبق على الحجم بالبت: <b>الحجم = 64 * 2^multiplier</b>؛ الإعداد الافتراضي الحالي 256 بت؛<br/>
+	<b>*و - الملح</b><br/>
+	<b>*ز - التجزئة: </b>تجزئة SHA-3 (256 بت) لقسم "تنسيق قاعدة البيانات"؛ تُستخدم لأغراض الاستيراد فقط؛<br/>
+	<hr/>
+	<b>ملاحظات:</b><br/>
+	• بالنسبة للخوارزميات المتتالية - تتم معالجة الطبقة الأخيرة في وضع EAX، والطبقات الأخرى في CTR.<br/>
+	<br/>
+	<h2>دالة اشتقاق المفتاح</h2>
+	• الخطوة 1: <code style="font-size: 140%;">HKDF(كلمة المرور)</code><br/>
+	(HKDF قائم على Skein-1024؛ مخزن في ذاكرة RAM للجهاز أثناء الجلسة؛ 2048 بت؛)<br/>
+	• الخطوة 2: <code style="font-size: 140%;">Argon2id(الخطوة 1, الملح)</code><br/>
+	(تشغيل جديد (ملح جديد) لكل عملية تشفير؛ 2048 بت؛)<br/>
+	• الخطوة 3: <code style="font-size: 140%;">3 × HKDF(الخطوة 2)</code><br/>
+	(HKDF قائم على SHA3-512؛ لمفتاح التشفير، nonce، مفتاح XOR للتكوين؛)<br/>
+	<hr/>
+	<b>ملاحظات:</b><br/>
+	• بالنسبة للخوارزميات المتتالية، يتم إنشاء مفتاح و nonce أطول في الخطوة 3، ثم يتم تقسيمهما للحصول على مفتاح و nonce فريدين لكل خوارزمية.<br/>
+	• يتم تحويل الأحرف غير الموجودة في نطاق ASCII 32-126 إلى أرقام نقاط الرموز الأحادية (مثال: كلمة المرور "contraseña" تساوي "contrase241a").<br/>
+	<hr/>
+	<b>المعلمات الأساسية لـ Argon2id:</b><br/>
+	t = 10<br/>
+	m = 10240 كيلوبايت<br/>
+	h = 4<br/>
+	<br/>
+	<b>معدلات معلمات Argon2id في S.S.E. 2.0+:</b><br/>
+	<i>t:<span style="vertical-align: sup; font-size: 60%;"></span> 0000b ⇒ t = 10 * 2^0 = <b>10</b></i><br/>
+	<i>m:<span style="vertical-align: sup; font-size: 60%;"></span> 0001b ⇒ m = 10240 * 2^1 = <b>20480 كيلوبايت</b></i><br/>
+	<br/><br/>
+	
+	<h2>S.S.E. خزنة كلمات المرور - تنسيق ملف XML</h2>
+	
+	<b>الهيكل الأساسي:</b><br/>
+	<pre class="blueBold" style="font-size: 75%;">&lt;Vault&gt;
+   &lt;Folder&gt;
+      &lt;Name&gt;<b>عنوان مجلد كلمات المرور 1</b>&lt;/Name&gt;
+      &lt;Comment&gt;<b>تعليق مجلد كلمات المرور 1</b>&lt;/Comment&gt;
+      &lt;Position&gt;<b>1</b>&lt;/Position&gt;
+      &lt;IconCode&gt;<b>-256</b>&lt;/IconCode&gt;
+      &lt;Items&gt;
+         &lt;Item&gt;
+            &lt;Name&gt;<b>عنوان عنصر كلمة المرور 1</b>&lt;/Name&gt;
+            &lt;Password&gt;<b>كلمة المرور 1</b>&lt;/Password&gt;
+            &lt;Comment&gt;<b>ملاحظات عنصر كلمة المرور 1</b>&lt;/Comment&gt;
+            &lt;Modified&gt;<b>2014-07-14T10:32:32</b>&lt;/Modified&gt;
+            &lt;IconCode&gt;<b>-256</b>&lt;/IconCode&gt;
+         &lt;/Item&gt;
+         &lt;ExtendedItem&gt;
+            &lt;Name&gt;<b>عنصر ممتد</b>&lt;/Name&gt;
+            &lt;Account&gt;<b>Paranoia Works</b>&lt;/Account&gt;
+            &lt;Password&gt;<b>كلمة المرور</b>&lt;/Password&gt;
+            &lt;URL&gt;<b>https://paranoiaworks.mobi</b>&lt;/URL&gt;
+            &lt;Comment&gt;<b>ملاحظة</b>&lt;/Comment&gt;
+            &lt;Modified&gt;<b>2020-01-08T06:05:44</b>&lt;/Modified&gt;
+            &lt;IconCode&gt;<b>-5635841</b>&lt;/IconCode&gt;
+            &lt;CustomElements&gt;
+                &lt;Element&gt;
+                    &lt;Name&gt;<b>عنوان العنصر أ</b>&lt;/Name&gt;
+                    &lt;Value&gt;<b>قيمة العنصر</b>&lt;/Value&gt;
+                &lt;/Element&gt;
+                &lt;Element&gt;
+                    &lt;Name&gt;<b>عنوان العنصر ب</b>&lt;/Name&gt;
+                    &lt;Value&gt;<b>قيمة العنصر</b>&lt;/Value&gt;
+                &lt;/Element&gt;
+            &lt;/CustomElements&gt;
+         &lt;/ExtendedItem&gt;
+      &lt;/Items&gt;
+   &lt;/Folder&gt;
+&lt;/Vault&gt;
+	</pre>
+	<ul>
+		<li>
+			<a href="../../misc/XML_Format_Example.xml" target="_blank">مثال لملف XML</a>
+		</li>
+		<li>
+			<a href="../../misc/ssevault.xml" target="_blank">مخطط التحقق XSD</a>
+		</li>
+	</ul>
+
+	<br/>
+	<b>ملاحظات:</b>
+	<ul>
+		<li>
+			<b>الموضع: </b>يمكن أن يكون فارغًا. إذا لم يتم تعيينه، يتم استخدام الترتيب الأبجدي.
+		</li>
+		<li>
+			<b>IconCode: </b>يمكن أن يكون فارغًا. رمز الأيقونة الداخلي لقاعدة البيانات. إذا لم يتم العثور على أيقونة لرمز ما، سيتم استخدام الأيقونة الافتراضية ("أيقونة مجلد صفراء" للمجلدات، "أيقونة قفل صفراء" لعناصر كلمة المرور).
+		</li>
+		<li>
+			<span>لمزيد من التفاصيل راجع XSD أعلاه.</span>
+		</li>
+	</ul>	
+	<br/>
+	<h2>التطبيقات</h2>
+	<ul>
+		<li><a href="https://paranoiaworks.mobi/sse/" target="_blank">Secret Space Encryptor لنظام Android</a></li>
+	</ul>
+	
+	<br/>
+
+</body>
+</html>
