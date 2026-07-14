@@ -53,7 +53,7 @@ public class UpgradeToProActivity extends CryptActivity {
         detailsGP = (TextView)findViewById(R.id.GP_details);
         detailsGP.setText(Html.fromHtml(getResources().getString(R.string.common_pro_detailsGP)));
         detailsGP.setMovementMethod(LinkMovementMethod.getInstance());
-        enterKeyET.setBackgroundResource(R.drawable.d_edittext);
+        Helpers.setBackgroundResourceKeepPadding(enterKeyET, R.drawable.d_edittext);
 
         if(StaticApp.VERSION_FLAVOR.equals("")) {
             firstPageVG.setVisibility(View.GONE);

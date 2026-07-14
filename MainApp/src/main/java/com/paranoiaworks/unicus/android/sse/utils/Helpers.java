@@ -1534,6 +1534,18 @@ public class Helpers {
         }
     }
 
+    /** Background swap that keeps the view's current padding. With supportsRtl, a view whose XML
+     *  defines no horizontal padding gets it re-derived from the background drawable on the next
+     *  RTL-properties resolution - 0 for plain shapes like d_edittext*, gluing the text to the
+     *  border. Re-pinning the pre-swap values marks them explicitly defined, preserving the look
+     *  the original (default) background established. Use for padding-less replacement drawables. */
+    public static void setBackgroundResourceKeepPadding(android.view.View v, int resId) {
+        int start = v.getPaddingStart(), top = v.getPaddingTop();
+        int end = v.getPaddingEnd(), bottom = v.getPaddingBottom();
+        v.setBackgroundResource(resId);
+        v.setPaddingRelative(start, top, end, bottom);
+    }
+
     public static String capitalizeFirstLetter(String original) {
         if(original.length() == 0)
             return original;

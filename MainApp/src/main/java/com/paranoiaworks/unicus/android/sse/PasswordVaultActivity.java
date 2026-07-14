@@ -2716,7 +2716,7 @@ private void makeReadOnlyEditText(EditText et) {
 	et.setFocusable(false);
 	et.setClickable(false);
 	et.setCursorVisible(false);
-	et.setBackgroundResource(R.drawable.d_edittext_readonly);
+	Helpers.setBackgroundResourceKeepPadding(et, R.drawable.d_edittext_readonly);
 	et.setTextColor(Color.BLACK);
 }
 
@@ -2730,7 +2730,7 @@ private void makeEditableEditText(EditText et) {
 	et.setFocusable(true);
 	et.setClickable(true);
 	et.setCursorVisible(true);
-	et.setBackgroundResource(R.drawable.d_edittext);
+	Helpers.setBackgroundResourceKeepPadding(et, R.drawable.d_edittext);
 }
 
 /**

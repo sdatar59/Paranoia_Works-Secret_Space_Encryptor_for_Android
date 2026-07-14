@@ -59,7 +59,7 @@ public class ProDownloadDialog extends SecureDialog {
 		codeET = (EditText)findViewById(R.id.PDD_Code);
 		
 		mainText.setText(Html.fromHtml(context.getResources().getString(R.string.common_pro_downloadDesktop_details)));
-		codeET.setBackgroundResource(R.drawable.d_edittext_readonly);
+		Helpers.setBackgroundResourceKeepPadding(codeET, R.drawable.d_edittext_readonly);
 		
 		copyButton = (Button)findViewById(R.id.PDD_CopyButton);
 		copyButton.setOnClickListener(new View.OnClickListener() 

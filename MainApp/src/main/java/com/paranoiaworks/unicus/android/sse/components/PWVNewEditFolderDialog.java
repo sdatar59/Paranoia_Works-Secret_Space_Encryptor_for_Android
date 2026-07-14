@@ -251,7 +251,7 @@ public class PWVNewEditFolderDialog extends SecureDialog {
     	et.setFocusable(true);
     	et.setFocusableInTouchMode(true);
     	et.setEnabled(true);
-    	et.setBackgroundResource(R.drawable.d_edittext);
+    	Helpers.setBackgroundResourceKeepPadding(et, R.drawable.d_edittext);
     }
     
     private void makeReadOnlyEditText(EditText et)
@@ -259,7 +259,7 @@ public class PWVNewEditFolderDialog extends SecureDialog {
     	et.setFocusable(false);
     	et.setFocusableInTouchMode(false);
     	et.setEnabled(false);
-    	et.setBackgroundResource(R.drawable.d_edittext_readonly);
+    	Helpers.setBackgroundResourceKeepPadding(et, R.drawable.d_edittext_readonly);
     	et.setTextColor(Color.BLACK);
     }
     

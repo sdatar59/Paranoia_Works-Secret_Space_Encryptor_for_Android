@@ -90,6 +90,10 @@ public class CustomElementsAdapter extends BaseAdapter {
 		final ViewHolder holder = new ViewHolder();
 		LayoutInflater inflater = ((Activity)context).getLayoutInflater();
 		convertView = inflater.inflate(R.layout.lc_customelement_listrow, null, true);
+		// The list view (ListViewNS) measures rows while they are detached; with supportsRtl their
+		// RTL properties stay unresolved there and the rows under-measure (last row gets cropped).
+		// An explicit direction resolves immediately, so detached measurement matches the layout.
+		convertView.setLayoutDirection(parent.getLayoutDirection());
 		holder.nameTV = (TextViewMod) convertView.findViewById(R.id.CELR_nameTV);
 		holder.nameET = (SecureEditText) convertView.findViewById(R.id.CELR_nameET);
 		holder.valueET = (SecureEditText) convertView.findViewById(R.id.CELR_valueET);
