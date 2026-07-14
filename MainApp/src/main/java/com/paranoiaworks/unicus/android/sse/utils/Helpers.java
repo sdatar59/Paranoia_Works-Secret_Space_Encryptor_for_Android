@@ -1522,6 +1522,18 @@ public class Helpers {
         }
     }
     
+    /** Isolate a technical fragment (path, file name, size, algorithm name, ...) inserted into a
+     *  localized sentence, so RTL locales (Arabic) don't bidi-reorder it - e.g. "680 B (LZMA)"
+     *  falling apart inside an Arabic sentence. No-op in LTR locales. */
+    public static String bidiWrap(String text) {
+        if (text == null) return null;
+        try {
+            return android.text.BidiFormatter.getInstance().unicodeWrap(text);
+        } catch (Throwable t) {
+            return text;
+        }
+    }
+
     public static String capitalizeFirstLetter(String original) {
         if(original.length() == 0)
             return original;

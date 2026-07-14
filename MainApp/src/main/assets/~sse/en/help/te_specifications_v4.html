@@ -15,16 +15,13 @@
 	</h1>
 	<img src="../../img/pte_format_v4.svg" style="width:650px; max-width: 100%;" alt="Text Encryption Format"/>
 	<br/><br/>
-	<b>*A - Compression: </b>LZMA algorithm; It's used only if not disabled and if the compressed data size is smaller than the uncompressed one;<br/>
+	<b>*A - Compression: </b>LZMA and Kanzi algorithms; It's used only if not disabled and if the compressed data size is smaller than the uncompressed one;<br/>
 	<b>*B - Encryption: </b>Chosen algorithm in EAX mode; Tag size - chosen blockcipher block size or 256bit max;<br/>
 	<b>*C - Salt </b><br/>
 	<b>*D - BASE64: </b>BASE64 encoding without padding; "+" symbol is replaced by ")", "/" by "]"; "!" symbol is attached as the last character; Alternative encodings: Base62, Base32 (RFC 4648), Numbers Only (0-9);<br/>
 	<b>*E - Config:</b> 1b - custom KDF parameters flag (currently not used); 3b - major version; 2b - minor version; 2b - salt size: multiplier, where for size in bits applies: <b>size = 64 * 2^multiplier</b> (chosen blockcipher block size or 256bit max);<br/>
 	<b>*F - Encrypted Config:</b> XORed with 1B key generated for this purpose;<br/>
-	<b>*G - Compression Algorithm Codes: </b><br/>
-	<div style="margin-left: 1.35em;">
-		• will be added later 
-	</div>
+	<b>*G - Compression</b><br/>
 	<b>*H - Encryption Algorithm Codes: </b><br/>
 	<div style="margin-left: 1.35em;">
 		• 0 = AES (256 bit)<br/> 

@@ -53,7 +53,14 @@ public class SSEAutofillService extends AutofillService {
             DBHelper dbHelper = DBHelper.initDB(getApplicationContext());
             SettingDataHolder settings = SettingDataHolder.getInstance(dbHelper);
 
-            if (!settings.getItemAsBoolean(SETTING_CATEGORY, SETTING_ENABLE)) {
+            // Under Application Launch Protection the settings blob is encrypted, so the "autofill enabled"
+            // flag cannot be read from a locked SDH before the app is unlocked. Read it from the cleartext
+            // mirror instead (fall back to the SDH when the mirror is not present yet - e.g. an install that
+            // has not saved settings since the update).
+            int[] pub = SettingDataHolder.readAutofillPublicFlags(dbHelper);
+            boolean autofillEnabled = (pub != null) ? (pub[0] == 1)
+                    : settings.getItemAsBoolean(SETTING_CATEGORY, SETTING_ENABLE);
+            if (!autofillEnabled) {
                 callback.onSuccess(null);
                 return;
             }
@@ -77,6 +84,12 @@ public class SSEAutofillService extends AutofillService {
                 FillResponse response = AutofillResponseBuilder.buildDatasets(this, parsed, matches);
                 callback.onSuccess(response); // may be null (no match) — that's fine
             } else {
+                // Edge case: no vault has been created yet — offering the "unlock" entry would only
+                // ask for a password that cannot exist. Stay silent instead.
+                if (!dbHelper.blobDataExists(VaultReadOnlyLoader.PWV_DBPREFIX)) {
+                    callback.onSuccess(null);
+                    return;
+                }
                 FillResponse response = buildLockedResponse(parsed, host, pkg);
                 callback.onSuccess(response);
             }

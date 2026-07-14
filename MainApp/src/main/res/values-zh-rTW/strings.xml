@@ -493,6 +493,16 @@
 	<string name="SI_LockScreenTimeCommentFE">當應用程式進入幕後執行，並設定了工作階段密碼時</string>
 	<string name="SI_DisableAutoLinks">禁用自動鏈接</string>
 	<string name="SI_DisableAutoLinksComment">禁用筆記中的自動鏈接</string>
+	<string name="SI_EnableAutofill">密碼自動填入</string>
+	<string name="SI_EnableAutofillComment">從保險箱在其他應用程式和網站中填入登入資訊</string>
+	<string name="SI_AutofillLockTime">自動填入自動鎖定</string>
+	<string name="SI_AutofillLockTimeComment">輸入保險箱密碼後自動填入保持解鎖的時間長度</string>
+	<string name="SIV_UntilAppCloses">直到應用程式關閉</string>
+	<string name="autofill_unlock_prompt">解鎖 SSE 密碼保險箱</string>
+	<string name="autofill_no_match">沒有相符的保險箱項目</string>
+	<string name="autofill_no_vault">找不到密碼保險箱。請先在應用程式中建立。</string>
+	<string name="autofill_enable_question">直接從您的密碼保險箱在其他應用程式和網站中填入登入資訊？\n\n系統會要求您選擇 SSE 作為自動填入服務。您可以隨時在此處將其關閉。</string>
+	<string name="autofill_requires_android8">密碼自動填入需要 Android 8.0 或更新版本。</string>
 	<string name="SI_ShowMenu">顯示底部功能表列</string>
 	<string name="SI_ShowMenuComment">預設顯示選項功能表</string>
 	<string name="SI_HideInfoMessage">隱藏資訊訊息</string>

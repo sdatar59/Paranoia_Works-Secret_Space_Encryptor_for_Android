@@ -435,6 +435,16 @@
   <string name="SI_LockScreenTimeCommentFE">коли додаток переходить в фон і пароль сесії встановлено</string>
   <string name="SI_DisableAutoLinks">Вимкнути автоматичні посилання</string>
   <string name="SI_DisableAutoLinksComment">вимкнути автоматичні посилання в нотатках</string>
+	<string name="SI_EnableAutofill">Автозаповнення паролів</string>
+	<string name="SI_EnableAutofillComment">заповнювати логіни в інших застосунках і на сайтах із сейфа</string>
+	<string name="SI_AutofillLockTime">Автоблокування автозаповнення</string>
+	<string name="SI_AutofillLockTimeComment">як довго автозаповнення залишається розблокованим після введення пароля сейфа</string>
+	<string name="SIV_UntilAppCloses">До закриття застосунку</string>
+	<string name="autofill_unlock_prompt">Розблокувати сейф паролів SSE</string>
+	<string name="autofill_no_match">Немає відповідного запису в сейфі</string>
+	<string name="autofill_no_vault">Сейф паролів не знайдено. Спочатку створіть його в застосунку.</string>
+	<string name="autofill_enable_question">Заповнювати логіни в інших застосунках і на сайтах безпосередньо з вашого сейфа паролів?\n\nВам буде запропоновано вибрати SSE як службу автозаповнення. Ви можете вимкнути це тут будь-коли.</string>
+	<string name="autofill_requires_android8">Для автозаповнення паролів потрібен Android 8.0 або новіший.</string>
   <string name="SI_ShowMenu">Показати нижню панель меню</string>
   <string name="SI_ShowMenuComment">показати меню опцій за замовченням</string>
   <string name="SI_HideInfoMessage">Сховати інформаційні повідомлення</string>

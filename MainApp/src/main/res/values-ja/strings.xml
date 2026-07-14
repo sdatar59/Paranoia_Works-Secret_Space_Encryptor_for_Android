@@ -493,6 +493,16 @@
 	<string name="SI_AutoBackupComment">コンテンツ変更ごとにパスワード保管庫データをエクスポート</string>
 	<string name="SI_DisableAutoLinks">自動リンクを無効化</string>
 	<string name="SI_DisableAutoLinksComment">ノート内の自動リンクを無効化</string>
+	<string name="SI_EnableAutofill">パスワード自動入力</string>
+	<string name="SI_EnableAutofillComment">保管庫から他のアプリやウェブサイトのログイン情報を入力</string>
+	<string name="SI_AutofillLockTime">自動入力の自動ロック</string>
+	<string name="SI_AutofillLockTimeComment">保管庫のパスワード入力後、自動入力のロックが解除されている時間</string>
+	<string name="SIV_UntilAppCloses">アプリを閉じるまで</string>
+	<string name="autofill_unlock_prompt">SSEパスワード保管庫のロックを解除</string>
+	<string name="autofill_no_match">一致する保管庫のエントリがありません</string>
+	<string name="autofill_no_vault">パスワード保管庫が見つかりません。先にアプリで作成してください。</string>
+	<string name="autofill_enable_question">他のアプリやウェブサイトのログイン情報をパスワード保管庫から直接入力しますか？\n\n自動入力サービスとしてSSEを選択するよう求められます。ここでいつでもオフにできます。</string>
+	<string name="autofill_requires_android8">パスワード自動入力にはAndroid 8.0以降が必要です。</string>
 	<string name="SI_HideInfoMessage">情報メッセージを非表示</string>
 	<string name="SI_HideInfoMessageComment">重要度の低いポップアップメッセージを非表示</string>
 	<string name="SI_ShowRoot">ルートディレクトリを表示</string>

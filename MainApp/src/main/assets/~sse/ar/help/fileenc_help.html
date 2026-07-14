@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+	<title>Secret Space Encryptor لنظام أندرويد - مشفِّر الملفات</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.webp"></link>
+</head>
+<body>
+	<h1 class="smallPad" id="anchor_main">
+		مشفِّر الملفات
+		<div class="smallFont">(المس أحد الحروف أو مرِّر للأسفل لمزيد من المواضيع)</div>
+	</h1>
+
+	<div class="screenShot">
+		<img src="../../img/fileencryptor_SSB.webp" usemap="#ScreenShotMap" id="img_ID" style="width:400px; max-width: 100%;" alt="تشفير الملفات لأندرويد"/>
+	</div>
+
+	<map name="ScreenShotMap" id="map_ID">
+		<area shape='rect' coords='224,13,333,126' href="#anchor_a"/>
+		<area shape='rect' coords='586,29,695,142' href="#anchor_b"/>
+		<area shape='rect' coords='586,214,695,327' href="#anchor_c"/>
+		<area shape='rect' coords='586,475,695,588' href="#anchor_d"/>
+		<area shape='rect' coords='441,820,550,933' href="#anchor_e"/>
+		<area shape='rect' coords='186,820,299,933' href="#anchor_f"/>
+		<area shape='rect' coords='52,820,165,933' href="#anchor_g"/>
+		<area shape='rect' coords='304,622,413,735' href="#anchor_h"/>
+		<area shape='rect' coords='163,622,272,735' href="#anchor_i"/>
+	</map>
+
+	<div class="anchor" id="other_menu">
+		<h2>مواضيع أخرى</h2>
+		<ul class="menu">
+			<li><a href="#quick_start" class="large">البدء السريع</a></li>
+			<li><a href="#anchor_multiSelect" class="large">المعالجة الدفعية</a></li>
+			<li><a href="#anchor_more" class="large">المزيد...</a></li>
+			<li><a href="#steganography" class="large">إخفاء المعلومات</a></li>
+			<li id="SAF01"><a href="#anchor_saf" class="large">وضع SAF (أندرويد 5+)</a></li>
+			<li><a href="sse_faq.html#anchor_fe" class="large">الأسئلة الشائعة</a></li>
+			<hr/>
+			<div><span class="outer25"><span class="iconRelatedSettings"/></span>&nbsp;<a href="settings_help.html#anchor_fe" class="large">الإعدادات ذات الصلة</a></div>
+			<div class="delimiterThin">&nbsp;</div>
+			<div><span class="outer25"><span class="iconVideoTutorial"/></span>&nbsp;<a href="http://www.paranoiaworks.mobi/rd/005.htm" class="large">فيديو تعليمي</a></div>
+		</ul>
+	</div>
+
+	<div class="anchor" id="quick_start">
+		<h2>البدء السريع</h2>
+		<b>التشفير</b>
+		<ul>
+			<li>حدِّد ملفًا أو مجلدًا (المس أيقونة الملف/المجلد).</li>
+			<li>اضغط زر التشفير (الزاوية السفلية).</li>
+			<li>عيِّن كلمة مرور.</li>
+			<li>سيُنشأ "ملف .enc" جديد.</li>
+			(ملاحظة: يمكنك حذف/<a href="javascript:scrollToElement('anchor_more')">محو</a> الملف (الملفات) الأصلية بعد التشفير، أو يمكن أن يتم ذلك تلقائيًا: <i><b>الإعدادات: مشفِّر الملفات ← محو المصدر بعد التشفير</b></i>)
+		</ul>
+		<br/>
+		<b>فك التشفير</b>
+		<ul>
+			<li>حدِّد ملفًا مشفَّرًا (المس أيقونة الملف).</li>
+			<li>اضغط زر فك التشفير (الزاوية السفلية).</li>
+			<li>أدخل كلمة المرور الصحيحة.</li>
+			<li>سيتم فك تشفير الملف المحدد.</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_a">
+		<h2>A - وحدات التخزين والمجلدات المتاحة</h2>
+		<ul>
+			<li>المجلد الرئيسي/الافتراضي المعرَّف من المستخدم، ووحدات التخزين المتاحة، واختصارات لمجلدات التطبيق<span id="SAF02"> + محدد مجلدات (باستخدام منتقي مجلدات SAF)</span>.</li>
+			<li>المجلدات المخصصة - <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/favbutton.webp"/><br/>
+				<ul>
+					<li>
+						يمكن هنا تعيين مجلدات إخراج الملفات المشفَّرة/المفكوكة التشفير (إذا كانت مفعَّلة في <i><b>الإعدادات: مشفِّر الملفات ← وجهة الملفات المشفَّرة/المفكوكة التشفير</b></i>)<br/><br/>
+						<img src="../../img/fileencryptor_customdirs.webp" style="width:260px; max-width: 100%;"/><br/>
+					</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_b">
+		<h2>B - معلمات وحدة التخزين الحالية</h2>
+		<ul>
+			<li>المساحة المتاحة / حجم وحدة التخزين</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_c">
+		<h2>C - الملف/المجلد المحدد</h2>
+		<ul>
+			<li>انقر مطوَّلًا لتحديد <b><i>مجلد</i></b></li>
+			<li>انقر نقرة قصيرة لتحديد <b><i>ملف</i></b></li>
+			<li>أو المس أيقونة الملف/المجلد</li>
+			<li><b>يمكن للملف أو المجلد المحدد أن:</b>
+				<ul>
+					<li>يُ<i><b>شفَّر أو يُفك تشفيره</b></i> (بحسب حالة الملف المحدد) باستخدام <a href="javascript:scrollToElement('anchor_e')">زر التشفير/فك التشفير (E)</a>؛</li>
+					<li>تتم <i><b>إعادة تسميته أو فتحه أو حذفه أو <a href="javascript:scrollToElement('anchor_more')">محوه</a></b></i> باستخدام زر "المزيد..." (بالأسفل، الثاني من الجانب)؛</li>
+					<li><i><b>ملاحظة:</b></i> النقر المطوَّل على <b>ملف</b> يؤدي الإجراء نفسه الذي يؤديه استخدام زر "المزيد..." على الملف/المجلد المحدد.</li>
+				</ul>
+			</li>
+			<li><a href="#anchor_multiSelect">تحديد ملفات متعددة</a></li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_d">
+		<h2>D - ملف مشفَّر</h2>
+		<ul>
+			<li>يمكن التعرف على الملفات المشفَّرة من خلال الامتداد <i><b>.enc</b></i> والخلفية البنفسجية وأيقونة "القفل".</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_e">
+		<h2>E - زر التشفير/فك التشفير</h2>
+		<ul>
+			<li>تشفير أو فك تشفير الملفات أو المجلدات (بحسب العنصر المحدد).</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_f">
+		<h2>F - الضغط مفعَّل/معطَّل</h2>
+		<ul>
+			<li>تفعيل/تعطيل ضغط البيانات.</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_g">
+		<h2>G - الانتقال إلى القائمة الرئيسية</h2>
+		<ul>
+			<li>الانتقال مباشرة إلى <i><b>القائمة الرئيسية</b></i> للتطبيق.</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_h">
+		<h2>H - زر المزيد</h2>
+		<ul>
+			<li>يمكن للملف/المجلد المحدد أن تتم <i><b>إعادة تسميته أو حذفه أو <a href="javascript:scrollToElement('anchor_more')">محوه</a> أو فتحه (الملفات فقط).</b></i></li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_i">
+		<h2>I - تعيين كلمة مرور الجلسة</h2>
+		<ul>
+			<li>تعيين كلمة مرور الجلسة ("الرئيسية").</li>
+			<li>كلمة المرور ليست مطلوبة لدخول التطبيق، بل تُعيَّن لجلسة التشفير/فك التشفير الحالية. يمكنك استخدام عدد غير محدود من كلمات المرور لأغراض مختلفة.</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_multiSelect">
+		<h2>تحديد ملفات متعددة</h2>
+		<ul>
+			<li>تحديد ملفات متعددة (معالجة دفعية) - <b>(ميزة إصدار PRO)</b></li>
+			<li>يمكن تفعيلها/تعطيلها في إعدادات التطبيق: <b>الإعدادات ← مشفِّر الملفات: تحديد ملفات متعددة</b></li>
+		</ul>
+		<br/>
+		<img src="../../img/fileencryptor_multiselect.webp" style="width:325px; max-width: 100%;"/>
+	</div>
+
+	<div class="anchor" id="anchor_more">
+		<h2>المزيد...</h2>
+		<ul>
+			<li>يمكن مقاطعة عملية التشفير/فك التشفير باستخدام زر "الرجوع".</li>
+			<li>
+				<b>المحو:</b><br/>
+				<ul>
+				<li>تتم الكتابة فوق البيانات فعليًا قبل الحذف (لا يمكن استعادتها).</li>
+				<li><b>تحذير:</b> نظرًا لآليات التخزين المؤقت وإعادة التخصيص وموازنة الاهتراء في الأنظمة الحديثة وعلى مستوى العتاد/برامج التشغيل، قد يكون هناك تفاوت بين "حالة نظام الملفات المبلَّغ عنها" (المبلَّغة للتطبيق) و"حالة الذاكرة الحقيقية/الفعلية". هناك احتمال ألا تعمل ميزة المحو بفعالية 100% على بعض الأجهزة (بحسب النظام/برنامج تشغيل ذاكرة الفلاش). لا توجد وسيلة للتأكد المطلق، إذ يتعامل التطبيق دائمًا مع صورة "افتراضية" للوسيط الفعلي.</li>
+				</ul>
+			</li>
+			<li>
+				<b>الأيقونات</b><br/>
+				<div class="delimiter">&nbsp;</div>
+				<table class="color">
+					<tr>
+						<td><img width="35px" height="31px" src="../../img/icons/directory.webp"/></td>
+						<td>مجلد</td>
+					</tr>
+					<tr>
+						<td><img width="35px" height="31px" src="../../img/icons/directory_readonly.webp"/></td>
+						<td>مجلد للقراءة فقط</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file.webp"/></td>
+						<td>
+							ملف
+							<br/>(أنواع أخرى: صورة، فيديو، إلخ.)
+						</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file_readonly.webp"/></td>
+						<td>
+							ملف للقراءة فقط
+							<br/>(أنواع أخرى: صورة، فيديو، إلخ.)
+						</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file_enc.webp"/></td>
+						<td>ملف مشفَّر</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/file_enc_readonly.webp"/></td>
+						<td>ملف مشفَّر للقراءة فقط</td>
+					</tr>
+					<tr>
+						<td><img width="32px" height="32px" src="../../img/icons/back_file.webp"/></td>
+						<td>العودة إلى المجلد الأصل</td>
+					</tr>
+				</table>
+				<div class="delimiter">&nbsp;</div>
+			</li>
+			<li><b>كلمة مرور غير صحيحة</b>
+				<ul>
+					<li>لا توجد أي وسيلة لفك تشفير أي ملف دون كلمة المرور الصحيحة.</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="steganography">
+		<h2>إخفاء المعلومات</h2>
+		<ul>
+			<li>يتضمن مشفِّر الملفات ميزة إخفاء المعلومات (إخفاء الملفات داخل صورة - JPG). تُستخدم خوارزمية إخفاء المعلومات مع خوارزمية التشفير المتناظر المختارة لإنشاء الستيغانوغرام النهائي (صورة JPEG). تتوفر خوارزميتان لإخفاء المعلومات:</li>
+			<ul>
+				<li><b>J-UNIWARD</b> (الافتراضية) — مقاومة أفضل للتحليل الإحصائي لإخفاء المعلومات (أصعب في الكشف).</li>
+				<li><b>F5</b> — معالجة أسرع، خوارزمية راسخة، مناسبة للبيانات الأصغر.</li>
+			</ul>
+			<li>يمكن اختيار الخوارزمية في <b>الإعدادات: مشفِّر الملفات ← خوارزمية إخفاء المعلومات</b>.</li>
+			<li><font color="red"><b>ملاحظة مهمة:</b> <i>يمكن لبعض تطبيقات التواصل (مثل WhatsApp وViber وMessenger وغيرها) تغيير حجم الصور أو إعادة ضغطها لتقليل استهلاك البيانات. تتلف البيانات المخفية أثناء هذه العملية (تستخدم ملفات JPG ضغطًا فاقدًا للبيانات).</i> ← <i>يرجى اختبار جميع خطوات العمل وحالات الاستخدام التي تنوي اتباعها للتحقق من العملية.</i></font></li>
+		</ul>
+		<br/>
+		<ul>
+			<b>إنشاء ستيغانوغرام</b>
+			<ul>
+				<li>حدِّد ملفًا في مستعرض الملفات.</li>
+				<li>اضغط مطوَّلًا على الملف (أو استخدم زر "المزيد...") واختر "إنشاء ستيغانوغرام".</li>
+				<li>أدخل أو عيِّن كلمة مرور (أو استخدم كلمة مرور الجلسة).</li>
+				<li>اختر صورة حاملة (JPG، PNG، BMP).</li>
+				<li>سيُنشأ الستيغانوغرام ويُحفظ (يرجى التحلي بالصبر، فقد يستغرق ذلك بعض الوقت).</li>
+			</ul>
+			<br/>
+			<b>فك تشفير ستيغانوغرام</b>
+			<ul>
+				<li>حدِّد صورة ستيغانوغرام (JPG) في مستعرض الملفات.</li>
+				<li>اضغط مطوَّلًا على الملف (أو استخدم زر "المزيد...") واختر "فك تشفير الستيغانوغرام".</li>
+				<li>أدخل كلمة المرور (أو استخدم كلمة مرور الجلسة).</li>
+				<li>اختر مجلد الإخراج للملف المستخرَج.</li>
+			</ul>
+			<hr>
+			<a class="xlarge" href="https://pteo.paranoiaworks.mobi/image-steganography/ar/" target="_blank"><img style="vertical-align: middle; padding-left:0.3em" width="35px" height="32px" src="../../img/icons/steganography.webp" />تطبيق ويب متوافق (AES)</a>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_saf">
+		<h2>وضع SAF (أندرويد 5+)</h2>
+			<b>أين؟</b><br/><br/>
+			<img src="../../img/saf_button.webp" style="width:300px; max-width: 100%;"/><br/>
+			<span id="SAF03">
+				<br/>
+				<ul><li>زر <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.webp"/> أو <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.webp"/></li></ul>
+			</span>
+			<br/>
+			أو يمكن استخدامه لعمليات الإخراج فقط (إذا كانت مجلدات الوجهة المخصصة مفعَّلة في إعدادات التطبيق - <i><b>الإعدادات: مشفِّر الملفات ← وجهة الملفات المشفَّرة/المفكوكة التشفير</b></i>).<br/>
+			إذا عيَّنت الوجهة (الوجهات) على <b>"اسأل"</b>، فسيُعرض مربع الحوار التالي لجميع مهام التشفير/فك التشفير:<br/><br/>
+			<img src="../../img/saf_dest.webp" style="width:300px; max-width: 100%;"/><br/>
+			<br/><br/>
+
+			<b>الخلفية</b><br/>
+			<span>في أندرويد 4.4 (KitKat)، قيَّدت Google تطبيقات الطرف الثالث (غير المثبَّتة مسبقًا) من الكتابة على وحدات التخزين الخارجية/القابلة للإزالة. هذا القرار شلَّ العديد من التطبيقات وجعل بعضها عديم الفائدة. أدى الضغط على Google إلى حل وسط أُدمج في أندرويد 5. يمكن للتطبيقات استعادة إذن الكتابة على وحدات التخزين الخارجية باستخدام واجهة برمجة جديدة مع SAF (إطار عمل الوصول إلى وحدات التخزين). ومع ذلك، بشكل عام، <span class="strokeYellow">بطاقات SD الخارجية عادةً ما تكون أقل موثوقية بكثير</span> (خصوصًا مع بعض توليفات الجهاز/بطاقة SD) من الذاكرة الداخلية.</span><br/>
+			<br/>
+			<b>أول تشغيل</b><br/>
+			<span>
+				<ul>
+					<li>سيظهر منتقي المجلدات. تحتاج إلى تحديد المجلد (أو وحدة التخزين) التي تريد العمل معها.</li>
+					<li>اضغط على <b>زر المزيد</b> (الزاوية العلوية) واختر <b>إظهار بطاقة SD</b>.</li>
+					<li>اضغط على <b>زر القائمة</b> (الزاوية العلوية المقابلة) واختر وحدة التخزين التي تريد استخدامها.</li>
+					<li>اضغط <b>تحديد</b> (بالأسفل).</li>
+				</ul>
+			</span>
+			<br/>
+			<b>القيود</b><br/>
+			<span>
+				هناك بعض القيود في وضع SAF التي ينبغي أن تكون على دراية بها: <ul>
+					<li>توفِّر واجهة SAF أداءً أقل (وغالبًا أقل بكثير) من وضع الوصول المباشر القياسي إلى الملفات (<span class="strokeYellow">خصوصًا مع المجلدات التي تحتوي على العديد من الملفات/المجلدات الفرعية</span>).</li>
+					<li>لا يمكن تعيين المجلد الرئيسي/المجلدات المخصصة في وضع SAF؛ ومع ذلك يُحفظ آخر عنوان SAF URI تم اختياره تلقائيًا: <b>زر المجلد الرئيسي ← الانتقال إلى آخر مجلد SAF تم اختياره</b>.</li>
+					<li>ميزة <a href="javascript:scrollToElement('anchor_more')">المحو</a> لا تعمل. إذا كان خيار "المحو بعد التشفير" مفعَّلًا في الإعدادات، فسيتم حذف الملفات فقط. إذا استخدمت "اختيار الوجهة (SAF)" مع ملفات مصدر للقراءة فقط، فلن تُحذف الملفات إطلاقًا.</li>
+					<li>وظيفة "فتح الملف" لن تعمل إلا إذا كان التطبيق الوجهة قادرًا على فك ترميز عنوان SAF URI.</li>
+				</ul>
+			</span>
+	</div>
+
+	<div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; قائمة SSE الرئيسية</a></div>
+	<div id="reserveSpace"></div>
+	<script language="JavaScript">
+		formatPage();
+		imageMapResize(document.getElementById("map_ID"));
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), 0);
+			}
+		};
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+				document.getElementById("anchor_saf").style.display = 'none';
+			}
+		}catch(err){}
+	</script>
+
+</body>
+</html>

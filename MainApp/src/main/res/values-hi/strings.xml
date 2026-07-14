@@ -493,6 +493,16 @@
 	<string name="SI_AutoBackupComment">प्रत्येक सामग्री परिवर्तन पर पासवर्ड वॉल्ट डेटा निर्यात करें</string>
 	<string name="SI_DisableAutoLinks">ऑटो लिंक अक्षम करें</string>
 	<string name="SI_DisableAutoLinksComment">नोट्स में स्वचालित लिंक अक्षम करें</string>
+	<string name="SI_EnableAutofill">पासवर्ड ऑटोफ़िल</string>
+	<string name="SI_EnableAutofillComment">वॉल्ट से अन्य ऐप्स और वेबसाइटों में लॉगिन भरें</string>
+	<string name="SI_AutofillLockTime">ऑटोफ़िल ऑटो-लॉक</string>
+	<string name="SI_AutofillLockTimeComment">वॉल्ट पासवर्ड दर्ज करने के बाद ऑटोफ़िल कितने समय तक अनलॉक रहता है</string>
+	<string name="SIV_UntilAppCloses">ऐप बंद होने तक</string>
+	<string name="autofill_unlock_prompt">SSE पासवर्ड वॉल्ट अनलॉक करें</string>
+	<string name="autofill_no_match">कोई मेल खाती वॉल्ट प्रविष्टि नहीं</string>
+	<string name="autofill_no_vault">कोई पासवर्ड वॉल्ट नहीं मिला। पहले ऐप में इसे बनाएँ।</string>
+	<string name="autofill_enable_question">अन्य ऐप्स और वेबसाइटों में लॉगिन सीधे अपने पासवर्ड वॉल्ट से भरें?\n\nआपसे SSE को अपनी ऑटोफ़िल सेवा के रूप में चुनने के लिए कहा जाएगा। आप इसे यहाँ कभी भी बंद कर सकते हैं।</string>
+	<string name="autofill_requires_android8">पासवर्ड ऑटोफ़िल के लिए Android 8.0 या नया संस्करण आवश्यक है।</string>
 	<string name="SI_HideInfoMessage">जानकारी संदेश छुपाएँ</string>
 	<string name="SI_HideInfoMessageComment">कम महत्वपूर्ण पॉप-अप संदेश छुपाएँ</string>
 	<string name="SI_ShowRoot">रूट डायरेक्टरी दिखाएँ</string>

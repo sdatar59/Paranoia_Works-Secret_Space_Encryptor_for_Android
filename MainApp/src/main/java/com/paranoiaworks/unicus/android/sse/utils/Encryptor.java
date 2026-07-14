@@ -201,6 +201,26 @@ public class Encryptor {
 		this.originalEncryptAlgorithmCode = null;
 	}
 
+	/** Internal no-password constructor - used only by {@link #createSettingsCipher()}. */
+	private Encryptor() {}
+
+	/**
+	 * Lightweight Encryptor for settings-at-rest (Application Launch Protection).
+	 * <p>Populates the algorithm table and fixes AES-256/EAX but carries NO password-derived master-key
+	 * state: the key/nonce for the settings blob are derived directly from the caller-supplied SHA3
+	 * password hash (see {@link #encryptSettingsBlob}/{@link #decryptSettingsBlob}), so none of the
+	 * l0PWHash* material is required. Used only by {@code SettingDataHolder}.
+	 */
+	public static Encryptor createSettingsCipher()
+	{
+		Encryptor e = new Encryptor();
+		e.purpose = PURPOSE_BASIC;
+		e.setAvailableAlgorithms();
+		e.encryptAlgorithmCode = BASE_ALGORITHM_CODE; // 0 = AES-256
+		e.decryptAlgorithmCode = BASE_ALGORITHM_CODE;
+		return e;
+	}
+
     /** Enable Native Code Enc/Dec where available */
     public void enableNativeCodeEngine()
     {
@@ -936,6 +956,88 @@ public class Encryptor {
 		Arrays.fill(encParams.get(3), (byte) 0);
 
 		return outputBytes;
+	}
+
+	// --- Application Launch Protection: settings-at-rest encryption -------------------------------
+	// The serialized+XZ SettingDataHolder blob is encrypted with AES-256/EAX under a key derived from the
+	// launch password. On-disk layout:  0x01 | salt(16) | EAX(ciphertext+tag),  AAD = 0x01 | salt.
+	// A plaintext (unprotected) blob is the raw XZ stream and therefore starts with 0xFD (XZ magic), so the
+	// two are told apart by the leading byte. KDF = Argon2id(SHA3-512(password), salt) with the deliberately
+	// light parameters below (this runs on every settings save, so it must stay fast).
+
+	/** Leading byte of an encrypted settings blob (format version 1). */
+	public static final byte SETTINGS_ENC_VERSION = 0x01;
+	private static final int SETTINGS_ENC_SALT_LEN = 16; // 128-bit
+	// Argon2id parameters for settings-at-rest: t=1, m=10240 KiB, p/h=4 - light on purpose (per-save cost).
+	private static final int SETTINGS_ARGON_T = 1;
+	private static final int SETTINGS_ARGON_M = 10240;
+	private static final int SETTINGS_ARGON_H = 4;
+
+	/** True if the stored settings blob is in the encrypted format (0x01); false for plaintext XZ/legacy. */
+	public static boolean isEncryptedSettingsBlob(byte[] blob)
+	{
+		return blob != null && blob.length > 0 && (blob[0] & 0xFF) == (SETTINGS_ENC_VERSION & 0xFF);
+	}
+
+	/**
+	 * Encrypt a serialized+XZ settings payload for storage under Application Launch Protection.
+	 * @param xzPayload    the plaintext payload (output of {@link #compressObjectLZMA})
+	 * @param sha3Password SHA3-512 of the launch password (the session secret) - not modified
+	 * @return 0x01 | salt(16) | EAX-AES256(xzPayload)
+	 */
+	public byte[] encryptSettingsBlob(byte[] xzPayload, byte[] sha3Password) throws Exception
+	{
+		byte[] salt = getRandomBA(SETTINGS_ENC_SALT_LEN);
+		byte[] header = new byte[]{ SETTINGS_ENC_VERSION };
+		byte[] aad = Helpers.concat(header, salt);
+		List<byte[]> kn = deriveSettingsKeyNonce(sha3Password, salt);
+		byte[] ct = encryptEAX(xzPayload, kn.get(0), kn.get(1), aad);
+		Arrays.fill(kn.get(0), (byte) 0);
+		Arrays.fill(kn.get(1), (byte) 0);
+		return Helpers.concat(header, salt, ct);
+	}
+
+	/**
+	 * Decrypt a settings blob produced by {@link #encryptSettingsBlob}. Throws (EAX tag failure) if the
+	 * password is wrong or the data is corrupt.
+	 * @return the XZ payload (feed to {@link #decompressObjectLZMA})
+	 */
+	public byte[] decryptSettingsBlob(byte[] blob, byte[] sha3Password) throws Exception
+	{
+		if(!isEncryptedSettingsBlob(blob) || blob.length < 1 + SETTINGS_ENC_SALT_LEN + 1)
+			throw new IllegalArgumentException("Not an encrypted settings blob");
+		byte[] salt = Helpers.getSubarray(blob, 1, SETTINGS_ENC_SALT_LEN);
+		byte[] ct = Helpers.getSubarray(blob, 1 + SETTINGS_ENC_SALT_LEN, blob.length - 1 - SETTINGS_ENC_SALT_LEN);
+		byte[] aad = Helpers.concat(new byte[]{ SETTINGS_ENC_VERSION }, salt);
+		List<byte[]> kn = deriveSettingsKeyNonce(sha3Password, salt);
+		byte[] pt = decryptEAX(ct, kn.get(0), kn.get(1), aad);
+		Arrays.fill(kn.get(0), (byte) 0);
+		Arrays.fill(kn.get(1), (byte) 0);
+		return pt;
+	}
+
+	/** Derive [AES-256 key(32), EAX nonce(16)] from the SHA3 password hash + salt via Argon2id + HKDF-SHA3-512. */
+	private static List<byte[]> deriveSettingsKeyNonce(byte[] sha3Password, byte[] salt) throws Exception
+	{
+		Argon2Params ap = Argon2Params.createCustomParameters(SETTINGS_ARGON_T, SETTINGS_ARGON_M, SETTINGS_ARGON_H);
+		byte[] argon = Argon2Provider.Argon2idHash(sha3Password, salt, ap, 256);
+
+		byte[] key = new byte[32];
+		HKDFBytesGenerator h1 = new HKDFBytesGenerator(new SHA3Digest(512));
+		h1.init(new HKDFParameters(argon, "sdhEncKeySalt".getBytes("UTF-8"), "sdhEncKeyInfo".getBytes("UTF-8")));
+		h1.generateBytes(key, 0, key.length);
+
+		byte[] nonce = new byte[16];
+		HKDFBytesGenerator h2 = new HKDFBytesGenerator(new SHA3Digest(512));
+		h2.init(new HKDFParameters(argon, "sdhNonceSalt".getBytes("UTF-8"), "sdhNonceInfo".getBytes("UTF-8")));
+		h2.generateBytes(nonce, 0, nonce.length);
+
+		Arrays.fill(argon, (byte) 0);
+
+		List<byte[]> out = new ArrayList<byte[]>();
+		out.add(key);
+		out.add(nonce);
+		return out;
 	}
 
 	/** Encrypt byte array */

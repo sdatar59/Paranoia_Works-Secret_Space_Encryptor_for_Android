@@ -2782,16 +2782,16 @@ private void setLayoutItemDetailOrientation() {
 		{
 			RelativeLayout.LayoutParams relativeParams =
 					new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.FILL_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-			relativeParams.addRule(RelativeLayout.ALIGN_PARENT_LEFT);
-			relativeParams.addRule(RelativeLayout.LEFT_OF, lC.getId());
+			relativeParams.addRule(RelativeLayout.ALIGN_PARENT_START);
+			relativeParams.addRule(RelativeLayout.START_OF, lC.getId());
 
 			lMTL.setLayoutParams(relativeParams);
 		}
 		{
 			RelativeLayout.LayoutParams relativeParams =
 					new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.FILL_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-			relativeParams.addRule(RelativeLayout.RIGHT_OF, lC.getId());
-			relativeParams.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+			relativeParams.addRule(RelativeLayout.END_OF, lC.getId());
+			relativeParams.addRule(RelativeLayout.ALIGN_PARENT_END);
 
 			lMBR.setLayoutParams(relativeParams);
 		}

@@ -5,8 +5,8 @@
 	android:layout_width="fill_parent"
 	android:paddingTop="8.0dp"
 	android:paddingBottom="8.0dp"
-	android:paddingRight="5.0dp"
-	android:paddingLeft="10.0dp"
+	android:paddingEnd="5.0dp"
+	android:paddingStart="10.0dp"
 	android:clickable="true"
 	android:focusable="true"
     android:background="@drawable/d_clickable"> 
@@ -15,8 +15,8 @@
 		    android:id="@+id/S_itemTexts"
 		    android:layout_width="fill_parent"
 		    android:layout_height="wrap_content"
-		    android:layout_alignParentLeft="true"
-		    android:layout_toLeftOf="@+id/S_itemImage"
+		    android:layout_alignParentStart="true"
+		    android:layout_toStartOf="@+id/S_itemImage"
 		    android:orientation="horizontal" >
 </LinearLayout>
 
@@ -24,7 +24,7 @@
 		    android:id="@+id/S_itemImage"
 		    android:layout_width="wrap_content"
 		    android:layout_height="wrap_content"
-		    android:layout_alignParentRight="true"
+		    android:layout_alignParentEnd="true"
 		    android:layout_centerVertical="true"
 		    android:orientation="horizontal" >
 </LinearLayout>

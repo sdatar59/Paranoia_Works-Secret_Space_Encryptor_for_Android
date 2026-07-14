@@ -38,6 +38,7 @@ import android.widget.Toast;
 
 import com.paranoiaworks.android.sse.interfaces.Lockable;
 import com.paranoiaworks.unicus.android.sse.adapters.FileEncArrayAdapter;
+import com.paranoiaworks.unicus.android.sse.components.ChoiceDialog;
 import com.paranoiaworks.unicus.android.sse.components.CustomAlertDialog;
 import com.paranoiaworks.unicus.android.sse.components.DualProgressDialog;
 import com.paranoiaworks.unicus.android.sse.components.EncDecChoiceDialog;
@@ -1086,7 +1087,8 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                 } else if (am.getMainMessage().equals("fe_fileactionDialog_createSteganogram")) {
                     if (singleFile != null) {
                         pendingStegoSourceFile = singleFile;
-                        if (encryptor == null && !sessionPasswordActive) {
+                        if (!sessionPasswordActive) {
+                            wipeLeftoverStegoEncryptor();
                             pendingStegoAction = PENDING_STEGO_CREATE;
                             showPasswordDialogForStego(PasswordDialog.PD_MODE_SET_PASSWORD);
                         } else {
@@ -1096,7 +1098,8 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                 } else if (am.getMainMessage().equals("fe_fileactionDialog_encryptAsUrl")) {
                     if (singleFile != null) {
                         pendingUrlSourceFile = singleFile;
-                        if (encryptor == null && !sessionPasswordActive) {
+                        if (!sessionPasswordActive) {
+                            wipeLeftoverStegoEncryptor();
                             pendingStegoAction = PENDING_URL_CREATE;
                             showPasswordDialogForStego(PasswordDialog.PD_MODE_SET_PASSWORD);
                         } else {
@@ -1105,7 +1108,8 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                     }
                 } else if (am.getMainMessage().equals("fe_fileactionDialog_decryptSteganogram")) {
                     if (singleFile != null) {
-                        if (encryptor == null && !sessionPasswordActive) {
+                        if (!sessionPasswordActive) {
+                            wipeLeftoverStegoEncryptor();
                             pendingStegoDecryptFile = singleFile;
                             pendingStegoAction = PENDING_STEGO_DECRYPT;
                             showPasswordDialogForStego(PasswordDialog.PD_MODE_ENTER_PASSWORD);
@@ -2157,7 +2161,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
             bottomTextView.setBackgroundResource(R.drawable.d_textview_a);
         }
 
-        topTextView.setText(getResources().getString(R.string.fe_currentDir_text) + " " + currentDir.getUniqueIdentifier());
+        topTextView.setText(getResources().getString(R.string.fe_currentDir_text) + " " + Helpers.bidiWrap(currentDir.getUniqueIdentifier()));
 
         bottomTextView.setEllipsize(TruncateAt.END);
         if (currentFiles != null && currentFiles.size() > 0 && currentFiles.get(0) != null && currentFiles.get(0).isBackDir()) // is Top Dir then first tip?
@@ -2807,6 +2811,14 @@ public class FileEncActivity extends CryptActivity implements Lockable {
         return steganoEncryptor != null ? steganoEncryptor : encryptor;
     }
 
+    // A one-shot (non-session) password survives an interrupted steganogram/URL workflow
+    // (canceled picker/settings/filename/destination dialog). Wipe it when a new workflow
+    // starts, so it never acts as a hidden session password.
+    private void wipeLeftoverStegoEncryptor() {
+        encryptor = null;
+        if (steganoEncryptor != null) { steganoEncryptor.wipeMasterKeys(); steganoEncryptor = null; }
+    }
+
     // Show Password dialog for steganogram operations
     private void showPasswordDialogForStego(int mode) {
         if (isButtonsLockActivated()) return;
@@ -2870,10 +2882,10 @@ public class FileEncActivity extends CryptActivity implements Lockable {
             StringBuffer report = new StringBuffer();
             String algInfo = result.algorithmComment;
             if (result.stegoAlgorithmComment != null) algInfo += " + " + result.stegoAlgorithmComment;
-            report.append(getResources().getString(R.string.common_algorithm_text) + ": <b>" + algInfo + "</b><br/><br/>");
-            report.append(getResources().getString(R.string.fe_report_outputFile).replaceAll("<1>", Matcher.quoteReplacement(outFile.getName())) + "<br/>");
+            report.append(getResources().getString(R.string.common_algorithm_text) + ": <b>" + Helpers.bidiWrap(algInfo) + "</b><br/><br/>");
+            report.append(getResources().getString(R.string.fe_report_outputFile).replaceAll("<1>", Matcher.quoteReplacement(Helpers.bidiWrap(outFile.getName()))) + "<br/>");
             if (outFile.getParentFile() != null)
-                report.append("<small>(" + outFile.getParentFile().getAbsolutePath() + ")</small>");
+                report.append("<small>" + Helpers.bidiWrap("(" + outFile.getParentFile().getAbsolutePath() + ")") + "</small>");
 
             ComponentProvider.getShowMessageDialog(this,
                     getResources().getString(R.string.common_decryption_text),
@@ -2921,8 +2933,8 @@ public class FileEncActivity extends CryptActivity implements Lockable {
             StringBuffer report = new StringBuffer();
             String algInfo = result.algorithmComment;
             if (result.stegoAlgorithmComment != null) algInfo += " + " + result.stegoAlgorithmComment;
-            report.append(getResources().getString(R.string.common_algorithm_text) + ": <b>" + algInfo + "</b><br/><br/>");
-            report.append(getResources().getString(R.string.fe_report_outputFile).replaceAll("<1>", Matcher.quoteReplacement(outDoc.getName())) + "<br/>");
+            report.append(getResources().getString(R.string.common_algorithm_text) + ": <b>" + Helpers.bidiWrap(algInfo) + "</b><br/><br/>");
+            report.append(getResources().getString(R.string.fe_report_outputFile).replaceAll("<1>", Matcher.quoteReplacement(Helpers.bidiWrap(outDoc.getName()))) + "<br/>");
 
             ComponentProvider.getShowMessageDialog(this,
                     getResources().getString(R.string.common_decryption_text),
@@ -4163,10 +4175,10 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                 String stegoAlgComment = reportData.get(2);
 
                 StringBuffer report = new StringBuffer();
-                report.append(getResources().getString(R.string.common_algorithm_text) + ": <b>" + encAlgComment + " + " + stegoAlgComment + "</b><br/><br/>");
-                report.append(getResources().getString(R.string.fe_report_outputFile).replaceAll("<1>", Matcher.quoteReplacement(of.getName())) + "<br/>");
+                report.append(getResources().getString(R.string.common_algorithm_text) + ": <b>" + Helpers.bidiWrap(encAlgComment + " + " + stegoAlgComment) + "</b><br/><br/>");
+                report.append(getResources().getString(R.string.fe_report_outputFile).replaceAll("<1>", Matcher.quoteReplacement(Helpers.bidiWrap(of.getName()))) + "<br/>");
                 if (of.getParentFile() != null)
-                    report.append("<small>(" + of.getParentFile().getAbsolutePath() + ")</small>");
+                    report.append("<small>" + Helpers.bidiWrap("(" + of.getParentFile().getAbsolutePath() + ")") + "</small>");
 
                 if (!sessionPasswordActive) {
                     encryptor = null;
@@ -4206,18 +4218,14 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                 final Encryptor.SteganogramResult textResult = (Encryptor.SteganogramResult) params[0];
                 final CryptFileWrapper stegFile = (CryptFileWrapper) params[1];
 
-                final android.widget.EditText input = new android.widget.EditText(FileEncActivity.this);
-                input.setText("steganogram_text");
-                input.selectAll();
-
-                android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(FileEncActivity.this);
-                builder.setTitle(getResources().getString(R.string.common_enterOutputFileName));
-                builder.setView(input);
-                builder.setNegativeButton("OK", new DialogInterface.OnClickListener() {
+                final String defaultName = "steganogram_text";
+                final ChoiceDialog fnDialog = new ChoiceDialog(FileEncActivity.this, getResources().getString(R.string.common_enterOutputFileName));
+                fnDialog.setTextInput(defaultName, 0, defaultName.length());
+                fnDialog.setPositiveButton(getResources().getString(R.string.common_ok_text), new Runnable() {
                     @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        String fileName = input.getText().toString().trim();
-                        if (fileName.isEmpty()) fileName = "steganogram_text";
+                    public void run() {
+                        String fileName = fnDialog.getTextInputValue();
+                        if (fileName.isEmpty()) fileName = defaultName;
                         if (!fileName.endsWith(".txt")) fileName += ".txt";
 
                         // Convert text result to file-like result with user's chosen filename
@@ -4229,9 +4237,7 @@ public class FileEncActivity extends CryptActivity implements Lockable {
                         showChooseOutputDirectoryDialog(false);
                     }
                 });
-                builder.setPositiveButton(getResources().getString(R.string.common_cancel_text), null);
-                builder.show();
-                input.requestFocus();
+                fnDialog.show();
                 return;
             }
         }

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+</head>
+<body>
+	<b>وضع SAF</b><br/>
+	<span style="font-size: 80%;">هذا المجلد للقراءة فقط في وضع الوصول المباشر. للحصول على وصول كامل إلى هذا المجلد، جرِّب استخدام وضع <b>SAF</b>.</span><br/>
+	<br/>
+	<h2>أين؟</h2>
+	<img src="../../img/saf_button.webp" style="width:300px; max-width: 100%;"/><br/>
+	<span id="SAF01">
+		<br/>
+		<ul><li>زر <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_a.webp"/> أو <img style="vertical-align: middle;" width="37px" height="20px" src="../../img/safbutton_b.webp"/></li></ul>
+	</span>
+	<br/>
+	<span style="font-size: 80%;" id="DEST01">
+		بدلًا من ذلك، يمكن استخدامه لعمليات الإخراج فقط (إذا كانت مجلدات الوجهة المخصصة مفعَّلة في إعدادات التطبيق - <i><b>الإعدادات: مشفِّر الملفات ← وجهة الملفات المشفَّرة/المفكوكة التشفير</b></i>).<br/>
+		إذا عيَّنت الوجهة (الوجهات) على <b>"اسأل"</b>، فسيُعرض مربع الحوار التالي لجميع مهام التشفير/فك التشفير:<br/><br/>
+	</span>
+	<span style="font-size: 80%;" id="DEST02">
+		بدلًا من ذلك، بعد الضغط على زر "تشفير / فك التشفير"، استخدم الخيار التالي:<br/><br/>
+	</span>
+	<img src="../../img/saf_dest.webp" style="width:300px; max-width: 100%;"/><br/>
+	<br/><br/>
+	<h2>ملاحظات وقيود</h2>
+	<span style="font-size: 80%;">
+		<ul>
+			<li>بشكل عام، <span class="strokeYellow">بطاقات SD الخارجية عادةً ما تكون أقل موثوقية بكثير</span> (خصوصًا مع بعض توليفات الجهاز/بطاقة SD) من الذاكرة الداخلية.</li>
+			<li>توفِّر واجهة SAF أداءً أقل بكثير من وضع الوصول المباشر القياسي إلى الملفات (<span class="strokeYellow">خصوصًا مع المجلدات التي تحتوي على العديد من الملفات/المجلدات الفرعية</span>).</li>
+			<li>لا يمكن تعيين المجلد الرئيسي/المجلدات المخصصة في وضع SAF؛ ومع ذلك يُحفظ آخر عنوان SAF URI تم اختياره تلقائيًا: <b>زر المجلد الرئيسي ← الانتقال إلى آخر مجلد SAF تم اختياره</b>.</li>
+			<li>ميزة المحو لا تعمل. إذا كان خيار "المحو بعد التشفير" مفعَّلًا في الإعدادات، فسيتم حذف الملفات فقط.</li>
+		</ul>
+	</span>
+	<script language="JavaScript">
+		try {
+			if(getValue("API_VERSION") > 29) {
+				document.getElementById("SAF01").style.display = 'none';
+			}
+			if(getValue("FILE_DESTINATIONS") == 22) {
+				document.getElementById("DEST01").style.display = 'none';
+			}
+			else {
+				document.getElementById("DEST02").style.display = 'none';
+			}
+
+		}catch(err){}
+	</script>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <title>Secret Space Encryptor لنظام أندرويد – مدير كلمات مرور، تشفير الملفات، تشفير النصوص (رسائل، ملاحظات، إلخ.)</title>
+    <script src="/android_asset/js/help.js"></script>
+    <link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+    <link rel="shortcut icon" href="/android_asset/img/sse_favicon.webp"/>
+</head>
+<body>
+    <h1 class="smallPad">
+        <div class="normalLabelCenter">Secret Space Encryptor</div>
+        <div id="versionText" class="textToCenter smallerFont">(...)</div>
+    </h1>
+    <b>تشفير الملفات وتشفير النصوص ومدير كلمات المرور — مدمجة في حل واحد متكامل.</b>
+    <br/><br/>
+	<b>ملاحظة تمهيدية مهمة:</b><br/><i>يوفِّر هذا التطبيق خيارات عديدة وهو موجَّه إلى <b>المستخدمين ذوي الخبرة</b>. جميع البيانات <b>مشفَّرة</b> فعليًا (مُعدَّلة رياضيًا) باستخدام مفاتيح مشتقة من كلمة مرورك. إذا نسيت كلمة المرور، فستفقد بياناتك، بغض النظر عن أي رسائل تُرسل إلى بريدنا الإلكتروني. كلمة المرور الصحيحة هي السبيل الوحيد. وأيضًا، إذا كنت تفضِّل أن يدير شخصٌ ما أو شيءٌ ما حياتك ويتخذ القرارات نيابةً عنك، فإن <b>هذا التطبيق ليس لك</b>.</i>
+    <br/><br/>
+    <ul>
+        <li><b>خزنة كلمات المرور:</b> خزِّن وأدِر جميع كلمات المرور وأرقام PIN والملاحظات في مكان آمن واحد، محمي بكلمة مرور رئيسية. تتوفر وظيفة الاستيراد/التصدير (تنسيق ‎`.pwv`‎ مضغوط ومشفَّر بالكامل أو تنسيق ‎`.xml`‎ غير مشفَّر وقابل للتحرير).</li>
+        <li><b>مشفِّر النصوص:</b> احمِ رسائلك وملاحظاتك وسائر محتواك النصي من الوصول غير المصرَّح به. استخدم قاعدة البيانات الداخلية أو النسخ/اللصق من تطبيقاتك المفضلة وإليها. عيِّن كلمة مرور لجلسة التشفير/فك التشفير الحالية؛ يمكنك استخدام عدد غير محدود من كلمات المرور لأغراض مختلفة (ملاحظات، بريد إلكتروني، شبكات اجتماعية، التواصل مع الأشخاص أ، ب، ج، إلخ.).</li>
+        <li><b>مشفِّر الملفات:</b> شفِّر ملفاتك الخاصة والسرية أو مجلدات كاملة بأمان.</li>
+        <li><b>الخوارزميات:</b> يستخدم خوارزميات تشفير قوية: AES ‏(Rijndael) 256 بت، وRC6 ‏256 بت، وSerpent ‏256 بت، وBlowfish ‏448 بت، وTwofish ‏256 بت، بالإضافة إلى <b>Threefish ‏1024 بت وSHACAL-2 ‏512 بت وParanoia C4 ‏2048 بت (متوفرة في إصدار S.S.E. Pro)</b>.</li>
+        <li><b>إخفاء المعلومات:</b> يتضمن مشفِّر النصوص ومشفِّر الملفات ميزة إخفاء المعلومات (إخفاء نص أو ملفات داخل صورة — JPG). تتوفر خوارزميتان لإخفاء المعلومات: <b>J-UNIWARD</b> (مقاومة أفضل للكشف) و<b>F5</b> (أسرع وراسخة). تُستخدم الخوارزمية المختارة مع خوارزمية التشفير المتناظر المختارة لإنشاء الستيغانوغرام النهائي (صورة JPEG).</li>
+        <li><b><a href="javascript:gotoRootAndRoll('/android_asset/~sse/en/help/formats_specifications.html', 'anchor_main')">مواصفات التنسيقات التفصيلية</a></b></li>
+        <li><b>أدوات أخرى:</b> مولِّد كلمات المرور، منظِّف الحافظة، اختبار أداء الخوارزميات، والمزيد.</li>
+        <li id="noAds">أذونات في حدها الأدنى. بدون إعلانات.</li>
+        <li>محرك التشفير مبني على مكتبة Bouncy Castle للتشفير (Java) وCrypto++‎ ‏(C++‎).</li>
+        <li>تتوفر إصدارات سطح مكتب متعددة المنصات <b class="strokeYellow">(Windows وLinux وmacOS، إلخ.)</b> من <b>مشفِّر النصوص</b> و<b>مشفِّر الملفات</b> على <a href="https://paranoiaworks.mobi/download">الصفحة الرئيسية للتطبيق</a>.</li>
+		<li><b>يتوفر تطبيقا Paranoia File وText Encryption لنظامي <span class="strokeYellow">iOS/macOS</span></b> على <a href="https://paranoiaworks.mobi/pte/ar/" target="_blank">PTE لنظام iOS</a>، <a href="https://paranoiaworks.mobi/pfeios/ar/" target="_blank">PFE لنظام iOS</a>، <a href="https://paranoiaworks.mobi/pfemacos/ar/" target="_blank">PFE لنظام macOS</a>.</li>
+        <li><b>مشفِّر نصوص <span class="strokeYellow">عبر الويب</span></b> (AES من جانب العميل) متوفر على: <a href="https://pteo.paranoiaworks.mobi">https://pteo.paranoiaworks.mobi</a></li>
+        <li>هذا البرنامج مفتوح المصدر.</li>
+    </ul>
+    <br/>
+    <b id="copyrightText">&#169; Paranoia Works</b><br/>
+    <br/>
+    <a href="javascript:gotoRootAndRoll('/android_asset/~sse/en/help/license.html', 'anchor_top')">قراءة معلومات الترخيص</a><br/>
+    <br/>
+    <div>نرحِّب بملاحظاتكم واقتراحاتكم أو تقاريركم عن المشكلات التقنية. لا تترددوا في التواصل معنا عبر البريد الإلكتروني:</div>
+    <div id='signHere'></div>
+    <div>
+        الصفحة الرئيسية للتطبيق (مساعدة محدَّثة، التعليمات البرمجية المصدرية، إلخ.):<br/>
+        <a href="https://paranoiaworks.mobi/sse">https://paranoiaworks.mobi/sse</a>
+    </div>
+    <br/>
+    <ul id="rate" class="menu">
+        <li><a href="https://play.google.com/store/apps/details?id=com.paranoiaworks.unicus.android.sse"><b>إذا أعجبك التطبيق، فيرجى تقييمه.</b></a><b><span style="color:#0044EE;"> (Google Play)</span></b></li>
+    </ul>
+    <div class="anchor" id="anchor_b">
+        <h2>شكر خاص</h2>
+        <ul>
+            <li><b>Victor Khokhlov</b>: الترجمة الروسية والأوكرانية، ومساهمات أخرى</li>
+        </ul>
+    </div>
+    <br/>
+    <div class="delimiter">&nbsp;</div>
+    <div class="gradient">&nbsp;</div>
+    <div id="toMainMenu" class="gradient"><a href="/sse">&lt;&lt; العودة إلى قائمة SSE الرئيسية</a></div>
+    <div id="reserveSpace"><br/><a href="javascript:gotoRootAndRoll('/android_asset/~sse/en/help/license.html', 'anchor_top')">الترخيص</a></div>
+
+    <script>
+        formatPage();
+        try {
+            if (getValue("SHOW_REVIEW_ABOUT") == 0) {
+                document.getElementById("rate").style.display = 'none';
+            }
+        } catch (err) {}
+
+        try {
+            document.getElementById("versionText").innerHTML = "(version " + getValue("APP_VERSION_NAME") + ")";
+            document.getElementById("copyrightText").innerHTML = "&#169; Paranoia Works " + getValue("APP_YEAR");
+        } catch (err) {}
+
+        try {
+            if (getValue("CN_VERSION") == 1) {
+                document.getElementById("noAds").style.display = 'none';
+                let str = document.getElementById("versionText").innerHTML;
+                document.getElementById("versionText").innerHTML = str.replace(")", " CN)");
+            }
+        } catch (err) {}
+
+        setSignElementDouble('signHere', 'أو', 'paranoiaworks.mobile', 'gmail.com', 'paranoiaworks', 'protonmail.com');
+    </script>
+</body>
+</html>

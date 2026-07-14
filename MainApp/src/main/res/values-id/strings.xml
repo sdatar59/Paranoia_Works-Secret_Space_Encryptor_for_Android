@@ -493,6 +493,16 @@
 	<string name="SI_AutoBackupComment">ekspor data gudang kata sandi pada setiap perubahan konten</string>
 	<string name="SI_DisableAutoLinks">Nonaktifkan Tautan Otomatis</string>
 	<string name="SI_DisableAutoLinksComment">nonaktifkan tautan otomatis di catatan</string>
+	<string name="SI_EnableAutofill">Isi Otomatis Kata Sandi</string>
+	<string name="SI_EnableAutofillComment">isi info masuk di aplikasi dan situs web lain dari gudang</string>
+	<string name="SI_AutofillLockTime">Penguncian Otomatis Isi Otomatis</string>
+	<string name="SI_AutofillLockTimeComment">berapa lama isi otomatis tetap terbuka setelah kata sandi gudang dimasukkan</string>
+	<string name="SIV_UntilAppCloses">Sampai Aplikasi Ditutup</string>
+	<string name="autofill_unlock_prompt">Buka Kunci Gudang Kata Sandi SSE</string>
+	<string name="autofill_no_match">Tidak ada entri gudang yang cocok</string>
+	<string name="autofill_no_vault">Gudang Kata Sandi tidak ditemukan. Buat terlebih dahulu di aplikasi.</string>
+	<string name="autofill_enable_question">Isi info masuk di aplikasi dan situs web lain langsung dari Gudang Kata Sandi Anda?\n\nAnda akan diminta memilih SSE sebagai layanan isi otomatis. Anda dapat menonaktifkannya di sini kapan saja.</string>
+	<string name="autofill_requires_android8">Isi Otomatis Kata Sandi memerlukan Android 8.0 atau yang lebih baru.</string>
 	<string name="SI_HideInfoMessage">Sembunyikan Pesan Info</string>
 	<string name="SI_HideInfoMessageComment">sembunyikan pesan pop-up yang kurang penting</string>
 	<string name="SI_ShowRoot">Tampilkan Direktori Root</string>

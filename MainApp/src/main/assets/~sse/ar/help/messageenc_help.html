@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+	<title>Secret Space Encryptor لنظام أندرويد - مشفِّر النصوص</title>
+	<script language="JavaScript" src="/android_asset/js/help.js"></script>
+	<script language="JavaScript" src="/android_asset/js/imageMapResizer.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="/android_asset/css/help.css"/>
+	<link rel="shortcut icon" href="/sse/img/sse_icon.webp"></link>
+</head>
+<body>
+	<h1 class="smallPad" id="anchor_main">
+		مشفِّر النصوص
+		<div class="smallFont">(المس أحد الحروف أو مرِّر للأسفل لمزيد من المواضيع)</div>
+	</h1>
+
+	<div class="screenShot">
+		<img src="../../img/messageencryptor_SSB.webp" usemap="#ScreenShotMap" style="width:400px; max-width: 100%;" alt="تشفير الرسائل والنصوص لأندرويد"/>
+	</div>
+
+	<map name="ScreenShotMap" id="map_ID">
+		<area shape='rect' coords='205,154,314,267' href="#anchor_a"/>
+		<area shape='rect' coords='205,488,314,600' href="#anchor_b"/>
+		<area shape='rect' coords='585,193,694,306' href="#anchor_c"/>
+		<area shape='rect' coords='585,345,694,458' href="#anchor_d"/>
+		<area shape='rect' coords='585,559,694,672' href="#anchor_e"/>
+		<area shape='rect' coords='526,762,635,875' href="#anchor_f"/>
+		<area shape='rect' coords='205,762,314,875' href="#anchor_g"/>
+		<area shape='rect' coords='340,154,449,267' href="#anchor_h"/>
+	</map>
+
+	<div class="anchor" id="other_menu">
+		<h2>مواضيع أخرى</h2>
+		<ul class="menu">
+			<li><a href="#quick_start" class="large">البدء السريع</a></li>
+			<li><a href="#steganography" class="large">إخفاء المعلومات</a></li>
+			<li><a href="#session_password" class="large">كلمة مرور الجلسة</a></li>
+			<li><a href="#forgotten_password" class="large">نسيان كلمة المرور</a></li>
+			<li><a href="#pasteboard" class="large">حافظة النظام</a></li>
+			<li><a href="sse_faq.html#anchor_te" class="large">الأسئلة الشائعة</a></li>
+			<hr/>
+			<div><span class="outer25"><span class="iconRelatedSettings"/></span>&nbsp;<a href="settings_help.html#anchor_te" class="large">الإعدادات ذات الصلة</a></div>
+			<div class="delimiterThin">&nbsp;</div>
+			<div><span class="outer25"><span class="iconVideoTutorial"/></span>&nbsp;<a href="http://www.paranoiaworks.mobi/rd/006.htm" class="large">فيديو تعليمي</a></div>
+			<hr/>
+			<div><span class="outer25"><span class="iconOnline"/></span>&nbsp;<a href="https://pteo.paranoiaworks.mobi/" class="large">الإصدار عبر الإنترنت (AES من جانب العميل)</a></div>
+		</ul>
+	</div>
+
+	<div class="anchor" id="quick_start">
+		<h2>البدء السريع</h2>
+		<ul>
+		<b>التشفير</b>
+		<ul>
+			<li>عيِّن <a href="javascript:scrollToElement('session_password')">كلمة مرور</a> للجلسة الحالية.</li>
+			<li>اكتب أو الصق النص في منطقة "<a href="javascript:scrollToElement('anchor_c')">النص غير المشفَّر</a>" (القسم <b>C</b> في <a href="javascript:scrollToElement('anchor_main')">الصورة</a>).</li>
+			<li>اضغط زر التشفير.</li>
+			<li>سيظهر النص المشفَّر في منطقة "<a href="javascript:scrollToElement('anchor_e')">النص المشفَّر</a>" (القسم <b>E</b> في <a href="javascript:scrollToElement('anchor_main')">الصورة</a>).</li>
+			<li>انسخ النص المشفَّر إلى <a href="javascript:scrollToElement('pasteboard')">حافظة</a> النظام واستخدمه حيثما تريد، أو احفظه في قاعدة بيانات التطبيق لاستخدامه لاحقًا (زر <b>F</b>).</li>
+		</ul>
+		<br/>
+		<b>فك التشفير</b>
+		<ul>
+			<li>عيِّن <a href="javascript:scrollToElement('session_password')">كلمة مرور</a> للجلسة الحالية.</li>
+			<li>اكتب أو الصق النص المشفَّر في منطقة "<a href="javascript:scrollToElement('anchor_e')">النص المشفَّر</a>" (القسم <b>E</b> في <a href="javascript:scrollToElement('anchor_main')">الصورة</a>).</li>
+			<li>اضغط زر فك التشفير. (<i>ملاحظة: يتم اكتشاف <b>خوارزمية فك التشفير</b> تلقائيًا.</i>)</li>
+			<li>سيظهر النص المفكوك التشفير في منطقة "<a href="javascript:scrollToElement('anchor_c')">النص غير المشفَّر</a>" (القسم <b>C</b> في <a href="javascript:scrollToElement('anchor_main')">الصورة</a>).</li>
+			<li>انسخ النص غير المشفَّر إلى <a href="javascript:scrollToElement('pasteboard')">حافظة</a> النظام واستخدمه حيثما تريد.</li>
+		</ul>
+		</ul>
+	</div>
+
+	<div class="anchor" id="steganography">
+		<h2>إخفاء المعلومات</h2>
+		<ul>
+			<li>يتضمن التطبيق ميزة إخفاء المعلومات (إخفاء نص أو ملفات داخل صورة - JPG). تُستخدم خوارزمية إخفاء المعلومات مع خوارزمية التشفير المتناظر المختارة لإنشاء الستيغانوغرام النهائي (صورة JPEG). تتوفر خوارزميتان لإخفاء المعلومات:</li>
+				<ul>
+					<li><b>J-UNIWARD</b> (الافتراضية) — توفِّر مقاومة أفضل للتحليل الإحصائي لإخفاء المعلومات (أصعب في الكشف).</li>
+					<li><b>F5</b> — معالجة أسرع، خوارزمية راسخة، مناسبة للبيانات الأصغر.</li>
+				</ul>
+				<li>يمكن اختيار الخوارزمية في <b>الإعدادات: مشفِّر النصوص ← خوارزمية إخفاء المعلومات</b> (أو <b>مشفِّر الملفات ← خوارزمية إخفاء المعلومات</b>).</li>
+				<li>ميزات إخفاء المعلومات متاحة أيضًا في <b>مشفِّر الملفات</b> لإخفاء الملفات داخل الصور.</li>
+			<li><font color="red"><b>ملاحظة مهمة:</b> <i>يمكن لبعض تطبيقات التواصل (مثل WhatsApp وViber وMessenger وغيرها) تغيير حجم الصور أو إعادة ضغطها لتقليل استهلاك البيانات. تتلف البيانات المخفية أثناء هذه العملية (تستخدم ملفات JPG ضغطًا فاقدًا للبيانات).</i> ← <i>يرجى اختبار جميع خطوات العمل وحالات الاستخدام التي تنوي اتباعها للتحقق من العملية.</i></font></li>
+		</ul>
+		<br/>
+		<ul>
+			<b>إنشاء ستيغانوغرام</b>
+			<ul>
+				<li>عيِّن <a href="javascript:scrollToElement('session_password')">كلمة مرور</a> للجلسة الحالية.</li>
+				<li>اكتب أو الصق النص الذي تريد تشفيره (وإخفاءه) في منطقة "<a href="javascript:scrollToElement('anchor_c')">النص غير المشفَّر</a>" (القسم <b>C</b> في <a href="javascript:scrollToElement('anchor_main')">الصورة</a>).</li>
+				<li>اضغط على زر "المزيد..." (الزاوية السفلية - <b>F</b>).</li>
+				<li>اختر "تشفير وإنشاء ستيغانوغرام".</li>
+				<li>اختر صورة حاملة (JPG، PNG، BMP).</li>
+				<li>اضغط زر "متابعة".</li>
+				<li>سيُنشأ الستيغانوغرام ويُحفظ (يرجى التحلي بالصبر، فقد يستغرق ذلك بعض الوقت).</li>
+			</ul>
+			<br/>
+			<b>فك التشفير من ستيغانوغرام</b>
+			<ul>
+				<li>عيِّن <a href="javascript:scrollToElement('session_password')">كلمة مرور</a> للجلسة الحالية.</li>
+				<li>اضغط على زر "المزيد..." (الزاوية السفلية - <b>F</b>).</li>
+				<li>اختر "فك التشفير من ستيغانوغرام".</li>
+				<li>اختر ستيغانوغرامًا.</li>
+				<li>سيظهر النص المفكوك التشفير في منطقة "<a href="javascript:scrollToElement('anchor_c')">النص غير المشفَّر</a>" (القسم <b>C</b> في <a href="javascript:scrollToElement('anchor_main')">الصورة</a>).</li>
+				<li>انسخ النص غير المشفَّر إلى <a href="javascript:scrollToElement('pasteboard')">حافظة</a> النظام واستخدمه حيثما تريد.</li>
+			</ul>
+			<hr>
+			<a class="xlarge" href="https://pteo.paranoiaworks.mobi/image-steganography/ar/" target="_blank"><img style="vertical-align: middle; padding-left:0.3em" width="35px" height="32px" src="../../img/icons/steganography.webp" />تطبيق ويب متوافق (AES)</a>
+		</ul>
+	</div>
+
+	<div class="anchor" id="session_password">
+		<h2>كلمة مرور الجلسة</h2>
+		<ul>
+			<li>لا يعمل تطبيق مشفِّر النصوص مثل "تطبيق خزنة" قياسي. كلمة المرور ليست مطلوبة لدخول التطبيق، بل تُعيَّن لجلسة التشفير/فك التشفير الحالية. يمكنك استخدام عدد غير محدود من كلمات المرور لأغراض مختلفة (ملاحظات، بريد إلكتروني، التواصل مع الأشخاص أ، ب، ج، إلخ.).</li>
+		</ul>
+	</div>
+
+	 <div class="anchor" id="forgotten_password">
+		<h2>نسيان كلمة المرور</h2>
+		<ul>
+			<li>لا توجد وسيلة "باب خلفي" لفك تشفير النص دون كلمة المرور الصحيحة. إذا نسيت كلمة المرور، فلا يمكن استعادة البيانات.</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="pasteboard">
+		<h2>حافظة النظام</h2>
+		<ul>
+			<li>تستخدم بعض الأنظمة الأخرى الاسم "<b>pasteboard</b>".</li>
+			<li>لمزيد من المعلومات، ابحث على الإنترنت عن عبارات مثل: <i><b>android using copy paste</b></i></li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_a">
+		<h2>A - استيراد/تصدير النص غير المشفَّر</h2>
+		<ul>
+			<li>خيارات متنوعة لاستيراد/تصدير <b>النص غير المشفَّر</b> إلى/من التطبيق.</li>
+			<li>النسخ/اللصق من حافظة النظام وإليها، حفظ/تحميل الملفات، الإرسال إلى تطبيق، إلخ.</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_b">
+		<h2>B - تشفير/فك تشفير النص</h2>
+		<ul>
+			<li><i><b>تشفير</b></i> النص من منطقة "<a href="javascript:scrollToElement('anchor_c')">النص غير المشفَّر</a>" ووضع الناتج في منطقة "<a href="javascript:scrollToElement('anchor_e')">النص المشفَّر</a>".</li>
+			<li><i><b>فك تشفير</b></i> النص المشفَّر من منطقة "<a href="javascript:scrollToElement('anchor_e')">النص المشفَّر</a>" ووضع الناتج في منطقة "<a href="javascript:scrollToElement('anchor_c')">النص غير المشفَّر</a>".</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_c">
+		<h2>C - منطقة النص غير المشفَّر</h2>
+		<ul>
+			<li>ضع النص الذي تريد تشفيره هنا.</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_d">
+		<h2>D - زر تعيين كلمة المرور</h2>
+		<ul>
+			<li>عيِّن <a href="javascript:scrollToElement('session_password')">كلمة مرور الجلسة</a>.</li>
+			<li>يشير لون هذا الزر إلى قوة كلمة المرور الحالية (أحمر = ضعيفة، أصفر = متوسطة، أخضر = قوية).</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_e">
+		<h2>E - منطقة النص المشفَّر</h2>
+		<ul>
+			<li>ضع النص الذي تريد فك تشفيره هنا.</li>
+			<li>يتحول النص في هذه المنطقة إلى <span style="color: red;">الأحمر</span> عند تغيير أحد حقلَي النص (غير المشفَّر/المشفَّر)، للإشارة إلى أن البيانات في الحقل الآخر لا تطابق القيمة الحالية.</li>
+			<li>يتحول النص في هذه المنطقة إلى <span style="color: blue;">الأزرق</span> عندما يكون النص المشفَّر حديثًا "لم يُستخدم" بعد (لم يُنسخ أو يُحفظ، إلخ.).</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_f">
+		<h2>F - زر المزيد من الخيارات</h2>
+		<ul>
+			<li><b>تحميل نص من قاعدة البيانات أو من ملف: </b>تحميل بيانات محفوظة سابقًا من قاعدة بيانات التطبيق (أو من ملف).</li>
+			<li><b>حفظ النص في قاعدة البيانات أو في ملف: </b>حفظ البيانات من منطقة "<a href="javascript:scrollToElement('anchor_e')">النص المشفَّر</a>" في قاعدة بيانات التطبيق (أو في ملف) لاستخدامها لاحقًا.</li>
+			<li><b>حذف نص من قاعدة البيانات أو حذف ملف: </b>حذف البيانات المحددة من قاعدة بيانات التطبيق (أو حذف ملف).</li>
+			<li>+ <b><a href="#steganography" class="large">ميزات إخفاء المعلومات</a></b></li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_g">
+		<h2>G - استيراد/تصدير النص المشفَّر</h2>
+		<ul>
+			<li>خيارات متنوعة لاستيراد/تصدير <b>النص المشفَّر</b> إلى/من التطبيق.</li>
+			<li>النسخ/اللصق من حافظة النظام وإليها، حفظ/تحميل الملفات، الإرسال إلى تطبيق، إلخ.</li>
+		</ul>
+	</div>
+
+	<div class="anchor" id="anchor_h">
+		<h2>H - مسح مناطق النص</h2>
+		<ul>
+			<li>مسح مناطق النص.</li>
+		</ul>
+	</div>
+
+	<div id="toMainMenu" class="gradient"><a href="/sse/">&lt;&lt; قائمة SSE الرئيسية</a></div>
+	<div id="reserveSpace"></div>
+	<script language="JavaScript">
+		formatPage();
+		imageMapResize(document.getElementById("map_ID"));
+		window.onload = function () {
+			if (location.hash != null && location.hash != "") {
+				scrollToElement(location.hash.substr(1), 0);
+			}
+		};
+	</script>
+
+</body>
+</html>

@@ -99,9 +99,9 @@ public class SettingsAppStartProtectionDialog extends SecureDialog implements Se
 	}
 
 	public static boolean checkConsistency(SettingDataHolder settingDataHolder) {
-		List<byte[]> passwordPackage = new ArrayList<byte[]>();
-		passwordPackage = (List<byte[]>)settingDataHolder.getPersistentDataObject(PERSISTENT_DATA_OBJECT_LAUNCH_PASSWORD);
-		return (passwordPackage != null) ? true : false;
+		// Protection is "armed" when a launch session secret is held (set by the enable dialog). The
+		// encrypted store itself is written by SettingDataHolder.save() when protection is persisted on.
+		return settingDataHolder.hasSessionPassword();
 	}
 	
 	@Override
@@ -197,18 +197,13 @@ public class SettingsAppStartProtectionDialog extends SecureDialog implements Se
 					}
 					else if((dialogMode == SASPD_MODE_DISABLE_PROTECTION))
 					{
-						List<byte[]> passwordPackage = (List<byte[]>)settingDataHolder.getPersistentDataObject(PERSISTENT_DATA_OBJECT_LAUNCH_PASSWORD);
-
-						if(passwordPackage != null)
+						// New scheme: verify against the in-session launch secret (there is no stored derivative).
+						if(!settingDataHolder.verifySessionPassword(P1))
 						{
-							byte[] hashedPassword = getPasswordDerivative(P1, passwordPackage.get(1));
-							if(!Helpers.isEqualTimeConstant(hashedPassword, passwordPackage.get(0)))
-							{
-								passwordEditText1.setText("");
-								new ImageToast(context.getResources().getString(R.string.passwordDialog_invalidCurrentPassword),
-										ImageToast.TOAST_IMAGE_CANCEL, context).show();
-								throw new IllegalArgumentException();
-							}
+							passwordEditText1.setText("");
+							new ImageToast(context.getResources().getString(R.string.passwordDialog_invalidCurrentPassword),
+									ImageToast.TOAST_IMAGE_CANCEL, context).show();
+							throw new IllegalArgumentException();
 						}
 					}
 				} catch (IllegalArgumentException e) {
@@ -219,25 +214,17 @@ public class SettingsAppStartProtectionDialog extends SecureDialog implements Se
 
 				buttonsBlock = true;
 		    	
-		    	if(dialogMode == SASPD_MODE_ENABLE_PROTECTION) 
+		    	if(dialogMode == SASPD_MODE_ENABLE_PROTECTION)
 		    	{
-		    		byte[] salt = Encryptor.getRandomBA(64);
-		    		byte[] hashedPassword = getPasswordDerivative(P1, salt);
-					byte[] hashedPasswordVerification = getPasswordDerivative(P1, salt);
-
-					if(!Helpers.isEqualTimeConstant(hashedPassword, hashedPasswordVerification)) throw new IllegalStateException("Impossible Hardware Failure");
-		    		
-		    		List<byte[]> passwordPackage = new ArrayList<byte[]>();
-		    		passwordPackage.add(hashedPassword);
-		    		passwordPackage.add(salt);
-
-					settingDataHolder.addOrReplacePersistentDataObject(PERSISTENT_DATA_OBJECT_LAUNCH_PASSWORD, passwordPackage);
-					settingDataHolder.save();
+		    		// New scheme: arm the in-session launch secret. The encrypted store is written when the
+		    		// Settings screen persists SI_AppStartProtection=true and calls save() (which encrypts iff
+		    		// protection is on AND a session secret is held). No password derivative is stored.
+					settingDataHolder.setSessionPassword(P1);
 		    	}
 		    	else if(dialogMode == SASPD_MODE_DISABLE_PROTECTION)
 		    	{
-		    		//sdh.addOrReplacePersistentDataObject(PERSISTENT_DATA_OBJECT_LAUNCH_PASSWORD, null);
-		    		//sdh.save();
+		    		// Turning protection off: leave the session secret as-is (unused once the flag is off);
+		    		// when Settings persists SI_AppStartProtection=false, save() writes a plaintext store.
 		    	}
 				
 		    	handler.sendMessage(Message.obtain(handler, SettingsCheckBoxCustom.OK));

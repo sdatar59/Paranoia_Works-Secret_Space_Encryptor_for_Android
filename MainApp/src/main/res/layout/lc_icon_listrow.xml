@@ -11,11 +11,11 @@
 		android:layout_height="wrap_content"
 		android:padding="5dp"
 		android:gravity="center_vertical"
-		android:layout_gravity="center_vertical|left"
+		android:layout_gravity="center_vertical|start"
 		>
 		<ImageView
 			android:id="@+id/ILA_icon"
-			android:layout_alignParentLeft="true"
+			android:layout_alignParentStart="true"
 			android:layout_centerInParent="true"
 			android:scaleType="fitCenter"
 			android:layout_height="42dp"
@@ -26,8 +26,8 @@
 			android:layout_width="fill_parent"
 			android:layout_height="wrap_content"
 			android:orientation="vertical"
-			android:layout_toRightOf="@+id/ILA_icon"
-			android:layout_toLeftOf="@+id/ILA_iconSelected"
+			android:layout_toEndOf="@+id/ILA_icon"
+			android:layout_toStartOf="@+id/ILA_iconSelected"
 			android:layout_centerInParent="true"
 			>
 			<ext.os.misc.AutoResizeTextView
@@ -36,7 +36,8 @@
 				android:layout_width="fill_parent"
 				android:textStyle="bold"
 				android:singleLine="true"
-				android:paddingLeft="10dp"
+				android:paddingStart="10dp"
+				android:textAlignment="viewStart"
 				android:textColor="#000"
 				android:textSize="18sp"
 				android:text="title"
@@ -52,7 +53,9 @@
 					android:layout_width="fill_parent"
 					android:textSize="12sp"
 					android:singleLine="true"
-					android:paddingLeft="10dp"
+					android:ellipsize="end"
+					android:paddingStart="10dp"
+					android:textAlignment="viewStart"
 					android:textColor="#000"
 					android:text="comment"
 			></TextView>		    
@@ -62,10 +65,10 @@
 			android:src="@drawable/null_image"
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
-			android:paddingRight="4dp"
-			android:layout_alignParentRight="true"
+			android:paddingEnd="4dp"
+			android:layout_alignParentEnd="true"
 			android:layout_centerInParent="true"
-			android:layout_gravity="center_vertical|right"
+			android:layout_gravity="center_vertical|end"
 			></ImageView>
 	</RelativeLayout>
 	<FrameLayout 

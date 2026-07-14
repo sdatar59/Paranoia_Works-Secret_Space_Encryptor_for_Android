@@ -95,6 +95,11 @@ public class FastScrollDelegate {
 	private OnFastScrollListener mFastScrollListener;
 	private boolean mIsHanlingTouchEvent = false;
 
+	/** RTL locales mirror the fast scroller to the left (start) edge. */
+	static boolean isLayoutRtl(View view) {
+		return view.getContext().getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+	}
+
 	private FastScrollDelegate(final FastScrollable fastScrollable, int width, int height, Drawable thumbDrawable,
 			boolean isDynamicHeight) {
 		super();
@@ -407,8 +412,13 @@ public class FastScrollDelegate {
 	 */
 	private boolean updateThumbRect(int touchDeltaY, boolean forceReportFastScrolled) {
 		final int thumbWidth = mThumbRect.width();
-		mThumbRect.right = mView.getWidth();
-		mThumbRect.left = mThumbRect.right - thumbWidth;
+		if (isLayoutRtl(mView)) { // RTL: thumb hugs the left (start) edge
+			mThumbRect.left = 0;
+			mThumbRect.right = thumbWidth;
+		} else {
+			mThumbRect.right = mView.getWidth();
+			mThumbRect.left = mThumbRect.right - thumbWidth;
+		}
 		final int scrollRange = mFastScrollable.superComputeVerticalScrollRange();// 整体的全部高度
 		if (scrollRange <= 0) {// no content, 仅在有内容的时候绘制thumb
 			return false;
@@ -431,7 +441,11 @@ public class FastScrollDelegate {
 		mThumbRect.offsetTo(mThumbRect.left, thumbTop);
 
 		if (mIndicatorPopup != null) {
-			mIndicatorPopup.setOffset(mView.getWidth() - mIndicatorPopup.getPopupSize() - mThumbRect.width(),
+			// Popup sits beside the thumb: left of it in LTR, right of it (mirrored) in RTL.
+			final int xoff = isLayoutRtl(mView)
+					? mThumbRect.width() + mIndicatorPopup.marginRight
+					: mView.getWidth() - mIndicatorPopup.getPopupSize() - mThumbRect.width() - mIndicatorPopup.marginRight;
+			mIndicatorPopup.setOffset(xoff,
 					-viewHeight + mThumbRect.centerY() - mIndicatorPopup.getPopupSize());
 		}
 		if (touchDeltaY != 0) {// compute the ScrollOffset, 按touchDeltaY计算滚动
@@ -627,7 +641,7 @@ public class FastScrollDelegate {
 			bubbleView.setGravity(Gravity.CENTER);
 			bubbleView.setTextColor(Color.WHITE);
 			bubbleView.setSingleLine();
-			bubbleView.setBackgroundDrawable(new BubbleDrawable(popupColor));
+			bubbleView.setBackgroundDrawable(new BubbleDrawable(popupColor, isLayoutRtl(anchor)));
 			bubbleView.setEllipsize(TruncateAt.END);
 			bubbleView.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize);
 			this.popupWindow = new PopupWindow(bubbleView, popupSize, popupSize, false);
@@ -639,17 +653,21 @@ public class FastScrollDelegate {
 		}
 
 		public void setOffset(int xoff, int yoff) {
+			// xoff arrives final (margin already applied, RTL-aware) and is interpreted
+			// absolutely from the anchor's left edge via the explicit LEFT gravity in show().
 			this.xOffset = xoff;
 			this.yOffset = yoff;
 			if (popupWindow != null && popupWindow.isShowing()) {
-				popupWindow.update(anchor, xoff - marginRight, yoff, popupSize, popupSize);
+				popupWindow.update(anchor, xoff, yoff, popupSize, popupSize);
 			}
 
 		}
 
 		public void show() {
 			if (popupWindow != null && !popupWindow.isShowing()) {
-				popupWindow.showAsDropDown(anchor, xOffset - marginRight, yOffset);
+				// Explicit absolute gravity: prevents the framework's own RTL anchor
+				// mirroring from double-flipping the already RTL-aware xOffset.
+				popupWindow.showAsDropDown(anchor, xOffset, yOffset, Gravity.TOP | Gravity.LEFT);
 			}
 		}
 
@@ -669,15 +687,25 @@ public class FastScrollDelegate {
 		private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 		private final Path path = new Path();
 		private final RectF rectF = new RectF();
+		private final boolean rtl;
 
-		public BubbleDrawable(int color) {
+		public BubbleDrawable(int color, boolean rtl) {
 			super();
 			paint.setColor(color);
+			this.rtl = rtl;
 		}
 
 		@Override
 		public void draw(Canvas canvas) {
-			canvas.drawPath(path, paint);
+			if (rtl) { // mirror the teardrop pointer toward the (left-edge) thumb
+				Rect b = getBounds();
+				canvas.save();
+				canvas.scale(-1f, 1f, b.exactCenterX(), b.exactCenterY());
+				canvas.drawPath(path, paint);
+				canvas.restore();
+			} else {
+				canvas.drawPath(path, paint);
+			}
 		}
 
 		@Override
@@ -796,16 +824,21 @@ public class FastScrollDelegate {
 			try{if(this.fastScrollable.getFastScrollableView() instanceof FastScrollEditText
 					|| this.fastScrollable.getFastScrollableView() instanceof FastScrollTextView) insetDp +=3;}catch(Exception e){}
 			final int inset = dp2px(insetDp);// inset
-			final int insetLeft = width - inset - dp2px(FASTSCROLLER_THUMB_WIDTH);
+			final int insetBig = width - inset - dp2px(FASTSCROLLER_THUMB_WIDTH);
+			// Visible strip sits at the screen-edge side of the touch area:
+			// right side in LTR, left side (mirrored insets) in RTL.
+			final boolean rtl = isLayoutRtl(this.fastScrollable.getFastScrollableView());
+			final int insetL = rtl ? inset : insetBig;
+			final int insetR = rtl ? insetBig : inset;
 			pressedDrawable.setCornerRadius(radius);
-			stateListDrawable.addState(DRAWABLE_STATE_PRESSED, new InsetDrawable(pressedDrawable, insetLeft, inset,
-					inset, inset));
+			stateListDrawable.addState(DRAWABLE_STATE_PRESSED, new InsetDrawable(pressedDrawable, insetL, inset,
+					insetR, inset));
 			GradientDrawable normalDrawable = new GradientDrawable();
 			normalDrawable.setColor(thumbNormalColor);
 			normalDrawable.setCornerRadius(radius);
 			normalDrawable.setStroke(dp2px(1), COLOR_THUMB_NORMAL_STROKE);
-			stateListDrawable.addState(DRAWABLE_STATE_DEFAULT, new InsetDrawable(normalDrawable, insetLeft, inset,
-					inset, inset));
+			stateListDrawable.addState(DRAWABLE_STATE_DEFAULT, new InsetDrawable(normalDrawable, insetL, inset,
+					insetR, inset));
 			return stateListDrawable;
 		}
 

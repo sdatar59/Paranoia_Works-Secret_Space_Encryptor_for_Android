@@ -4,13 +4,13 @@
 	android:id="@+id/CAD_layout_root"
 	android:layout_width="wrap_content"
 	android:layout_height="wrap_content"
-	android:paddingRight="2dp"
+	android:paddingEnd="2dp"
 	>
 	<RelativeLayout
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:paddingLeft="10dp"
-		android:paddingRight="8dp"
+		android:paddingStart="10dp"
+		android:paddingEnd="8dp"
 		android:paddingBottom="10dp"
 		android:paddingTop="0dp"
 		>
@@ -44,7 +44,7 @@
 					android:text="@string/cad_code_text"
 					android:layout_height="wrap_content"
 					android:layout_width="wrap_content"
-					android:paddingRight="8dp"
+					android:paddingEnd="8dp"
 					style="@style/TextViewTitle"
 					></TextView>
 				<TextView

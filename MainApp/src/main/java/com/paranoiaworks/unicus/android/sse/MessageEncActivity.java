@@ -43,6 +43,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.paranoiaworks.android.sse.interfaces.Lockable;
+import com.paranoiaworks.unicus.android.sse.components.ChoiceDialog;
 import com.paranoiaworks.unicus.android.sse.components.DisplayLineWrapTransformation;
 import com.paranoiaworks.unicus.android.sse.components.ImageToast;
 import com.paranoiaworks.unicus.android.sse.components.PasswordDialog;
@@ -149,6 +150,7 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
     private static final int MEA_UNIVERSALHANDLER_STEGANOGRAM_DECRYPT_SETOUTPUT = -2405;
     private static final int MEA_UNIVERSALHANDLER_STEGO_EXTRACT_FILE_DONE = -2406;
     private static final int MEA_UNIVERSALHANDLER_TEXT_ENCRYPT_SETOUTPUT = -2407;
+    private static final int MEA_UNIVERSALHANDLER_URL_ENCRYPT_SETOUTPUT = -2408;
     private static final int MEA_MESSAGE_EXPORT_ENCRYPTED_DIALOG = -2501;
     private static final int MEA_MESSAGE_EXPORT_UNENCRYPTED_DIALOG = -2502;
     private static final int MEA_MESSAGE_IMPORT_ENCRYPTED_DIALOG = -2503;
@@ -755,25 +757,18 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
                 String defaultFileName = carrierBaseName + stegoExt + ".jpg";
 
                 // Show filename input dialog
-                final android.widget.EditText fileNameInput = new android.widget.EditText(this);
-                fileNameInput.setText(defaultFileName);
+                final ChoiceDialog fnDialog = new ChoiceDialog(this, getResources().getString(R.string.common_enterOutputFileName));
                 // Select just the base name portion (before the stego extension)
-                fileNameInput.setSelection(0, carrierBaseName.length());
-
-                android.app.AlertDialog.Builder fnBuilder = new android.app.AlertDialog.Builder(this);
-                fnBuilder.setTitle(getResources().getString(R.string.common_enterOutputFileName));
-                fnBuilder.setView(fileNameInput);
-                fnBuilder.setNegativeButton("OK", new android.content.DialogInterface.OnClickListener() {
+                fnDialog.setTextInput(defaultFileName, 0, carrierBaseName.length());
+                fnDialog.setPositiveButton(getResources().getString(R.string.common_ok_text), new Runnable() {
                     @Override
-                    public void onClick(android.content.DialogInterface dialog, int which) {
-                        String chosenFileName = fileNameInput.getText().toString().trim();
+                    public void run() {
+                        String chosenFileName = fnDialog.getTextInputValue();
                         if (chosenFileName.isEmpty()) return;
                         performStegoCreate(inputText, carrierImage, imageScale, jpegQuality, chosenFileName);
                     }
                 });
-                fnBuilder.setPositiveButton(getResources().getString(R.string.common_cancel_text), null);
-                fnBuilder.show();
-                fileNameInput.requestFocus();
+                fnDialog.show();
             }
             this.resetMessage();
             break;
@@ -858,41 +853,7 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
                     Handler urlContinueHandler = new Handler() {
                         public void handleMessage(Message msg) {
                             if (msg.what == 1) {
-                                try {
-                                    encryptor.setTemporaryEncryptionAlgorithm(0); // AES-256
-                                    try {
-                                        String encrypted = encryptor.encryptString(decText, Encryptor.OUTPUT_ENCODING_BASE62, 0, true);
-                                        String url = "https://pteo.paranoiaworks.mobi/#" + encrypted;
-
-                                        // Insert '-' every 50 characters (except at the end)
-                                        StringBuilder sb = new StringBuilder();
-                                        for (int i = 0; i < url.length(); i++) {
-                                            sb.append(url.charAt(i));
-                                            if ((i + 1) % 50 == 0 && (i + 1) < url.length()) {
-                                                sb.append('-');
-                                            }
-                                        }
-                                        sb.append('~');
-
-                                        if (setToSystemClipboard(sb.toString())) {
-                                            currentEncTextUsed = true;
-                                            if (encryptedEditText.getTextColors().getDefaultColor() != Color.RED)
-                                                setEncTextColorBlackOrBlue();
-                                            String message = getResources().getString(R.string.me_urlCopiedToClipboard);
-                                            if (sb.length() > 32000) {
-                                                message += String.format(getResources().getString(R.string.me_urlTooLong), sb.length());
-                                            }
-                                            ComponentProvider.getShowMessageDialog(MessageEncActivity.this,
-                                                    null,
-                                                    message,
-                                                    ComponentProvider.DRAWABLE_ICON_OK).show();
-                                        }
-                                    } finally {
-                                        encryptor.removeTemporaryEncryptionAlgorithm();
-                                    }
-                                } catch (Exception e) {
-                                    showErrorDialog(e);
-                                }
+                                performEncryptTextAsUrl(decText);
                             }
                         }
                     };
@@ -1589,6 +1550,57 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
         }).start();
     }
 
+    /** Encrypt the message text as a shareable URL on a background thread (mirrors performEncryptText -
+     *  key derivation + compression can be slow on long texts). The finished URL is posted to the
+     *  universal handler, which copies it to the clipboard on the UI thread. */
+    private void performEncryptTextAsUrl(final String text) {
+        waitDialog = new SimpleWaitDialog(this);
+        new Thread(new Runnable() {
+            public void run() {
+                PowerManager.WakeLock wakeLock;
+                PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+                wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ME_ENCRYPT_TEXT_AS_URL");
+
+                wakeLock.acquire();
+                universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_SHOW_WAITDIALOG));
+
+                //+ Process
+                try {
+                    encryptor.setTemporaryEncryptionAlgorithm(0); // AES-256
+                    try {
+                        String encrypted = encryptor.encryptString(text, Encryptor.OUTPUT_ENCODING_BASE62, 0, true);
+                        String url = "https://pteo.paranoiaworks.mobi/#" + encrypted;
+
+                        // Insert '-' every 50 characters (except at the end)
+                        StringBuilder sb = new StringBuilder();
+                        for (int i = 0; i < url.length(); i++) {
+                            sb.append(url.charAt(i));
+                            if ((i + 1) % 50 == 0 && (i + 1) < url.length()) {
+                                sb.append('-');
+                            }
+                        }
+                        sb.append('~');
+
+                        universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_URL_ENCRYPT_SETOUTPUT, sb.toString()));
+                    } finally {
+                        encryptor.removeTemporaryEncryptionAlgorithm();
+                    }
+                } catch (Throwable t) {
+                    String msg = t.getMessage() != null ? t.getMessage() : "";
+                    if (msg.startsWith("MKE")) throw new Error(msg);
+                    universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_SHOW_ERRORDIALOG, Helpers.getShortenedStackTrace(t, 1)));
+                    t.printStackTrace();
+                } finally {
+                    System.gc();
+                }
+                //- Process
+
+                universalHandler.sendMessage(Message.obtain(universalHandler, MEA_UNIVERSALHANDLER_HIDE_WAITDIALOG));
+                wakeLock.release();
+            }
+        }).start();
+    }
+
     private void performDecryptSteganogram(final CryptFileWrapper stegFile, final int selectedAlgorithm) {
         waitDialog = new SimpleWaitDialog(this);
         new Thread(new Runnable() {
@@ -1721,25 +1733,22 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
         int n = result.fileData.length;
         String sizeStr = n < 1024 ? n + " B" : (n / 1024) + " KB";
         StringBuffer info = new StringBuffer();
-        info.append(getResources().getString(R.string.common_algorithm_text) + ": <b>" + result.algorithmComment + "</b><br/><br/>");
+        info.append(getResources().getString(R.string.common_algorithm_text) + ": <b>" + Helpers.bidiWrap(result.algorithmComment) + "</b><br/><br/>");
         info.append(getResources().getString(R.string.me_urlContainsFile) + "<br/><br/>");
-        info.append(getResources().getString(R.string.common_file_text) + ": <b>" + result.filename + "</b> (" + sizeStr + ")<br/><br/>");
+        info.append(getResources().getString(R.string.common_file_text) + ": <b>" + Helpers.bidiWrap(result.filename) + "</b> " + Helpers.bidiWrap("(" + sizeStr + ")") + "<br/><br/>");
         info.append("<small>" + getResources().getString(R.string.me_urlFileSafetyWarning) + "</small>");
 
-        android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(MessageEncActivity.this);
-        builder.setTitle(getResources().getString(R.string.common_decryption_text));
-        builder.setMessage(android.text.Html.fromHtml(info.toString()));
-        builder.setNegativeButton(getResources().getString(R.string.common_save_text), new android.content.DialogInterface.OnClickListener() {
+        ChoiceDialog dialog = new ChoiceDialog(MessageEncActivity.this, getResources().getString(R.string.common_decryption_text), R.drawable.info_icon_red_large);
+        dialog.setMessage(info.toString());
+        dialog.setPositiveButton(getResources().getString(R.string.common_save_text), new Runnable() {
             @Override
-            public void onClick(android.content.DialogInterface dialog, int which) {
+            public void run() {
                 Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
                 saveStateReason = 3;
                 startActivityForResult(intent, MEA_HANDLE_SAVE_STEGO_FILE);
             }
         });
-        builder.setPositiveButton(getResources().getString(R.string.common_cancel_text), null);
-        builder.setIcon(android.R.drawable.ic_dialog_alert);
-        builder.show();
+        dialog.show();
     }
 
     private void decryptText(String text) {
@@ -2265,6 +2274,23 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
                 setStatusBarText(getResources().getString(R.string.common_encryption_text) + " : " + encryptor.getEncryptAlgorithmComment() + " : OK");
                 return;
             }
+            if (msg.what == MEA_UNIVERSALHANDLER_URL_ENCRYPT_SETOUTPUT) {
+                String urlText = (String) msg.obj;
+                if (setToSystemClipboard(urlText)) {
+                    currentEncTextUsed = true;
+                    if (encryptedEditText.getTextColors().getDefaultColor() != Color.RED)
+                        setEncTextColorBlackOrBlue();
+                    String message = getResources().getString(R.string.me_urlCopiedToClipboard);
+                    if (urlText.length() > 32000) {
+                        message += String.format(getResources().getString(R.string.me_urlTooLong), urlText.length());
+                    }
+                    ComponentProvider.getShowMessageDialog(MessageEncActivity.this,
+                            null,
+                            message,
+                            ComponentProvider.DRAWABLE_ICON_OK).show();
+                }
+                return;
+            }
             if (msg.what == MEA_UNIVERSALHANDLER_STEGO_EXTRACT_FILE_DONE) {
                 final Encryptor.SteganogramResult result = (Encryptor.SteganogramResult) msg.obj;
                 pendingStegoFileResult = result;
@@ -2273,24 +2299,21 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
                 if (result.stegoAlgorithmComment != null) algInfo += " + " + result.stegoAlgorithmComment;
 
                 StringBuffer info = new StringBuffer();
-                info.append(getResources().getString(R.string.common_algorithm_text) + ": <b>" + algInfo + "</b><br/><br/>");
+                info.append(getResources().getString(R.string.common_algorithm_text) + ": <b>" + Helpers.bidiWrap(algInfo) + "</b><br/><br/>");
                 info.append(getResources().getString(R.string.common_steganogramContainsFile) + "<br/><br/>");
-                info.append(getResources().getString(R.string.common_file_text) + ": <b>" + result.filename + "</b>");
+                info.append(getResources().getString(R.string.common_file_text) + ": <b>" + Helpers.bidiWrap(result.filename) + "</b>");
 
-                android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(MessageEncActivity.this);
-                builder.setTitle(getResources().getString(R.string.common_decryption_text));
-                builder.setMessage(android.text.Html.fromHtml(info.toString()));
-                builder.setNegativeButton(getResources().getString(R.string.common_save_text), new android.content.DialogInterface.OnClickListener() {
+                ChoiceDialog dialog = new ChoiceDialog(MessageEncActivity.this, getResources().getString(R.string.common_decryption_text), R.drawable.info_icon_large);
+                dialog.setMessage(info.toString());
+                dialog.setPositiveButton(getResources().getString(R.string.common_save_text), new Runnable() {
                     @Override
-                    public void onClick(android.content.DialogInterface dialog, int which) {
+                    public void run() {
                         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
                         saveStateReason = 3;
                         startActivityForResult(intent, MEA_HANDLE_SAVE_STEGO_FILE);
                     }
                 });
-                builder.setPositiveButton(getResources().getString(R.string.common_cancel_text), null);
-                builder.setIcon(android.R.drawable.ic_dialog_info);
-                builder.show();
+                dialog.show();
 
                 return;
             }
@@ -2303,10 +2326,10 @@ public class MessageEncActivity extends CryptActivity implements Lockable {
                 setStatusBarText(getResources().getString(R.string.common_encryption_text) + " : " + encAlgComment + " + " + stegoAlgComment + " : " + of.getName() + " : OK");
 
                 StringBuffer report = new StringBuffer();
-                report.append(getResources().getString(R.string.common_algorithm_text) + ": <b>" + encAlgComment + " + " + stegoAlgComment + "</b><br/><br/>");
-                report.append(getResources().getString(R.string.fe_report_outputFile).replaceAll("<1>", Matcher.quoteReplacement(of.getName())) + "<br/>");
+                report.append(getResources().getString(R.string.common_algorithm_text) + ": <b>" + Helpers.bidiWrap(encAlgComment + " + " + stegoAlgComment) + "</b><br/><br/>");
+                report.append(getResources().getString(R.string.fe_report_outputFile).replaceAll("<1>", Matcher.quoteReplacement(Helpers.bidiWrap(of.getName()))) + "<br/>");
                 if (of.getParentFile() != null)
-                    report.append("<small>(" + of.getParentFile().getAbsolutePath() + ")</small>");
+                    report.append("<small>" + Helpers.bidiWrap("(" + of.getParentFile().getAbsolutePath() + ")") + "</small>");
 
                 ComponentProvider.getShowMessageDialog(MessageEncActivity.this,
                         getResources().getString(R.string.fe_report_enc_title),

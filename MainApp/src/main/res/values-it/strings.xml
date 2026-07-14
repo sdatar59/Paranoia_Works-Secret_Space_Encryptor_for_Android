@@ -493,6 +493,16 @@
 	<string name="SI_AutoBackupComment">esporta dati cassaforte password ad ogni modifica contenuto</string>
 	<string name="SI_DisableAutoLinks">Disabilita Link Automatici</string>
 	<string name="SI_DisableAutoLinksComment">disabilita link automatici nelle note</string>
+	<string name="SI_EnableAutofill">Compilazione automatica password</string>
+	<string name="SI_EnableAutofillComment">compila le credenziali in altre app e siti web dalla cassaforte</string>
+	<string name="SI_AutofillLockTime">Blocco automatico della compilazione</string>
+	<string name="SI_AutofillLockTimeComment">per quanto tempo la compilazione automatica resta sbloccata dopo l\'inserimento della password della cassaforte</string>
+	<string name="SIV_UntilAppCloses">Fino alla chiusura dell\'app</string>
+	<string name="autofill_unlock_prompt">Sblocca la Cassaforte Password di SSE</string>
+	<string name="autofill_no_match">Nessuna voce corrispondente nella cassaforte</string>
+	<string name="autofill_no_vault">Nessuna Cassaforte Password trovata. Creala prima nell\'app.</string>
+	<string name="autofill_enable_question">Compilare le credenziali in altre app e siti web direttamente dalla tua Cassaforte Password?\n\nTi verrà chiesto di selezionare SSE come servizio di compilazione automatica. Puoi disattivarlo qui in qualsiasi momento.</string>
+	<string name="autofill_requires_android8">La compilazione automatica delle password richiede Android 8.0 o versioni successive.</string>
 	<string name="SI_HideInfoMessage">Nascondi Messaggi Informativi</string>
 	<string name="SI_HideInfoMessageComment">nascondi messaggi pop-up meno importanti</string>
 	<string name="SI_ShowRoot">Mostra Cartella Radice</string>

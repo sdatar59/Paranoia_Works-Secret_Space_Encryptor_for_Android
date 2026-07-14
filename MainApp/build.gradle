@@ -14,8 +14,8 @@ android {
         applicationId "com.paranoiaworks.unicus.android.sse"
         minSdk 21
         targetSdk 36
-        versionCode 152
-        versionName "3.2.1.2"
+        versionCode 155
+        versionName "3.2.2"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }

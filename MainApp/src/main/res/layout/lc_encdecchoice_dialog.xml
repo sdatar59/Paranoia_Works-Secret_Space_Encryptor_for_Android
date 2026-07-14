@@ -35,7 +35,7 @@
 		<FrameLayout
 		    android:layout_width="fill_parent"
 			android:layout_height="wrap_content"
-			android:paddingLeft="4dp"
+			android:paddingStart="4dp"
 		    >
 			<CheckBox
 				android:text="checkbox"
@@ -50,8 +50,8 @@
 			android:layout_height="wrap_content"
 			android:orientation="vertical"
 			android:visibility="gone"
-			android:paddingLeft="8dp"
-			android:paddingRight="8dp"
+			android:paddingStart="8dp"
+			android:paddingEnd="8dp"
 			android:paddingBottom="6dp"
 			>
 			<EditText
@@ -78,8 +78,8 @@
 			android:orientation="horizontal"
 			android:paddingTop="5dp"
 			android:paddingBottom="5dp"
-			android:paddingLeft="2dp"
-			android:paddingRight="2dp"
+			android:paddingStart="2dp"
+			android:paddingEnd="2dp"
 			android:background="@color/dialogButtonsBackground"
 			>
 			<Button

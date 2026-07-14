@@ -8,6 +8,7 @@ import com.paranoiaworks.unicus.android.sse.StaticApp;
 import com.paranoiaworks.unicus.android.sse.config.SettingsUpdater;
 import com.paranoiaworks.unicus.android.sse.utils.DBHelper;
 import com.paranoiaworks.unicus.android.sse.utils.Encryptor;
+import com.paranoiaworks.unicus.android.sse.utils.Helpers;
 
 import java.io.IOException;
 import java.io.Serializable;
@@ -39,7 +40,17 @@ public class SettingDataHolder implements Serializable {
 	private Map<String, String> data = new HashMap<String, String>();
 	private Map<String, Object> persistentDataObjectMap;
 	private transient DBHelper dbHelper;
-	
+
+	// --- Application Launch Protection (settings-at-rest encryption) ------------------------------
+	// When protection is on, the serialized+XZ blob is AES-256/EAX encrypted (Encryptor.encryptSettingsBlob)
+	// under a key derived from the launch password. Neither of these fields is serialized (transient), so the
+	// secret never lands on disk and the locked/placeholder state is per-process only.
+	private transient byte[] sessionPasswordSHA3; // SHA3-512 of the launch password (in-RAM session secret)
+	private transient boolean locked;             // true = encrypted store not yet unlocked; INSTANCE holds defaults only
+
+	/** DB id of the small cleartext mirror of the autofill flags (so autofill can work before app unlock). */
+	public static final String AUTOFILL_PUBLIC_DBPREFIX = "AUTOFILL_PUBLIC";
+
 	private SettingDataHolder() 
 	{
 		this.dateCreated = System.currentTimeMillis();
@@ -48,19 +59,26 @@ public class SettingDataHolder implements Serializable {
 	private static void init(DBHelper dbHelper)
 	{
 		if(!dbHelper.isDBReady()) throw new Error("DB is not ready");
-		SettingDataHolder sdhTemp = loadSDH(dbHelper); // try to load from DB
+
+		// A launch-protected store is AES/EAX encrypted and cannot be decoded here (no password yet).
+		// In that case INSTANCE becomes a LOCKED placeholder holding only default values: it must never be
+		// persisted (save() is a no-op while locked, so it can't clobber the real encrypted blob) and the
+		// caller (LauncherActivity) must unlock() before the real settings are available.
+		boolean encrypted = isStoredSettingsEncrypted(dbHelper);
+		SettingDataHolder sdhTemp = encrypted ? null : loadSDH(dbHelper); // try to load from DB
 
 		if (sdhTemp != null) {
 			INSTANCE = sdhTemp;
 		}
 		else {
-			INSTANCE = new SettingDataHolder(); // if nothing in DB, create the new one
+			INSTANCE = new SettingDataHolder(); // fresh store, or a locked placeholder for an encrypted one
+			if (encrypted) INSTANCE.locked = true;
 		}
 
 		INSTANCE.setDBHelper(dbHelper);
 		INSTANCE.loadDefaultValues();
-			
-		SettingsUpdater.update(INSTANCE);
+
+		if (!INSTANCE.locked) SettingsUpdater.update(INSTANCE);
 	}
 
 	/** Get only instance of the SettingDataHolder */
@@ -276,19 +294,175 @@ public class SettingDataHolder implements Serializable {
 	}
 	
 	/** Save SettingDataHolder object to DB*/
-	public synchronized void save() 
+	public synchronized void save()
 	{
 		lock.lock();
-		byte[] shd;
 		try {
 			SettingDataHolder sdhForSave = INSTANCE;
 			if(sdhForSave == null || sdhForSave.getItemsCount() < 1) throw new Error("sdhForSave is invalid");
-			shd = Encryptor.compressObjectLZMA(sdhForSave);
-			dbHelper.insertUpdateBlobData(SDH_DBPREFIX, shd, 1);
-		} catch (IOException e) {
+
+			// Never persist a locked placeholder - it only holds defaults and would clobber the real
+			// encrypted store with a bogus plaintext blob.
+			if(sdhForSave.locked) return;
+
+			// Application Launch Protection: encrypt the blob iff protection is ON (persisted flag) AND we
+			// hold the session secret. The persisted flag is authoritative for "protection on"; the on-disk
+			// leading byte (0xFD plaintext vs 0x01 encrypted) is therefore a faithful shadow of it.
+			boolean protectionOn = sdhForSave.getItemAsBoolean("SC_Common", "SI_AppStartProtection");
+			if(protectionOn && sdhForSave.sessionPasswordSHA3 == null) return; // no-downgrade: refuse to write plaintext over a protected store without the credential
+
+			byte[] xz = Encryptor.compressObjectLZMA(sdhForSave);
+			byte[] blob;
+			if(protectionOn) {
+				blob = Encryptor.createSettingsCipher().encryptSettingsBlob(xz, sdhForSave.sessionPasswordSHA3);
+				Arrays.fill(xz, (byte) 0);
+			} else {
+				blob = xz;
+			}
+			dbHelper.insertUpdateBlobData(SDH_DBPREFIX, blob, 1);
+
+			writeAutofillPublicMirror(sdhForSave);
+		} catch (Exception e) {
 			e.printStackTrace();
 		} finally {
 			lock.unlock();
+		}
+	}
+
+	// --- Application Launch Protection API -------------------------------------------------------
+
+	/** True if the settings blob stored in the DB is in the encrypted (launch-protected) format. */
+	public static boolean isStoredSettingsEncrypted(DBHelper dbHelper)
+	{
+		try {
+			byte[] blob = dbHelper.getBlobData(SDH_DBPREFIX);
+			return Encryptor.isEncryptedSettingsBlob(blob);
+		} catch (Throwable t) {
+			return false;
+		}
+	}
+
+	/** True if the current INSTANCE is a locked placeholder (encrypted store not yet unlocked this session). */
+	public boolean isLocked() { return locked; }
+
+	/** True if a launch-password session secret is held (protection armed this session). */
+	public boolean hasSessionPassword() { return sessionPasswordSHA3 != null; }
+
+	/** Arm the session secret from the launch password (in memory only; call save() to persist encrypted). */
+	public void setSessionPassword(char[] password)
+	{
+		lock.lock();
+		try {
+			if(sessionPasswordSHA3 != null) Arrays.fill(sessionPasswordSHA3, (byte) 0);
+			sessionPasswordSHA3 = deriveSessionSecret(password);
+			locked = false;
+		} finally {
+			lock.unlock();
+		}
+	}
+
+	/** Wipe the session secret (protection disabled this session). */
+	public void clearSessionPassword()
+	{
+		lock.lock();
+		try {
+			if(sessionPasswordSHA3 != null) { Arrays.fill(sessionPasswordSHA3, (byte) 0); sessionPasswordSHA3 = null; }
+		} finally {
+			lock.unlock();
+		}
+	}
+
+	/** Constant-time check that the given password matches this session's launch password. */
+	public boolean verifySessionPassword(char[] password)
+	{
+		if(sessionPasswordSHA3 == null) return false;
+		byte[] candidate = deriveSessionSecret(password);
+		boolean ok = Helpers.isEqualTimeConstant(candidate, sessionPasswordSHA3);
+		Arrays.fill(candidate, (byte) 0);
+		return ok;
+	}
+
+	/**
+	 * Unlock a launch-protected settings store: decrypt the stored blob with the given password and, on
+	 * success, install the decrypted holder as the INSTANCE and arm the session secret. Returns false on a
+	 * wrong password (EAX tag failure) or corrupt data, leaving the current (locked) INSTANCE untouched.
+	 */
+	public static synchronized boolean unlock(DBHelper dbHelper, char[] password)
+	{
+		lock.lock();
+		byte[] sha3 = null;
+		try {
+			byte[] blob = dbHelper.getBlobData(SDH_DBPREFIX);
+			if(!Encryptor.isEncryptedSettingsBlob(blob)) return false;
+
+			sha3 = deriveSessionSecret(password);
+			byte[] xz = Encryptor.createSettingsCipher().decryptSettingsBlob(blob, sha3); // throws on wrong password
+			SettingDataHolder decoded = (SettingDataHolder) Encryptor.decompressObjectLZMA(xz);
+			Arrays.fill(xz, (byte) 0);
+
+			decoded.setDBHelper(dbHelper);
+			decoded.loadDefaultValues();
+			decoded.sessionPasswordSHA3 = sha3;
+			sha3 = null; // ownership transferred to the decoded instance
+			decoded.locked = false;
+
+			INSTANCE = decoded;
+			SettingsUpdater.update(INSTANCE);
+			return true;
+		} catch (Throwable t) {
+			return false;
+		} finally {
+			if(sha3 != null) Arrays.fill(sha3, (byte) 0);
+			lock.unlock();
+		}
+	}
+
+	/** SHA3-512 of the code-point-normalised password bytes - the session secret / Argon2 input. */
+	private static byte[] deriveSessionSecret(char[] password)
+	{
+		char[] cp = Encryptor.convertToCodePoints(password);
+		byte[] pb = Helpers.toBytes(cp, true);
+		byte[] sha3 = Encryptor.getSHA3Hash(pb, 512);
+		Arrays.fill(pb, (byte) 0);
+		Arrays.fill(cp, ' ');
+		return sha3;
+	}
+
+	// --- Cleartext autofill mirror ---------------------------------------------------------------
+	// Autofill (SSEAutofillService / AutofillUnlockActivity) can run before the app-launch SDH is unlocked,
+	// so the two flags it needs are mirrored here in the clear. This is the only settings data readable while
+	// protection is on and the app has not been unlocked in the current process (an accepted, minimal leak).
+
+	/** Write the small cleartext mirror of the autofill flags. Best-effort. */
+	private void writeAutofillPublicMirror(SettingDataHolder sdh)
+	{
+		try {
+			boolean enabled = sdh.getItemAsBoolean("SC_PasswordVault", "SI_EnableAutofill");
+			int lockTime = 0;
+			try { lockTime = sdh.getItemAsInt("SC_PasswordVault", "SI_AutofillLockTime"); } catch (Exception e) { /* keep 0 */ }
+			byte[] rec = new byte[] {
+					(byte)(enabled ? 1 : 0),
+					(byte)((lockTime >> 24) & 0xFF),
+					(byte)((lockTime >> 16) & 0xFF),
+					(byte)((lockTime >> 8) & 0xFF),
+					(byte)(lockTime & 0xFF)
+			};
+			dbHelper.insertUpdateBlobData(AUTOFILL_PUBLIC_DBPREFIX, rec, 1);
+		} catch (Throwable t) {
+			// mirror is best-effort
+		}
+	}
+
+	/** Read the cleartext autofill mirror: {enabled(0/1), lockTime} or null if not present. */
+	public static int[] readAutofillPublicFlags(DBHelper dbHelper)
+	{
+		try {
+			byte[] rec = dbHelper.getBlobData(AUTOFILL_PUBLIC_DBPREFIX);
+			if(rec == null || rec.length < 5) return null;
+			int lockTime = ((rec[1] & 0xFF) << 24) | ((rec[2] & 0xFF) << 16) | ((rec[3] & 0xFF) << 8) | (rec[4] & 0xFF);
+			return new int[]{ rec[0] & 0xFF, lockTime };
+		} catch (Throwable t) {
+			return null;
 		}
 	}
 }

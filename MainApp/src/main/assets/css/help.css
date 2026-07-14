@@ -411,3 +411,27 @@ span.outerB span.mainIconSSEPro{
 span.outerB span.mainIconBlank{
 	background-image: url('../~sse/img/icons/blank_120x120.webp'); 
 }
+
+/* RTL (Arabic/Hebrew/...): mirror the custom arrow bullets to the right side and point them left */
+[dir="rtl"] ul li ul li {
+	background-image: url('../img/arrow_left@2x.png');
+	background-position: right 0.45em;
+	padding-left: 0;
+	padding-right: 12px;
+}
+[dir="rtl"] ul.menu li {
+	background-image: url('../img/arrow_left_large@2x.png');
+	background-position: right;
+	padding-left: 0;
+	padding-right: 14px;
+}
+[dir="rtl"] ul.horizontal li {
+	padding-left: 0;
+	padding-right: 10px;
+}
+/* h1 hard-codes text-align:left + asymmetric bleed margins; mirror them for RTL */
+[dir="rtl"] h1 {
+	text-align: right;
+	margin-left: -8px;
+	margin-right: -0.6em;
+}

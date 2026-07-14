@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- autoMirrored wrapper: arrow flips horizontally in RTL layouts -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+	android:src="@drawable/forwardto_icon_i"
+	android:autoMirrored="true" />

@@ -140,10 +140,10 @@ public class PWVItemArrayAdapter extends BaseAdapter implements Scrollable, Filt
 				VaultFolderV2 parentFolder = tempItem.getParentFolder();
 				if(parentFolder != null) {
 					Drawable dr = context.getResources().getDrawable(ColorHelper.getColorBean(parentFolder.getColorCode()).folderIconRId);
-					holder.itemName.setCompoundDrawablesWithIntrinsicBounds(null, null, getMiniatureForTextView(dr, holder.itemName), null);
+					holder.itemName.setCompoundDrawablesRelativeWithIntrinsicBounds(null, null, getMiniatureForTextView(dr, holder.itemName), null);
 				}
 			}
-			else holder.itemName.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
+			else holder.itemName.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, 0);
 			if(tempItem.isExtendedItem() && Helpers.trim(tempItem.getItemAccount()).length > 0) {
 				holder.itemAccount.setVisibility(View.VISIBLE);
 				holder.namePaswordDelimeter.setVisibility(View.GONE);
@@ -179,7 +179,7 @@ public class PWVItemArrayAdapter extends BaseAdapter implements Scrollable, Filt
 			int code = tempItem.getSpecialCode();
 			holder.itemAccount.setVisibility(View.GONE);
 			holder.namePaswordDelimeter.setVisibility(View.VISIBLE);
-			holder.itemName.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
+			holder.itemName.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, 0);
 			switch (code) 
 	        {
 		        case VaultItemV2.SPEC_GOBACKITEM:
@@ -197,7 +197,7 @@ public class PWVItemArrayAdapter extends BaseAdapter implements Scrollable, Filt
 		        	rowView.setBackgroundResource(R.drawable.d_filerow_a);
 					if(filteredItems.get(filteredItems.size() - 1).getSpecialCode() != VaultItemV2.SPEC_SEARCH) {
 						Drawable dr = context.getResources().getDrawable(ColorHelper.getColorBean(tempItem.getColorCode()).folderIconRId);
-						holder.itemName.setCompoundDrawablesWithIntrinsicBounds(null, null, getMiniatureForTextView(dr, holder.itemName), null);
+						holder.itemName.setCompoundDrawablesRelativeWithIntrinsicBounds(null, null, getMiniatureForTextView(dr, holder.itemName), null);
 					}
 		        	break;
 		        case VaultItemV2.SPEC_NEWITEM:

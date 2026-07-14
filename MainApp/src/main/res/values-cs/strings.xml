@@ -496,6 +496,16 @@
 	<string name="SI_AutoBackupComment">exportovat aktuální data správce hesel do souboru (při každé změně)</string>
 	<string name="SI_DisableAutoLinks">Zakázat automatické odkazy</string>
 	<string name="SI_DisableAutoLinksComment">zakázat automatické odkazy v poznámkách</string>
+	<string name="SI_EnableAutofill">Automatické vyplňování hesel</string>
+	<string name="SI_EnableAutofillComment">vyplňovat přihlašovací údaje v jiných aplikacích a na webech ze správce hesel</string>
+	<string name="SI_AutofillLockTime">Automatické zamykání vyplňování</string>
+	<string name="SI_AutofillLockTimeComment">jak dlouho zůstane vyplňování odemčené po zadání hesla ke správci hesel</string>
+	<string name="SIV_UntilAppCloses">Do zavření aplikace</string>
+	<string name="autofill_unlock_prompt">Odemknout Správce hesel SSE</string>
+	<string name="autofill_no_match">Žádná odpovídající položka ve správci hesel</string>
+	<string name="autofill_no_vault">Správce hesel nebyl nalezen. Nejprve jej vytvořte v aplikaci.</string>
+	<string name="autofill_enable_question">Vyplňovat přihlašovací údaje v jiných aplikacích a na webech přímo z vašeho správce hesel?\n\nBudete požádáni o výběr SSE jako služby automatického vyplňování. Kdykoli to zde můžete vypnout.</string>
+	<string name="autofill_requires_android8">Automatické vyplňování hesel vyžaduje Android 8.0 nebo novější.</string>
 	<string name="SI_HideInfoMessage">Skrýt informační zprávy</string>
 	<string name="SI_HideInfoMessageComment">skrýt méně důležité pop-up zprávy</string>
 	<string name="SI_ShowRoot">Zobrazovat Root adresář</string>

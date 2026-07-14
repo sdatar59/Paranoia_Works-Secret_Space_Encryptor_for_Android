@@ -23,6 +23,8 @@
 				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:minLines="2"
+				android:textDirection="locale"
+				android:textAlignment="viewStart"
 				></TextView>
 			</ScrollView>
 		<LinearLayout
@@ -33,7 +35,7 @@
 			android:gravity="center"
 			android:paddingTop="4dp"
 			android:paddingBottom="4dp"
-			android:paddingLeft="0dp"
+			android:paddingStart="0dp"
 			android:layout_weight="0.0"
 			>
 			<Button

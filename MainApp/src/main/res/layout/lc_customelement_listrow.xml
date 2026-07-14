@@ -23,6 +23,7 @@
 				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				style="@style/TextViewTitle"
+				android:textAlignment="viewStart"
 				android:paddingBottom="2dp"
 				android:layout_weight="1.0"
 				></com.paranoiaworks.unicus.android.sse.components.TextViewMod>
@@ -34,6 +35,8 @@
 				android:layout_height="wrap_content"
 				android:singleLine="true"
 				android:maxLength="300"
+				android:paddingStart="8dp"
+				android:paddingEnd="8dp"
 				android:textColor="#000"
 				android:layout_weight="1.0"
 				></com.paranoiaworks.unicus.android.sse.components.SecureEditText>
@@ -102,6 +105,8 @@
 				android:layout_height="wrap_content"
 				android:singleLine="true"
 				android:maxLength="2048"
+				android:paddingStart="8dp"
+				android:paddingEnd="8dp"
 				android:textColor="#000"
 				android:layout_weight="1.0"
 				></com.paranoiaworks.unicus.android.sse.components.SecureEditText>

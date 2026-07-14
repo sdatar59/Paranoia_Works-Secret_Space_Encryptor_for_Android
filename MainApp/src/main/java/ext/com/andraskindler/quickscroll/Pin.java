@@ -44,10 +44,14 @@ public class Pin extends View {
     @Override
     protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
         if (changed) {
+            // Arrow tip points toward the scroller edge: right in LTR, left (mirrored) in RTL.
+            boolean rtl = getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+            int base = rtl ? getWidth() : 0;
+            int tip = rtl ? 0 : getWidth();
             mPath.reset();
-            mPath.moveTo(0, getHeight());
-            mPath.lineTo(getWidth(), getHeight() / 2);
-            mPath.lineTo(0, 0);
+            mPath.moveTo(base, getHeight());
+            mPath.lineTo(tip, getHeight() / 2);
+            mPath.lineTo(base, 0);
             mPath.close();
         }
         super.onLayout(changed, left, top, right, bottom);

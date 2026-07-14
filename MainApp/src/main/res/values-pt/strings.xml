@@ -493,6 +493,16 @@
 	<string name="SI_AutoBackupComment">exportar dados do cofre de senhas a cada mudança de conteúdo</string>
 	<string name="SI_DisableAutoLinks">Desativar Links Automáticos</string>
 	<string name="SI_DisableAutoLinksComment">desativar links automáticos nas notas</string>
+	<string name="SI_EnableAutofill">Preenchimento automático de senhas</string>
+	<string name="SI_EnableAutofillComment">preencher logins em outros apps e sites a partir do cofre</string>
+	<string name="SI_AutofillLockTime">Bloqueio automático do preenchimento</string>
+	<string name="SI_AutofillLockTimeComment">por quanto tempo o preenchimento automático permanece desbloqueado após a senha do cofre ser inserida</string>
+	<string name="SIV_UntilAppCloses">Até fechar o app</string>
+	<string name="autofill_unlock_prompt">Desbloquear o Cofre de Senhas do SSE</string>
+	<string name="autofill_no_match">Nenhuma entrada correspondente no cofre</string>
+	<string name="autofill_no_vault">Nenhum Cofre de Senhas encontrado. Crie-o primeiro no aplicativo.</string>
+	<string name="autofill_enable_question">Preencher logins em outros apps e sites diretamente do seu Cofre de Senhas?\n\nVocê será solicitado a selecionar o SSE como seu serviço de preenchimento automático. Você pode desativá-lo aqui a qualquer momento.</string>
+	<string name="autofill_requires_android8">O preenchimento automático de senhas requer Android 8.0 ou mais recente.</string>
 	<string name="SI_HideInfoMessage">Ocultar Mensagens de Informação</string>
 	<string name="SI_HideInfoMessageComment">ocultar mensagens pop-up menos importantes</string>
 	<string name="SI_ShowRoot">Mostrar Diretório Raiz</string>

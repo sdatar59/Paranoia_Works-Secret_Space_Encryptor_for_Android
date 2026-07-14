@@ -493,6 +493,16 @@
 	<string name="SI_AutoBackupComment">Passwort-Tresor-Daten bei jeder Inhaltsänderung exportieren</string>
 	<string name="SI_DisableAutoLinks">Auto-Links deaktivieren</string>
 	<string name="SI_DisableAutoLinksComment">Automatische Links in Notizen deaktivieren</string>
+	<string name="SI_EnableAutofill">Passwort-AutoFill</string>
+	<string name="SI_EnableAutofillComment">Anmeldedaten in anderen Apps und auf Websites aus dem Tresor ausfüllen</string>
+	<string name="SI_AutofillLockTime">AutoFill automatisch sperren</string>
+	<string name="SI_AutofillLockTimeComment">wie lange AutoFill nach Eingabe des Tresor-Passworts entsperrt bleibt</string>
+	<string name="SIV_UntilAppCloses">Bis App geschlossen wird</string>
+	<string name="autofill_unlock_prompt">SSE Passwort-Tresor entsperren</string>
+	<string name="autofill_no_match">Kein passender Tresor-Eintrag</string>
+	<string name="autofill_no_vault">Kein Passwort-Tresor gefunden. Bitte zuerst in der App erstellen.</string>
+	<string name="autofill_enable_question">Anmeldedaten in anderen Apps und auf Websites direkt aus Ihrem Passwort-Tresor ausfüllen?\n\nSie werden gebeten, SSE als AutoFill-Dienst auszuwählen. Sie können dies hier jederzeit deaktivieren.</string>
+	<string name="autofill_requires_android8">Passwort-AutoFill erfordert Android 8.0 oder neuer.</string>
 	<string name="SI_HideInfoMessage">Infomeldungen ausblenden</string>
 	<string name="SI_HideInfoMessageComment">Weniger wichtige Pop-up-Meldungen ausblenden</string>
 	<string name="SI_ShowRoot">Stammverzeichnis anzeigen</string>

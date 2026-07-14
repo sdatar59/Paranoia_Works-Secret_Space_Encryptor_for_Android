@@ -34,7 +34,6 @@ import java.security.MessageDigest;
  * Base parent class for other activities
  *
  * @author Paranoia Works
- * @version 1.0.23
  */
 public abstract class CryptActivity extends Activity {
 
@@ -42,6 +41,7 @@ public abstract class CryptActivity extends Activity {
 	PasswordAttributes passwordAttributes;
 	private ActivityMessage message;
 	private boolean noCustomTitle = false;
+	private boolean forcedNoCustomTitle = false;
 	private boolean useEmbeddedTitle = false;
 	private String activitySettingId;
 	private boolean buttonsLock = false;
@@ -94,6 +94,14 @@ public abstract class CryptActivity extends Activity {
 		return context.createConfigurationContext(config);
 	}
 
+    /** Subclasses with a NoTitleBar theme (e.g. the translucent autofill unlock activity) must call
+     *  this BEFORE super.onCreate() - on API &lt; 35 combining FEATURE_CUSTOM_TITLE with a windowNoTitle
+     *  theme throws "You cannot combine custom titles with other title features" once the decor view
+     *  gets installed (e.g. by the autofill framework's activity-transition options). */
+    protected void forceNoCustomTitle() {
+    	forcedNoCustomTitle = true;
+    }
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
     	super.onCreate(savedInstanceState);
@@ -107,6 +115,7 @@ public abstract class CryptActivity extends Activity {
     	{
     		noCustomTitle = settingDataHolder.getItemAsBoolean(activitySettingId, "SI_HideTitleBar");
     	}
+    	if(forcedNoCustomTitle) noCustomTitle = true;
     	
     	boolean preventScreenshots = settingDataHolder.getItemAsBoolean("SC_Common", "SI_PreventScreenshots");
     	if(preventScreenshots) getWindow().setFlags(LayoutParams.FLAG_SECURE, LayoutParams.FLAG_SECURE);

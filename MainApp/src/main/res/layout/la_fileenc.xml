@@ -17,8 +17,8 @@
 			android:id="@+id/FE_topLinearLayout"
 			android:layout_width="fill_parent"
 			android:layout_height="wrap_content"
-			android:layout_alignParentLeft="true"
-			android:layout_toLeftOf="@+id/FE_helpButton"
+			android:layout_alignParentStart="true"
+			android:layout_toStartOf="@+id/FE_helpButton"
 			android:gravity="center_vertical"
 			android:paddingBottom="1dp"
 			>
@@ -35,7 +35,7 @@
 			android:text=""
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
-			android:layout_alignParentRight="true"
+			android:layout_alignParentEnd="true"
 			style="@style/ButtonHelpCropped"
 			></Button>
 	</RelativeLayout>
@@ -64,7 +64,7 @@
         android:layout_height="fill_parent"
         android:layout_above="@+id/FE_bottomTextView"
 		android:layout_below="@+id/FE_topTextView"
-        android:layout_alignParentRight="true"/>
+        android:layout_alignParentEnd="true"/>
 	<include 
 		layout="@layout/lc_emptyreport_template" 
 		android:id="@+id/FE_list_empty"

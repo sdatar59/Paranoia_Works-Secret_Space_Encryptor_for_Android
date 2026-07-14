@@ -493,6 +493,16 @@
     <string name="SI_AutoBackupComment">xuất dữ liệu kho mật khẩu mỗi khi nội dung thay đổi</string>
     <string name="SI_DisableAutoLinks">Tắt Liên kết Tự động</string>
     <string name="SI_DisableAutoLinksComment">tắt liên kết tự động trong ghi chú</string>
+	<string name="SI_EnableAutofill">Tự động điền mật khẩu</string>
+	<string name="SI_EnableAutofillComment">điền thông tin đăng nhập trong các ứng dụng và trang web khác từ kho</string>
+	<string name="SI_AutofillLockTime">Tự động khóa Tự động điền</string>
+	<string name="SI_AutofillLockTimeComment">thời gian tự động điền vẫn được mở khóa sau khi nhập mật khẩu kho</string>
+	<string name="SIV_UntilAppCloses">Cho đến khi đóng ứng dụng</string>
+	<string name="autofill_unlock_prompt">Mở khóa Kho mật khẩu SSE</string>
+	<string name="autofill_no_match">Không có mục nào khớp trong kho</string>
+	<string name="autofill_no_vault">Không tìm thấy Kho mật khẩu. Hãy tạo nó trong ứng dụng trước.</string>
+	<string name="autofill_enable_question">Điền thông tin đăng nhập trong các ứng dụng và trang web khác trực tiếp từ Kho mật khẩu của bạn?\n\nBạn sẽ được yêu cầu chọn SSE làm dịch vụ tự động điền. Bạn có thể tắt tính năng này tại đây bất cứ lúc nào.</string>
+	<string name="autofill_requires_android8">Tự động điền mật khẩu yêu cầu Android 8.0 trở lên.</string>
     <string name="SI_HideInfoMessage">Ẩn Thông báo Thông tin</string>
     <string name="SI_HideInfoMessageComment">ẩn các thông báo pop-up ít quan trọng hơn</string>
     <string name="SI_ShowRoot">Hiển thị Thư mục Gốc</string>

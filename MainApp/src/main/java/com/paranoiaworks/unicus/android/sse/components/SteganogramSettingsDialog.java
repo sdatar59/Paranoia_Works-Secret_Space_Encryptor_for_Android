@@ -436,7 +436,7 @@ public class SteganogramSettingsDialog extends SecureDialog {
 			return;
 		}
 
-		String capStr = humanReadableSize(capacityBytes);
+		String capStr = Helpers.bidiWrap(humanReadableSize(capacityBytes));
 
 		if (payloadBytes < 0) { // payload size unknown -> show capacity only, do not gate
 			capacityTV.setTextColor(0xFF888888);
@@ -451,6 +451,7 @@ public class SteganogramSettingsDialog extends SecureDialog {
 		// Show the winning compression method beside the payload size (for Auto, the smallest of LZMA/Kanzi).
 		String m = payloadCompressionMethod;
 		if (Encryptor.METHOD_LZMA.equals(m) || Encryptor.METHOD_KANZI.equals(m)) payStr += " (" + m + ")";
+		payStr = Helpers.bidiWrap(payStr);
 		StringBuilder sb = new StringBuilder();
 		sb.append(label).append(": <b>").append(capStr).append("</b>");
 		sb.append("&#160;&#8226;&#160;").append(dataLabel).append(": ").append(payStr);

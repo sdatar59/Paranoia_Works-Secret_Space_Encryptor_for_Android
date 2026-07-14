@@ -15,6 +15,7 @@ import android.provider.Settings;
 import com.paranoiaworks.unicus.android.sse.components.ImageToast;
 import com.paranoiaworks.unicus.android.sse.components.SettingsAppStartProtectionDialog;
 import com.paranoiaworks.unicus.android.sse.components.SimplePasswordDialog;
+import com.paranoiaworks.unicus.android.sse.dao.SettingDataHolder;
 import com.paranoiaworks.unicus.android.sse.misc.CryptFile;
 import com.paranoiaworks.unicus.android.sse.misc.CryptFileWrapper;
 import com.paranoiaworks.unicus.android.sse.services.ObjectKeeperDummyService;
@@ -53,6 +54,20 @@ public class LauncherActivity extends CryptActivity  {
 
 	private void startLaunchWorkflow()
 	{
+		// New scheme: the settings store itself is encrypted at rest (blob starts with 0x01). The launch
+		// password is required to decrypt it - there is no separate hash to compare against.
+		if(SettingDataHolder.isStoredSettingsEncrypted(dbHelper))
+		{
+			if(!settingDataHolder.isLocked())
+				launchApplication(); // already unlocked earlier in this process
+			else
+				promptForUnlock();
+			return;
+		}
+
+		// Legacy / plaintext store: the old scheme kept a scrypt password derivative in a persistent object
+		// and gated purely on SI_AppStartProtection. If that is on, verify once against the old derivative
+		// and then smoothly switch this store to the new encrypted-at-rest scheme (see the OK branch below).
 		boolean launchProtection = settingDataHolder.getItemAsBoolean("SC_Common", "SI_AppStartProtection");
 		final List<byte[]> passwordPackage = (List<byte[]>)settingDataHolder.getPersistentDataObject(SettingsAppStartProtectionDialog.PERSISTENT_DATA_OBJECT_LAUNCH_PASSWORD);
 
@@ -74,9 +89,15 @@ public class LauncherActivity extends CryptActivity  {
 						char[] password = (char[])attachment[0];
 						password = Helpers.trim(password);
 
-						byte[] hashedPassword = SettingsAppStartProtectionDialog.getPasswordDerivative(password, passwordPackage.get(1));
+						byte[] hashedPassword = SettingsAppStartProtectionDialog.getPasswordDerivative(password.clone(), passwordPackage.get(1));
 						if(Helpers.isEqualTimeConstant(hashedPassword, passwordPackage.get(0)))
 						{
+							// Correct password: switch this store to encrypted-at-rest. Drop the obsolete
+							// derivative, arm the session secret and save() - SI_AppStartProtection is already
+							// true, so save() writes the new 0x01 encrypted blob.
+							settingDataHolder.addOrReplacePersistentDataObject(SettingsAppStartProtectionDialog.PERSISTENT_DATA_OBJECT_LAUNCH_PASSWORD, null);
+							settingDataHolder.setSessionPassword(password);
+							settingDataHolder.save();
 							pd.cancel();
 							launchApplication();
 						}
@@ -100,6 +121,49 @@ public class LauncherActivity extends CryptActivity  {
 		else {
 			launchApplication();
 		}
+	}
+
+	/** New scheme: decrypt the settings store with the launch password before starting the app. */
+	private void promptForUnlock()
+	{
+		Handler pdHandler = new Handler()
+		{
+			public void handleMessage(Message msg)
+			{
+				if (msg.what == SimplePasswordDialog.SPD_HANDLER_OK)
+				{
+					Object[] attachment = (Object[])msg.obj;
+					char[] password = (char[])attachment[0];
+					password = Helpers.trim(password);
+
+					boolean ok = SettingDataHolder.unlock(dbHelper, password);
+					Arrays.fill(password, ' ');
+
+					if(ok) {
+						settingDataHolder = SettingDataHolder.getInstance(dbHelper); // refresh to the unlocked INSTANCE
+						pd.cancel();
+						launchApplication();
+					}
+					else {
+						new ImageToast(LauncherActivity.this.getResources().getString(R.string.passwordDialog_invalidPassword),
+									ImageToast.TOAST_IMAGE_CANCEL, LauncherActivity.this).show();
+						pd.show();
+					}
+				}
+				else {
+					readyForDestroy = true;
+					finish();
+				}
+			}
+		};
+		pd = new SimplePasswordDialog(this, SimplePasswordDialog.SPD_MODE_ENTER_PASSWORD, pdHandler);
+		pd.setHideOnly(true);
+		// The launch password is now the master key for the encrypted settings store, and SI_PreventScreenshots
+		// itself is inside that (locked) store, so it cannot be read here. Default this entry to screenshot-
+		// protected - it is strictly safer and leaks nothing.
+		if(pd.getWindow() != null)
+			pd.getWindow().setFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE, android.view.WindowManager.LayoutParams.FLAG_SECURE);
+		pd.show();
 	}
 
 	private boolean isStoragePermissionGranted()

@@ -19,6 +19,7 @@ import com.paranoiaworks.unicus.android.sse.autofill.VaultReadOnlyLoader;
 import com.paranoiaworks.unicus.android.sse.components.ImageToast;
 import com.paranoiaworks.unicus.android.sse.components.PasswordDialog;
 import com.paranoiaworks.unicus.android.sse.dao.ActivityMessage;
+import com.paranoiaworks.unicus.android.sse.dao.SettingDataHolder;
 import com.paranoiaworks.unicus.android.sse.dao.VaultV2;
 import com.paranoiaworks.unicus.android.sse.utils.Encryptor;
 
@@ -55,6 +56,9 @@ public class AutofillUnlockActivity extends CryptActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        // This activity's theme is Theme.Translucent.NoTitleBar - the base class must not request
+        // FEATURE_CUSTOM_TITLE (crashes on API < 35 when the autofill framework installs the decor).
+        forceNoCustomTitle();
         super.onCreate(savedInstanceState);
 
         parsed = new AutofillStructureParser.Parsed();
@@ -64,6 +68,15 @@ public class AutofillUnlockActivity extends CryptActivity {
         pkg = getIntent().getStringExtra(EXTRA_PACKAGE);
 
         if (parsed.passwordId == null) { finishCancelled(); return; }
+
+        // Edge case: no vault created yet (or deleted since the fill request was built) - don't ask
+        // for a password that cannot exist. The service normally filters this out already.
+        if (!dbHelper.blobDataExists(VaultReadOnlyLoader.PWV_DBPREFIX)) {
+            new ImageToast(getResources().getString(R.string.autofill_no_vault),
+                    ImageToast.TOAST_IMAGE_INFO, this).show();
+            finishCancelled();
+            return;
+        }
 
         encryptAlgorithmCode = settingDataHolder.getItemAsInt(
                 SSEAutofillService.SETTING_CATEGORY, "SI_Algorithm");
@@ -107,8 +120,10 @@ public class AutofillUnlockActivity extends CryptActivity {
         }
 
         if (blob == null) {
-            // No vault stored yet — nothing to autofill.
+            // No vault stored yet — nothing to autofill (normally caught in onCreate already).
             enc.wipeMasterKeys();
+            new ImageToast(getResources().getString(R.string.autofill_no_vault),
+                    ImageToast.TOAST_IMAGE_INFO, this).show();
             finishCancelled();
             return;
         }
@@ -123,7 +138,10 @@ public class AutofillUnlockActivity extends CryptActivity {
         }
 
         // Correct password: cache the session (ownership of enc transfers to the gate) and answer.
-        int lockTime = settingDataHolder.getItemAsInt(
+        // Read the auto-relock timeout from the cleartext autofill mirror when present (the app-launch SDH
+        // may be encrypted/locked and unreadable before app unlock); fall back to the SDH otherwise.
+        int[] pub = SettingDataHolder.readAutofillPublicFlags(dbHelper);
+        int lockTime = (pub != null) ? pub[1] : settingDataHolder.getItemAsInt(
                 SSEAutofillService.SETTING_CATEGORY, SSEAutofillService.SETTING_LOCKTIME);
         AutofillVaultGate.setUnlocked(enc, lockTime);
 

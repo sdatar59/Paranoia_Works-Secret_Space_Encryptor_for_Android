@@ -14,27 +14,23 @@
 		android:layout_width="fill_parent"
 		android:layout_weight="1.0"
 		>
-		<RelativeLayout
+		<!-- Icon centered via the FrameLayout's layout_gravity (direction-agnostic, works in RTL).
+		     The rounded border is the ImageView's own background so it still wraps the icon tightly.
+		     NOTE: do NOT wrap this in a wrap_content RelativeLayout - that mis-measures/anchors the
+		     child to the start corner under RTL (top-right in Arabic), shifting and clipping the icon. -->
+		<ImageView
+			android:id="@+id/image"
+			android:scaleType="centerInside"
 			android:layout_height="wrap_content"
 			android:layout_width="wrap_content"
 			android:layout_gravity="center"
-			android:gravity="center"
+			android:maxHeight="320dp"
+			android:adjustViewBounds="true"
 			android:padding="3dp"
 			android:layout_margin="5dp"
 			android:background="@drawable/d_icon_border_a"
-			>
-			<ImageView
-				android:id="@+id/image"
-				android:scaleType="centerInside"
-				android:layout_height="wrap_content"
-				android:layout_width="wrap_content"
-				android:maxHeight="320dp"
-				android:adjustViewBounds="true"
-				android:padding="0px"
-				android:layout_margin="0px"
-				android:src="@drawable/info_icon_large"
-				></ImageView>
-		</RelativeLayout>
+			android:src="@drawable/info_icon_large"
+			></ImageView>
 	</FrameLayout>
 	<ext.os.misc.AutoResizeTextView
 		android:id="@+id/text"
@@ -46,8 +42,8 @@
 		android:maxLines="1"
 		android:paddingTop="4dp"
 		android:paddingBottom="0dp"
-		android:paddingLeft="12dp"
-		android:paddingRight="12dp"
+		android:paddingStart="12dp"
+		android:paddingEnd="12dp"
 		android:layout_weight="0.0"
 		style="@style/TextAppearance_Spec_A"
 		></ext.os.misc.AutoResizeTextView>

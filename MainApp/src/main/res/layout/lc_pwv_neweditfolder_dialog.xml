@@ -3,13 +3,13 @@
 	xmlns:android="http://schemas.android.com/apk/res/android"
 	android:layout_width="wrap_content"
 	android:layout_height="wrap_content"
-	android:paddingRight="2dp"
+	android:paddingEnd="2dp"
 	>
 	<RelativeLayout
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:paddingLeft="10dp"
-		android:paddingRight="8dp"
+		android:paddingStart="10dp"
+		android:paddingEnd="8dp"
 		android:paddingBottom="10dp"
 		android:paddingTop="0dp"
 		>
@@ -21,12 +21,14 @@
 			<LinearLayout
 				android:layout_height="wrap_content"
 				android:layout_width="fill_parent"
+				android:gravity="center_vertical"
 				>
 				<Spinner
 					android:id="@+id/PWVFD_colorCombo"
 					android:layout_height="wrap_content"
 					android:layout_width="fill_parent"
 					android:layout_weight="0.5"
+					android:minHeight="48dp"
 					android:padding="0px"
 					></Spinner>
 				<Spinner
@@ -34,6 +36,7 @@
 					android:layout_height="wrap_content"
 					android:layout_width="fill_parent"
 					android:layout_weight="1.0"
+					android:minHeight="48dp"
 					android:padding="0px"
 					></Spinner>
 			</LinearLayout>
@@ -42,6 +45,9 @@
 				android:id="@+id/PWVFD_name"
 				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
+				android:layout_marginTop="6dp"
+				android:paddingStart="8dp"
+				android:paddingEnd="8dp"
 				android:singleLine="true"
 				android:maxLength="300"
 				android:hint="@string/common_name_text"
@@ -52,9 +58,12 @@
 				android:id="@+id/PWVFD_comment"
 				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
+				android:layout_marginTop="6dp"
 				android:minLines="3"
 				android:maxLength="2048"
-				android:gravity="top|left"
+				android:gravity="top|start"
+				android:paddingStart="8dp"
+				android:paddingEnd="8dp"
 				android:hint="@string/common_notes_text"
 				android:textColor="#000"
 				></com.paranoiaworks.unicus.android.sse.components.SecureEditText>

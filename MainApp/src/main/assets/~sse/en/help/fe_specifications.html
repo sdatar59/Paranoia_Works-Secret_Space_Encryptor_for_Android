@@ -16,7 +16,7 @@
 	
 	<img src="../../img/fileenc_format_v3.svg" style="width:500px; max-width: 100%;" alt="File Encryption Format"/>
 	<br/><br/>
-	<b>*A - Compression: </b>Zip64 archive; DEFLATE or "store only"; CRC32 for each file within archive;<br/>
+	<b>*A - Compression: </b>Zip64 archive; DEFLATE, Zstandard or "store only"; CRC32 for each file within archive;<br/>
 	<b>*B - Encryption: </b>Chosen algorithm in CTR mode;<br/>
 	<b>*C - Random data block: </b>Random characters ("a-z" and "0-9" only); Quick password verification;<br/>
 	<b>*D - MAC: </b>Blake3 in authentication mode; 256 bits; Encrypt-then-Authenticate;<br/>

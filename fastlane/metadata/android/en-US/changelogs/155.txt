@@ -1,0 +1,6 @@
+- Encrypt File as URL: Encrypts a file and produces a self-contained link.
+- File Encryptor: Experimental support for the Zstandard compression algorithm has been added to FE.
+- Text Encryptor / Steganography: Experimental support for the Kanzi compression algorithm.
+- New compatible web apps are available at: https://pteo.paranoiaworks.mobi
+
+more: https://paranoiaworks.mobi/sse/ssechangelog.htm

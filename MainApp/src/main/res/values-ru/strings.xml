@@ -50,6 +50,16 @@
     <string name="SI_LockScreenTimeTE">Заблокировать экран (Шифратор текста)</string>
     <string name="SI_DisableAutoLinks">Отключить автоматические ссылки</string>
     <string name="SI_DisableAutoLinksComment">отключить автоматические ссылки в заметках</string>
+	<string name="SI_EnableAutofill">Автозаполнение паролей</string>
+	<string name="SI_EnableAutofillComment">заполнять логины в других приложениях и на сайтах из сейфа</string>
+	<string name="SI_AutofillLockTime">Автоблокировка автозаполнения</string>
+	<string name="SI_AutofillLockTimeComment">как долго автозаполнение остаётся разблокированным после ввода пароля сейфа</string>
+	<string name="SIV_UntilAppCloses">До закрытия приложения</string>
+	<string name="autofill_unlock_prompt">Разблокировать сейф паролей SSE</string>
+	<string name="autofill_no_match">Нет подходящей записи в сейфе</string>
+	<string name="autofill_no_vault">Сейф паролей не найден. Сначала создайте его в приложении.</string>
+	<string name="autofill_enable_question">Заполнять логины в других приложениях и на сайтах прямо из вашего сейфа паролей?\n\nВам будет предложено выбрать SSE в качестве службы автозаполнения. Вы можете отключить это здесь в любой момент.</string>
+	<string name="autofill_requires_android8">Для автозаполнения паролей требуется Android 8.0 или новее.</string>
     <string name="SI_MultiSelection">Множественный выбор файлов</string>
     <string name="SI_MultiSelectionComment">более чем один файл/папка могут быть выбраны (пакетная обработка)</string>
     <string name="SI_NativeCodeDisable">Выключить алгоритмы на собственном коде</string>

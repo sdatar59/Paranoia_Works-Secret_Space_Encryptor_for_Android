@@ -493,6 +493,16 @@
 	<string name="SI_AutoBackupComment">모든 내용 변경 시 비밀번호 저장소 데이터 내보내기</string>
 	<string name="SI_DisableAutoLinks">자동 링크 비활성화</string>
 	<string name="SI_DisableAutoLinksComment">메모에서 자동 링크 비활성화</string>
+	<string name="SI_EnableAutofill">비밀번호 자동 완성</string>
+	<string name="SI_EnableAutofillComment">저장소에서 다른 앱과 웹사이트의 로그인 정보 채우기</string>
+	<string name="SI_AutofillLockTime">자동 완성 자동 잠금</string>
+	<string name="SI_AutofillLockTimeComment">저장소 비밀번호 입력 후 자동 완성이 잠금 해제된 상태로 유지되는 시간</string>
+	<string name="SIV_UntilAppCloses">앱이 닫힐 때까지</string>
+	<string name="autofill_unlock_prompt">SSE 비밀번호 저장소 잠금 해제</string>
+	<string name="autofill_no_match">일치하는 저장소 항목 없음</string>
+	<string name="autofill_no_vault">비밀번호 저장소를 찾을 수 없습니다. 먼저 앱에서 만드세요.</string>
+	<string name="autofill_enable_question">다른 앱과 웹사이트의 로그인 정보를 비밀번호 저장소에서 바로 채우시겠습니까?\n\nSSE를 자동 완성 서비스로 선택하라는 메시지가 표시됩니다. 여기서 언제든지 끌 수 있습니다.</string>
+	<string name="autofill_requires_android8">비밀번호 자동 완성에는 Android 8.0 이상이 필요합니다.</string>
 	<string name="SI_HideInfoMessage">정보 메시지 숨기기</string>
 	<string name="SI_HideInfoMessageComment">덜 중요한 팝업 메시지 숨기기</string>
 	<string name="SI_ShowRoot">루트 디렉터리 표시</string>

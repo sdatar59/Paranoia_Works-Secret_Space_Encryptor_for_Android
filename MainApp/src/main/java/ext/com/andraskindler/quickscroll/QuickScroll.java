@@ -167,17 +167,17 @@ public class QuickScroll extends View {
         if (style != STYLE_NONE) {
             final RelativeLayout layout = new RelativeLayout(getContext());
             final RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT);
-            params.addRule(RelativeLayout.ALIGN_LEFT, getId());
+            params.addRule(RelativeLayout.ALIGN_START, getId());
             params.addRule(RelativeLayout.ALIGN_TOP, getId());
-            params.addRule(RelativeLayout.ALIGN_RIGHT, getId());
+            params.addRule(RelativeLayout.ALIGN_END, getId());
             params.addRule(RelativeLayout.ALIGN_BOTTOM, getId());
             layout.setLayoutParams(params);
-            
+
             final View scrollbar = new View(getContext());
             scrollbar.setBackgroundColor(Color.TRANSPARENT); // Scroll Bar
             final RelativeLayout.LayoutParams scrollBarParams = new RelativeLayout.LayoutParams(dpToPx(2), LayoutParams.MATCH_PARENT);
-            scrollBarParams.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
-            scrollBarParams.rightMargin = dpToPx(5);
+            scrollBarParams.addRule(RelativeLayout.ALIGN_PARENT_END); // RTL: scroller mirrors to the start edge
+            scrollBarParams.setMarginEnd(dpToPx(5));
             scrollBarParams.topMargin = SCROLLBAR_MARGIN;
             scrollBarParams.bottomMargin = SCROLLBAR_MARGIN;
             scrollbar.setLayoutParams(scrollBarParams);
@@ -190,7 +190,7 @@ public class QuickScroll extends View {
                 setHandlebarColor(BLUE_LIGHT, BLUE_LIGHT, BLUE_LIGHT_SEMITRANSPARENT);
                 final RelativeLayout.LayoutParams handleParams = new RelativeLayout.LayoutParams(dpToPx(HANDLERBAR_WIDTH), dpToPx(HANDLERBAR_HEIGHT));
                 handleBar.setLayoutParams(handleParams);
-                ((RelativeLayout.LayoutParams) handleBar.getLayoutParams()).addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+                ((RelativeLayout.LayoutParams) handleBar.getLayoutParams()).addRule(RelativeLayout.ALIGN_PARENT_END);
                           
                 ((ImageView)handleBar).setImageResource(R.drawable.fastscroll_slider);              
                 layout.addView(handleBar);
@@ -243,7 +243,7 @@ public class QuickScroll extends View {
             case MotionEvent.ACTION_DOWN:
                 if (type == TYPE_INDICATOR || type == TYPE_INDICATOR_WITH_HANDLE) {
                     scrollIndicator.startAnimation(fadeInAnimation);
-                    scrollIndicator.setPadding(0, 0, getWidth(), 0);
+                    scrollIndicator.setPaddingRelative(0, 0, getWidth(), 0); // keep the indicator clear of the (mirrorable) scroller edge
                 } else
                     scrollIndicatorTextView.startAnimation(fadeInAnimation); scroll(event.getY());
                 isScrolling = true;
@@ -482,7 +482,7 @@ public class QuickScroll extends View {
         final Pin pin = new Pin(getContext());
         pin.setId(ID_PIN);
         final RelativeLayout.LayoutParams pinParams = new RelativeLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
-        pinParams.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+        pinParams.addRule(RelativeLayout.ALIGN_PARENT_END);
         pinParams.addRule(RelativeLayout.ALIGN_BOTTOM, ID_PIN_TEXT);
         pinParams.addRule(RelativeLayout.ALIGN_TOP, ID_PIN_TEXT);
         pin.setLayoutParams(pinParams);
@@ -491,7 +491,7 @@ public class QuickScroll extends View {
         final TextView indicatorTextView = new TextView(getContext());
         indicatorTextView.setId(ID_PIN_TEXT);
         final RelativeLayout.LayoutParams indicatorParams = new RelativeLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
-        indicatorParams.addRule(RelativeLayout.LEFT_OF, ID_PIN);
+        indicatorParams.addRule(RelativeLayout.START_OF, ID_PIN);
         indicatorTextView.setLayoutParams(indicatorParams);
         indicatorTextView.setTextColor(Color.WHITE);
         indicatorTextView.setGravity(Gravity.CENTER);

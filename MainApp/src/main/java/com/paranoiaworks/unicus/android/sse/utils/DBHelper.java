@@ -118,6 +118,21 @@ public class DBHelper {
 	}
 	
 	
+	/** True if a record with the given id exists in the BLOB_REP table (no blob data is read) */
+	public boolean blobDataExists(String id)
+	{
+		lock.lock();
+		try {
+			String[] ida = {id};
+			Cursor cursor = getDatabase().rawQuery("select 1 from BLOB_REP where ID = ?", ida);
+			boolean exists = cursor.getCount() > 0;
+			cursor.close();
+			return exists;
+		} finally {
+			lock.unlock();
+		}
+	}
+
 	/** Delete data from BLOB_REP table */
 	public void deleteBlobData(String id)
 	{		

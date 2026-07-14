@@ -493,6 +493,16 @@
 	<string name="SI_AutoBackupComment">exportar datos de la bóveda de contraseñas en cada cambio de contenido</string>
 	<string name="SI_DisableAutoLinks">Desactivar Enlaces Automáticos</string>
 	<string name="SI_DisableAutoLinksComment">desactivar enlaces automáticos en notas</string>
+	<string name="SI_EnableAutofill">Autocompletado de contraseñas</string>
+	<string name="SI_EnableAutofillComment">rellenar inicios de sesión en otras apps y sitios web desde la bóveda</string>
+	<string name="SI_AutofillLockTime">Autobloqueo del autocompletado</string>
+	<string name="SI_AutofillLockTimeComment">cuánto tiempo permanece desbloqueado el autocompletado tras introducir la contraseña de la bóveda</string>
+	<string name="SIV_UntilAppCloses">Hasta cerrar la app</string>
+	<string name="autofill_unlock_prompt">Desbloquear la Bóveda de Contraseñas de SSE</string>
+	<string name="autofill_no_match">No hay ninguna entrada coincidente en la bóveda</string>
+	<string name="autofill_no_vault">No se encontró la Bóveda de Contraseñas. Créela primero en la aplicación.</string>
+	<string name="autofill_enable_question">¿Rellenar inicios de sesión en otras apps y sitios web directamente desde tu Bóveda de Contraseñas?\n\nSe te pedirá que selecciones SSE como tu servicio de autocompletado. Puedes desactivarlo aquí en cualquier momento.</string>
+	<string name="autofill_requires_android8">El autocompletado de contraseñas requiere Android 8.0 o posterior.</string>
 	<string name="SI_HideInfoMessage">Ocultar Mensajes Informativos</string>
 	<string name="SI_HideInfoMessageComment">ocultar mensajes emergentes menos importantes</string>
 	<string name="SI_ShowRoot">Mostrar Directorio Raíz</string>

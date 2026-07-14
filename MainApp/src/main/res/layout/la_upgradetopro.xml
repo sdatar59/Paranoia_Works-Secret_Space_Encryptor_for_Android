@@ -41,15 +41,17 @@
 				android:layout_width="fill_parent"
 				android:fadeScrollbars="false"
 				>  
-				<TextView 
+				<TextView
 					android:id="@+id/UTPV_details"
 					android:layout_height="wrap_content"
-					android:layout_width="fill_parent" 
+					android:layout_width="fill_parent"
 					android:textColor="@color/black"
 					android:background="@color/white"
 					android:textSize="17sp"
 					android:scrollbars="vertical"
 					android:padding="5dp"
+					android:textDirection="locale"
+					android:textAlignment="viewStart"
 		            />
 			</ScrollView>
 	    </LinearLayout>
@@ -60,8 +62,8 @@
 			android:gravity="center"
 			android:paddingTop="20dp"
 			android:paddingBottom="20dp"
-			android:paddingLeft="20dp"
-			android:paddingRight="20dp"
+			android:paddingStart="20dp"
+			android:paddingEnd="20dp"
 			android:layout_weight="0.0"
 			android:orientation="vertical">
 			<Button
@@ -116,8 +118,8 @@
 				android:gravity="center"
 				android:paddingTop="20dp"
 				android:paddingBottom="20dp"
-				android:paddingLeft="10dp"
-				android:paddingRight="10dp"
+				android:paddingStart="10dp"
+				android:paddingEnd="10dp"
 				android:layout_weight="0.0"
 				android:orientation="vertical">
 				<com.paranoiaworks.unicus.android.sse.components.SecureEditText
@@ -184,6 +186,8 @@
 					android:textSize="17sp"
 					android:scrollbars="vertical"
 					android:padding="5dp"
+					android:textDirection="locale"
+					android:textAlignment="viewStart"
 					/>
 			</ScrollView>
 

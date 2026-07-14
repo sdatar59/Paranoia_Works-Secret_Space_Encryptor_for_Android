@@ -6,7 +6,7 @@
 	>
 	<ImageView
 		android:id="@+id/Color_icon"
-		android:layout_alignParentLeft="true"
+		android:layout_alignParentStart="true"
 		android:layout_centerInParent="true"
 		android:scaleType="fitCenter"
 		android:layout_height="42dp"
@@ -17,12 +17,13 @@
 		android:id="@+id/Color_name"
 		android:layout_height="wrap_content"
 		android:layout_width="fill_parent"
-		android:layout_toRightOf="@+id/Color_icon"
+		android:layout_toEndOf="@+id/Color_icon"
 		android:text="TextView"
 		android:textStyle="bold"
 		android:singleLine="true"
 		android:layout_centerInParent="true"
-		android:paddingLeft="8dp"
+		android:textAlignment="viewStart"
+		android:paddingStart="8dp"
 		android:textColor="@color/black"
 		></TextView>
 </RelativeLayout>

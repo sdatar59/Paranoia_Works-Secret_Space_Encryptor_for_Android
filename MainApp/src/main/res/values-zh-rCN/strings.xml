@@ -493,6 +493,16 @@
 	<string name="SI_LockScreenTimeCommentFE">当应用进入后台运行，并设置了会话密码时</string>
 	<string name="SI_DisableAutoLinks">禁用自动链接</string>
 	<string name="SI_DisableAutoLinksComment">禁用笔记中的自动链接</string>
+	<string name="SI_EnableAutofill">密码自动填充</string>
+	<string name="SI_EnableAutofillComment">从保险箱在其他应用和网站中填充登录信息</string>
+	<string name="SI_AutofillLockTime">自动填充自动锁定</string>
+	<string name="SI_AutofillLockTimeComment">输入保险箱密码后自动填充保持解锁的时长</string>
+	<string name="SIV_UntilAppCloses">直到应用关闭</string>
+	<string name="autofill_unlock_prompt">解锁 SSE 密码保险箱</string>
+	<string name="autofill_no_match">没有匹配的保险箱条目</string>
+	<string name="autofill_no_vault">未找到密码保险箱。请先在应用中创建。</string>
+	<string name="autofill_enable_question">直接从您的密码保险箱在其他应用和网站中填充登录信息？\n\n系统会要求您选择 SSE 作为自动填充服务。您可以随时在此处将其关闭。</string>
+	<string name="autofill_requires_android8">密码自动填充需要 Android 8.0 或更高版本。</string>
 	<string name="SI_ShowMenu">显示底部菜单栏</string>
 	<string name="SI_ShowMenuComment">默认显示选项菜单</string>
 	<string name="SI_HideInfoMessage">隐藏信息消息</string>

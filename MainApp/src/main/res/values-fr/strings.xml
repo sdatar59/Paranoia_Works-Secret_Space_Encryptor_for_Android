@@ -491,6 +491,16 @@
 	<string name="SI_AutoBackupComment">exporter les données du coffre-fort à chaque changement de contenu</string>
 	<string name="SI_DisableAutoLinks">Désactiver les Liens Auto</string>
 	<string name="SI_DisableAutoLinksComment">désactiver les liens automatiques dans les notes</string>
+	<string name="SI_EnableAutofill">Saisie automatique des mots de passe</string>
+	<string name="SI_EnableAutofillComment">remplir les identifiants dans d\'autres applis et sites web depuis le coffre-fort</string>
+	<string name="SI_AutofillLockTime">Verrouillage auto de la saisie automatique</string>
+	<string name="SI_AutofillLockTimeComment">durée pendant laquelle la saisie automatique reste déverrouillée après la saisie du mot de passe du coffre-fort</string>
+	<string name="SIV_UntilAppCloses">Jusqu\'à la fermeture de l\'appli</string>
+	<string name="autofill_unlock_prompt">Déverrouiller le Coffre-fort de mots de passe SSE</string>
+	<string name="autofill_no_match">Aucune entrée correspondante dans le coffre-fort</string>
+	<string name="autofill_no_vault">Aucun coffre-fort de mots de passe trouvé. Créez-le d\'abord dans l\'application.</string>
+	<string name="autofill_enable_question">Remplir les identifiants dans d\'autres applications et sites web directement depuis votre Coffre-fort de mots de passe ?\n\nIl vous sera demandé de sélectionner SSE comme service de saisie automatique. Vous pouvez le désactiver ici à tout moment.</string>
+	<string name="autofill_requires_android8">La saisie automatique des mots de passe nécessite Android 8.0 ou une version plus récente.</string>
 	<string name="SI_HideInfoMessage">Masquer les Messages d\'Info</string>
 	<string name="SI_HideInfoMessageComment">masquer les messages pop-up moins importants</string>
 	<string name="SI_ShowRoot">Afficher le Dossier Racine</string>
